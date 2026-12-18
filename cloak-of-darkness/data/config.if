@@ -1,0 +1,13 @@
+$ _id "cloak-of-darkness"
+$ _title "Cloak of Darkness"
+$ _start_room "#_main"
+$ _language "EN"
+$ _prompt "> "
+$ _message_unknown_command ~on_unknown
+$ _message_empty_input ""
+$ _message_inventory_empty "You are carrying nothing."
+$ _message_inventory_header "You are carrying:"
+$ _message_contents_empty "Nothing else inside."
+$ _message_current_room "ROOM: $_room_name .. ."
+$ _choice_control_codes false
+$ _pre_control_codes false

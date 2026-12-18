@@ -1,4 +1,4 @@
-# Tokyo 2000 — Graphic Novel
+# Tokyo 2000 — Visual Novel
 
 An anime-style visual novel demo built with `if-lang`, set in Y2K Tokyo
 (Inokashira Park, Shibuya 109, Club Sega, Akihabara Radio Center and a retro

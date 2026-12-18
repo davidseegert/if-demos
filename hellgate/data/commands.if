@@ -1,0 +1,104 @@
+' ── HELLGATE canvas interface actions ──────────────────────────────────
+' The canvas frontend sends these hidden commands; no prompt is ever shown.
+
+! forward
+! fwd
+! step
+    : move_cmd 0
+
+! back
+! backward
+! b
+    : move_cmd 1
+
+! strafeleft
+! sl
+    : move_cmd 2
+
+! straferight
+! sr
+    : move_cmd 3
+
+! turnleft
+! tl
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : set $$dir mod + $$dir 3 4
+
+! turnright
+! tr
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : set $$dir mod + $$dir 1 4
+
+! fire
+! shoot
+! attack
+    : do_fire
+
+! use
+! open
+! interact
+    : do_use
+
+! weapon1
+! pistol
+! w1
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : set $$weapon 1
+
+! weapon2
+! shotgun
+! w2
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    ? = 0 $$has_shotgun
+        [[LOG]] You only carry the pistol. Find the shotgun in the Foundry.
+        : return
+    : set $$weapon 2
+
+! swapweapon
+! swap
+! switch
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    ? = 0 $$has_shotgun
+        [[LOG]] You only carry the pistol.
+        : return
+    ? = 1 $$weapon
+        : set $$weapon 2
+    ~
+        : set $$weapon 1
+
+! tick
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : set $$ticks + $$ticks 1
+    : set $$spawned 0
+    : tick_projectiles
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    ? > $$pj_cd 0
+        : set $$pj_cd - $$pj_cd 1
+    : set &tphase mod $$ticks 3
+    ? = &tphase 0
+        : monster_phase
+
+! look
+! map
+    [[LOG]] Find the Red Keycard in the Reactor, then reach the extraction pad.

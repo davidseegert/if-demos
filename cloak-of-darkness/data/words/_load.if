@@ -1,0 +1,4 @@
+^ _load
+    ? = $cloak_initialized 0
+        : player_take @cloak
+        : set $cloak_initialized 1

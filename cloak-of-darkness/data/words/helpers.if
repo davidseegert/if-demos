@@ -1,0 +1,33 @@
+^ in_dark_bar
+    ; and = $_room "#bar" player_has @cloak
+
+^ dark_warning
+    : set $disturb + $disturb 1
+    In the dark? You could easily disturb something!
+
+^ on_unknown
+    ? in_dark_bar
+        : dark_warning
+    ~
+        You can't do that here.
+
+^ describe_cloak
+    A handsome cloak, of velvet trimmed with satin, and slightly ..
+    splattered with raindrops. Its blackness is so deep that it ..
+    almost seems to suck light from the room.
+
+^ describe_hook
+    ? object_inside @cloak @hook
+        It's just a small brass hook, with a cloak hanging on it.
+    ~
+        It's just a small brass hook, screwed to the wall.
+
+^ read_message
+    ? < $disturb 2
+        The message, neatly marked in the sawdust, reads...
+        You have won
+    ~
+        The message has been carelessly trampled, making it difficult to read.
+        You can just distinguish the words...
+        You have lost
+    : quit

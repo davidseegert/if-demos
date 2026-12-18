@@ -1,0 +1,114 @@
+' Global commands for Cloak of Darkness.
+
+! look
+    ? in_dark_bar
+        : dark_warning
+        : return
+    : look
+
+! inventory
+    ? in_dark_bar
+        : dark_warning
+        : return
+    ? player_has @cloak
+        You are wearing a black velvet cloak.
+    ~
+        You are carrying nothing.
+
+! examine <object$item>
+    ? in_dark_bar
+        : dark_warning
+        : return
+    ? = $item @cloak
+        : describe_cloak
+    ~ = $item @hook
+        : describe_hook
+    ~ = $item @message
+        : read_message
+    ~
+        You see nothing special about that.
+
+! take <object$item>
+    ? in_dark_bar
+        : dark_warning
+        : return
+    ? = $item @cloak
+        ? player_has @cloak
+            You are already wearing the black velvet cloak.
+        ~
+            : player_take @cloak
+            You take the black velvet cloak.
+    ~ = $item @hook
+        The small brass hook is fixed to the wall.
+    ~ = $item @message
+        The message is scratched into the sawdust; you can't carry it.
+    ~
+        You can't take that.
+
+! drop <object$item>
+    ? in_dark_bar
+        : dark_warning
+        : return
+    ? = $item @cloak
+        ? not player_has @cloak
+            You are not carrying the cloak.
+        ~ = $_room "#cloakroom"
+            : player_drop @cloak
+            You drop the black velvet cloak on the cloakroom floor.
+        ~
+            This isn't the best place to leave a smart cloak lying around.
+    ~
+        You can't drop that.
+
+! wear <object$item>
+    ? in_dark_bar
+        : dark_warning
+        : return
+    ? = $item @cloak
+        ? player_has @cloak
+            You are already wearing the black velvet cloak.
+        ~
+            You are not carrying the cloak.
+    ~
+        You can't wear that.
+
+! remove <object$item>
+    ? in_dark_bar
+        : dark_warning
+        : return
+    ? = $item @cloak
+        ? not player_has @cloak
+            You are not wearing the cloak.
+        ~ = $_room "#cloakroom"
+            : player_drop @cloak
+            You take off the black velvet cloak and lay it on the cloakroom floor.
+        ~
+            This isn't the best place to leave a smart cloak lying around.
+    ~
+        You can't remove that.
+
+! help
+    Cloak of Darkness - Roger Firth's canonical Interactive Fiction demo.
+    \n
+    Try LOOK, EXAMINE <thing>, INVENTORY, TAKE, DROP, HANG CLOAK ON HOOK,
+    PUT CLOAK ON HOOK, WEAR, REMOVE, NORTH, SOUTH, EAST, WEST, SAVE,
+    LOAD <slot>, RESET, QUIT.
+    \n
+    Objective: hang up your cloak, then find what the bar is hiding.
+
+! save <word$slot>
+    : save $slot
+    Game saved to slot: $slot
+
+! save
+    : save
+    Game saved.
+
+! load <word$slot>
+    : load $slot
+
+! reset
+    : reset
+
+! quit
+    : quit

@@ -1,7 +1,8 @@
-// Tokyo 2000 Graphic Novel - Resilient Fullscreen & Session Controller
+// Tokyo 2000 Visual Novel - Resilient Fullscreen & Session Controller
 (function () {
-    const IS_WASM = typeof Go === 'function' || location.protocol === 'file:' || location.pathname.indexOf('/wasm-dist/') !== -1 || window.IF_WASM_BUILD === true;
-    const GAME_ID = window.IF_GAME_ID || 'graphic-novel';
+    const IS_DIRECT_JS = !!(window.IFGame && typeof window.IFGame.create === 'function');
+    const IS_WASM = !IS_DIRECT_JS && (typeof Go === 'function' || location.protocol === 'file:' || location.pathname.indexOf('/wasm-dist/') !== -1 || window.IF_WASM_BUILD === true);
+    const GAME_ID = window.IF_GAME_ID || 'visual-novel';
     const GAME_PREFIX = 'if:' + GAME_ID + ':';
     const GN_STATE_KEY = GAME_PREFIX + 'session:gn_state';
     const GN_TEXT_KEY = GAME_PREFIX + 'session:gn_text';
@@ -222,7 +223,15 @@
     let pendingChoices = null;
     let isTyping = false;
 
+    let directGame = null;
+
     function sendPlayerInput(val) {
+        if (IS_DIRECT_JS) {
+            if (directGame) {
+                directGame.sendInput(val);
+            }
+            return;
+        }
         if (IS_WASM) {
             if (typeof wasmSendInput === 'function') {
                 wasmSendInput(val);
@@ -345,7 +354,7 @@
 
                 try {
                     sendPlayerInput(opt.key || opt.text);
-                    if (!IS_WASM) {
+                    if (!IS_WASM && !IS_DIRECT_JS) {
                         await fetch('/api/input', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
@@ -459,6 +468,12 @@
 
     // Restart button clears saved state and restarts the engine
     btnRestart.onclick = async () => {
+        if (IS_DIRECT_JS) {
+            clearSavedState();
+            resetUiState();
+            try { window.location.reload(); } catch (e) { }
+            return;
+        }
         if (IS_WASM) {
             clearSavedState();
             resetUiState();
@@ -562,7 +577,26 @@
         }
     }
 
-    if (IS_WASM) {
+    function startDirectJs() {
+        try {
+            directGame = window.IFGame.create({
+                onOutput: handleOutputChunk,
+                onChoices: handleChoicesUpdate,
+                onClearChoices: handleClearChoices,
+                storage: {
+                    save: function () { return true; },
+                    load: function () { return null; }
+                }
+            });
+            directGame.start();
+        } catch (err) {
+            setDialogue('Error starting game: ' + err);
+        }
+    }
+
+    if (IS_DIRECT_JS) {
+        startDirectJs();
+    } else if (IS_WASM) {
         startWasm();
     } else {
         poll();

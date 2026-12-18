@@ -1,0 +1,14 @@
+$ _name "Foyer of the Opera House"
+You are standing in a spacious hall, splendidly decorated in red and gold, ..
+with glittering chandeliers overhead. The entrance from the street is to ..
+the north, and there are doorways south and west.
+
+! north
+    You've only just arrived, and besides, the weather outside seems ..
+    to be getting worse.
+
+! south
+    : goto #bar
+
+! west
+    : goto #cloakroom

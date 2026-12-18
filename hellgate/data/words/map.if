@@ -1,0 +1,227 @@
+' ── HELLGATE map geometry ──────────────────────────────────────────────
+' Tile codes: 0 wall, 1 floor, 2 hatch door, 3 red keycard gate,
+'             4 extraction pad, 5 pillar, 6 toxic sludge.
+' Regions: Start Bay (SW), Foundry (SE), Reactor (NE), Exit Room (NW).
+
+^ emit_map
+    [[MAP]] 0000000000000000
+    [[MAP]] 0111110011111110
+    [[MAP]] 0141111311515110
+    [[MAP]] 0111110011111110
+    [[MAP]] 0111110011111110
+    [[MAP]] 0000000000011000
+    [[MAP]] 0000000000011000
+    [[MAP]] 0000000011111110
+    [[MAP]] 0111100011515110
+    [[MAP]] 0111112111111110
+    [[MAP]] 0111100011111660
+    [[MAP]] 0000000000000000
+
+^ in_rect <integer&x> <integer&y> <integer&x1> <integer&y1> <integer&x2> <integer&y2>
+    ? >= &x &x1
+        ? <= &x &x2
+            ? >= &y &y1
+                ? <= &y &y2
+                    : return true
+    : return false
+
+^ tile_at <integer&x> <integer&y>
+    ? and = &x 6 = &y 9
+        : return 2
+    ? and = &x 7 = &y 2
+        : return 3
+    ? and = &x 2 = &y 2
+        : return 4
+    ? and = &x 13 = &y 10
+        : return 6
+    ? and = &x 14 = &y 10
+        : return 6
+    ? and = &x 10 = &y 8
+        : return 5
+    ? and = &x 12 = &y 8
+        : return 5
+    ? and = &x 10 = &y 2
+        : return 5
+    ? and = &x 12 = &y 2
+        : return 5
+    ' Start Bay
+    ? in_rect &x &y 1 8 4 10
+        : return 1
+    ' South corridor (door handled above)
+    ? and = &y 9 >= &x 5 <= &x 7
+        : return 1
+    ' Foundry
+    ? in_rect &x &y 8 7 14 10
+        : return 1
+    ' North service corridor
+    ? and >= &x 11 <= &x 12 >= &y 5 <= &y 6
+        : return 1
+    ' Reactor
+    ? in_rect &x &y 8 1 14 4
+        : return 1
+    ' West corridor to the red gate
+    ? and = &y 2 >= &x 6 <= &x 7
+        : return 1
+    ' Exit room
+    ? in_rect &x &y 1 1 5 4
+        : return 1
+    : return 0
+
+^ is_walkable <integer&x> <integer&y>
+    : set &tile tile_at &x &y
+    ? = &tile 0
+        : return false
+    ? = &tile 5
+        : return false
+    ? = &tile 2
+        ? = 1 $$door_open
+            : return true
+        : return false
+    ? = &tile 3
+        ? = 1 $$red_open
+            : return true
+        : return false
+    : return true
+
+^ is_blocking <integer&x> <integer&y>
+    ? not is_walkable &x &y
+        : return true
+    : return false
+
+^ get_mx <integer&id>
+    ? = &id 1
+        : return $$m1x
+    ? = &id 2
+        : return $$m2x
+    ? = &id 3
+        : return $$m3x
+    ? = &id 4
+        : return $$m4x
+    ? = &id 5
+        : return $$m5x
+    : return 0
+
+^ get_my <integer&id>
+    ? = &id 1
+        : return $$m1y
+    ? = &id 2
+        : return $$m2y
+    ? = &id 3
+        : return $$m3y
+    ? = &id 4
+        : return $$m4y
+    ? = &id 5
+        : return $$m5y
+    : return 0
+
+^ get_mhp <integer&id>
+    ? = &id 1
+        : return $$m1hp
+    ? = &id 2
+        : return $$m2hp
+    ? = &id 3
+        : return $$m3hp
+    ? = &id 4
+        : return $$m4hp
+    ? = &id 5
+        : return $$m5hp
+    : return 0
+
+^ set_mpos <integer&id> <integer&x> <integer&y>
+    ? = &id 1
+        : set $$m1x &x
+        : set $$m1y &y
+        : return
+    ? = &id 2
+        : set $$m2x &x
+        : set $$m2y &y
+        : return
+    ? = &id 3
+        : set $$m3x &x
+        : set $$m3y &y
+        : return
+    ? = &id 4
+        : set $$m4x &x
+        : set $$m4y &y
+        : return
+    ? = &id 5
+        : set $$m5x &x
+        : set $$m5y &y
+    : return
+
+^ set_mhp <integer&id> <integer&hp>
+    ? = &id 1
+        : set $$m1hp &hp
+        : return
+    ? = &id 2
+        : set $$m2hp &hp
+        : return
+    ? = &id 3
+        : set $$m3hp &hp
+        : return
+    ? = &id 4
+        : set $$m4hp &hp
+        : return
+    ? = &id 5
+        : set $$m5hp &hp
+    : return
+
+^ monster_at <integer&x> <integer&y>
+    ? > $$m1hp 0
+        ? and = &x $$m1x = &y $$m1y
+            : return 1
+    ? > $$m2hp 0
+        ? and = &x $$m2x = &y $$m2y
+            : return 2
+    ? > $$m3hp 0
+        ? and = &x $$m3x = &y $$m3y
+            : return 3
+    ? > $$m4hp 0
+        ? and = &x $$m4x = &y $$m4y
+            : return 4
+    ? > $$m5hp 0
+        ? and = &x $$m5x = &y $$m5y
+            : return 5
+    : return 0
+
+^ adjacent <integer&ax> <integer&ay>
+    : set &adj_dx abs - $$px &ax
+    : set &adj_dy abs - $$py &ay
+    ? = + &adj_dx &adj_dy 1
+        : return true
+    : return false
+
+^ has_los <integer&ax> <integer&ay> <integer&bx> <integer&by>
+    ? = &ay &by
+        : set &los_dx 0
+        ? < &ax &bx
+            : set &los_dx 1
+        ~ > &ax &bx
+            : set &los_dx -1
+        : set &los_x + &ax &los_dx
+        : set &los_steps - &bx &ax
+        : set &los_steps abs &los_steps
+        : set &los_steps - &los_steps 1
+        % > &los_steps 0
+            ? is_blocking &los_x &ay
+                : return false
+            : set &los_x + &los_x &los_dx
+            : set &los_steps - &los_steps 1
+        : return true
+    ? = &ax &bx
+        : set &los_dy 0
+        ? < &ay &by
+            : set &los_dy 1
+        ~ > &ay &by
+            : set &los_dy -1
+        : set &los_y + &ay &los_dy
+        : set &los_steps - &by &ay
+        : set &los_steps abs &los_steps
+        : set &los_steps - &los_steps 1
+        % > &los_steps 0
+            ? is_blocking &ax &los_y
+                : return false
+            : set &los_y + &los_y &los_dy
+            : set &los_steps - &los_steps 1
+        : return true
+    : return false

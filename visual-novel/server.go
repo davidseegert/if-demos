@@ -213,6 +213,6 @@ func main() {
 		w.WriteHeader(http.StatusOK)
 	})
 
-	log.Printf("Starting Graphic Novel Server on http://localhost:%s", cleanPort)
+	log.Printf("Starting Visual Novel Server on http://localhost:%s", cleanPort)
 	log.Fatal(http.ListenAndServe(":"+cleanPort, mux))
 }

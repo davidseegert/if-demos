@@ -19,17 +19,17 @@
     : set $s5 0
     : set &r rnd
     ? < &r 0.8
-        |RIDERS AHEAD.  THEY LOOK HOSTILE
+        |Riders ahead.  They look hostile.
     ~
-        |RIDERS AHEAD.  THEY DON'T LOOK HOSTILE
+        |Riders ahead.  They don't look hostile.
         : set $s5 1
-    TACTICS
+    Tactics
     : set $stage "riders_menu"
     : goto #_main
     : return
 
 ^ stage_riders_menu
-    |(1) RUN  (2) ATTACK  (3) CONTINUE  (4) CIRCLE WAGONS
+    |(1) Run  (2) Attack  (3) Continue  (4) Circle wagons
     : set &r rnd
     ? <= &r 0.2
         : set $s5 - 1 $s5
@@ -111,31 +111,31 @@
 
 ^ stage_rider_result
     ? <= $b1 1
-        NICE SHOOTING---YOU DROVE THEM OFF
+        Nice shooting---you drove them off.
         : set $stage "rider_after"
         : goto #_main
         : return
     ? <= $b1 4
-        KINDA SLOW WITH YOUR COLT .45
+        Kind of slow with your Colt .45.
         : set $stage "rider_after"
         : goto #_main
         : return
-    LOUSY SHOT---YOU GOT KNIFED
+    Lousy shot---you got knifed.
     : set $k8 1
-    YOU HAVE TO SEE OL' DOC BLANCHARD
+    You have to see Old Doc Blanchard.
     : set $stage "rider_after"
     : goto #_main
     : return
 
 ^ stage_rider_after
     ? = $s5 1
-        RIDERS WERE FRIENDLY, BUT CHECK FOR POSSIBLE LOSSES
+        Riders were friendly, but check for possible losses.
         : set $stage "events"
         : goto #_main
         : return
-    RIDERS WERE HOSTILE--CHECK FOR LOSSES
+    Riders were hostile--check for losses.
     ? < $b 0
-        YOU RAN OUT OF BULLETS AND GOT MASSACRED BY THE RIDERS
+        You ran out of bullets and got massacred by the riders.
         : set $stage "formalities"
         : goto #_main
         : return
@@ -144,7 +144,7 @@
     : return
 
 ^ stage_rider_no_attack
-    THEY DID NOT ATTACK
+    They did not attack.
     : set $stage "events"
     : goto #_main
     : return

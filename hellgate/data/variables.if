@@ -1,0 +1,69 @@
+' ── HELLGATE — Sluice Station, Mars ────────────────────────────────────
+$ px 2
+$ py 9
+$ dir 1
+$ hp 100
+$ max_hp 100
+$ armor 0
+$ armor_max 100
+$ ammo 36
+$ shells 0
+$ weapon 1
+$ has_shotgun 0
+$ has_key 0
+$ door_open 0
+$ red_open 0
+$ won 0
+$ dead 0
+$ ticks 0
+$ kills 0
+$ shots 0
+$ hits 0
+$ pj_cd 0
+$ spawned 0
+
+' ── Demons: four imps and one Hell Brute ────────────────────────────────
+$ m1x 10
+$ m1y 9
+$ m1hp 20
+$ m2x 14
+$ m2y 8
+$ m2hp 20
+$ m3x 11
+$ m3y 2
+$ m3hp 42
+$ m4x 8
+$ m4y 3
+$ m4hp 20
+$ m5x 13
+$ m5y 1
+$ m5hp 20
+
+' ── Floor loot (0 = still waiting to be taken) ───────────────────────────
+$ med1_taken 0
+$ med2_taken 0
+$ ammo1_taken 0
+$ ammo2_taken 0
+$ shells1_taken 0
+$ shells2_taken 0
+$ armor1_taken 0
+$ shotgun_taken 0
+$ key_taken 0
+
+' ── Three flying imp fireballs ──────────────────────────────────────────
+$ p1 0
+$ p1x 0
+$ p1y 0
+$ p1dir 0
+$ p2 0
+$ p2x 0
+$ p2y 0
+$ p2dir 0
+$ p3 0
+$ p3x 0
+$ p3y 0
+$ p3dir 0
+
+' ── Scratch globals shared by the demon movement helper ────────────────
+$ ai_nx 0
+$ ai_ny 0

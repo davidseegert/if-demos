@@ -1,0 +1,27 @@
+$ _name "Foyer Bar"
+? player_has @cloak
+    It is pitch dark, and you can't see a thing.
+~
+    The bar, much rougher than you'd have guessed after the opulence ..
+    of the foyer to the north, is completely empty. There seems to be ..
+    some sort of message scrawled in the sawdust on the floor.
+
+! north
+    : goto #foyer
+
+! south
+! east
+! west
+! up
+! down
+    ? player_has @cloak
+        : set $disturb + $disturb 2
+        Blundering around in the dark isn't a good idea!
+    ~
+        You can't go that way.
+
+@ message
+@ sawdust
+@ floor
+    $ _name "scrawled message"
+    : read_message

@@ -1,7 +1,8 @@
 ' Exact 1978 intro, instructions and marksmanship prompts.
 ^ stage_intro
-    : say "DO YOU NEED INSTRUCTIONS  (YES/NO)"
+    : say "Do you need instructions?  (Yes/No)"
     > <text&answer>
+    : set &answer str_upper &answer
     ? = &answer "NO"
         : set $stage "skill"
         : goto #_main
@@ -13,51 +14,51 @@
 ^ stage_instructions
     |
     |
-    : say "THIS PROGRAM SIMULATES A TRIP OVER THE OREGON TRAIL FROM"
-    : say "INDEPENDENCE, MISSOURI TO OREGON CITY, OREGON IN 1847."
-    : say "YOUR FAMILY OF FIVE WILL COVER THE 2040 MILE OREGON TRAIL"
-    : say "IN 5-6 MONTHS --- IF YOU MAKE IT ALIVE."
+    : say "This program simulates a trip over the Oregon Trail from"
+    : say "Independence, Missouri to Oregon City, Oregon in 1847."
+    : say "Your family of five will cover the 2,040-mile Oregon Trail"
+    : say "in 5-6 months --- if you make it alive."
     |
-    : say "YOU HAD SAVED $900 TO SPEND FOR THE TRIP, AND YOU'VE JUST"
-    : say "   PAID $200 FOR A WAGON."
-    : say "YOU WILL NEED TO SPEND THE REST OF YOUR MONEY ON THE"
-    : say "   FOLLOWING ITEMS:"
+    : say "You had saved $900 to spend for the trip, and you've just"
+    : say "   paid $200 for a wagon."
+    : say "You will need to spend the rest of your money on the"
+    : say "   following items:"
     |
-    : say "     OXEN - YOU CAN SPEND $200-$300 ON YOUR TEAM"
-    : say "            THE MORE YOU SPEND, THE FASTER YOU'LL GO"
-    : say "               BECAUSE YOU'LL HAVE BETTER ANIMALS"
+    : say "     Oxen - you can spend $200-$300 on your team"
+    : say "            the more you spend, the faster you'll go"
+    : say "               because you'll have better animals"
     |
-    : say "     FOOD - THE MORE YOU HAVE, THE LESS CHANCE THERE"
-    : say "               IS OF GETTING SICK"
+    : say "     Food - the more you have, the less chance there"
+    : say "               is of getting sick"
     |
-    : say "     AMMUNITION - $1 BUYS A BELT OF 50 BULLETS"
-    : say "            YOU WILL NEED BULLETS FOR ATTACKS BY ANIMALS"
-    : say "               AND BANDITS, AND FOR HUNTING FOOD"
+    : say "     Ammunition - $1 buys a belt of 50 bullets"
+    : say "            you will need bullets for attacks by animals"
+    : say "               and bandits, and for hunting food"
     |
-    : say "     CLOTHING - THIS IS ESPECIALLY IMPORTANT FOR THE COLD"
-    : say "               WEATHER YOU WILL ENCOUNTER WHEN CROSSING"
-    : say "               THE MOUNTAINS"
+    : say "     Clothing - this is especially important for the cold"
+    : say "               weather you will encounter when crossing"
+    : say "               the mountains"
     |
-    : say "     MISCELLANEOUS SUPPLIES - THIS INCLUDES MEDICINE AND"
-    : say "               OTHER THINGS YOU WILL NEED FOR SICKNESS"
-    : say "               AND EMERGENCY REPAIRS"
+    : say "     Miscellaneous supplies - this includes medicine and"
+    : say "               other things you will need for sickness"
+    : say "               and emergency repairs"
     |
     |
-    : say "YOU CAN SPEND ALL YOUR MONEY BEFORE YOU START YOUR TRIP -"
-    : say "OR YOU CAN SAVE SOME OF YOUR CASH TO SPEND AT FORTS ALONG"
-    : say "THE WAY WHEN YOU RUN LOW. HOWEVER, ITEMS COST MORE AT"
-    : say "THE FORTS. YOU CAN ALSO GO HUNTING ALONG THE WAY TO GET"
-    : say "MORE FOOD."
-    : say "WHENEVER YOU HAVE TO USE YOUR TRUSTY RIFLE ALONG THE WAY,"
-    : say "YOU WILL BE TOLD TO TYPE IN A WORD (ONE THAT SOUNDS LIKE A"
-    : say "GUN SHOT). THE FASTER YOU TYPE IN THAT WORD AND HIT THE"
-    : say "\"RETURN\" KEY, THE BETTER LUCK YOU'LL HAVE WITH YOUR GUN."
+    : say "You can spend all your money before you start your trip -"
+    : say "or you can save some of your cash to spend at forts along"
+    : say "the way when you run low. However, items cost more at"
+    : say "the forts. You can also go hunting along the way to get"
+    : say "more food."
+    : say "Whenever you have to use your trusty rifle along the way,"
+    : say "you will be told to type in a word (one that sounds like a"
+    : say "gun shot). The faster you type in that word and hit the"
+    : say "\"Return\" key, the better luck you'll have with your gun."
     |
-    : say "AT EACH TURN, ALL ITEMS ARE SHOWN IN DOLLAR AMOUNTS"
-    : say "EXCEPT BULLETS"
-    : say "WHEN ASKED TO ENTER MONEY AMOUNTS, DON'T USE A \"$\"."
+    : say "At each turn, all items are shown in dollar amounts"
+    : say "except bullets."
+    : say "When asked to enter money amounts, don't use a \"$\"."
     |
-    : say "GOOD LUCK!!!"
+    : say "Good luck!!!"
     : set $stage "skill"
     : goto #_main
     : return
@@ -65,11 +66,11 @@
 ^ stage_skill
     |
     |
-    : say "HOW GOOD A SHOT ARE YOU WITH YOUR RIFLE?"
-    : say "  (1) ACE MARKSMAN,  (2) GOOD SHOT,  (3) FAIR TO MIDDLIN'"
-    : say "         (4) NEED MORE PRACTICE,  (5) SHAKY KNEES"
-    : say "ENTER ONE OF THE ABOVE -- THE BETTER YOU CLAIM YOU ARE, THE"
-    : say "FASTER YOU'LL HAVE TO BE WITH YOUR GUN TO BE SUCCESSFUL."
+    : say "How good a shot are you with your rifle?"
+    : say "  (1) Ace Marksman,  (2) Good Shot,  (3) Fair to Middling"
+    : say "         (4) Need More Practice,  (5) Shaky Knees"
+    : say "Enter one of the above -- the better you claim you are, the"
+    : say "faster you'll have to be with your gun to be successful."
     > <float&skill>
     : set $d9 &skill
     ? > $d9 5

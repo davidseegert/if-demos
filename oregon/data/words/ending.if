@@ -1,52 +1,53 @@
 ' Deaths, formalities and the final arrival (1978 flow).
 
 ^ stage_death_starve
-    YOU RAN OUT OF FOOD AND STARVED TO DEATH
+    You ran out of food and starved to death.
     : set $stage "formalities"
     : goto #_main
     : return
 
 ^ stage_death_doctor
     : set $t 0
-    YOU CAN'T AFFORD A DOCTOR
+    You can't afford a doctor.
     : set $stage "death_died_of"
     : goto #_main
     : return
 
 ^ stage_death_died_of
     ? = $k8 1
-        YOU DIED OF INJURIES
+        You died of injuries.
     ~
-        YOU DIED OF PNEUMONIA
+        You died of pneumonia.
     : set $stage "formalities"
     : goto #_main
     : return
 
 ^ stage_formalities
     |
-    DUE TO YOUR UNFORTUNATE SITUATION, THERE ARE A FEW
-    FORMALITIES WE MUST GO THROUGH
+    Due to your unfortunate situation, there are a few
+    formalities we must go through.
     |
-    WOULD YOU LIKE A MINISTER?
+    Would you like a minister?
     > <text&answer>
-    WOULD YOU LIKE A FANCY FUNERAL?
+    Would you like a fancy funeral?
     > <text&answer>
-    WOULD YOU LIKE US TO INFORM YOUR NEXT OF KIN?
+    Would you like us to inform your next of kin?
     > <text&answer>
+    : set &answer str_upper &answer
     ? = &answer "YES"
-        : say "THAT WILL BE $4.50 FOR THE TELEGRAPH CHARGE."
+        : say "That will be $4.50 for the telegraph charge."
         |
     ~
-        BUT YOUR AUNT SADIE IN ST. LOUIS IS REALLY WORRIED ABOUT YOU
+        But your Aunt Sadie in St. Louis is really worried about you.
         |
-    WE THANK YOU FOR THIS INFORMATION AND WE ARE SORRY YOU
-    DIDN'T MAKE IT TO THE GREAT TERRITORY OF OREGON
-    BETTER LUCK NEXT TIME
+    We thank you for this information, and we are sorry you
+    didn't make it to the great territory of Oregon.
+    Better luck next time!
     |
     |
-    : say "                             SINCERELY"
+    : say "                             Sincerely,"
     |
-    : say "                THE OREGON CITY CHAMBER OF COMMERCE"
+    : say "                The Oregon City Chamber of Commerce"
     : set $stage "end"
     : goto #_main
     : return
@@ -58,9 +59,9 @@
     : set &add * &remaining &cost
     : set $f + $f &add
     |
-    YOU FINALLY ARRIVED AT OREGON CITY
-    AFTER 2040 LONG MILES---HOORAY!!!!!
-    A REAL PIONEER!
+    You finally arrived at Oregon City
+    after 2,040 long miles---hooray!!!!!
+    A real pioneer!
     |
     : set &days floor * &f9 14
     : set $d3 + * $d3 14 &days
@@ -69,37 +70,37 @@
         : set &wday - &wday 7
     : set &dayname ""
     ? = &wday 1
-        : set &dayname "MONDAY"
+        : set &dayname "Monday"
     ? = &wday 2
-        : set &dayname "TUESDAY"
+        : set &dayname "Tuesday"
     ? = &wday 3
-        : set &dayname "WEDNESDAY"
+        : set &dayname "Wednesday"
     ? = &wday 4
-        : set &dayname "THURSDAY"
+        : set &dayname "Thursday"
     ? = &wday 5
-        : set &dayname "FRIDAY"
+        : set &dayname "Friday"
     ? = &wday 6
-        : set &dayname "SATURDAY"
+        : set &dayname "Saturday"
     ? = &wday 7
-        : set &dayname "SUNDAY"
-    : set &monthname "JULY"
+        : set &dayname "Sunday"
+    : set &monthname "July"
     : set &daynum - $d3 93
     ? > $d3 124
-        : set &monthname "AUGUST"
+        : set &monthname "August"
         : set &daynum - $d3 124
     ? > $d3 155
-        : set &monthname "SEPTEMBER"
+        : set &monthname "September"
         : set &daynum - $d3 155
     ? > $d3 185
-        : set &monthname "OCTOBER"
+        : set &monthname "October"
         : set &daynum - $d3 185
     ? > $d3 216
-        : set &monthname "NOVEMBER"
+        : set &monthname "November"
         : set &daynum - $d3 216
     ? > $d3 246
-        : set &monthname "DECEMBER"
+        : set &monthname "December"
         : set &daynum - $d3 246
-    &dayname &monthname &daynum 1847
+    &dayname .. , &monthname &daynum .. , 1847
     |
     ? < $b 0
         : set $b 0
@@ -116,15 +117,15 @@
     : set &cc floor $c
     : set &mm floor $m1
     : set &tt floor $t
-    FOOD BULLETS CLOTHING MISC. SUPP. CASH
+    Food  Bullets  Clothing  Misc. Supplies  Cash
     &ff &bb &cc &mm &tt
     |
-    : say "          PRESIDENT JAMES K. POLK SENDS YOU HIS"
-    : say "                HEARTIEST CONGRATULATIONS"
+    : say "          President James K. Polk sends you his"
+    : say "                heartiest congratulations"
     |
-    : say "          AND WISHES YOU A PROSPEROUS LIFE AHEAD"
+    : say "          and wishes you a prosperous life ahead"
     |
-    : say "                     AT YOUR NEW HOME"
+    : say "                     at your new home"
     : set $stage "end"
     : goto #_main
     : return

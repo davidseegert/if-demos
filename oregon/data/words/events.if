@@ -4,7 +4,7 @@
     : set $d1 0
     : set $d1 pick_event
     ? = $d1 1
-        WAGON BREAKS DOWN--LOSE TIME AND SUPPLIES FIXING IT
+        Wagon breaks down--lose time and supplies fixing it.
         : set &r rnd
         : set &sub + 15 * 5 &r
         : set $m - $m &sub
@@ -14,7 +14,7 @@
         : return
 
     ? = $d1 2
-        OX INJURES LEG---SLOWS YOU DOWN REST OF TRIP
+        Ox injures leg---slows you down rest of trip.
         : set $m - $m 25
         : set $a - $a 20
         : set $stage "mountains"
@@ -22,8 +22,8 @@
         : return
 
     ? = $d1 3
-        BAD LUCK---YOUR DAUGHTER BROKE HER ARM
-        YOU HAD TO STOP AND USE SUPPLIES TO MAKE A SLING
+        Bad luck---your daughter broke her arm.
+        You had to stop and use supplies to make a sling.
         : set &r rnd
         : set &sub + 5 * 4 &r
         : set $m - $m &sub
@@ -35,21 +35,21 @@
         : return
 
     ? = $d1 4
-        OX WANDERS OFF---SPEND TIME LOOKING FOR IT
+        Ox wanders off---spend time looking for it.
         : set $m - $m 17
         : set $stage "mountains"
         : goto #_main
         : return
 
     ? = $d1 5
-        YOUR SON GETS LOST---SPEND HALF THE DAY LOOKING FOR HIM
+        Your son gets lost---spend half the day looking for him.
         : set $m - $m 10
         : set $stage "mountains"
         : goto #_main
         : return
 
     ? = $d1 6
-        UNSAFE WATER--LOSE TIME LOOKING FOR CLEAN SPRING
+        Unsafe water--lose time looking for a clean spring.
         : set &r rnd
         : set &sub + 2 * 10 &r
         : set $m - $m &sub
@@ -62,16 +62,16 @@
             : set &r rnd
             : set &need + 22 * 4 &r
             ? > $c &need
-                COLD WEATHER---BRRRRRRR!---YOU HAVE ENOUGH CLOTHING TO KEEP YOU WARM
+                Cold weather---brrrrrrr!---you have enough clothing to keep you warm.
                 : set $stage "mountains"
                 : goto #_main
                 : return
-            COLD WEATHER---BRRRRRRR!---YOU DON'T HAVE ENOUGH CLOTHING TO KEEP YOU WARM
+            Cold weather---brrrrrrr!---you don't have enough clothing to keep you warm.
             : set $c1 1
             : set $stage "illness"
             : goto #_main
             : return
-        HEAVY RAINS---TIME AND SUPPLIES LOST
+        Heavy rains---time and supplies lost.
         : set $f - $f 10
         : set $b - $b 500
         : set $m1 - $m1 15
@@ -83,14 +83,14 @@
         : return
 
     ? = $d1 8
-        BANDITS ATTACK
+        Bandits attack!
         : set $shot_return "bandits_after"
         : set $stage "shoot"
         : goto #_main
         : return
 
     ? = $d1 9
-        THERE WAS A FIRE IN YOUR WAGON--FOOD AND SUPPLIES DAMAGED
+        There was a fire in your wagon--food and supplies were damaged.
         : set $f - $f 40
         : set $b - $b 400
         : set &r rnd
@@ -102,7 +102,7 @@
         : return
 
     ? = $d1 10
-        LOSE YOUR WAY IN HEAVY FOG---TIME IS LOST
+        Lose your way in heavy fog---time is lost.
         : set &r rnd
         : set &sub + 10 * 5 &r
         : set $m - $m &sub
@@ -111,11 +111,11 @@
         : return
 
     ? = $d1 11
-        YOU KILLED A POISONOUS SNAKE AFTER IT BIT YOU
+        You killed a poisonous snake after it bit you.
         : set $b - $b 10
         : set $m1 - $m1 5
         ? < $m1 0
-            YOU DIE OF SNAKEBITE SINCE YOU HAVE NO MEDICINE
+            You die of snakebite since you have no medicine.
             : set $stage "formalities"
             : goto #_main
             : return
@@ -124,7 +124,7 @@
         : return
 
     ? = $d1 12
-        WAGON GETS SWAMPED FORDING RIVER--LOSE FOOD AND CLOTHES
+        Wagon gets swamped fording a river--lose food and clothes.
         : set $f - $f 30
         : set $c - $c 20
         : set &r rnd
@@ -135,14 +135,14 @@
         : return
 
     ? = $d1 13
-        WILD ANIMALS ATTACK!
+        Wild animals attack!
         : set $shot_return "wild_after"
         : set $stage "shoot"
         : goto #_main
         : return
 
     ? = $d1 14
-        HAIL STORM---SUPPLIES DAMAGED
+        Hail storm---supplies damaged.
         : set &r rnd
         : set &sub + 5 * 10 &r
         : set $m - $m &sub
@@ -177,7 +177,7 @@
         : goto #_main
         : return
 
-    HELPFUL INDIANS SHOW YOU WHERE TO FIND MORE FOOD
+    Helpful Indians show you where to find more food.
     : set $f + $f 14
     : set $stage "mountains"
     : goto #_main
@@ -188,24 +188,24 @@
     : set $b - $b &sub
     ? >= $b 0
         ? <= $b1 1
-            QUICKEST DRAW OUTSIDE OF DODGE CITY!!!
-            YOU GOT 'EM!
+            Quickest draw outside of Dodge City!!!
+            You got 'em!
             : set $stage "mountains"
             : goto #_main
             : return
         : set $stage "bandits_leg"
         : goto #_main
         : return
-    YOU RAN OUT OF BULLETS---THEY GET LOTS OF CASH
+    You ran out of bullets---they get lots of cash.
     : set $t / $t 3
     : set $stage "bandits_leg"
     : goto #_main
     : return
 
 ^ stage_bandits_leg
-    YOU GOT SHOT IN THE LEG AND THEY TOOK ONE OF YOUR OXEN
+    You got shot in the leg and they took one of your oxen.
     : set $k8 1
-    BETTER HAVE A DOC LOOK AT YOUR WOUND
+    Better have a doc look at your wound.
     : set $m1 - $m1 5
     : set $a - $a 20
     : set $stage "mountains"
@@ -215,16 +215,16 @@
 ^ stage_wild_after
     ? > $b 39
         ? <= $b1 2
-            NICE SHOOTIN' PARDNER---THEY DIDN'T GET MUCH
+            Nice shooting, partner---they didn't get much.
             : set $stage "wild_loss"
             : goto #_main
             : return
-        SLOW ON THE DRAW---THEY GOT AT YOUR FOOD AND CLOTHES
+        Slow on the draw---they got at your food and clothes.
         : set $stage "wild_loss"
         : goto #_main
         : return
-    YOU WERE TOO LOW ON BULLETS--
-    THE WOLVES OVERPOWERED YOU
+    You were too low on bullets--
+    the wolves overpowered you.
     : set $k8 1
     : set $stage "death_died_of"
     : goto #_main
@@ -254,17 +254,17 @@
         : set $stage "mountain_pass"
         : goto #_main
         : return
-    RUGGED MOUNTAINS
+    Rugged mountains
     : set &r rnd
     ? <= &r 0.1
-        YOU GOT LOST---LOSE VALUABLE TIME TRYING TO FIND TRAIL!
+        You got lost---lose valuable time trying to find trail!
         : set $m - $m 60
         : set $stage "mountain_pass"
         : goto #_main
         : return
     : set &r rnd
     ? <= &r 0.11
-        WAGON DAMAGED!---LOSE TIME AND SUPPLIES
+        Wagon damaged!---lose time and supplies.
         : set $m1 - $m1 5
         : set $b - $b 200
         : set &r rnd
@@ -273,7 +273,7 @@
         : set $stage "mountain_pass"
         : goto #_main
         : return
-    THE GOING GETS SLOW
+    The going gets slow.
     : set &r rnd
     : set &sub + 45 / &r 0.02
     : set $m - $m &sub
@@ -292,7 +292,7 @@
         : set $stage "blizzard"
         : goto #_main
         : return
-    YOU MADE IT SAFELY THROUGH SOUTH PASS--NO SNOW
+    You made it safely through South Pass--no snow.
     : set $stage "mountain_blue"
     : goto #_main
     : return
@@ -327,7 +327,7 @@
     : return
 
 ^ stage_blizzard
-    BLIZZARD IN MOUNTAIN PASS--TIME AND SUPPLIES LOST
+    Blizzard in the mountain pass--time and supplies lost.
     : set $l1 1
     : set $f - $f 25
     : set $m1 - $m1 10
@@ -349,7 +349,7 @@
     : set &mild + 10 * 35 - $e 1
     : set &r * 100 rnd
     ? < &r &mild
-        MILD ILLNESS---MEDICINE USED
+        Mild illness---medicine used.
         : set $m - $m 5
         : set $m1 - $m1 2
         : set $stage "illness_after"
@@ -362,12 +362,12 @@
         : set &thr 97.5
     : set &r * 100 rnd
     ? < &r &thr
-        BAD ILLNESS---MEDICINE USED
+        Bad illness---medicine used.
         : set $m - $m 5
         : set $m1 - $m1 5
     ~
-        SERIOUS ILLNESS---
-        YOU MUST STOP FOR MEDICAL ATTENTION
+        Serious illness---
+        you must stop for medical attention.
         : set $m1 - $m1 10
         : set $s4 1
     : set $stage "illness_after"
@@ -376,7 +376,7 @@
 
 ^ stage_illness_after
     ? < $m1 0
-        YOU RAN OUT OF MEDICAL SUPPLIES
+        You ran out of medical supplies.
         : set $stage "death_died_of"
         : goto #_main
         : return

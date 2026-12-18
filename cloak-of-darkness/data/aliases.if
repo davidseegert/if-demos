@@ -1,0 +1,59 @@
+' Object phrases
+cloak
+velvet cloak
+black velvet cloak
+black cloak
+
+hook
+brass hook
+small brass hook
+
+message
+scrawled message
+
+' Verbs
+look
+l
+
+examine
+x
+ex
+inspect
+read
+look at
+
+take
+get
+grab
+pick up
+
+drop
+discard
+release
+
+inventory
+i
+inv
+
+wear
+don
+
+remove
+doff
+
+' Directions
+north
+n
+
+south
+s
+
+east
+e
+
+west
+w
+
+' System
+quit
+q

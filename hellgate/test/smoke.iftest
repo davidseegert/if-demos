@@ -1,0 +1,160 @@
+' Hellgate logic smoke tests — run with `if --test -game data`.
+
+TEST hatch_blocks_then_opens
+    : set $$px 5
+    : set $$py 9
+    : set $$dir 1
+    INPUT forward
+    EXPECT = 0 $$door_open
+    EXPECT = 5 $$px
+    INPUT use
+    EXPECT = 1 $$door_open
+    INPUT forward
+    EXPECT = 6 $$px
+
+TEST start_supplies
+    : set $$px 2
+    : set $$py 8
+    : set $$dir 3
+    : set $$hp 60
+    : set $$ammo 10
+    INPUT forward
+    EXPECT = 85 $$hp
+    EXPECT = 1 $$med1_taken
+    : set $$px 3
+    : set $$py 10
+    : set $$dir 1
+    : set $$ammo 10
+    INPUT forward
+    EXPECT = 26 $$ammo
+    EXPECT = 1 $$ammo1_taken
+
+TEST pistol_kills_imp
+    : set $$px 9
+    : set $$py 10
+    : set $$dir 0
+    : set $$m1x 9
+    : set $$m1y 8
+    : set $$m1hp 15
+    : set $$ammo 10
+    INPUT fire
+    INPUT fire
+    EXPECT = 0 $$m1hp
+    EXPECT = 1 $$kills
+    EXPECT = 8 $$ammo
+
+TEST shotgun_kills_imp
+    : set $$px 9
+    : set $$py 10
+    : set $$dir 0
+    : set $$m1x 9
+    : set $$m1y 8
+    : set $$m1hp 20
+    : set $$has_shotgun 1
+    : set $$weapon 2
+    : set $$shells 4
+    INPUT fire
+    EXPECT = 0 $$m1hp
+    EXPECT = 1 $$kills
+    EXPECT = 3 $$shells
+
+TEST red_gate_requires_keycard
+    : set $$px 8
+    : set $$py 2
+    : set $$dir 3
+    : set $$has_key 0
+    : set $$red_open 0
+    INPUT use
+    EXPECT = 0 $$red_open
+    : set $$has_key 1
+    INPUT use
+    EXPECT = 1 $$red_open
+
+TEST extraction_pad_wins
+    : set $$px 1
+    : set $$py 2
+    : set $$dir 1
+    INPUT forward
+    EXPECT = 2 $$px
+    EXPECT = 1 $$won
+
+TEST fireball_hits_player
+    : set $$px 9
+    : set $$py 10
+    : set $$hp 100
+    : set $$armor 0
+    : set $$p1 1
+    : set $$p1x 9
+    : set $$p1y 9
+    : set $$p1dir 2
+    INPUT tick
+    EXPECT = 0 $$p1
+    EXPECT < $$hp 100
+
+TEST toxic_sludge_burns
+    : set $$px 12
+    : set $$py 10
+    : set $$dir 1
+    : set $$hp 100
+    : set $$armor 0
+    INPUT forward
+    EXPECT = 13 $$px
+    EXPECT < $$hp 100
+
+TEST shotgun_and_keycard_pickups
+    : set $$px 13
+    : set $$py 9
+    : set $$dir 0
+    : set $$weapon 1
+    INPUT forward
+    EXPECT = 1 $$shotgun_taken
+    EXPECT = 1 $$has_shotgun
+    EXPECT = 2 $$weapon
+    : set $$px 13
+    : set $$py 1
+    : set $$dir 2
+    : set $$m5hp 0
+    INPUT forward
+    EXPECT = 1 $$key_taken
+    EXPECT = 1 $$has_key
+
+TEST red_gate_to_extraction_full_route
+    : set $$px 8
+    : set $$py 2
+    : set $$dir 3
+    : set $$has_key 1
+    : set $$red_open 0
+    : set $$won 0
+    INPUT use
+    EXPECT = 1 $$red_open
+    INPUT forward
+    EXPECT = 7 $$px
+    INPUT forward
+    EXPECT = 6 $$px
+    INPUT forward
+    EXPECT = 5 $$px
+    INPUT forward
+    EXPECT = 4 $$px
+    INPUT forward
+    EXPECT = 3 $$px
+    INPUT forward
+    EXPECT = 2 $$px
+    EXPECT = 1 $$won
+
+TEST reactor_corridor_is_open
+    : set $$px 11
+    : set $$py 8
+    : set $$dir 0
+    : set $$m1hp 0
+    : set $$m2hp 0
+    : set $$m3hp 0
+    : set $$m4hp 0
+    : set $$m5hp 0
+    INPUT forward
+    EXPECT = 7 $$py
+    INPUT forward
+    EXPECT = 6 $$py
+    INPUT forward
+    EXPECT = 5 $$py
+    INPUT forward
+    EXPECT = 4 $$py

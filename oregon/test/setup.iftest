@@ -1,39 +1,39 @@
 ' Intro, instructions, skill cap, purchase validation and overspend recovery.
 
 TEST intro_skip_and_purchase_validation
-    OUTPUT DO YOU NEED INSTRUCTIONS  (YES/NO)
+    OUTPUT Do you need instructions?  (Yes/No)
     INPUT NO
-    OUTPUT HOW GOOD A SHOT ARE YOU WITH YOUR RIFLE?
-    OUTPUT ACE MARKSMAN
+    OUTPUT How good a shot are you with your rifle?
+    OUTPUT Ace Marksman
     INPUT 1
-    OUTPUT HOW MUCH DO YOU WANT TO SPEND ON YOUR OXEN TEAM
+    OUTPUT How much do you want to spend on your oxen team?
     INPUT 150
-    OUTPUT NOT ENOUGH
+    OUTPUT Not enough.
     INPUT 301
-    OUTPUT TOO MUCH
+    OUTPUT Too much.
     INPUT 250
-    OUTPUT HOW MUCH DO YOU WANT TO SPEND ON FOOD
+    OUTPUT How much do you want to spend on food?
     INPUT -5
-    OUTPUT IMPOSSIBLE
+    OUTPUT Impossible.
     INPUT 200
-    OUTPUT HOW MUCH DO YOU WANT TO SPEND ON AMMUNITION
+    OUTPUT How much do you want to spend on ammunition?
     INPUT 100
-    OUTPUT HOW MUCH DO YOU WANT TO SPEND ON CLOTHING
+    OUTPUT How much do you want to spend on clothing?
     INPUT 100
-    OUTPUT HOW MUCH DO YOU WANT TO SPEND ON MISCELLANEOUS SUPPLIES
+    OUTPUT How much do you want to spend on miscellaneous supplies?
     INPUT 100
-    OUTPUT YOU OVERSPENT
+    OUTPUT You overspent
     INPUT 250
-    OUTPUT HOW MUCH DO YOU WANT TO SPEND ON FOOD
+    OUTPUT How much do you want to spend on food?
     INPUT 150
-    OUTPUT HOW MUCH DO YOU WANT TO SPEND ON AMMUNITION
+    OUTPUT How much do you want to spend on ammunition?
     INPUT 100
-    OUTPUT HOW MUCH DO YOU WANT TO SPEND ON CLOTHING
+    OUTPUT How much do you want to spend on clothing?
     INPUT 100
-    OUTPUT HOW MUCH DO YOU WANT TO SPEND ON MISCELLANEOUS SUPPLIES
+    OUTPUT How much do you want to spend on miscellaneous supplies?
     INPUT 50
-    OUTPUT AFTER ALL YOUR PURCHASES, YOU NOW HAVE 50 DOLLARS LEFT
-    OUTPUT MONDAY MARCH 29 1847
+    OUTPUT After all your purchases, you now have 50 dollars left.
+    OUTPUT Monday, March 29, 1847
     EXPECT = 250 $a
     EXPECT = 150 $f
     EXPECT = 5000 $b
@@ -43,9 +43,9 @@ TEST intro_skip_and_purchase_validation
 
 TEST instructions_and_skill_cap
     INPUT YES
-    OUTPUT THIS PROGRAM SIMULATES A TRIP OVER THE OREGON TRAIL FROM
-    OUTPUT YOU HAD SAVED $900 TO SPEND FOR THE TRIP
-    OUTPUT HOW GOOD A SHOT ARE YOU WITH YOUR RIFLE?
+    OUTPUT This program simulates a trip over the Oregon Trail from
+    OUTPUT You had saved $900 to spend for the trip
+    OUTPUT How good a shot are you with your rifle?
     INPUT 7
-    OUTPUT HOW MUCH DO YOU WANT TO SPEND ON YOUR OXEN TEAM
+    OUTPUT How much do you want to spend on your oxen team?
     EXPECT = 0 $d9

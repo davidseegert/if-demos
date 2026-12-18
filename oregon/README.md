@@ -31,8 +31,10 @@ cc -std=c89 -pedantic -Wall -Wextra -Werror -O2 /tmp/oregon.c -lm -o /tmp/oregon
 ./if-lang/if --js -game if-demos/oregon/data -out /tmp/oregon.js -html /tmp/oregon.html
 ```
 
-Z-machine and Glulx are not supported because `time_ms` is unavailable on
-those targets. The game is a single `#_main` room and drives a string state
+Targets without a clock return `-1` from `time_ms`; the shooting routine detects
+that sentinel and simulates reaction times with random values, so Glulx remains
+playable (float-capable). Z-machine lacks floating-point arithmetic and is not a
+faithful target. The game is a single `#_main` room and drives a string state
 machine (`$stage`) through stage words in `data/words/*.if`; every stage word
 sets the next stage and returns to the dispatcher with `goto #_main`.
 

@@ -1,0 +1,519 @@
+' ── HELLGATE combat, movement, demons, fireballs and pickups ──────────
+
+^ hurt_player <integer&dmg>
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : set &hurt_final &dmg
+    ? > $$armor 0
+        : set &hurt_absorb floor / &dmg 2
+        ? > &hurt_absorb $$armor
+            : set &hurt_absorb $$armor
+        ? < &hurt_absorb 1
+            : set &hurt_absorb 1
+        : set $$armor - $$armor &hurt_absorb
+        : set &hurt_final - &dmg &hurt_absorb
+    : set $$hp - $$hp &hurt_final
+    [[EVENT]] hurt
+    ? <= $$hp 0
+        : set $$hp 0
+        : set $$dead 1
+        [[EVENT]] dead
+        [[LOG]] Sluice Station claims another marine.
+    : return
+
+^ bump <integer&tx> <integer&ty>
+    : set &bump_t tile_at &tx &ty
+    ? = &bump_t 0
+        [[LOG]] Steel plating blocks the way.
+        : return
+    ? = &bump_t 5
+        [[LOG]] A support column blocks the way.
+        : return
+    ? = &bump_t 2
+        ? = 1 $$door_open
+            [[LOG]] The hatch is open.
+        ~
+            [[LOG]] A sealed hatch. Face it and press USE.
+        : return
+    ? = &bump_t 3
+        ? = 1 $$red_open
+            [[LOG]] The red gate stands open.
+        ~
+            [[LOG]] A red keycard lock bars the way.
+    : return
+
+^ on_enter_cell
+    ' Extraction pad behind the red gate
+    ? and = $$px 2 = $$py 2
+        : set $$won 1
+        [[EVENT]] win
+        [[LOG]] Extraction pad engaged. Sluice Station is behind you.
+        : return
+
+    ' Start Bay supplies
+    ? and = $$px 1 = $$py 8
+        ? = 0 $$med1_taken
+            : set $$med1_taken 1
+            : set $$hp min $$max_hp + $$hp 25
+            [[EVENT]] pickup
+            [[LOG]] Medkit. (+25 HP)
+    ? and = $$px 4 = $$py 10
+        ? = 0 $$ammo1_taken
+            : set $$ammo1_taken 1
+            : set $$ammo min 200 + $$ammo 16
+            [[EVENT]] pickup
+            [[LOG]] Bullet clip. (+16 rounds)
+
+    ' Foundry supplies
+    ? and = $$px 8 = $$py 7
+        ? = 0 $$armor1_taken
+            : set $$armor1_taken 1
+            : set $$armor min $$armor_max + $$armor 50
+            [[EVENT]] pickup
+            [[LOG]] Combat armor. (+50 armor)
+    ? and = $$px 9 = $$py 10
+        ? = 0 $$shells1_taken
+            : set $$shells1_taken 1
+            : set $$shells min 50 + $$shells 8
+            [[EVENT]] pickup
+            [[LOG]] Shotgun shells. (+8 shells)
+    ? and = $$px 13 = $$py 8
+        ? = 0 $$shotgun_taken
+            : set $$shotgun_taken 1
+            : set $$has_shotgun 1
+            : set $$weapon 2
+            [[EVENT]] pickup
+            [[LOG]] Pump shotgun acquired! Press 1 and 2 to switch weapons.
+
+    ' Reactor supplies and the Red Keycard
+    ? and = $$px 8 = $$py 4
+        ? = 0 $$ammo2_taken
+            : set $$ammo2_taken 1
+            : set $$ammo min 200 + $$ammo 24
+            [[EVENT]] pickup
+            [[LOG]] Bullet box. (+24 rounds)
+    ? and = $$px 14 = $$py 1
+        ? = 0 $$med2_taken
+            : set $$med2_taken 1
+            : set $$hp min $$max_hp + $$hp 25
+            [[EVENT]] pickup
+            [[LOG]] Medkit. (+25 HP)
+    ? and = $$px 9 = $$py 1
+        ? = 0 $$shells2_taken
+            : set $$shells2_taken 1
+            : set $$shells min 50 + $$shells 8
+            [[EVENT]] pickup
+            [[LOG]] Shotgun shells. (+8 shells)
+    ? and = $$px 13 = $$py 2
+        ? = 0 $$key_taken
+            : set $$key_taken 1
+            : set $$has_key 1
+            [[EVENT]] pickup
+            [[LOG]] Red Keycard acquired. The gate to the west will open.
+    : return
+
+^ move_cmd <integer&mode>
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : set &mv_tx $$px
+    : set &mv_ty $$py
+
+    ? = &mode 0
+        ' Forward
+        ? = $$dir 0
+            : set &mv_ty - $$py 1
+        ~ = $$dir 1
+            : set &mv_tx + $$px 1
+        ~ = $$dir 2
+            : set &mv_ty + $$py 1
+        ~
+            : set &mv_tx - $$px 1
+    ~ = &mode 1
+        ' Backward
+        ? = $$dir 0
+            : set &mv_ty + $$py 1
+        ~ = $$dir 1
+            : set &mv_tx - $$px 1
+        ~ = $$dir 2
+            : set &mv_ty - $$py 1
+        ~
+            : set &mv_tx + $$px 1
+    ~ = &mode 2
+        ' Strafe left
+        ? = $$dir 0
+            : set &mv_tx - $$px 1
+        ~ = $$dir 1
+            : set &mv_ty - $$py 1
+        ~ = $$dir 2
+            : set &mv_tx + $$px 1
+        ~
+            : set &mv_ty + $$py 1
+    ~
+        ' Strafe right
+        ? = $$dir 0
+            : set &mv_tx + $$px 1
+        ~ = $$dir 1
+            : set &mv_ty + $$py 1
+        ~ = $$dir 2
+            : set &mv_tx - $$px 1
+        ~
+            : set &mv_ty - $$py 1
+
+    ? not is_walkable &mv_tx &mv_ty
+        : bump &mv_tx &mv_ty
+        : return
+    ? > monster_at &mv_tx &mv_ty 0
+        [[LOG]] A demon blocks the way. Shoot it!
+        : return
+    : set $$px &mv_tx
+    : set $$py &mv_ty
+    : set &mv_tile tile_at &mv_tx &mv_ty
+    ? = &mv_tile 6
+        [[EVENT]] burn
+        [[LOG]] Toxic sludge sears your boots!
+        : hurt_player 4
+        ? = 1 $$dead
+            : return
+    : on_enter_cell
+
+^ scan_ray <integer&maxdist>
+    : set &ray_tx $$px
+    : set &ray_ty $$py
+    : set &ray_i 0
+    % < &ray_i &maxdist
+        : set &ray_i + &ray_i 1
+        ? = $$dir 0
+            : set &ray_ty - &ray_ty 1
+        ~ = $$dir 1
+            : set &ray_tx + &ray_tx 1
+        ~ = $$dir 2
+            : set &ray_ty + &ray_ty 1
+        ~
+            : set &ray_tx - &ray_tx 1
+        ? is_blocking &ray_tx &ray_ty
+            : return 0
+        : set &ray_id monster_at &ray_tx &ray_ty
+        ? > &ray_id 0
+            : return &ray_id
+    : return 0
+
+^ damage_monster <integer&id> <integer&dmg>
+    : set $$hits + $$hits 1
+    : set &dmg_hp get_mhp &id
+    : set &dmg_hp - &dmg_hp &dmg
+    ? <= &dmg_hp 0
+        : set &dmg_hp 0
+        : set_mhp &id &dmg_hp
+        : set $$kills + $$kills 1
+        [[EVENT]] hit
+        [[EVENT]] kill
+        ? = &id 3
+            [[LOG]] The Hell Brute crashes down in a gout of ash.
+        ~
+            [[LOG]] The imp bursts into cinders.
+        : return
+    : set_mhp &id &dmg_hp
+    [[EVENT]] hit
+
+^ do_fire
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : set &fire_weapon $$weapon
+    ? = &fire_weapon 2
+        ? = 0 $$has_shotgun
+            : set &fire_weapon 1
+            : set $$weapon 1
+
+    ? = &fire_weapon 2
+        ? <= $$shells 0
+            [[EVENT]] dry
+            [[LOG]] No shells! Press 1 for the pistol.
+            : return
+        : set $$shells - $$shells 1
+        : set $$shots + $$shots 1
+        [[EVENT]] fire_sg
+        : set &fire_range 8
+        : set &fire_dmin 20
+        : set &fire_dmax 34
+    ~
+        ? <= $$ammo 0
+            [[EVENT]] dry
+            [[LOG]] Click! No bullets left.
+            : return
+        : set $$ammo - $$ammo 1
+        : set $$shots + $$shots 1
+        [[EVENT]] fire_p
+        : set &fire_range 12
+        : set &fire_dmin 9
+        : set &fire_dmax 14
+
+    : set &fire_tid scan_ray &fire_range
+    ? <= &fire_tid 0
+        [[EVENT]] miss
+        : return
+    : set &fire_dmg random &fire_dmin &fire_dmax
+    : damage_monster &fire_tid &fire_dmg
+
+^ do_use
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : set &use_tx $$px
+    : set &use_ty $$py
+    ? = $$dir 0
+        : set &use_ty - $$py 1
+    ~ = $$dir 1
+        : set &use_tx + $$px 1
+    ~ = $$dir 2
+        : set &use_ty + $$py 1
+    ~
+        : set &use_tx - $$px 1
+    : set &use_t tile_at &use_tx &use_ty
+
+    ? = &use_t 2
+        ? = 1 $$door_open
+            [[LOG]] The hatch already stands open.
+            : return
+        : set $$door_open 1
+        [[EVENT]] door
+        [[LOG]] The security hatch hisses open.
+        : return
+    ? = &use_t 3
+        ? = 1 $$red_open
+            [[LOG]] The red gate already stands open.
+            : return
+        ? = 1 $$has_key
+            : set $$red_open 1
+            [[EVENT]] door
+            [[LOG]] Red Keycard accepted. The gate grinds open.
+            : return
+        ~
+            [[LOG]] A red keycard reader blinks. You need the Red Keycard.
+            : return
+    [[LOG]] Nothing to use here.
+
+^ clear_projectile <integer&slot>
+    ? = &slot 1
+        : set $$p1 0
+        : return
+    ? = &slot 2
+        : set $$p2 0
+        : return
+    : set $$p3 0
+
+^ step_projectile <integer&slot>
+    : set &prj_act 0
+    ? = &slot 1
+        : set &prj_act $$p1
+        : set &prj_px $$p1x
+        : set &prj_py $$p1y
+        : set &prj_pd $$p1dir
+    ~ = &slot 2
+        : set &prj_act $$p2
+        : set &prj_px $$p2x
+        : set &prj_py $$p2y
+        : set &prj_pd $$p2dir
+    ~
+        : set &prj_act $$p3
+        : set &prj_px $$p3x
+        : set &prj_py $$p3y
+        : set &prj_pd $$p3dir
+    ? = 0 &prj_act
+        : return
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+
+    ? = &prj_pd 0
+        : set &prj_py - &prj_py 1
+    ~ = &prj_pd 1
+        : set &prj_px + &prj_px 1
+    ~ = &prj_pd 2
+        : set &prj_py + &prj_py 1
+    ~
+        : set &prj_px - &prj_px 1
+
+    ? and = &prj_px $$px = &prj_py $$py
+        : clear_projectile &slot
+        : set &prj_dmg random 4 8
+        : hurt_player &prj_dmg
+        : return
+    ? is_blocking &prj_px &prj_py
+        : clear_projectile &slot
+        [[EVENT]] fizzle
+        : return
+
+    ? = &slot 1
+        : set $$p1x &prj_px
+        : set $$p1y &prj_py
+        : return
+    ? = &slot 2
+        : set $$p2x &prj_px
+        : set $$p2y &prj_py
+        : return
+    : set $$p3x &prj_px
+    : set $$p3y &prj_py
+
+^ tick_projectiles
+    : step_projectile 1
+    ? = 1 $$dead
+        : return
+    : step_projectile 2
+    ? = 1 $$dead
+        : return
+    : step_projectile 3
+
+^ spawn_projectile <integer&sx> <integer&sy>
+    : set $$spawned 0
+    : set &spawn_pd 0
+    ? = &sy $$py
+        ? < &sx $$px
+            : set &spawn_pd 1
+        ~ > &sx $$px
+            : set &spawn_pd 3
+    ? = &sx $$px
+        ? < &sy $$py
+            : set &spawn_pd 2
+        ~ > &sy $$py
+            : set &spawn_pd 0
+    ? = 0 $$p1
+        : set $$p1 1
+        : set $$p1x &sx
+        : set $$p1y &sy
+        : set $$p1dir &spawn_pd
+        : set $$spawned 1
+        [[EVENT]] fireball
+        : return
+    ? = 0 $$p2
+        : set $$p2 1
+        : set $$p2x &sx
+        : set $$p2y &sy
+        : set $$p2dir &spawn_pd
+        : set $$spawned 1
+        [[EVENT]] fireball
+        : return
+    ? = 0 $$p3
+        : set $$p3 1
+        : set $$p3x &sx
+        : set $$p3y &sy
+        : set $$p3dir &spawn_pd
+        : set $$spawned 1
+        [[EVENT]] fireball
+    : return
+
+^ ai_can_enter <integer&x> <integer&y>
+    ? and = &x $$px = &y $$py
+        : return false
+    ? not is_walkable &x &y
+        : return false
+    : set &aic_t tile_at &x &y
+    ? = &aic_t 6
+        : return false
+    ? > monster_at &x &y 0
+        : return false
+    : return true
+
+^ ai_step <integer&mx> <integer&my>
+    : set $$ai_nx &mx
+    : set $$ai_ny &my
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : set &ais_dx - $$px &mx
+    : set &ais_dy - $$py &my
+    : set &ais_adx abs &ais_dx
+    : set &ais_ady abs &ais_dy
+    ? > + &ais_adx &ais_ady 12
+        : return
+    : set &ais_sx 0
+    ? > &ais_dx 0
+        : set &ais_sx 1
+    ~ < &ais_dx 0
+        : set &ais_sx -1
+    : set &ais_sy 0
+    ? > &ais_dy 0
+        : set &ais_sy 1
+    ~ < &ais_dy 0
+        : set &ais_sy -1
+
+    ? >= &ais_adx &ais_ady
+        : set &ais_tx + &mx &ais_sx
+        : set &ais_ty &my
+        ? ai_can_enter &ais_tx &ais_ty
+            : set $$ai_nx &ais_tx
+            : return
+        : set &ais_tx &mx
+        : set &ais_ty + &my &ais_sy
+        ? ai_can_enter &ais_tx &ais_ty
+            : set $$ai_ny &ais_ty
+            : return
+    ~
+        : set &ais_tx &mx
+        : set &ais_ty + &my &ais_sy
+        ? ai_can_enter &ais_tx &ais_ty
+            : set $$ai_ny &ais_ty
+            : return
+        : set &ais_tx + &mx &ais_sx
+        : set &ais_ty &my
+        ? ai_can_enter &ais_tx &ais_ty
+            : set $$ai_nx &ais_tx
+            : return
+    : return
+
+^ act_monster <integer&id> <integer&mx> <integer&my> <integer&dmin> <integer&dmax> <boolean&ranged>
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    ? adjacent &mx &my
+        : set &act_dmg random &dmin &dmax
+        : hurt_player &act_dmg
+        : return
+    ? &ranged
+        ? has_los &mx &my $$px $$py
+            : set &act_dx abs - &mx $$px
+            : set &act_dy abs - &my $$py
+            : set &act_dist + &act_dx &act_dy
+            ? and >= &act_dist 2 <= &act_dist 5
+                ? <= $$pj_cd 0
+                    : set &act_roll random 0 2
+                    ? = &act_roll 0
+                        : spawn_projectile &mx &my
+                        ? = 1 $$spawned
+                            : set $$pj_cd 3
+                            : return
+    : ai_step &mx &my
+    : set_mpos &id $$ai_nx $$ai_ny
+
+^ monster_phase
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    ? > $$m1hp 0
+        : act_monster 1 $$m1x $$m1y 2 5 true
+        ? = 1 $$dead
+            : return
+    ? > $$m2hp 0
+        : act_monster 2 $$m2x $$m2y 2 5 true
+        ? = 1 $$dead
+            : return
+    ? > $$m3hp 0
+        : act_monster 3 $$m3x $$m3y 7 12 false
+        ? = 1 $$dead
+            : return
+    ? > $$m4hp 0
+        : act_monster 4 $$m4x $$m4y 2 5 true
+        ? = 1 $$dead
+            : return
+    ? > $$m5hp 0
+        : act_monster 5 $$m5x $$m5y 2 5 true

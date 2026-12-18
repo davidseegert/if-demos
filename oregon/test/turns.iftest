@@ -8,9 +8,9 @@ TEST action_continue_accepts_non_one_input
     INPUT 50
     INPUT 50
     INPUT 50
-    OUTPUT TOTAL MILEAGE IS 0
+    OUTPUT Total mileage is 0
     INPUT 9
-    OUTPUT DO YOU WANT TO EAT (1) POORLY
+    OUTPUT Do you want to eat (1) poorly
     EXPECT = 3 $x
     EXPECT = 1 $x1
     EXPECT = 0 $m
@@ -23,12 +23,12 @@ TEST hunt_wrong_word_is_nine_and_misses
     INPUT 100
     INPUT 100
     INPUT 50
-    OUTPUT TOTAL MILEAGE IS 0
+    OUTPUT Total mileage is 0
     INPUT 1
-    OUTPUT TYPE
+    OUTPUT Type
     INPUT ZZZ
-    OUTPUT YOU MISSED---AND YOUR DINNER GOT AWAY
-    OUTPUT DO YOU WANT TO EAT (1) POORLY
+    OUTPUT You missed---and your dinner got away
+    OUTPUT Do you want to eat (1) poorly
     EXPECT = 9 $b1
     EXPECT = 5000 $b
     EXPECT = 150 $f

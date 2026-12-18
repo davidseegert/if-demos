@@ -1,0 +1,122 @@
+' Automated story tests for Cloak of Darkness.
+
+TEST intro_and_starting_inventory
+    OUTPUT Hurrying through the rainswept November night
+    OUTPUT You are standing in a spacious hall
+    EXPECT = 0 $disturb
+    EXPECT player_has @cloak
+    INPUT inventory
+    OUTPUT You are wearing a black velvet cloak.
+    INPUT examine cloak
+    OUTPUT A handsome cloak, of velvet trimmed with satin
+    INPUT x cloak
+    OUTPUT almost seems to suck light from the room
+
+TEST foyer_north_is_blocked
+    INPUT north
+    OUTPUT You've only just arrived
+    EXPECT = 0 $disturb
+
+TEST dark_bar_warning_and_return
+    INPUT south
+    OUTPUT It is pitch dark, and you can't see a thing.
+    INPUT look
+    OUTPUT In the dark? You could easily disturb something!
+    EXPECT = 1 $disturb
+    INPUT north
+    OUTPUT You are standing in a spacious hall
+    EXPECT = 1 $disturb
+
+TEST dark_bar_blundering
+    INPUT south
+    INPUT east
+    OUTPUT Blundering around in the dark isn't a good idea!
+    EXPECT = 2 $disturb
+    INPUT north
+    EXPECT = 2 $disturb
+
+TEST drop_cloak_outside_cloakroom_rejected
+    INPUT drop cloak
+    OUTPUT This isn't the best place to leave a smart cloak lying around.
+    EXPECT player_has @cloak
+
+TEST examine_hook_in_cloakroom
+    INPUT west
+    OUTPUT The walls of this small room were clearly once lined with hooks
+    INPUT examine hook
+    OUTPUT It's just a small brass hook, screwed to the wall.
+    INPUT x peg
+    OUTPUT screwed to the wall.
+    EXPECT = 0 $disturb
+
+TEST win_path_hang_cloak_on_hook
+    INPUT south
+    OUTPUT It is pitch dark, and you can't see a thing.
+    INPUT north
+    INPUT west
+    INPUT hang cloak on hook
+    OUTPUT You hang the black velvet cloak on the small brass hook.
+    EXPECT not player_has @cloak
+    INPUT examine hook
+    OUTPUT with a cloak hanging on it.
+    INPUT east
+    INPUT south
+    OUTPUT The bar, much rougher than you'd have guessed
+    OUTPUT There seems to be some sort of message scrawled in the sawdust
+    INPUT read message
+    OUTPUT The message, neatly marked in the sawdust, reads...
+    OUTPUT You have won
+    EXPECT = 0 $disturb
+
+TEST lose_path_disturbed_message
+    INPUT south
+    INPUT look
+    INPUT look
+    EXPECT = 2 $disturb
+    INPUT north
+    INPUT west
+    INPUT hang cloak on hook
+    INPUT east
+    INPUT south
+    OUTPUT some sort of message scrawled in the sawdust
+    INPUT examine floor
+    OUTPUT The message has been carelessly trampled, making it difficult to read.
+    OUTPUT You have lost
+    EXPECT = 2 $disturb
+
+TEST drop_cloak_on_cloakroom_floor_lights_bar
+    INPUT west
+    INPUT drop cloak
+    OUTPUT You drop the black velvet cloak on the cloakroom floor.
+    EXPECT not player_has @cloak
+    INPUT east
+    INPUT south
+    OUTPUT The bar, much rougher than you'd have guessed
+    INPUT north
+    INPUT west
+    INPUT take cloak
+    OUTPUT You take the black velvet cloak.
+    EXPECT player_has @cloak
+    INPUT east
+    INPUT south
+    OUTPUT It is pitch dark, and you can't see a thing.
+
+TEST put_cloak_on_hook_alias_and_take_back
+    INPUT west
+    INPUT put cloak on peg
+    OUTPUT You hang the black velvet cloak on the small brass hook.
+    EXPECT not player_has @cloak
+    INPUT take cloak
+    OUTPUT You take the black velvet cloak.
+    EXPECT player_has @cloak
+    INPUT drop cloak
+    OUTPUT You drop the black velvet cloak on the cloakroom floor.
+
+TEST bare_objects_and_aliases
+    INPUT west
+    INPUT hook
+    OUTPUT It's just a small brass hook, screwed to the wall.
+    INPUT cloak
+    OUTPUT A handsome cloak, of velvet trimmed with satin
+    INPUT e
+    OUTPUT in a spacious hall, splendidly decorated in red and gold

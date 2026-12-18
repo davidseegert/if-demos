@@ -1,15 +1,15 @@
 ' Outfitting, dates, turn setup and status (exact 1978 flow).
 
 ^ stage_buy_oxen
-    HOW MUCH DO YOU WANT TO SPEND ON YOUR OXEN TEAM
+    How much do you want to spend on your oxen team?
     > <float&amount>
     ? < &amount 200
-        NOT ENOUGH
+        Not enough.
         : set $stage "buy_oxen"
         : goto #_main
         : return
     ? > &amount 300
-        TOO MUCH
+        Too much.
         : set $stage "buy_oxen"
         : goto #_main
         : return
@@ -19,10 +19,10 @@
     : return
 
 ^ stage_buy_food
-    HOW MUCH DO YOU WANT TO SPEND ON FOOD
+    How much do you want to spend on food?
     > <float&amount>
     ? < &amount 0
-        IMPOSSIBLE
+        Impossible.
         : set $stage "buy_food"
         : goto #_main
         : return
@@ -32,10 +32,10 @@
     : return
 
 ^ stage_buy_ammo
-    HOW MUCH DO YOU WANT TO SPEND ON AMMUNITION
+    How much do you want to spend on ammunition?
     > <float&amount>
     ? < &amount 0
-        IMPOSSIBLE
+        Impossible.
         : set $stage "buy_ammo"
         : goto #_main
         : return
@@ -45,10 +45,10 @@
     : return
 
 ^ stage_buy_clothing
-    HOW MUCH DO YOU WANT TO SPEND ON CLOTHING
+    How much do you want to spend on clothing?
     > <float&amount>
     ? < &amount 0
-        IMPOSSIBLE
+        Impossible.
         : set $stage "buy_clothing"
         : goto #_main
         : return
@@ -58,10 +58,10 @@
     : return
 
 ^ stage_buy_misc
-    HOW MUCH DO YOU WANT TO SPEND ON MISCELLANEOUS SUPPLIES
+    How much do you want to spend on miscellaneous supplies?
     > <float&amount>
     ? < &amount 0
-        IMPOSSIBLE
+        Impossible.
         : set $stage "buy_misc"
         : goto #_main
         : return
@@ -77,16 +77,16 @@
     : set $t - $t $c
     : set $t - $t $m1
     ? < $t 0
-        : say "YOU OVERSPENT--YOU ONLY HAD $700 TO SPEND.  BUY AGAIN"
+        : say "You overspent--you only had $700 to spend.  Buy again."
         |
         |
         : set $stage "buy_oxen"
         : goto #_main
         : return
     : set $b * $b 50
-    AFTER ALL YOUR PURCHASES, YOU NOW HAVE $t DOLLARS LEFT
+    After all your purchases, you now have $t dollars left.
     |
-    MONDAY MARCH 29 1847
+    Monday, March 29, 1847
     |
     : set $stage "turn_body"
     : goto #_main
@@ -94,43 +94,43 @@
 
 ^ print_turn_date
     ? = $d3 1
-        MONDAY APRIL 12 1847
+        Monday, April 12, 1847
     ~ = $d3 2
-        MONDAY APRIL 26 1847
+        Monday, April 26, 1847
     ~ = $d3 3
-        MONDAY MAY 10 1847
+        Monday, May 10, 1847
     ~ = $d3 4
-        MONDAY MAY 24 1847
+        Monday, May 24, 1847
     ~ = $d3 5
-        MONDAY JUNE 7 1847
+        Monday, June 7, 1847
     ~ = $d3 6
-        MONDAY JUNE 21 1847
+        Monday, June 21, 1847
     ~ = $d3 7
-        MONDAY JULY 5 1847
+        Monday, July 5, 1847
     ~ = $d3 8
-        MONDAY JULY 19 1847
+        Monday, July 19, 1847
     ~ = $d3 9
-        MONDAY AUGUST 2 1847
+        Monday, August 2, 1847
     ~ = $d3 10
-        MONDAY AUGUST 16 1847
+        Monday, August 16, 1847
     ~ = $d3 11
-        MONDAY AUGUST 31 1847
+        Monday, August 31, 1847
     ~ = $d3 12
-        MONDAY SEPTEMBER 13 1847
+        Monday, September 13, 1847
     ~ = $d3 13
-        MONDAY SEPTEMBER 27 1847
+        Monday, September 27, 1847
     ~ = $d3 14
-        MONDAY OCTOBER 11 1847
+        Monday, October 11, 1847
     ~ = $d3 15
-        MONDAY OCTOBER 25 1847
+        Monday, October 25, 1847
     ~ = $d3 16
-        MONDAY NOVEMBER 8 1847
+        Monday, November 8, 1847
     ~ = $d3 17
-        MONDAY NOVEMBER 22 1847
+        Monday, November 22, 1847
     ~ = $d3 18
-        MONDAY DECEMBER 6 1847
+        Monday, December 6, 1847
     ~ = $d3 19
-        MONDAY DECEMBER 20 1847
+        Monday, December 20, 1847
 
 ^ stage_turn_advance
     ? >= $m 2040
@@ -140,8 +140,8 @@
     : set $d3 + $d3 1
     |
     ? > $d3 19
-        : say "MONDAY YOU HAVE BEEN ON THE TRAIL TOO LONG  ------"
-        : say "YOUR FAMILY DIES IN THE FIRST BLIZZARD OF WINTER"
+        : say "Monday: you have been on the trail too long  ------"
+        : say "Your family dies in the first blizzard of winter."
         : set $stage "formalities"
         : goto #_main
         : return
@@ -161,7 +161,7 @@
     ? < $m1 0
         : set $m1 0
     ? < $f 13
-        YOU'D BETTER DO SOME HUNTING OR BUY FOOD AND SOON!!!!
+        You'd better do some hunting or buy food, and soon!!!!
     : set $f floor $f
     : set $b floor $b
     : set $c floor $c
@@ -175,15 +175,15 @@
             : set $stage "death_doctor"
             : goto #_main
             : return
-        : say "DOCTOR'S BILL IS $20"
+        : say "Doctor's bill is $20."
         : set $k8 0
         : set $s4 0
     ? = $m9 1
-        TOTAL MILEAGE IS 950
+        Total mileage is 950
         : set $m9 0
     ~
-        TOTAL MILEAGE IS $m
-    FOOD BULLETS CLOTHING MISC. SUPP. CASH
+        Total mileage is $m
+    Food  Bullets  Clothing  Misc. Supplies  Cash
     $f $b $c $m1 $t
     ? = $x1 -1
         : set $stage "action_nofort"
