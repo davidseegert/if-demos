@@ -1,0 +1,50 @@
+' Batavia - Turtle Cay Pond
+
+=== Turtle Cay Pond ===
+Still green water. Frogs sing. Tall reeds sway.
+The beach is west.
+Something white may hide in the reeds.
+
+! west
+    : goto #turtle_beach
+
+! north
+    : goto #turtle_hill
+
+! east
+! south
+    Reeds and deep water. No path that way.
+
+@ reeds, tall_reeds plants < plant
+    Tall green reeds at the water edge.
+    ! examine
+    ! inspect
+        Frogs hide here. And maybe... pearls.
+    ! search
+        ? = 0 $$pearl_found
+            : set $$pearl_found 1
+            : player_take @pearl
+            You push through the reeds... a white pearl! It glows in the sun.
+        ~
+            Just reeds and singing frogs now.
+
+@ pearl, white shiny < item
+    A round white pearl.
+    ! examine
+    ! inspect
+        A white pearl. Pia buys pearls for 20 gold at Port Hazel market.
+@ frogs < animal
+    Green frogs splash and sing.
+    ! examine
+    ! inspect
+        Frogs do not talk. They sing badly.
+    ! talk
+        Ribbit. The frogs sing louder.
+
+@ water, pond_water < waterbody
+    Cool green pond water.
+    ! examine
+    ! inspect
+        Still water reflects the sky. Baby turtles swim here.
+    ! drink
+        You drink cool pond water. Fresh!

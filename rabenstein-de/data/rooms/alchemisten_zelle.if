@@ -1,0 +1,224 @@
+$ _name "Die geheime Kerkerzelle"
+[[B]]$_name [[/B]]
+[[IMAGE images/alchemisten_zelle.jpg]]
+Hinter der durchbrochenen Kerkerwand liegt ein modriges, enges Loch, das kaum zwei Schritte misst.
+An den kalten Quadern hängt der betagte Hofalchemist Meister Berthold in schweren eisernen Ketten.
+? $berthold_befreit
+    Die Ketten sind gesprengt! Dein alter Lehrmeister reibt sich die wunden Gelenke und lächelt müde.
+    ? not player_has @feuereoel
+        In seiner Rocktasche schimmert ein versiegeltes Fläschchen voll rötlichem Feueröl.
+\n
+Wege: Im OSTEN führt der Mauerbruch zurück in das vordere Burgverlies.
+
+! osten
+! zurueck
+! kerker
+    : goto #kerker
+
+@ berthold < tpl_person , alter hofalchemist lehrmeister
+    Dein eigener, ergrauter Lehrmeister in zerrissenem Samtwams, blass aber ungebrochen.
+    ! untersuche
+        Meister Berthold hat trotz der langen Haft seine scharfen, wachen Augen bewahrt.
+        ? not $berthold_befreit
+            Schwere eiserne Ketten fesseln seine Handgelenke an einen Eisenring in der Wand.
+    ! sprich
+        : set $wissen_katalysator true
+        ? not $berthold_befreit
+            Meister Berthold flüstert heiser: »Lukas, mein Junge! Endlich! Ich warf meinen Schlüssel in den Dorfbrunnen, ehe mich Malachars Schergen hier einmauerten. Diese rostigen Ketten sind alt und mürbe — mit dem richtigen Werkzeug oder einem kräftigen Ruck geben sie gewiss nach.«
+        ~ not $berthold_versorgt
+            »Hab Dank für meine Freiheit, Lukas! Merke dir für dein Gegengift: Mondkraut allein verfliegt in der Retorte — gib entweder Silberwurz-Tinktur oder reines Quellwasser hinzu! Und nimm mein letztes Feueröl: Damit brichst du Malachars Blut-Bannkreis in der Krypta oder veredelst dein Schwert zu einer brennenden Klinge!«
+        ~
+            »Du hast mir neue Kraft geschenkt, Lukas! Eile hinauf und vernichte Malachars dunklen Bann — mein Feueröl wird dir gute Dienste leisten.«
+    ! gib brot
+        ? player_has @brot
+            ? not $berthold_versorgt
+                : player_use @brot
+                : set $berthold_versorgt true
+                Meister Berthold nimmt das frische Bauernbrot dankbar an und beißt gierig hinein: »Das gibt mir das Leben zurück, Lukas! Vergiss nicht, mein Feueröl einzustecken!«
+                ? $berthold_befreit
+                    ? not player_has @feuereoel
+                        : player_take @feuereoel
+                        Er zieht das kleine rote Fläschchen aus seinem Wams und überreicht es dir.
+            ~
+                »Ich bin bereits gestärkt, Junge — behalte deine Kraft.«
+        ~
+            Du hast kein Brot bei dir.
+    ! gib quellwasser
+        ? player_has @quellwasser
+            ? not $berthold_versorgt
+                Meister Berthold nimmt einen kleinen Schluck, reicht dir die Flasche aber sofort zurück: »Reines Quellwasser — bewahr das für das Gegengift auf, Lukas!«
+            ~
+                »Bewahre das Wasser lieber für die Destille, mein Junge.«
+        ~
+            Du hast kein Quellwasser bei dir.
+    ! befreie
+    ! oeffne
+        ? $berthold_befreit
+            Meister Berthold ist bereits aus seinen Ketten befreit.
+        ~ player_has @wachschluessel
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Du schließt die schweren Fesseln mit Albrechts altem Wachmeisterschlüssel auf! Erleichtert fällt dir Meister Berthold um den Hals und drückt dir ein leuchtendes Fläschchen alchemistisches Feueröl in die Hand!
+        ~ player_has @dietrich
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Geschickt knackst du das alte Kettenschloss mit deinem Dietrich! Meister Berthold reißt sich los und überreicht dir zum Dank ein Fläschchen echtes Feueröl!
+        ~ player_has @brecheisen
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Mit einem wuchtigen Ruck sprengst du den alten Mauerhaken mit deinem Brecheisen! Meister Berthold sinkt befreit auf die Knie und überreicht dir sofort sein verborgenes Feueröl!
+        ~ player_has @saeure
+            : player_use @saeure
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Vorsichtig träufelst du einen Tropfen Vitriol-Ätzsäure auf das Kettenschloss — das Eisen zischt und bricht! Berthold dankt dir bewegt und drückt dir zum Gegengift-Rat noch ein Fläschchen Feueröl in die Hand!
+        ~
+            Die schweren Eisenketten lassen sich mit bloßen Händen nicht lösen — irgendein Werkzeug muss her.
+    ! benutze wachschluessel
+    ! oeffne wachschluessel
+    ! befreie wachschluessel
+        ? $berthold_befreit
+            Meister Berthold ist bereits aus seinen Ketten befreit.
+        ~ not player_has @wachschluessel
+            Du hast keinen alten Wachschlüssel bei dir.
+        ~
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Du schließt die schweren Fesseln mit Albrechts altem Wachmeisterschlüssel auf! Erleichtert fällt dir Meister Berthold um den Hals und drückt dir ein leuchtendes Fläschchen alchemistisches Feueröl in die Hand!
+    ! benutze dietrich
+    ! oeffne dietrich
+    ! befreie dietrich
+        ? $berthold_befreit
+            Meister Berthold ist bereits aus seinen Ketten befreit.
+        ~ not player_has @dietrich
+            Du hast keinen Dietrich bei dir.
+        ~
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Geschickt knackst du das alte Kettenschloss mit deinem Dietrich! Meister Berthold reißt sich los und überreicht dir zum Dank ein Fläschchen echtes Feueröl!
+    ! benutze brecheisen
+    ! oeffne brecheisen
+    ! befreie brecheisen
+        ? $berthold_befreit
+            Meister Berthold ist bereits aus seinen Ketten befreit.
+        ~ not player_has @brecheisen
+            Du hast kein Brecheisen bei dir.
+        ~
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Mit einem wuchtigen Ruck sprengst du den alten Mauerhaken mit deinem Brecheisen! Meister Berthold sinkt befreit auf die Knie und überreicht dir sofort sein verborgenes Feueröl!
+    ! benutze saeure
+    ! oeffne saeure
+    ! befreie saeure
+        ? $berthold_befreit
+            Meister Berthold ist bereits aus seinen Ketten befreit.
+        ~ not player_has @saeure
+            Du hast keine Ätzsäure bei dir.
+        ~
+            : player_use @saeure
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Vorsichtig träufelst du einen Tropfen Vitriol-Ätzsäure auf das Kettenschloss — das Eisen zischt und bricht! Berthold dankt dir bewegt und drückt dir zum Gegengift-Rat noch ein Fläschchen Feueröl in die Hand!
+
+@ ketten < tpl_tuer , schwere fesseln handschellen schloss
+    Rostige Eisenglieder, die durch ein Schloss an einem Wandring gesichert sind.
+    ! untersuche
+        ? not $berthold_befreit
+            Das Schloss der Fesseln ist alt und schwer; mit dem richtigen Werkzeug oder roher Gewalt müsste es nachgeben.
+        ~
+            Die gesprengten Ketten hängen schlaff von der feuchten Wand herab.
+    ! oeffne
+    ! brich
+        ? $berthold_befreit
+            Die Ketten sind längst geöffnet.
+        ~ player_has @wachschluessel
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Der alte Wachmeisterschlüssel dreht sich überraschend leicht im Schloss der Fesseln! Befreit schenkt dir Meister Berthold sein verborgenes Fläschchen Feueröl!
+        ~ player_has @dietrich
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Mit ruhiger Hand tastest du die Federn im Kettenschloss ab — klick! Meister Berthold ist frei und reicht dir ein Fläschchen echtes Feueröl!
+        ~ player_has @brecheisen
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Du setzt das Brecheisen am alten Wandring an und reißt ihn aus dem brüchigen Stein! Meister Berthold ist befreit und drückt dir sein rotes Feueröl in die Hand!
+        ~ player_has @saeure
+            : player_use @saeure
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Ein paar Tropfen Ätzsäure fressen die verrosteten Kettenglieder in Sekunden durch! Meister Berthold ist frei und übergibt dir ein Fläschchen alchemistisches Feueröl!
+        ~
+            Ohne Werkzeug oder Schlüssel geben diese dicken Eisenketten nicht nach.
+    ! benutze wachschluessel
+    ! oeffne wachschluessel
+        ? $berthold_befreit
+            Die Ketten sind längst geöffnet.
+        ~ not player_has @wachschluessel
+            Ohne Werkzeug oder Schlüssel geben diese dicken Eisenketten nicht nach.
+        ~
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Der alte Wachmeisterschlüssel dreht sich überraschend leicht im Schloss der Fesseln! Befreit schenkt dir Meister Berthold sein verborgenes Fläschchen Feueröl!
+    ! benutze dietrich
+    ! oeffne dietrich
+        ? $berthold_befreit
+            Die Ketten sind längst geöffnet.
+        ~ not player_has @dietrich
+            Ohne Werkzeug oder Schlüssel geben diese dicken Eisenketten nicht nach.
+        ~
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Mit ruhiger Hand tastest du die Federn im Kettenschloss ab — klick! Meister Berthold ist frei und reicht dir ein Fläschchen echtes Feueröl!
+    ! benutze brecheisen
+    ! oeffne brecheisen
+    ! brich brecheisen
+        ? $berthold_befreit
+            Die Ketten sind längst geöffnet.
+        ~ not player_has @brecheisen
+            Ohne Werkzeug oder Schlüssel geben diese dicken Eisenketten nicht nach.
+        ~
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Du setzt das Brecheisen am alten Wandring an und reißt ihn aus dem brüchigen Stein! Meister Berthold ist befreit und drückt dir sein rotes Feueröl in die Hand!
+    ! benutze saeure
+    ! oeffne saeure
+        ? $berthold_befreit
+            Die Ketten sind längst geöffnet.
+        ~ not player_has @saeure
+            Ohne Werkzeug oder Schlüssel geben diese dicken Eisenketten nicht nach.
+        ~
+            : player_use @saeure
+            : set $berthold_befreit true
+            : player_take @feuereoel
+            Ein paar Tropfen Ätzsäure fressen die verrosteten Kettenglieder in Sekunden durch! Meister Berthold ist frei und übergibt dir ein Fläschchen alchemistisches Feueröl!
+
+@ feuereoel < tpl_trank , rotes alchemieoel
+    ? $berthold_befreit
+        ? not player_has @feuereoel
+            Ein starkwandiges Glasfläschchen voller feurig glimmendem Alchemistenöl.
+    ! untersuche
+        Meister Bertholds berühmtes Feueröl: Entweder du benetzt damit die Klinge deines geschmiedeten Schwertes zu einer verheerenden Waffe, oder du schleuderst es in der Krypta gegen Malachars Schutzbann!
+    ! nimm
+        ? player_has @feuereoel
+            Du trägst das Fläschchen Feueröl bereits sicher bei dir.
+        ~ $berthold_befreit
+            : player_take @feuereoel
+            Du steckst das glimmende Fläschchen Feueröl sorgfältig ein.
+        ~
+            Meister Berthold hält es noch in seinem Wams verborgen, bis du ihn befreist.
+    ! wirf
+        ? != $_room "#krypta"
+            Du behältst es lieber beisammen, statt es achtlos fortzuwerfen.
+        ~ not $bannkreis_gebrochen
+            : set $bannkreis_gebrochen true
+            Du gießt einen flammenden Schwall von Bertholds Feueröl auf den Kreis! Grelles weißgoldenes Feuer fegt über den Stein und zerreißt die dunklen Runen in Stücke — und ein Rest glimmt noch im Fläschchen!
+        ~
+            : player_use @feuereoel
+            : set $altar_zerstoert true
+            : set $malachar_besiegt true
+            : set $sieg_art 3
+            : goto #sieg
+            Du schleuderst das restliche Feueröl auf den Blutaltar — die gewaltige Flamme sprengt das dunkle Ritual und streckt Malachar zu Boden!
+    ! trinke
+        Wahnsinn! Das würde dich von innen heraus verbrennen!

@@ -1,0 +1,34 @@
+' Base template for boats and ships.
+@ vessel < scenery
+    $ desc "A wooden boat."
+
+    ! examine
+    ! inspect
+        A wooden boat. It rocks gently on the water.
+    ! sail
+    ! board
+        You step aboard. The boat tugs at its rope. Type sail turtle, or another island, to travel from a dock.
+    ! enter
+        You climb aboard. The deck is wet under your boots.
+    ! search
+        You search the boat: rope, a bailer and old fish scales.
+    ! touch
+    ! feel
+        The hull is rough with salt and old paint.
+    ! smell
+        Tar, salt and wet rope.
+    ! push
+    ! shove
+        It is tied fast. It will not move.
+    ! pull
+    ! drag
+        The rope holds it tight.
+    ! tie
+    ! untie
+        The owner would not like that.
+    ! rock
+        You rock the boat gently. The water slaps the hull.
+    ! sit
+        You sit in the boat and listen to the water.
+    ! take
+        The boat is far too big to carry.

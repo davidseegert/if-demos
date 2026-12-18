@@ -1,0 +1,219 @@
+$ _name "Das äußere Burgtor"
+[[B]]$_name [[/B]]
+[[IMAGE images/burgpforte.jpg]]
+Vor dir erheben sich die düsteren Wehrmauern von Burg Rabenstein.
+? not $tor_offen
+    Das schwere eiserne Fallgitter ist herabgelassen. Davor steht Torwache Halvar mit seiner Hellebarde und zittert in der feuchten Nachtkälte.
+~
+    Torwache Halvar hat das Fallgitter für dich entriegelt; der Durchgang durch das Haupttor ist frei!
+Rechts neben dem Torbogen befindet sich in der Festungsmauer ein altes eisernes Abflussgitter.
+? $gitter_offen
+    Das Abflussgitter ist aufgebrochen und gibt einen schmalen Schleichweg in den Burghof frei!
+Links des Tores ragt die raue Burgmauer bis zu den hohen Zinnen des Wehrgangs hinauf.
+? $seil_befestigt
+    An den Zinnen hängt dein verankertes Enterhakenseil einsatzbereit herab!
+\n
+Wege: Im SÜDEN führt der Weg hinab zum Dorfplatz. Im NORDEN liegt der innere Burghof.
+? $seil_befestigt
+    Über das Seil an der Burgmauer kannst du nach OBEN auf den Wehrgang klettern.
+
+! sueden
+! zurueck
+! dorfplatz
+! dorf
+    : goto #dorfplatz
+
+! norden
+! hinein
+! burghof
+! burg
+    ? $tor_offen
+        Du schreitest ungehindert durch das geöffnete Burgtor in den inneren Burghof.
+        : goto #burghof
+    ~ $gitter_offen
+        Unbemerkt von der Torwache zwängst du dich durch den aufgebrochenen Abflussschacht und gelangst in den inneren Burghof!
+        : goto #burghof
+    ~
+        Torwache Halvar kreuzt dir mit der Hellebarde den Weg: »Halt! Ohne Passierschein Seiner Gnaden Malachar kommt hier niemand hinein!«
+
+! oben
+! wehrgang
+! klettere
+    ? $seil_befestigt
+        Leise ziehst du dich am straffen Hanfseil die dunkle Burgmauer hinauf und schwingst dich über die Zinnen auf den Wehrgang!
+        : goto #wehrgang
+    ~ player_has @seil
+        : set $seil_befestigt true
+        : player_use @seil
+        Mit geübtem Schwung schleuderst du den geschmiedeten Enterhaken hoch in die dunklen Zinnen. Beim zweiten Zug greift das Eisen felsenfest im Stein! Das Seil hängt nun bereit — ein weiterer Zug bringt dich hinauf auf den Wehrgang!
+    ~
+        Ohne Hilfsmittel sind die senkrechten Festungsmauern viel zu hoch zum Klettern.
+
+! wirf seil
+! benutze seil
+    ? $seil_befestigt
+        Das Seil hängt bereits fest an den Zinnen — du kannst jederzeit nach OBEN klettern.
+    ~ player_has @seil
+        : set $seil_befestigt true
+        : player_use @seil
+        Mit sicherem Schwung schleuderst du das Enterhakenseil hoch in die Zinnen der Burgmauer. Der Eisenhaken greift! Nun kannst du hinauf auf den Wehrgang klettern.
+    ~
+        Du hast kein Seil bei dir.
+
+@ torwache < tpl_person , frierende wache halvar posten soldat
+    Ein bärtiger Wachsoldat in Kettenhemd und nassem Wappenrock.
+    ! untersuche
+        Halvar reibt sich frierend die Hände. Er sieht aus, als hätte er seit Stunden auf seinem Posten geschlottert und würde sich nach einem warmen Schluck sehnen.
+    ! sprich
+        ? $tor_offen
+            Halvar salutiert grinsend: »Passiert nur, Lukas! Aber lasst Euch drinnen nicht von Malachars Leuten erwischen!«
+        ~ $sturmglocke_gelaeutet
+            Halvar blickt nervös hinauf zum Wehrgang: »Die Sturmglocke... was geht da oben nur vor?! Ohne klare Vollmacht darf ich dennoch niemanden durchlassen — es sei denn, du hättest etwas, das Malachars Verrat beweist oder mir den Abend wärmt!«
+        ~
+            : set $wissen_wein true
+            Halvar schnieft in der Kälte: »Befehl vom Großinquisitor: Niemand darf ohne gesiegelten Passierschein durch das Tor! Brrr... bei dieser Hundekälte würde ich fast alles für einen Krug heißen Gewürzwein aus Gregors Schenke geben...«
+    ! gib passierschein
+    ! zeige passierschein
+    ! benutze passierschein
+        ? player_has @passierschein
+            ? not $tor_offen
+                Du hältst Halvar den Passierschein mit Malachars Siegel unter die Nase.
+                Halvar prüft das rote Wachssiegel im Fackelschein und nickt ehrfürchtig: »Tatsächlich, das Siegel des Großinquisitors! Tretet ein!«
+                Mit lautem Rattern zieht er das Fallgitter ein Stück nach oben. Der Weg nach NORDEN in den Burghof ist frei!
+                : set $tor_offen true
+            ~
+                Das Burgtor steht dir bereits offen.
+        ~
+            Du besitzt keinen Passierschein.
+    ! gib wein
+    ! benutze wein
+        ? player_has @wein
+            ? not $tor_offen
+                Du reichst dem durchfrorenen Halvar den dampfenden Krug Gewürzwein.
+                Seine Augen leuchten auf. Gierig nimmt er einen tiefen Zug: »Ah! Gregors bester Tropfen! Weißt du was, Lukas? Ich hab dich heute Nacht einfach nicht gesehen. Schlüpf schnell durch die Seitenpforte!«
+                Halvar schließt dir die Pforte am Haupttor auf. Der Weg nach NORDEN in den Burghof ist frei!
+                : player_use @wein
+                : set $tor_offen true
+            ~
+                Halvar hat dich bereits eingelassen.
+        ~
+            Du hast keinen Krug Gewürzwein bei dir.
+    ! gib silber
+        Halvar schüttelt den Kopf und wirft einen furchtsamen Blick zur Mauer: »Mit bloßem Silber kaufe ich mir keinen Ärger mit dem Großinquisitor ein — höchstens etwas Heißes für meinen durchfrorenen Bauch oder ein echtes Papier!«
+    ! gib brot
+        ? player_has @brot
+            »Nett gemeint, Lukas, aber warm hält so ein trockener Laib hier draußen leider nicht...«
+        ~
+            Du hast kein Brot bei dir.
+    ! gib
+        ? player_has @wein
+            ? not $tor_offen
+                Du reichst dem durchfrorenen Halvar kurzerhand deinen dampfenden Krug Gewürzwein. Er grinst dankbar, nimmt einen tiefen Schluck und entriegelt heimlich die Seitenpforte!
+                : player_use @wein
+                : set $tor_offen true
+            ~
+                Halvar hat dir längst die Seitenpforte aufgeschlossen.
+        ~
+            »Ohne Passierschein oder einen heißen Schluck gegen die Kälte bleibt das Tor zu!«
+    ! zeige brief
+        ? player_has @brief
+            Halvar runzelt die Stirn: »Ein seltsames Schreiben — aber allein auf einen Brief hin riskiere ich nicht meinen Kopf gegen den Großinquisitor!«
+    ! zeige urkunde
+    ! zeige depesche
+    ! zeige kelch
+        ? $tor_offen
+            Halvar murmelt betroffen: »Bei St. Georg... wenn wir nur alle früher davon gewusst hätten!«
+        ~
+            : set $tmp_beweise 0
+            ? $beweis_kelch
+                : set $tmp_beweise + 1 $tmp_beweise
+            ? $beweis_urkunde
+                : set $tmp_beweise + 1 $tmp_beweise
+            ? $beweis_depesche
+                : set $tmp_beweise + 1 $tmp_beweise
+            ? >= $tmp_beweise 2
+                : set $tor_offen true
+                Halvar erstarrt im Fackelschein, als du ihm diese Beweise zeigst: »Söldner und Giftmord... verdammt sei Malachar! Komm rein, Lukas — mach diesem Verräter ein Ende!« Er entriegelt rasch das Seitentor!
+            ~
+                Halvar zögert misstrauisch: »Ein einzelner Vorwurf reicht mir nicht gegen den Großinquisitor — wenn du handfestere Beweise hättest, sähe die Sache anders aus.«
+
+@ fallgitter < tpl_tuer , schweres eisernes burgtor tor haupttor pforte
+    Ein massives Fallgitter aus geschmiedeten Eisenstangen.
+    ! untersuche
+        ? not $tor_offen
+            Das Haupttor wird von Torwache Halvar bewacht. Daneben sitzt jedoch jenes alte Abflussgitter in der Seitenmauer — und hoch oben ragen die Zinnen der Burgmauer auf.
+        ~
+            Die Pforte am Haupttor ist entriegelt.
+    ! oeffne
+        ? $tor_offen
+            Das Tor ist bereits offen. Der Weg nach NORDEN steht frei.
+        ~
+            Solange Halvar davor Wache steht, kannst du das Haupttor nicht einfach selbst öffnen.
+
+@ gitterrost < tpl_tuer , altes verrostetes abflussgitter seitengitter gitter rost
+    Ein überwuchertes Eisengitter im unteren Teil der Festungsmauer, etwas abseits vom Blickfeld der Torwache.
+    ! untersuche
+        ? $gitter_offen
+            Die Gitterstäbe sind aufgebogen. Der Schacht dahinter führt direkt in den Burghof.
+        ~ $gitter_geoelt
+            Die Scharniere und Muffen triefen bereits von gutem Schmiedeöl! Jetzt fehlt nur noch ein kräftiges Hebelwerkzeug.
+        ~
+            Das Gitter führt in den alten Entwässerungskanal des Burghofs. Allerdings sind die Scharniere völlig verrostet — wenn du jetzt mit Gewalt daran hebelst, würde das laute Kreischen sofort die Torwache alarmieren!
+    ! benutze oelkanne
+        ? $gitter_offen
+            Das Gitter ist bereits offen.
+        ~ player_has @oelkanne
+            : set $gitter_geoelt true
+            Vorsichtig träufelst du reichlich Schmiedeöl aus der Kanne auf die verrosteten Scharniere und Verankerungen des Abflussgitters. Der Rost löst sich lautlos!
+        ~
+            Du hast keine Ölkanne bei dir.
+    ! benutze saeure
+    ! oeffne saeure
+        ? $gitter_offen
+            Das Gitter ist längst offen.
+        ~ player_has @saeure
+            : set $gitter_offen true
+            Behutsam träufelst du ein paar Tropfen der rauchenden Vitriol-Ätzsäure auf die verrosteten Angeln. Ein leises Zischen — und völlig geräuschlos lösen sich die alten Eisenbolzen! Der Schleichweg in den Burghof ist offen!
+        ~
+            Du hast keine Ätzsäure bei dir.
+    ! klettere
+        ? $gitter_offen
+            Unbemerkt von der Torwache zwängst du dich durch den aufgebrochenen Schacht direkt in den inneren Burghof!
+            : goto #burghof
+        ~
+            Das verschlossene Abflussgitter versperrt dir noch den Durchstieg.
+    ! oeffne
+    ! brich
+    ! benutze brecheisen
+    ! oeffne brecheisen
+    ! brich brecheisen
+        ? $gitter_offen
+            Das Abflussgitter ist bereits aufgehebelt.
+        ~ player_has @brecheisen
+            ? $gitter_geoelt
+                Du setzt das Brecheisen an den geölten Scharnieren an und drückst kräftig zu. Völlig lautlos gleiten die verrosteten Bolzen aus dem Mauerwerk! Der geheime Einstieg nach NORDEN in den Burghof ist frei!
+                : set $gitter_offen true
+            ~
+                Als du das Brecheisen ansetzt, gibt das trockene Eisen ein gefährliches Quietschen von sich! Du hältst sofort inne, ehe Torwache Halvar aufmerksam wird. Ohne vorheriges Schmieren verrät dich der Rost!
+        ~
+            Mit bloßen Händen lässt sich das massive Eisengitter nicht bewegen. Du benötigst ein stabiles Hebelwerkzeug.
+
+@ zinnen < tpl_gegenstand , hohe burgmauer mauer wehrgang
+    Die dunkle, grobe Bruchsteinmauer westlich des Haupttors, gekrönt von vorspringenden Zinnen.
+    ! untersuche
+        ? $seil_befestigt
+            Dein Enterhaken hängt fest verhakt oben an den Zinnen; das Seil bietet sicheren Halt für den Aufstieg.
+        ~
+            Zwanzig Fuß über dir ragen Zinnen auf, um die sich leicht ein Enterhaken werfen ließe — weit außerhalb von Halvars Blickfeld.
+    ! wirf seil
+    ! benutze seil
+    ! klettere
+        ? $seil_befestigt
+            Du greifst das verankerte Seil und kletterst rasch und lautlos auf die Zinnen des Wehrgangs!
+            : goto #wehrgang
+        ~ player_has @seil
+            : set $seil_befestigt true
+            : player_use @seil
+            Mit geübtem Schwung schleuderst du den geschmiedeten Enterhaken hoch in die dunklen Zinnen. Beim zweiten Zug greift das Eisen felsenfest im Stein! Das Kletterseil hängt nun sicher bereit für den Aufstieg nach OBEN!
+        ~
+            Die Mauer ist zu steil und hoch für bloße Hände — ohne ein langes Seil mit Enterhaken kommst du hier nicht hinauf.

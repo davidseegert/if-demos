@@ -1,0 +1,245 @@
+' Batavia - Port Hazel Docks (start)
+
+=== Port Hazel Docks ===
+Boats rock in the water. Nets hang to dry. Gulls cry above.
+Tomas the boatman waits by a painted board.
+? = 0 $$own_boat
+    A small boat is for sale here.
+~
+    Your Little Gull waits at the dock.
+Exits: north to the market, east to the cliffs.
+Read the board for boat trips. Type help for all commands.
+
+^ _enter
+    ? = 0 $$intro_seen
+        : set $$intro_seen 1
+        ..
+        *******************************************
+        Welcome to Batavia
+        *******************************************
+        You are a sailor with 50 gold, a strong back, and a taste for adventure.
+        Your goal: find the lost city of Batavia and open its gold vault.
+        ..
+        First, buy the Little Gull from Tomas here at the docks (30 gold).
+        Then sailing is free. North is the market: oil, rum, a banana, a lantern.
+        Captain Mara in the tavern past the market knows the way to Batavia.
+        ..
+        Your gold, day, heart and score are shown under each room.
+        Type status for details, help for commands, or hint if you feel lost.
+        *******************************************
+        ..
+
+! north
+    : goto #port_market
+
+! east
+    : goto #port_cliff
+
+! west
+    : goto #port_beach
+
+! south
+    The sea is that way. Use a boat. Type sail turtle, and so on.
+
+! fish
+! catch
+    ? < $$last_fish $$days
+        : set $$last_fish $$days
+        & roll 0
+        : set &roll random 1 3
+        You cast your line into the harbor water...
+        ? = 1 &roll
+            : player_take @fish
+            A fine fish! Pia buys fish for 5 gold at her market stall.
+        ~ = 2 &roll
+            You catch an old boot. The sea laughs at you.
+        ~
+            Nothing bites today. The fish are shy.
+    ~
+        You fished today already. Sail or wait, then fish again tomorrow.
+
+@ tomas, boatman old man < person
+    Old Tomas has a grey beard and a kind smile. He knows every boat in the sea.
+    ! examine
+    ! inspect
+        Old Tomas is the boatman of Port Hazel. Boats are his life.
+    ! talk
+    ! ask
+    ! hello
+        ? = 1 $$own_boat
+            Tomas nods at the Little Gull. "She suits you, captain. Where to? Type sail turtle, or sail batavia once your chart is full."
+        ~
+            Tomas waves. "Need a boat? Ferries go to many islands. Or buy the Little Gull here and sail free. Type: buy boat"
+    ! ask boat
+    ! ask ship
+        ? = 1 $$own_boat
+            "The Little Gull is yours now. She is small but brave. Sail free to every island."
+        ~
+            Tomas grins. "The Little Gull is for sale. 30 gold. Type buy boat here. After that, sail is free to all islands."
+    ! ask batavia
+        Tomas shakes his head. "No ferry goes to Batavia. It is lost in storm fog. Old Captain Mara knows more. She is in the tavern, north of the market."
+    ! ask turtle
+        "Turtle Cay is calm and slow. Nona keeps the big turtles there. Ferry costs 4 gold. Type sail turtle here."
+    ! ask brine
+        "Brinehook is a smuggler island. Joss and Vex have good things... for gold. Ferry costs 6 gold. Type sail brine here."
+    ! ask widow
+        "Widow's Rock has a lighthouse. Ada keeps the light. Ferry costs 8 gold. Type sail widow here."
+    ! ask parrot
+        "Parrot Island has jungle and a monkey king. Watch your food! Ferry costs 8 gold. Type sail parrot here."
+    ! ask bone
+        "Bone Island is quiet and a bit sad. Old wrecks lie on the beach. Ferry costs 9 gold. Type sail bone here."
+    ! ask hazel
+    ! ask port
+        "Port Hazel is home. Market north, tavern past the market, cliffs east."
+    ! ask mara
+        "Captain Mara lost her brother and a chart at sea. Talk to her in the tavern. She is a good woman. Help her."
+    ! ask gold
+    ! ask treasure
+        "Gold? Work for people. Sell pearls, shells, coins and jewels. Pia and Joss buy such things."
+    ! ask storm
+    ! ask weather
+        "Sea can be calm, rough, or storm. No trip hurts you. Rain only makes you wet."
+    ! ask lantern
+        "A lantern cuts fog. Pia sells lanterns in the market. You may need one far out at sea."
+    ! ask chart
+    ! ask map
+        "A chart is a sea map. Mara lost a chart of Batavia in 3 pieces. Ask her about it."
+    ! ask gull
+    ! ask little_gull
+        "The Little Gull is small but strong. 30 gold. Buy it here with: buy boat"
+    ! ask ember
+        "Ember Cay is a hot rock island far south. Ferry costs 12 gold. Hot springs, black ash, warm rocks. Joss loves its gems."
+    ! ask job
+    ! jobs
+        Tomas points at a small board. "Jobs rotate. Type job any time."
+    ! job
+        Tomas looks at his job board.
+        ? = 0 $$job_stage
+            Job now: Buy bread at Pia (3 gold). Sail to Widow's Rock. Give bread to Ada at the lighthouse. Pays 12 gold.
+        ~ = 1 $$job_stage
+            Job now: Buy rum at Port Hazel. Sail to Bone Island. Give rum to Crabbe in his cave. Pays 10 gold.
+        ~
+            Job now: Buy a banana. Sail to Parrot Island. Give banana to Polly the parrot in the jungle. Pays 8 gold.
+
+@ board, painted sign list < scenery
+    A painted board lists the ferry trips.
+    ! examine
+    ! inspect
+    ! read
+        Ferry trips from here:
+        Turtle Cay - 4 gold - sail turtle
+        Brinehook - 6 gold - sail brine
+        Widow's Rock - 8 gold - sail widow
+        Parrot Island - 8 gold - sail parrot
+        Bone Island - 9 gold - sail bone
+        Ember Cay - 12 gold - sail ember
+        Port Hazel is here. Batavia has no ferry.
+        Your own boat sails free to all places.
+
+@ little_gull, small boat < vessel
+@ boat, small gull little_gull
+    ? = 1 $$own_boat
+        The Little Gull. Small, strong, and yours.
+    ~
+        The Little Gull. Small, strong, and yours if you buy it.
+    ! examine
+    ! inspect
+        ? = 1 $$own_boat
+            Your Little Gull, with her white wing sail. She waits to take you anywhere.
+        ~
+            A small sail boat with a white wing sail. Tomas sells it for 30 gold. Type buy boat.
+    ! take
+        ? = 1 $$own_boat
+            ? not player_has @little_gull
+                : player_take @little_gull
+                You step back aboard the Little Gull. She is yours.
+            ~
+                You already have the Little Gull.
+        ~
+            Tomas laughs. "Buy it first! Type buy boat here."
+    ! drop
+        ? player_has @little_gull
+            : player_drop @little_gull
+            You put the Little Gull in the water. It waits for you here.
+        ~
+            You have no boat to drop.
+    ! ride
+    ! sail
+        Type sail turtle, sail brine, sail widow, sail parrot, sail bone, or sail hazel.
+
+@ boats, moored fishing_boats rowboats < vessel
+    Fishing boats and a fat ferry rock side by side.
+    ! examine
+    ! inspect
+        Old boats with patched sails. One is the ferry. One small boat has a for-sale tag.
+    ! search
+        You search the nearest boat. Rope, a bailer, and old fish scales.
+    ! sit
+        You sit on the gunwale. The boat dips and rocks under you.
+    ! rock
+        You rock the nearest boat. Water slaps the hull.
+    ! push
+    ! untie
+        The boats are tied to the dock. They only rock.
+
+@ water, harbour < waterbody
+@ sea, harbour water
+    Dark green harbour water slaps the dock pilings.
+    ! examine
+    ! inspect
+        Cold harbour water. Gulls and small boats bob on it.
+    ! drink
+        One sip. Salt and fish. You spit it out.
+    ! swim
+        The water is deep and cold. Tomas would fish you out, laughing.
+    ! search
+        You look into the water. Fish, weed, and one old boot.
+    ! touch
+    ! feel
+        Cold, wet, and slippery with weed.
+
+@ dock, wooden_dock pier < scenery
+    Heavy planks, wet with salt. Rope coils and iron rings.
+    ! examine
+    ! inspect
+        The dock is old but strong. Boats tie up along the edge.
+    ! search
+        You search the dock. Rope ends, a bent nail, and gull feathers.
+    ! sit
+        You sit on the dock edge and dangle your boots over the water.
+    ! jump
+        You jump off the dock into the cold harbour water. Brr! You climb back out, dripping.
+    ! touch
+    ! feel
+        The wet planks are rough and cold under your hand.
+
+@ nets < scenery
+    Wet fishing nets hang from a frame.
+    ! examine
+    ! inspect
+        Nets smell of fish and salt. Crabs hide inside them.
+    ! search
+        You lift the nets. A small crab scuttles out and away.
+    ! touch
+    ! feel
+        Rough, wet rope. It smells of the sea.
+    ! smell
+        Fish, salt, and old weed.
+
+@ fish, fresh food < item
+    A fresh fish, silvery and cold.
+    ! examine
+    ! inspect
+        A fresh fish. Pia buys fish for 5 gold. Or eat it raw like a sailor.
+    ! eat
+        ? player_has @fish
+            : player_use @fish
+            You eat the fish raw. Salty! Sailor food.
+        ~
+            You have no fish.
+
+@ gulls < animal
+    White gulls cry and circle above the boats.
+    ! examine
+    ! inspect
+        Gulls want fish. They know every boat by heart.

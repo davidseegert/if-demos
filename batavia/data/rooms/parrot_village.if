@@ -1,0 +1,55 @@
+' Batavia - Parrot Island Village (east of jungle)
+
+=== Parrot Island Village ===
+Bright huts, flower garlands, and drum music.
+Tia dances in the square. Monkeys watch from roofs.
+The jungle is west. A waterfall roars north.
+
+! west
+    : goto #parrot_jungle
+
+! north
+    : goto #parrot_waterfall
+
+! east
+! south
+    Village fences. West is the jungle. North is the waterfall.
+
+@ tia, dancer woman villager < person
+@ villager, tia dancer
+    Tia is quick-footed and laughing, with flower garlands.
+    ! examine
+    ! inspect
+        Tia dances for the village every evening.
+    ! talk
+    ! ask
+    ! hello
+        Tia spins. "Dance with us tonight! The waterfall pool sings too."
+    ! ask dance
+        "Feet, drums, rain. Dance is rain that smiles."
+    ! ask mango
+        "Mangoes grow west, in the jungle tree. Rope helps. Pia at Port Hazel loves mango."
+    ! ask banana
+        "Bananas feed the Monkey King. North shrine... east then west. He trades shiny paper."
+    ! ask king
+        "King is proud. King loves bananas. Do not laugh at his crown."
+    ! ask waterfall
+        "North. Pool shells and sweet flowers grow there. Search pool twice. Shell first, flowers second."
+    ! ask flowers
+        "Pool flowers honor the lost at Widow's Rock. Ada lays flowers on the memorial stone."
+    ! ask batavia
+        "Parrots say Batavia east in fog. Gold city. Ghosts dance there too, maybe."
+
+@ drums < scenery
+    Big drums near the square.
+    ! examine
+    ! inspect
+        Drums beat for dances, storms, and parties.
+    ! sing
+        You sing an old sea song to the drum beat.
+
+@ hut, huts < scenery
+    Low huts with flower curtains and monkey lookouts.
+    ! examine
+    ! inspect
+        Woven roofs, bright cloth, and small monkey faces peeking out.

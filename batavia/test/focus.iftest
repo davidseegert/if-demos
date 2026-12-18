@@ -1,0 +1,18 @@
+' Last-object focus: an omitted object is filled in from the last object
+' explicitly referenced. Focus is cleared when the player changes rooms.
+
+TEST ask_followup_uses_last_person
+    : goto #port_tavern
+    INPUT ask mara about batavia
+    OUTPUT lost pirate city
+    EXPECT = @mara $_focus
+    INPUT ask treasure
+    OUTPUT Pirate gold fills the Batavia vault
+
+TEST ask_focus_clears_on_room_change
+    : goto #port_tavern
+    INPUT ask mara about batavia
+    OUTPUT lost pirate city
+    INPUT north
+    INPUT ask treasure
+    OUTPUT It does not answer

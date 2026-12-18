@@ -1,0 +1,98 @@
+$ silber 5
+$ zug 0
+$ brunnen_oben false
+$ schluessel_genommen false
+$ wuerfel_gewonnen false
+$ wuerfel_siege 0
+$ wuerfel_entdeckt false
+$ wein_gekauft false
+$ spion_abgelenkt false
+$ pass_genommen false
+$ schwert_geschmiedet false
+$ sarkophag_offen false
+$ kreuz_gesegnet false
+$ anselm_raetsel false
+$ gitter_geoelt false
+$ gitter_offen false
+$ tor_offen false
+$ pforte_innen_offen false
+$ fackel_brennt false
+$ truhe_offen false
+$ brief_genommen false
+$ gegengift_gebraut false
+$ saeure_gebraut false
+$ zelle_offen false
+$ kastellan_befreit false
+$ baron_geheilt false
+$ geheimweg_offen false
+$ bannkreis_gebrochen false
+$ altar_zerstoert false
+$ malachar_besiegt false
+$ sieg_art 0
+
+' Hinweise & Atmosphäre
+$ hinweis_stufe 0
+$ hinweis_phase 0
+$ glocke_phase 0
+
+' Mühle & 3. Burgeingang
+$ muehlrad_frei false
+$ seil_befestigt false
+$ mara_gesprochen false
+
+' Kräuterhütte & zweistufige Alchemie
+$ flasche_genommen false
+$ quellwasser_genommen false
+$ tinktur_genommen false
+$ rezept_gelesen false
+$ gift_erkannt false
+$ feuerstein_genommen false
+
+' Friedhof & Albrechts Nebenquest
+$ albrecht_auftrag false
+$ grab_kerze_an false
+$ medaillon_gefunden false
+$ albrecht_geholfen false
+$ gruft_gelesen false
+
+' Burgküche
+$ martha_gesprochen false
+$ beweis_kelch false
+$ brot_genommen false
+$ speisekammer_offen false
+
+' Bibliothek
+$ geheimfach_offen false
+$ beweis_urkunde false
+$ siegelstempel_genommen false
+$ chronik_gelesen false
+
+' Wehrgang
+$ depesche_gefunden false
+$ depesche_gefaelscht false
+$ sturmglocke_gelaeutet false
+$ beweis_depesche false
+
+' Hinterer Kerkertrakt (Meister Berthold)
+$ wand_untersucht false
+$ wand_offen false
+$ berthold_befreit false
+$ berthold_versorgt false
+$ waffe_veredelt false
+
+' Wissens-Flags für TAGEBUCH (nur tatsächlich Erfahrenes)
+$ wissen_brunnen false
+$ wissen_gitter false
+$ wissen_spion false
+$ wissen_wein false
+$ wissen_mondkraut false
+$ wissen_katalysator false
+$ wissen_corvus false
+$ wissen_krypta false
+$ wissen_geheimfach false
+$ wissen_berthold false
+$ wissen_soeldner false
+$ tmp_beweise 0
+$ tmp_einsatz 1
+$ tmp_mein_wurf 0
+$ tmp_wirt_wurf 0

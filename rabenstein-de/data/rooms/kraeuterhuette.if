@@ -1,0 +1,111 @@
+$ _name "Die verlassene Kräuterhütte"
+[[B]]$_name [[/B]]
+[[IMAGE images/kraeuterhuette.jpg]]
+Schief duckt sich eine alte Holzhütte unter moosbedeckte Tannen. Durch ein eingeschlagenes Fenster weht der Duft getrockneter Heilkräuter.
+Auf einem wackligen Tisch steht ein steinerner Mörser neben einer zerrissenen Kräuternotiz.
+? not player_has @tinktur
+    Auf einem Wandbrett schimmert ein bernsteinfarbenes Fläschchen Silberwurz-Tinktur.
+? not player_has @flasche
+    ? not $quellwasser_genommen
+        Neben dem Mörser liegt eine leere, blitzblanke Kristallflasche.
+? not player_has @feuerstein
+    Auf dem kalten Lehmherd liegt ein kleines Bündel mit Feuerstein und Zunder.
+\n
+Wege: Im NORDEN windet sich der überwucherte Pfad zurück auf den Nebelpfad des Finsterwalds.
+
+! norden
+! zurueck
+! finsterwald
+! wald
+    : goto #finsterwald
+
+@ moerser < tpl_behaelter , steinerner schwerer schale
+    Ein ausgehöhlter Granitmörser mit einem abgenutzten Stößel darin.
+    ! untersuche
+        Am Boden des Mörsers kleben blassblaue, trockene Blütenreste neben feinem silbrigem Staub.
+    ! rieche
+        Ein stechender Hauch nach bitteren Mandeln steigt auf — hier wurde vor nicht allzu langer Zeit Schattenlilie zerrieben, genau wie jenes Gift, das wohl auch in der Burg zum Einsatz kam!
+        : set $wissen_mondkraut true
+    ! taste
+        Der Stein ist kühl und rau; das feine Pulver färbt leicht bläulich an deinen Fingern ab.
+    ! durchsuche
+        Außer den Giftresten findest du zwischen Mörser und Tischplatte nichts Verwertbares mehr.
+    ! braue
+    ! benutze mondkraut
+        In einem kalten Steinmörser lassen sich getrocknete Blätter zwar zerreiben, doch die flüchtige Essenz des Mondkrauts erfordert echte Hitze und eine kupferne Destille!
+
+@ notiz < tpl_dokument , zerrissene zettel kraeuternotiz
+    Ein hastig mit Holzkohle beschriebenes Blatt Büttenpapier.
+    ! untersuche
+    ! lies
+        Du entzifferst die zittrige Handschrift einer Heilerin:
+        »An Lukas oder wer nach mir kommt: Malachars Schergen haben mich vertrieben. Merket wohl — Mondkraut allein verflüchtigt sich in der kupfernen Destille, ehe sich auch nur ein Tropfen Gegengift bildet! Es verlangt nach einem reinen Trägerstoff: entweder destillierte Silberwurz-Tinktur oder kristallklares Quellwasser aus den Bergen. Und sollte Meister Berthold noch leben: Im Kerker der Burg klang die hintere Westwand stets seltsam hohl...«
+        : set $wissen_mondkraut true
+        : set $wissen_katalysator true
+        : set $wissen_berthold true
+    ! nimm
+        ? not player_has @notiz
+            : player_take @notiz
+            Du steckst die vergilbte Kräuternotiz behutsam in deine Tasche, um sie jederzeit nachlesen zu können.
+        ~
+            Du trägst die Kräuternotiz bereits bei dir.
+
+@ tinktur < tpl_trank , bernsteinfarbene silberwurz extrakt
+    $ _name "Silberwurz-Tinktur"
+    ? not player_has @tinktur
+        Ein verkorktes Gläschen voller klarer, goldgelber Silberwurz-Tinktur.
+    ! untersuche
+        Reine, zweifach abgezogene Silberwurz-Tinktur. Als Trägerstoff bindet sie flüchtige Heilkräuter wie das Mondkraut in einer alchemistischen Destille.
+    ! rieche
+        Sie duftet herb nach harzigen Wurzeln und sauberem Alkohol.
+    ! nimm
+        ? not player_has @tinktur
+            : player_take @tinktur
+            : set $tinktur_genommen true
+            Du nimmst das Gläschen mit der Silberwurz-Tinktur vorsichtig vom Wandbrett.
+        ~
+            Du trägst die Silberwurz-Tinktur bereits bei dir.
+
+@ flasche < tpl_behaelter , leere saubere kristallflasche glasflasche
+    $ _name "Kristallflasche"
+    ? not player_has @flasche
+        ? not $quellwasser_genommen
+            Eine kleine, bauchige Kristallflasche mit geschliffenem Glasstopfen.
+    ! untersuche
+        Völlig sauber und trocken — genau das richtige Gefäß, um reines Quellwasser für feine Alchemie einzufangen.
+    ! nimm
+        ? $quellwasser_genommen
+            Die Flasche ist längst mit reinem Quellwasser gefüllt.
+        ~ not player_has @flasche
+            : player_take @flasche
+            : set $flasche_genommen true
+            Du steckst die leere Kristallflasche behutsam in deine Tasche.
+        ~
+            Du hast die Kristallflasche bereits eingesteckt.
+    ! schoepfe
+    ! schoepfe brunnen
+    ! schoepfe burgbrunnen
+    ! benutze
+        : fuelle_flasche
+
+@ lehmherd < tpl_gegenstand , kalter herd lehmofen
+@ herd
+    Ein kalter Lehmherd.
+    ! untersuche
+        Der Lehmherd ist längst erkaltet.
+
+@ feuerstein < tpl_lichtquelle , alter zunder stahl
+    $ _name "Feuerstein"
+    ? not player_has @feuerstein
+        Ein geschlagener Feuerstein samt kleinem Schlageisen und trockenem Zunder in einer Blechdose.
+    ! untersuche
+        Damit schlägst du selbst im strömenden Regen rasch einen Funken für eine Fackel oder Kerze.
+    ! nimm
+        ? not player_has @feuerstein
+            : player_take @feuerstein
+            : set $feuerstein_genommen true
+            Du nimmst das Feuerzeug samt Zunder an dich.
+        ~
+            Du hast den Feuerstein bereits bei dir.
+    ! entzuende
+        Ein kurzer Schlag genügt, und ein heller Funkenregen sprüht über den Zunder.

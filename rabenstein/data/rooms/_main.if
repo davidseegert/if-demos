@@ -1,0 +1,19 @@
+$ _name "The Curse of Castle Rabenstein"
+[[B]]$_name [[/B]]
+A Medieval Text Adventure (Anno 1348)
+\n
+Late autumn in the year of our Lord 1348. Cold mist creeps out of the gorges of the Darkwood up toward the black battlements of Castle Rabenstein.
+For three days Baron Konrad has lain in a mysterious, death-like trance. His sinister counselor, Grand Inquisitor Malachar, has sealed off the fortress and rules the valley with an iron hand.
+Yet tonight, when the midnight bell tolls, Malachar means to seize the ancient Raven Seal inside the ancestral crypt.
+\n
+From afar, the dull strokes of the old abbey bell already echo through the mist:
+%strike 1..3
+    Bell stroke $strike tolls darkly through the valley...
+\n
+You are Lukas, once apprentice to the exiled court alchemist Master Berthold. With only five silver thalers in your pouch, you reach the village square of Rabental at nightfall.
+Heal the Baron, expose Malachar's treason, and stop the ritual in the crypt!
+\n
+Type HELP for the command overview, JOURNAL for your notes, MAP for the overview, STATUS for your situation, or HINT for a nudge.
+With LOOK, EXAMINE, and ASK PERSON ABOUT TOPIC you can investigate everything and speak with everyone.
+\n
+: goto #village_square

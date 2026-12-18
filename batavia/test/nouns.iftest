@@ -1,0 +1,78 @@
+' Noun coverage: every visible thing answers the common verbs.
+' Shared replies come from data/objects/*.if templates.
+
+TEST start_water_verbs
+    INPUT touch water
+    OUTPUT Cold, wet, and slippery with weed.
+    INPUT drink water
+    OUTPUT One sip. Salt and fish.
+    INPUT swim water
+    OUTPUT deep and cold
+    INPUT search water
+    OUTPUT old boot
+
+TEST start_boats_verbs
+    INPUT examine boats
+    OUTPUT patched sails
+    INPUT sit boats
+    OUTPUT gunwale
+    INPUT search boats
+    OUTPUT fish scales
+
+TEST start_nets_and_gulls
+    INPUT search nets
+    OUTPUT small crab
+    INPUT listen gulls
+    OUTPUT Small sounds, quick and wild.
+
+TEST scenery_fallbacks
+    INPUT push board
+    OUTPUT does not move
+    INPUT read nets
+    OUTPUT nothing written
+    INPUT throw nets
+    OUTPUT cannot throw that
+
+TEST item_inheritance
+    : goto #port_market
+    INPUT touch bread
+    OUTPUT turn it over
+    INPUT smell bread
+    OUTPUT familiar
+    INPUT climb bread
+    OUTPUT cannot climb that
+
+TEST person_generic_give
+    : player_take @bread
+    INPUT give bread to tomas
+    OUTPUT do not want that
+
+TEST creature_fallback
+    INPUT talk gulls
+    OUTPUT It does not answer.
+
+TEST plant_verbs
+    : goto #parrot_jungle
+    INPUT smell leaves
+    OUTPUT Green, wet and sweet.
+    INPUT tie rope to tree
+    OUTPUT Too high
+
+TEST waterbody_and_furniture
+    : goto #turtle_pond
+    INPUT drink water
+    OUTPUT cool pond water
+    : goto #widow_cottage
+    INPUT sit chair
+    OUTPUT takes your weight
+
+TEST container_verbs
+    : goto #port_house
+    INPUT search shelf
+    OUTPUT find nothing more
+
+TEST ask_topics_not_hijacked
+    INPUT ask tomas about boat
+    OUTPUT Little Gull is for sale
+    INPUT hello water
+    OUTPUT Nothing answers your greeting.

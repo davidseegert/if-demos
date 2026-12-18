@@ -1,0 +1,111 @@
+$ _name "The Abandoned Herb Hut"
+[[B]]$_name [[/B]]
+[[IMAGE images/kraeuterhuette.jpg]]
+A crooked old wooden hut crouches beneath moss-covered firs. Through a smashed window wafts the scent of dried healing herbs.
+On a rickety table stands a stone mortar beside a torn herb note.
+? not player_has @tincture
+    On a wall shelf glimmers an amber vial of silverroot tincture.
+? not player_has @flask
+    ? not $spring_water_taken
+        Beside the mortar lies an empty, sparkling-clean crystal flask.
+? not player_has @flint
+    On the cold clay stove lies a small bundle with flint and tinder.
+\n
+Exits: To the NORTH, the overgrown path winds back onto the misty trail of the Darkwood.
+
+! north
+! back
+! darkwood
+! forest
+    : goto #darkwood
+
+@ mortar < tpl_container , stone heavy bowl
+    A hollowed granite mortar with a worn pestle inside.
+    ! examine
+        Clinging to the bottom of the mortar are pale-blue, dried flower remnants beside fine silvery dust.
+    ! smell
+        A sharp whiff of bitter almonds rises up — shadowlily was ground here not too long ago, the very poison that must have been used in the castle as well!
+        : set $know_moonherb true
+    ! touch
+        The stone is cool and rough; the fine powder rubs off slightly bluish on your fingers.
+    ! search
+        Aside from the poison remnants, you find nothing else useful between the mortar and tabletop.
+    ! brew
+    ! use moonherb
+        Dried leaves can indeed be ground in a cold stone mortar, yet the volatile essence of moonherb requires real heat and a copper alembic!
+
+@ note < tpl_document , torn scrap herb_note
+    A sheet of laid paper hastily written upon with charcoal.
+    ! examine
+    ! read
+        You decipher the shaky handwriting of a healer:
+        »To Lukas or whoever comes after me: Malachar's henchmen drove me out. Mark this well — moonherb alone evaporates in the copper alembic before even a single drop of antidote forms! It demands a pure carrier: either distilled silverroot tincture or crystal-clear spring water from the mountains. And should Master Berthold still live: in the castle's dungeon, the back west wall always sounded strangely hollow...«
+        : set $know_moonherb true
+        : set $know_catalyst true
+        : set $know_berthold true
+    ! take
+        ? not player_has @note
+            : player_take @note
+            You tuck the yellowed herb note carefully into your pocket so you can reread it anytime.
+        ~
+            You are already carrying the herb note.
+
+@ tincture < tpl_potion , amber silverroot extract
+    $ _name "Silverroot Tincture"
+    ? not player_has @tincture
+        A corked vial full of clear, golden-yellow silverroot tincture.
+    ! examine
+        Pure, twice-distilled silverroot tincture. As a carrier, it binds volatile healing herbs like moonherb inside an alchemical alembic.
+    ! smell
+        It smells tartly of resinous roots and clean spirits.
+    ! take
+        ? not player_has @tincture
+            : player_take @tincture
+            : set $tincture_taken true
+            You carefully take the vial of silverroot tincture from the wall shelf.
+        ~
+            You are already carrying the silverroot tincture.
+
+@ flask < tpl_container , empty clean crystal_flask glass_flask
+    $ _name "Crystal Flask"
+    ? not player_has @flask
+        ? not $spring_water_taken
+            A small, bulbous crystal flask with a ground glass stopper.
+    ! examine
+        Completely clean and dry — just the right vessel to capture pure spring water for fine alchemy.
+    ! take
+        ? $spring_water_taken
+            The flask has long since been filled with pure spring water.
+        ~ not player_has @flask
+            : player_take @flask
+            : set $flask_taken true
+            You tuck the empty crystal flask carefully into your pocket.
+        ~
+            You have already pocketed the crystal flask.
+    ! fill
+    ! fill well
+    ! fill castle_well
+    ! use
+        : fill_flask
+
+@ clay_stove < tpl_item , cold stove clay_oven
+@ stove
+    A cold clay stove.
+    ! examine
+        The clay stove has long since gone cold.
+
+@ flint < tpl_lightsource , old tinder steel
+    $ _name "Flint"
+    ? not player_has @flint
+        A knapped flint along with a small striker steel and dry tinder in a tin box.
+    ! examine
+        With this you can quickly strike a spark for a torch or candle even in pouring rain.
+    ! take
+        ? not player_has @flint
+            : player_take @flint
+            : set $flint_taken true
+            You take the fire-striker and tinder.
+        ~
+            You already have the flint with you.
+    ! light
+        One quick strike suffices, and a bright shower of sparks sprays over the tinder.

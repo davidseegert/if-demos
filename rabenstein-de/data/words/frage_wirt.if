@@ -1,0 +1,57 @@
+^ frage_wirt
+    ' Wirt Gregor in der Schenke: kennt jedes Gerücht und viele Dorfbewohner.
+
+    ? = &thema "wirt"
+        Gregor zwinkert verschwörerisch: »Ich bin Gregor, Wirt zum Schwarzen Raben. Seit dreißig Jahren steht mein Tresen hier, und kaum ein Geheimnis im Tal bleibt lange vor meinen Krügen verborgen.«
+    ~ = &thema "albrecht"
+        »Der alte Albrecht? Ein Ehrenmann. Früher hütete er die Burg wie seinen Augapfel, heute hört er hier draußen mehr als ich hinter meinem Tresen. Gib ihm mal einen guten Tropfen oder ein Stück Brot.«
+    ~ = &thema "fremder"
+        : set $wissen_spion true
+        Gregor senkt die Stimme: »Der Vermummte dort in der Ecke ist ein Bote Malachars. Er hütet seinen Passierschein wie einen Schatz. Wenn im Schankraum ein kleiner Aufruhr entsteht, schaut er bestimmt für einen Moment nicht hin.«
+    ~ = &thema "torwache"
+        : set $wissen_wein true
+        »Halvar am Burgtor? Der friert wie ein nasser Hund. Für einen Krug von meinem heißen Gewürzwein drückt er bestimmt ein Auge zu. Kostet drei Silbertaler — ein Schnäppchen für ein offenes Tor.«
+    ~ = &thema "schmied"
+        »Wieland ist ein alter Freund. Er trinkt nicht viel, aber wenn er kommt, erzählt er von besseren Zeiten, als seine Klingen noch für den Baron geschmiedet wurden. Ehrlicher Kerl.«
+    ~ = &thema "mara"
+        »Mara ist die Müllerin draußen an der Schlucht. Zäh wie Leder, das Mädchen. Ihr Mehl gibt das beste Brot im Tal, und sie hat mir mal einen Wagen Mehl geliefert, als die Zeiten noch ruhig waren.«
+    ~ = &thema "anselm"
+        »Bruder Anselm? Ein frommer Mann, der seine Ruine liebt. Ab und zu kommt er herunter und lässt sich einen Becher klaren Wassers geben. Er hat mir mal ein Fässchen gesegnet, das hat wunderbar geschmeckt.«
+    ~ = &thema "kastellan"
+        »Kastellan Wolfram kam früher manchmal herunter, um mit den Wachen zu trinken. Ein gerader Kerl, der für den Baron durchs Feuer gehen würde. Malachar hat ihn wohl deshalb eingesperrt.«
+    ~ = &thema "berthold"
+        »Meister Berthold, der Hofalchemist? Ein sonderbarer Heiliger, roch immer nach Kräutern und Schwefel. Er war ein seltener Gast hier, aber Lukas, du bist doch sein Lehrling, oder?«
+    ~ = &thema "baron"
+        »Baron Konrad war ein guter Herr. Nie hat er uns das Feiern verboten und immer pünktlich gezahlt. Dass er so plötzlich daniederliegt, stinkt zum Himmel — oder besser gesagt, es schmeckt nach Gift.«
+    ~ = &thema "martha"
+        »Martha aus der Burgküche? Eine schüchterne kleine Magd. Sie bringt mir manchmal Neuigkeiten, wenn sie unten Besorgungen macht. Man sagt, sie sei bei der Vergiftung dabei gewesen — als Zeugin, meine ich.«
+    ~ = &thema "malachar"
+        »Großinquisitor Malachar ist der schlechteste Gast, den ich je hatte. Zahlt mit kaltem Silber, lacht nie und lässt seine Leute das ganze Tal ausschnüffeln. Seit er da ist, ist mein Bier sauer geworden.«
+    ~ = &thema "geruecht"
+        : set $wissen_wein true
+        : set $wissen_spion true
+        Gregor beugt sich über den Tresen: »Man munkelt allerhand! Halvar am Tor hat eine Schwäche für Wein, der Vermummte in der Ecke ist Malachars Bote mit einem Passierschein, und schwarze Fässer gingen hinauf zur Burgküche. Und heute Nacht soll Malachar in der Krypta das Rabensiegel wollen.«
+    ~ = &thema "wein"
+        »Mein Gewürzwein ist der beste im ganzen Tal! Drei Silbertaler der Krug. Zimt, Nelken, Honig und schwerer Rotwein — allein der Duft lässt eine frierende Torwache weich werden.«
+    ~ = &thema "passierschein"
+        »Der Schein dort in der Tasche des Vermummten trägt Malachars Siegel. Damit käme man glatt an Halvar vorbei. Aber der Bote passt gut darauf auf — eine Ablenkung wäre nötig: ein Stoß gegen den Tisch, ein bisschen Funkenflug am Kamin oder ein freundlicher Schluck aus deinem Krug.«
+    ~ = &thema "rabensiegel"
+        »Über das Rabensiegel reden die Leute nur im Flüsterton. Es soll das alte Kleinod der Grafen sein. Malachar hat es offenbar heute Nacht darauf abgesehen.«
+    ~ = &thema "krypta"
+        »Die Krypta liegt unter dem Rittersaal, sagt man. Ich bin nie dort gewesen — ich bleibe lieber bei meinem Wein, wo es warm ist.«
+    ~ = &thema "gegengift"
+        »Gegengift braut man nicht in meiner Küche, sondern in der Destille der Burg. Ich verkaufe dir lieber Wein, der schadet wenigstens nicht — nun ja, meistens.«
+    ~ = &thema "mondkraut"
+        »Mondkraut? Das wächst im Finsterwald, sagt die alte Kräuterfrau. Ich sammle nur Pilze für meine Suppe, und davon lasse ich lieber die Finger, die giftig sind.«
+    ~ = &thema "schattenlilie"
+        »Schattenlilie? Klingt nach einem finsteren Gewächs. Wenn die in meinem Wein gelandet wäre, würde ich keinem Krug mehr trauen — armer Baron Konrad.«
+    ~ = &thema "beweis"
+        »Ein paar Papiere und ein vergifteter Kelch? Ja, das könnte Malachar vor dem ganzen Tal zu Fall bringen. Aber pass auf, dass der Bote in der Ecke deine Beute nicht sieht!«
+    ~ = &thema "burg"
+        »Die Burg ist ein finsterer Ort geworden, seit Malachar darin haust. Früher war sie ein guter Kunde für meine Fässer, heute möchte ich sie am liebsten meiden.«
+    ~ = &thema "kueche"
+        »Die Burgküche? Martha ist dort die Magd. Wenn du wissen willst, was an jenem Abend mit dem Wein des Barons geschah, frag sie — aber leise, sie hat Angst.«
+    ~ = &thema "kerker"
+        »Der Kerker ist feucht und dunkel; ich habe gehört, dass dort unten Kastellan Wolfram schmachtet. Ohne Licht findet man dort nicht einmal die eigene Nase.«
+    ~
+        Gregor zuckt mit den Schultern: »Davon weiß ich nichts, Lukas. Bei mir gibt es vor allem Wein und Gerüchte — und manchmal ist eines so stark wie das andere.«

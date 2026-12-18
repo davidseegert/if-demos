@@ -1,0 +1,15 @@
+^ _after_input
+    : set $zug + 1 $zug
+
+    ? and = 0 $glocke_phase or_all $tor_offen $gitter_offen $seil_befestigt
+        : set $glocke_phase 1
+        \n
+        [Aus der Ferne schlägt die Turmuhr dumpf zur zehnten Stunde. Malachars Ritual rückt näher.]
+    ~ and = 1 $glocke_phase $baron_geheilt
+        : set $glocke_phase 2
+        \n
+        [Ein kalter Windstoß fegt über die Zinnen — ein einzelner tiefer Glockenschlag verkündet den Anbruch der elften Stunde.]
+    ~ and = 2 $glocke_phase $geheimweg_offen
+        : set $glocke_phase 3
+        \n
+        [Schwere Schläge hallen tief aus den Gewölben empor: Mitternacht ist fast erreicht!]

@@ -1,0 +1,149 @@
+' 05 - Aeusseres Burgtor: alle drei Einbruchswege
+' (Passierschein, Gewuerzwein, Abflussgitter, Enterhakenseil)
+' plus Halvars Beweis-Route.
+
+TEST norden_ohne_einlass_blockiert
+    : goto #burgpforte
+    INPUT norden
+    OUTPUT Ohne Passierschein Seiner Gnaden Malachar kommt hier niemand hinein
+    EXPECT = "#burgpforte" $_room
+    EXPECT not $$tor_offen
+
+TEST halvar_sprechen_und_silber_brot_ablehnen
+    : goto #burgpforte
+    INPUT sprich halvar
+    OUTPUT fast alles für einen Krug heißen Gewürzwein aus Gregors Schenke geben
+    INPUT gib silber halvar
+    OUTPUT Mit bloßem Silber kaufe ich mir keinen Ärger
+    : player_take @brot
+    INPUT gib brot halvar
+    OUTPUT warm hält so ein trockener Laib hier draußen leider nicht
+
+TEST einlass_via_passierschein
+    : goto #burgpforte
+    INPUT zeige passierschein halvar
+    OUTPUT besitzt keinen Passierschein
+    : player_take @passierschein
+    INPUT zeige passierschein halvar
+    OUTPUT Tretet ein
+    EXPECT $$tor_offen
+    INPUT zeige passierschein halvar
+    OUTPUT steht dir bereits offen
+    INPUT norden
+    EXPECT = "#burghof" $_room
+
+TEST einlass_via_gewuerzwein_verbraucht_krug
+    : goto #burgpforte
+    INPUT gib wein halvar
+    OUTPUT Du hast keinen Krug Gewürzwein bei dir
+    : player_take @wein
+    INPUT gib wein halvar
+    OUTPUT Schlüpf schnell durch die Seitenpforte
+    EXPECT $$tor_offen
+    EXPECT not player_has @wein
+    : player_take @wein
+    INPUT gib wein halvar
+    OUTPUT bereits eingelassen
+
+TEST einlass_via_zwei_beweise
+    : goto #burgpforte
+    : player_take @brief
+    INPUT zeige brief halvar
+    OUTPUT riskiere ich nicht meinen Kopf
+    EXPECT not $$tor_offen
+    : set $$beweis_kelch true
+    INPUT zeige kelch halvar
+    OUTPUT einzelner Vorwurf reicht mir nicht
+    EXPECT not $$tor_offen
+    : set $$beweis_urkunde true
+    INPUT zeige kelch halvar
+    OUTPUT Söldner und Giftmord
+    EXPECT $$tor_offen
+
+TEST halvar_sprechen_nach_sturmglocke
+    : goto #burgpforte
+    : set $$sturmglocke_gelaeutet true
+    INPUT sprich halvar
+    OUTPUT Sturmglocke
+    INPUT norden
+    OUTPUT kommt hier niemand hinein
+
+TEST fallgitter_nicht_von_hand_oeffnen
+    : goto #burgpforte
+    INPUT oeffne fallgitter
+    OUTPUT kannst du das Haupttor nicht einfach selbst öffnen
+    : set $$tor_offen true
+    INPUT oeffne fallgitter
+    OUTPUT Tor ist bereits offen
+
+TEST gitterrost_brecheisen_ohne_oel_verraet_sich
+    : goto #burgpforte
+    : player_take @brecheisen
+    INPUT benutze brecheisen mit gitterrost
+    OUTPUT gefährliches Quietschen
+    EXPECT not $$gitter_offen
+    : player_take @oelkanne
+    INPUT benutze oelkanne mit gitterrost
+    OUTPUT Rost löst sich lautlos
+    EXPECT $$gitter_geoelt
+    INPUT benutze brecheisen mit gitterrost
+    OUTPUT geheime Einstieg nach NORDEN in den Burghof ist frei
+    EXPECT $$gitter_offen
+    INPUT klettere gitterrost
+    OUTPUT zwängst du dich durch den aufgebrochenen Schacht
+    EXPECT = "#burghof" $_room
+
+TEST gitterrost_mit_saeure_geraeuschlos
+    : goto #burgpforte
+    INPUT klettere gitterrost
+    OUTPUT verschlossene Abflussgitter versperrt dir noch den Durchstieg
+    : player_take @saeure
+    INPUT benutze saeure mit gitterrost
+    OUTPUT Eisenbolzen
+    EXPECT $$gitter_offen
+    INPUT norden
+    OUTPUT Abflussschacht und gelangst in den inneren Burghof
+    EXPECT = "#burghof" $_room
+
+TEST seilweg_zinnen_befestigen_und_klettern
+    : goto #burgpforte
+    INPUT oben
+    OUTPUT Ohne Hilfsmittel sind die senkrechten Festungsmauern viel zu hoch
+    : player_take @seil
+    INPUT oben
+    OUTPUT schleuderst du den geschmiedeten Enterhaken hoch
+    EXPECT $$seil_befestigt
+    EXPECT not player_has @seil
+    INPUT oben
+    OUTPUT ziehst du dich am straffen Hanfseil die dunkle Burgmauer hinauf
+    EXPECT = "#wehrgang" $_room
+
+TEST seil_via_zinnen_objekt_werfen
+    : goto #burgpforte
+    : player_take @seil
+    INPUT wirf seil an zinnen
+    OUTPUT greift das Eisen felsenfest im Stein
+    EXPECT $$seil_befestigt
+
+TEST burghof_suedliche_pforte_von_innen_oeffnen
+    : goto #burghof
+    INPUT sueden
+    OUTPUT schiebst von innen den schweren Eisenriegel
+    EXPECT $$pforte_innen_offen
+    EXPECT $$tor_offen
+    EXPECT = "#burgpforte" $_room
+
+TEST wehrgang_abstieg_nur_mit_seil
+    : goto #wehrgang
+    INPUT sueden
+    OUTPUT Sprung von diesen Zinnen der sichere Tod
+    EXPECT = "#wehrgang" $_room
+    : set $$seil_befestigt true
+    INPUT sueden
+    OUTPUT seilst dich sicher außen an der Burgmauer
+    EXPECT = "#burgpforte" $_room
+
+TEST wehrgang_nach_unten_in_den_burghof
+    : goto #wehrgang
+    INPUT unten
+    EXPECT = "#burghof" $_room

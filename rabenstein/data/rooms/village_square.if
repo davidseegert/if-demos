@@ -1,0 +1,196 @@
+$ _name "The Village Square of Rabental"
+[[B]]$_name [[/B]]
+[[IMAGE images/dorfplatz.jpg]]
+Cold raindrops drum onto the cobblestones of the deserted village square. In the center stands an old stone draw-well, beside it a weathered notice board.
+? and $well_up not player_has @rusty_key
+    In the hoisted well bucket glints an old iron key!
+Beneath the awning, old blind beggar Albrecht crouches in his rags.
+\n
+Exits: To the NORTH, the steep path leads up to the castle gate. To the WEST, the tavern »The Black Raven« glows warmly. To the EAST, the fire of the village smithy shines. To the SOUTH begins the gloomy Darkwood.
+
+! north
+! castle gate
+! gate
+! castle
+    : goto #castle_gate
+
+! west
+! tavern
+    : goto #tavern
+
+! east
+! smithy
+    : goto #smithy
+
+! south
+! darkwood
+! forest
+    : goto #darkwood
+
+@ well < tpl_container , old stone village_well draw_well bucket crank
+    $ _name "Village Well"
+    A deep, mossy draw-well of gray fieldstone with an iron crank.
+    ? not $well_up
+        The chain hangs deep down into the dark shaft.
+    ~
+        The wooden bucket hangs up at the rim of the well.
+        ? not player_has @rusty_key
+            Among wet mud lies an old iron key in the bucket.
+    ! examine
+        You lean over the stone rim.
+        ? not $well_up
+            Down in the black water something glimmers on the chain. The heavy iron crank at the rim looks rusted, yet still seems movable.
+        ~
+            The bucket has already been cranked up.
+            ? not player_has @rusty_key
+                Among leaves and silt lies a rusty iron key inside.
+            ~
+                The bucket holds only murky rainwater now.
+    ! listen
+        A hollow dripping echoes up from the damp depths of the well shaft.
+    ! smell
+        A cool scent of wet moss and old stones rises from the shaft.
+    ! pull
+    ! turn
+    ! use
+    ! open
+    ! up
+        ? not $well_up
+            With a screeching chain you turn the heavy iron crank until the dripping wooden bucket locks into place at the rim. Amid silt and leaves glints an old rusty iron key!
+            : set $well_up true
+        ~
+            The well bucket is already all the way up.
+    ! use oil_can
+        ? not $well_up
+            ? player_has @oil_can
+                : set $well_up true
+                You grease the rusted iron crank with a little oil — silently and smoothly the dripping bucket glides upward, revealing a rusty iron key!
+            ~
+                You have no oil can with you.
+        ~
+            The crank is already oiled, and the bucket is up.
+    ! use rope
+        ? not $well_up
+            ? player_has @rope
+                : set $well_up true
+                With the grappling hook you effortlessly fish the old wooden bucket up out of the well shaft! In the wet mud glints a rusty iron key!
+            ~
+                You have no rope with you.
+        ~
+            The well bucket already hangs up at the rim.
+    ! throw silver
+        ? >= $silver 1
+            : set $silver - $silver 1
+            A soft »Plink!« echoes up from the deep well shaft. May the little wishing well grant you luck for this hard night!
+        ~
+            Your pouch holds not a single silver thaler left.
+    ! climb
+        The well shaft is narrow, slimy, and bottomless — climbing down there would be certain death.
+    ! drink
+        ? $well_up
+            The stagnant well water in the bucket is full of leaves and silt — better not drink it!
+        ~
+            The bucket hangs deep down in the shaft.
+    ! fill
+    ! use flask
+        ? player_has @flask
+            The well water is far too muddy and cloudy for fine alchemy.
+        ~
+            You have no vessel with you.
+
+@ rusty_key < tpl_item , rusty old iron_key key
+@ key
+    $ _name "rusty iron key"
+    ? $well_up
+        ? not player_has @rusty_key
+            A heavy key, rusted from well water, bearing the crest of the court alchemist.
+    ! examine
+        A heavy iron key whose bit is shaped like a serpent. On the bow is engraved the emblem of the alchemist's tower.
+    ! take
+        ? $well_up
+            ? not player_has @rusty_key
+                : player_take @rusty_key
+                : set $key_taken true
+                You take the rusty iron key from the well bucket and pocket it.
+            ~
+                You are already carrying the rusty key.
+        ~
+            No key is within reach yet. The well shaft may be hiding something.
+
+@ notice_board < tpl_document , weathered board notice poster
+@ board
+    $ _name "Notice Board"
+    A wooden board with a parchment fastened in sealing wax.
+    ! examine
+    ! read
+        Upon the parchment is written in stern chancery hand:
+        »PROCLAMATION OF GRAND INQUISITOR MALACHAR: Owing to the grave illness of our Lord Baron Konrad, entry to Castle Rabenstein is forbidden on pain of death! Only bearers of a sealed pass may cross the main gate.«
+    ! take
+        The parchment is driven deep into the wood with thick iron nails — tearing it off would only shred it.
+
+@ albrecht < tpl_person , old blind beggar old_man guard
+    A stooped old man in a patched wool cloak, muttering softly to himself.
+    ! examine
+        Albrecht was once captain of the guard at the castle before Malachar drove him out. His eyes are clouded, yet his ears are as sharp as a lynx's.
+    ! talk
+        : set $know_moonherb true
+        : set $know_well true
+        Albrecht tilts his head, listening: »Is that you, young Lukas? Listen well! The Baron was poisoned — with shadowlily! Only a brew of silvery moonherb from the Darkwood can break the Black Sleep. And yesterday, when Malachar's henchmen dragged away the court alchemist and the castellan, I heard your old master Berthold toss something heavy into the village well right here beforehand!«
+        ? not $albrecht_helped
+            : set $albrecht_quest true
+            \n
+            ? $grave_candle_lit
+                »Do you feel that warm peace in the air? It feels as though a light is finally burning beside my Clara in the graveyard again... only her little silver locket is still missing...«
+            ~
+                He lowers his voice to a brittle whisper: »And if your path takes you behind the abbey ruins to the old village graveyard... there rests my daughter Clara beneath the ivy. Since they drove me from the valley, I could light no more candles for her — and somewhere there I lost her silver locket...«
+    ! give wine
+        ? player_has @wine
+            : set $know_grate true
+            Albrecht sniffs happily at the warm spiced steam: »Keep your precious jug for the guards up above, Lukas — yet for the gesture alone I'll tell you this: to the right of the castle gate there is a rusted drain grate leading into the courtyard! With oil and a lever it could be opened silently!«
+        ~
+            You have no spiced wine with you.
+    ! give silver
+    ! give pouch
+        ? >= $silver 1
+            : set $silver - $silver 1
+            : set $know_grate true
+            You press a silver thaler into old Albrecht's trembling hand.
+            »A thousand thanks, noble sir! Know one thing more: the old drain grate to the right of the castle gate leads straight into the courtyard. It is rusted solid, yet with a bit of smith's oil and an iron bar it could surely be pried open silently!«
+        ~
+            Sadly, you do not have a single silver thaler left in your pouch.
+    ! give bread
+        ? player_has @bread
+            : player_use @bread
+            : set $know_grate true
+            Albrecht breaks off a piece of the warm rye bread and smiles toothlessly: »God reward you, Lukas! Did you know there is an old drain grate to the right of the castle gate? With oil and a prying tool one can slip unseen into the courtyard.«
+        ~
+            You have no bread with you.
+    ! give locket
+    ! show locket
+        ? $albrecht_helped
+            Albrecht presses the silver locket tightly to his heart: »Thank you for everything, Lukas.«
+        ~ player_has @locket
+            : player_use @locket
+            : set $albrecht_helped true
+            : set $know_secret_compartment true
+            : player_take @guard_key
+            Albrecht's trembling fingers trace the fine engraving on the locket. Tears run down his cheeks.
+            ? $grave_candle_lit
+                »And someone even lit a candle on Clara's grave — I can feel the peace all the way here!«
+                : set $silver + 2 $silver
+                He unfastens a heavy brass key and two last silver thalers from his lining: »Take my old guard captain's key — it opens old dungeon and chest locks at the castle! And remember: in the castle library, behind the Chronicle of the Black Wings, a secret compartment is hidden!«
+            ~
+                »That is Clara's locket! A thousand thanks, Lukas. If you still find time, light a candle on her grave as well — here, take my old guard captain's key in gratitude for chests and dungeons at the castle, and do not forget the secret compartment behind the Chronicle of the Black Wings in the castle library!«
+        ~
+            You have no locket with you.
+    ! show letter
+    ! show charter
+        Albrecht listens intently to your description of the papers: »Malachar was always greedy for the Raven Seal — keep such proof safe!«
+
+@ guard_key < tpl_item , old brass_key guard_captain_key
+@ key
+    $ _name "Guard Key"
+    ? player_has @guard_key
+        A worn brass key bearing the old guard captain's mark of Castle Rabenstein.
+    ! examine
+        Albrecht's former master key for chests and detention cells of the castle.

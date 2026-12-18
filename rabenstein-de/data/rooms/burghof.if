@@ -1,0 +1,165 @@
+$ _name "Der innere Burghof"
+[[B]]$_name [[/B]]
+[[IMAGE images/burghof.jpg]]
+Du stehst im weiten, gepflasterten Innenhof von Burg Rabenstein. Hohe Wehrgänge und der mächtige Bergfried ragen in den Nachthimmel.
+Neben dem Aufgang brennt eine eiserne Feuerschale.
+? not player_has @fackel
+    In einer Wandhalterung neben der Feuerschale steckt eine unentzündete Pechfackel.
+In der Hofmitte plätschert leise ein steinerner Burgbrunnen.
+\n
+Wege: Im NORDEN führt das Portal in den Großen Rittersaal. Im OSTEN windet sich eine Wendeltreppe hinauf ins Alchemielabor. Im WESTEN führen feuchte Stufen hinab in den Kerker. Nach OBEN gelangt man auf den Wehrgang. Im SÜDEN liegt die äußere Burgpforte.
+
+! norden
+! rittersaal
+! saal
+    : goto #rittersaal
+
+! osten
+! alchemielabor
+! labor
+! turm
+    : goto #alchemielabor
+
+! westen
+! kerker
+! verlies
+    : goto #kerker
+
+! oben
+! wehrgang
+    : goto #wehrgang
+
+! sueden
+! zurueck
+! burgpforte
+! burgtor
+    ? not $tor_offen
+        ? not $gitter_offen
+            : set $pforte_innen_offen true
+            : set $tor_offen true
+            Du schiebst von innen den schweren Eisenriegel der kleinen Seitenpforte zurück, damit du jederzeit zwischen Hof und Tor wechseln kannst.
+    : goto #burgpforte
+
+! entzuende fackel
+    ? not player_has @fackel
+        : player_take @fackel
+        : set $fackel_brennt true
+        Du ziehst die Pechfackel aus der Wandhalterung und entzündest sie sogleich an der prasselnden Feuerschale!
+    ~ not $fackel_brennt
+        : set $fackel_brennt true
+        Du hältst deine Pechfackel in die lodernde Feuerschale — sofort fängt das Harz kräftig Feuer!
+    ~
+        Deine Pechfackel brennt bereits lichterloh.
+
+! schoepfe
+! nimm quellwasser
+    ? $quellwasser_genommen
+        Du hast bereits eine volle Flasche reines Quellwasser bei dir.
+    ~ player_has @flasche
+        : player_use @flasche
+        : player_take @quellwasser
+        : set $quellwasser_genommen true
+        Du tauchst deine saubere Kristallflasche in das klare Becken des Burgbrunnens und füllst sie mit frischem Quellwasser!
+    ~
+        Du hast kein sauberes Gefäß zum Schöpfen bei dir.
+
+! benutze flasche brunnen
+    : fuelle_flasche
+
+@ feuerschale < tpl_lichtquelle , eiserne brennende feuerkorb kohlenbecken flamme
+    Ein geschmiedeter Feuerkorb, in dem harziges Kiefernholz knisternd lodert.
+    ! untersuche
+        Die Flammen spenden wohlige Wärme und helles Licht — ideal, um eine trockene Fackel oder einen Kienspan daran zu entzünden.
+    ! entzuende
+
+@ fackel < tpl_lichtquelle , harzige pechfackel kienspan
+    $ _name "Pechfackel"
+    ? not $fackel_brennt
+        Eine mit Pech und Werg getränkte Holzstange, noch unentzündet.
+    ~
+        Eine hell lodernde Pechfackel, die dunkle Gewölbe und Kerker erleuchtet.
+    ! untersuche
+        ? not $fackel_brennt
+            Die Pechfackel ist noch kalt. An der nahen Feuerschale oder an einem Herd ließe sie sich entzünden.
+        ~
+            Die Flamme der Pechfackel knistert hell und vertreibt jede Dunkelheit.
+    ! nimm
+        ? not player_has @fackel
+            : player_take @fackel
+            Du ziehst die Pechfackel aus dem eisernen Wandring.
+        ~
+            Du hältst die Fackel bereits in der Hand.
+    ! entzuende
+    ! entzuende feuerschale
+    ! benutze feuerschale
+        ? not player_has @fackel
+            : player_take @fackel
+            : set $fackel_brennt true
+            Du nimmst die Pechfackel aus der Halterung und entzündest sie sogleich an der Feuerschale!
+        ~ not $fackel_brennt
+            ? = $_room "#burghof"
+                Du hältst deine Pechfackel in die Flammen der Feuerschale. Das Pech entzündet sich knisternd!
+                : set $fackel_brennt true
+            ~ = $_room "#schenke"
+                Du hältst deine Pechfackel in das prasselnde Torffeuer des Kamins. Sofort lodert sie auf!
+                : set $fackel_brennt true
+            ~ = $_room "#schmiede"
+                Du hältst deine Pechfackel an die weißglühende Schmiedeesse — im Nu brennt sie hell!
+                : set $fackel_brennt true
+            ~ = $_room "#burgkueche"
+                Du hältst deine Pechfackel in das prasselnde Herdfeuer, bis sie kräftig brennt!
+                : set $fackel_brennt true
+            ~ player_has @feuerstein
+                Du schlägst mit deinem Feuerstein Funken und entzündest das Pech der Fackel!
+                : set $fackel_brennt true
+            ~
+                Hier gibt es weder offenes Feuer noch Zunder, um die Fackel zu entzünden.
+        ~
+            Deine Pechfackel brennt bereits.
+    ! benutze feuerstein
+        ? player_has @feuerstein
+            ? not $fackel_brennt
+                : set $fackel_brennt true
+                Du schlägst Funken auf den Zunder und setzt die Pechfackel in Brand!
+            ~
+                Die Fackel brennt längst.
+        ~
+            Du besitzt keinen Feuerstein.
+    ! loesche
+        ? $fackel_brennt
+            Im dunklen Kerker brauchst du jedes Licht — du lässt die Fackel lieber brennen.
+        ~
+            Sie brennt noch nicht.
+
+@ burgbrunnen < tpl_gegenstand , steinerner hofbrunnen wasserbecken wasser
+    $ _name "Burgbrunnen"
+    Ein rundes Brunnenbecken mit einem Wasserspeier in Form eines Rabenkopfes.
+    ! untersuche
+        Aus dem steinernen Schnabel fließt glasklares Quellwasser direkt aus der tiefen Bergader. Auf dem Rand ist eingemeißelt: »Treue dem Hause Rabenstein bis in den Tod.«
+    ! lausche
+        Das klare Wasser plätschert hell und gleichmäßig in das steinerne Becken.
+    ! rieche
+        Reines, kaltes Bergwasser — völlig frei von Staub oder Fäulnis.
+    ! trinke
+        Du trinkst einen Schluck des eiskalten Quellwassers und fühlst dich erfrischt.
+    ! schoepfe
+    ! nimm
+    ! benutze flasche
+        ? $quellwasser_genommen
+            Du hast bereits eine Flasche vollen Quellwassers bei dir.
+        ~ player_has @flasche
+            : player_use @flasche
+            : player_take @quellwasser
+            : set $quellwasser_genommen true
+            Du tauchst die saubere Kristallflasche unter den steinernen Rabenschnabel und füllst sie bis zum Rand mit glasklarem Quellwasser!
+        ~
+            Du hast kein sauberes Gefäß zum Schöpfen bei dir — vielleicht findet sich in einer Kräuterhütte eine leere Flasche.
+
+@ quellwasser < tpl_trank , reines klares quelle
+    $ _name "Quellwasser"
+    ? player_has @quellwasser
+        Eine bis zum Rand gefüllte Kristallflasche mit kristallklarem Quellwasser aus dem Burgbrunnen.
+    ! untersuche
+        Reinstes Gebirgswasser ohne jede Trübung — ein idealer Trägerstoff für feine alchemistische Destillation.
+    ! trinke
+        Lieber nicht austrinken! Dieses reine Wasser brauchst du für die Destille im Alchemielabor.

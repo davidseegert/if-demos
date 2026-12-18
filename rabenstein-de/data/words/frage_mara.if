@@ -1,0 +1,51 @@
+^ frage_mara
+    ' Müllerin Mara an der alten Wassermühle.
+
+    ? = &thema "mara"
+        Mara streicht sich Mehl von der Schürze: »Ich bin die Müllerin hier. Seit mein Vater starb, halte ich die Mühle allein in Gang — auch wenn mir das Rad gerade verrostet ist.«
+    ~ = &thema "albrecht"
+        »Der blinde Albrecht vom Dorfplatz? Als Kind brachte ich ihm manchmal Mehl, wenn er auf der Burg wachte. Ein freundlicher Mann. Seine Clara war eine gute Seele.«
+    ~ = &thema "clara"
+        »Clara und ich spielten oft am Bach. Sie liebte die Lieder der Müller und lachte wie eine Lerche. Ihr Tod hat Albrecht das Herz gebrochen.«
+    ~ = &thema "wirt"
+        »Gregor kauft mir Mehl ab und erzählt beim Abwiegen jedes Gerücht. Ein gerissener Kerl, aber er hilft, wo er kann — meistens zumindest.«
+    ~ = &thema "schmied"
+        »Wieland hat die Eisenbolzen meiner Mühle geschmiedet. Er ist grob und brummig, aber sein Eisen hält, was es verspricht.«
+    ~ = &thema "torwache"
+        »Halvar am Burgtor? Der junge Wachsoldat kauft manchmal Mehl für die Küche, wenn er nicht gerade friert. Ein braver Tropf, aber kein Kämpfer.«
+    ~ = &thema "kastellan"
+        »Kastellan Wolfram war ein gerechter Verwalter. Er sorgte dafür, dass die Mühle pünktlich bezahlt wurde und niemand uns das Wasser ablief. Hoffentlich lebt er noch.«
+    ~ = &thema "berthold"
+        »Der Hofalchemist kaufte mir einmal Kräuter ab, die am Bach wuchsen. Ein kluger Mann mit gütigen Augen. Du bist sein Lehrling? Dann sei stolz auf ihn.«
+    ~ = &thema "baron"
+        »Baron Konrad ließ uns in Ruhe arbeiten. Unter ihm ging es dem Tal besser als unter Malachars Schergen. Ich hoffe, er erwacht aus seinem Schlaf.«
+    ~ = &thema "martha"
+        »Martha aus der Burgküche bestellt hier das feinste Mehl für ihr Brot. Ein schüchternes Mädchen, aber tüchtig. Sie hat mir mal von einem finsteren Boten erzählt.«
+    ~ = &thema "anselm"
+        »Bruder Anselm kommt selten aus seiner Ruine. Mein Vater sagte immer, seine Gebete hätten den Mühlstein gesegnet. Ein guter Mann.«
+    ~ = &thema "malachar"
+        »Seit Malachar die Burg regiert, schleichen nachts vermummte Leute mit schwarzen Fässern an meiner Mühle vorbei. Mein Mehl wird teurer und mein Rad rostet, weil ich kaum schlafe.«
+    ~ = &thema "fremder"
+        »Einer dieser Vermummten aus der Schenke? Ich sah nur Schatten mit Fässern, aber sie trugen Malachars Siegel. Wenn du ihn fragst, sei vorsichtig, er hat kalte Augen.«
+    ~ = &thema "geruecht"
+        »Man sagt, Malachars Leute schleppen Gift und Söldner ins Tal, und der Baron schlafe nicht, sondern sei vergiftet. Die Wahrheit riecht man hier bis zur Mühle.«
+    ~ = &thema "wein"
+        »Gregors Gewürzwein ist mir zu süß. Nach einem langen Tag am Rad trinke ich lieber klares Bachwasser — das ist ehrlicher.«
+    ~ = &thema "passierschein"
+        »Was kümmern mich Siegel und Papiere? Mein Rad braucht Öl und einen starken Arm, keine Vollmacht. Aber wenn du einen Schein hast, kommst du vielleicht an Halvar vorbei.«
+    ~ = &thema "muehle"
+        »Mein Mühlrad klemmt: Verrostete Bolzen und ein verkeilter Ast halten es fest. Wenn du es wieder in Gang bringst, schenke ich dir meines Vaters Enterhakenseil und zwei Silbertaler.«
+    ~ = &thema "gegengift"
+        »Von Gegengiften verstehe ich nichts. Aber Mondkraut wächst im Finsterwald, gleich hinter meiner Mühle. Vielleicht kann Berthold daraus etwas brauen.«
+    ~ = &thema "mondkraut"
+        »Das Mondkraut wächst an der hohlen Eiche im Finsterwald, keine hundert Schritte von hier. Man sagt, es leuchtet bläulich in der Nacht.«
+    ~ = &thema "schattenlilie"
+        »Schattenlilie? Ich habe die schwarzen Fässer gesehen, die zur Burgküche geschleppt wurden. Wenn das der Wein des Barons war, dann hat Malachar ihn vergiftet.«
+    ~ = &thema "krypta"
+        »Die Krypta liegt unter der Burg. Die alten Leute sagen, dort unten schliefen die Ahnen von Rabenstein — und Malachar wolle ihre Ruhe stören.«
+    ~ = &thema "rabensiegel"
+        »Das Rabensiegel soll ein altes Goldstück mit einem Raben sein. Malachar will es holen, sagt man. Ich wünsche ihm, dass der Rabe ihm die Augen aushackt.«
+    ~ = &thema "burg"
+        »Die Burg droben war früher ein guter Auftraggeber für unser Mehl. Heute schickt Malachar nur noch Schergen und dunkle Fässer vorbei.«
+    ~
+        Mara schüttelt den Kopf: »Dazu kann ich dir nichts sagen, Lukas. Ich habe alle Hände mit dem Mühlrad zu tun.«

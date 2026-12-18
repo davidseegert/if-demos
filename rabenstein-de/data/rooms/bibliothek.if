@@ -1,0 +1,90 @@
+$ _name "Die Burgbibliothek"
+[[B]]$_name [[/B]]
+[[IMAGE images/bibliothek.jpg]]
+Hohe Eichenregale voller Pergamentrollen und schweinslederner Folianten säumen den stillen Raum. Der Duft von altem Papier und Bienenwachs liegt in der Luft.
+In der Mitte steht ein hölzernes Lesepult mit aufgeschlagenen Chroniken.
+An der Rückwand ragt ein besonders hohes Bücherregal auf.
+? $geheimfach_offen
+    Hinter den Büchern steht ein verborgenes Wandfach offen!
+    ? not player_has @urkunde
+        Darin liegt eine gesiegelte Nachfolgeurkunde.
+    ? not player_has @wachssiegel
+        Neben der Urkunde glänzt ein schwerer bronzener Siegelstempel.
+\n
+Wege: Im WESTEN führt der Durchgang zurück in den Großen Rittersaal.
+
+! westen
+! zurueck
+! rittersaal
+! saal
+    : goto #rittersaal
+
+@ lesepult < tpl_dokument , hoelzernes pult chroniken
+    Ein geschnitztes Lesepult, auf dem die alten Annalen der Grafschaft Rabenstein aufgeschlagen liegen.
+    ! untersuche
+    ! lies
+        Du schlägst die vergilbten Seiten um und liest zwei aufschlussreiche Stellen:
+        »...und solange das Rabensiegel unberührt ruht, schützt ein alter Blutbann jene, die sich seiner bemächtigen — es sei denn, geweihtes Silber, fressende Säure, alchemistisches Feueröl oder die rechtmäßige Macht von Baron und Garde durchbrechen den Kreis...«
+        Auf dem letzten Blatt steht eine Notiz des alten Bibliothekars: »Die älteste Chronik der Schwarzen Schwingen ruht fest im großen Bücherregal gegenüber.«
+        : set $wissen_geheimfach true
+        : set $wissen_krypta true
+
+@ buecherregal < tpl_behaelter , hohes buecherregal chronik buecher
+    Ein deckenhohes Bücherregal aus dunkler Eiche. Drei Folianten stechen durch ihre verzierten Rücken hervor: ein »Traktat über die Pest«, eine »Steuerrolle von 1345« und die »Chronik der Schwarzen Schwingen«.
+    ! untersuche
+    ! taste
+        Du streichst über die Lederrücken. Die »Chronik der Schwarzen Schwingen« sitzt seltsam locker und scheint an einem kleinen Eisenzug befestigt zu sein — ganz anders als die anderen Bücher.
+    ! druecke
+    ! ziehe
+    ! oeffne
+    ! lies
+    ! nimm
+        ? $geheimfach_offen
+            Das Geheimfach hinter dem Bücherregal steht bereits weit offen.
+        ~
+            > Welchen Folianten möchtest du aus dem Regal ziehen?
+                1 Das »Traktat über die Pest«
+                    Du ziehst das Buch ein Stück hervor — es gibt nur Staub und leere Pappe preis und schnappt wieder zurück.
+                2 Die »Steuerrolle von 1345«
+                    Ein schweres Rechenbuch ohne jede Vorrichtung.
+                3 Die »Chronik der Schwarzen Schwingen«
+                    : set $geheimfach_offen true
+                    : set $chronik_gelesen true
+                    : object_show @urkunde
+                    : object_show @wachssiegel
+                    Als du die Chronik zu dir ziehst, klickt ein verborgenes Riegelwerk im Holz! Ein ganzer Abschnitt des Regals schwenkt geräuschlos zur Seite und gibt ein Geheimfach frei — darin ruhen eine gefälschte Urkunde und ein bronzenes Wachssiegel!
+                4 Keines der Bücher anrühren
+                    Du lässt die Folianten unberührt stehen.
+    ! durchsuche
+        ? not $geheimfach_offen
+            Hinter den vorderen Bänden ertastest du ein hohles Fach — offenbar lässt sich einer der besonderen Folianten als Auslöser ziehen.
+        ~
+            Das offene Geheimfach birgt außer der Urkunde und dem Wachssiegel nichts Weiteres.
+
+@ urkunde < tpl_dokument , gefaelschte nachfolgeurkunde dekret
+    $ _name "Nachfolgeurkunde"
+    ? not player_has @urkunde
+        Ein prachtvolles Pergament mit falscher Handschrift und dem nachgeahmten Wappen Rabensteins.
+    ! untersuche
+    ! lies
+        Du überfliegst die Zeilen mit kalter Wut: Malachar hat eine angebliche letztwillige Verfügung Baron Konrads aufgesetzt, die ihm selbst im Todesfall »auf ewige Zeiten die Grafschaft und das Rabensiegel« überschreibt — datiert auf heute Nacht!
+    ! nimm
+        ? not player_has @urkunde
+            : player_take @urkunde
+            : set $beweis_urkunde true
+            Du rollst die gefälschte Nachfolgeurkunde zusammen und sicherst sie als Beweis (2/3) unter deinem Wams.
+        ~
+            Du trägst die gefälschte Urkunde bereits bei dir.
+
+@ wachssiegel < tpl_gegenstand , bronzenes siegelstempel stempel
+    ? not player_has @wachssiegel
+        Ein schwerer bronzener Siegelstempel mit dem zweiköpfigen Rabenzeichen der Inquisition.
+    ! untersuche
+        Der offizielle Stempel des Großinquisitors für Eildepeschen und Befehle. Zusammen mit einem feindlichen Schreiben ließen sich damit Gegenbefehle fälschen.
+    ! nimm
+        ? not player_has @wachssiegel
+            : player_take @wachssiegel
+            : set $siegelstempel_genommen true
+            Du nimmst den schweren Siegelstempel der Inquisition an dich.
+        ~
+            Du hast den Siegelstempel bereits eingesteckt.

@@ -1,0 +1,80 @@
+' Batavia - Port Hazel Garden (east of market)
+
+=== Bram's Garden ===
+Herb beds, pepper plants, and bee hum.
+Bram the gardener waters rows with a copper can.
+The market is west.
+
+! west
+    : goto #port_market
+
+! north
+! east
+! south
+    Garden fences. West is the market.
+
+@ bram, gardener man grower < person
+    Bram is patient, green-handed, and kind.
+    ! examine
+    ! inspect
+        Bram grows herbs and hot peppers. Gardeners think in seasons.
+    ! talk
+    ! ask
+    ! hello
+        ? = 0 $$bram_met
+            : set $$bram_met 1
+            : player_take @seeds
+            Bram presses seeds into your hand. "Plant these in Crabbe's cave garden on Bone Island. North of his cave. Wait a day, then harvest hot peppers. Pia buys peppers!"
+        ~
+            Bram says, "Seeds are 1 gold here. Type buy seeds. Crabbe's garden is north of his cave on Bone Island."
+    ! ask seeds
+        ? = 0 $$bram_met
+            : set $$bram_met 1
+            : player_take @seeds
+            Bram gives you seeds. "Plant in Crabbe's garden, Bone Island, north of his cave. Harvest next day."
+        ~
+            "Seeds cost 1 gold. Type buy seeds here. Plant them in Crabbe's garden."
+    ! ask garden
+        "Herbs, peppers, bees. Crabbe grows peppers too, in his cave garden. He taught me."
+    ! ask pepper
+        "Hot peppers! Pia buys them for 6 gold. Plant seeds in Crabbe's garden. Wait a day. Harvest."
+    ! ask crabbe
+        "Crabbe is my friend. Hermit gardener. His garden north of the cave drinks sea mist."
+    ! ask herbs
+        "Mint for tea. Sage for soup. Peppers for sailors who like fire."
+    ! ask pia
+        "Pia buys my peppers and herbs. Good woman. Her bread feeds the market."
+
+@ bushes, berry_bushes plants < plant
+    $ seeds_taken 0
+    Berry bushes along the fence.
+    ! examine
+    ! inspect
+        Berries, leaves... and seed heads.
+    ! search
+        ? = 0 $seeds_taken
+            : set $seeds_taken 1
+            : player_take @seeds
+            You search the bushes and gather garden seeds.
+        ~
+            Just berries and bees now. Bram sells more seeds (buy seeds).
+
+@ seeds, seed packet garden_seeds < item
+    A small packet of garden seeds.
+    ! take
+        Bram smiles. "Seeds are sold here. Ask me, or type buy seeds (1 gold)."
+    ! drop
+        ? player_has @seeds
+            : player_drop @seeds
+            You drop the seed packet. Seeds belong in soil.
+        ~
+            You have no seeds.
+    ! examine
+    ! inspect
+        Tiny seeds. Plant them in Crabbe's garden on Bone Island (north of his cave). Then wait a day.
+
+@ pepper_plants < plant
+    Hot pepper plants heavy with red fruit.
+    ! examine
+    ! inspect
+        Bram's peppers. Do not rub your eyes after touching them.

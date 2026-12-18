@@ -1,0 +1,400 @@
+$ _name "Die unterirdische Ahnenkrypta"
+[[B]]$_name [[/B]]
+[[IMAGE images/krypta.jpg]]
+Blutrote Fackeln tauchen das uralte Gewölbe tief unter der Burg in ein unheimliches Licht.
+In der Mitte des Raumes erhebt sich der dunkle Blutaltar, auf dem das uralte Rabensiegel der Grafschaft liegt.
+? not $bannkreis_gebrochen
+    Um den Altar und Großinquisitor Malachar zieht sich ein zischender, rot glühender Blut-Bannkreis, der jeden ungeschützten Angriff zurückschleudert!
+    Davor steht Großinquisitor Malachar in scharlachroter Robe, die Hände zum letzten Beschwörungsspruch erhoben!
+~
+    Der Schutzbann am Boden ist zerrissen! Malachar weicht taumelnd vor dem Altar zurück, die Hände schützend erhoben — jetzt ist der Augenblick für den entscheidenden Schlag!
+\n
+Wege: Im SÜDEN (oder OBEN) führt die Treppe zurück in den Rittersaal.
+
+^ _enter
+    ? not $bannkreis_gebrochen
+        »Zu spät, kleiner Lehrling!« hallt Malachars kalte Stimme durch die Krypta. »In wenigen Augenblicken gehört die Macht des Rabensiegels mir allein!«
+
+! sueden
+! oben
+! zurueck
+! rittersaal
+! saal
+    : goto #rittersaal
+
+! rufe baron
+! rufe kastellan
+! rufe garde
+! rufe
+    ? and $baron_geheilt or $kastellan_befreit $sturmglocke_gelaeutet
+        ? not $bannkreis_gebrochen
+            : set $bannkreis_gebrochen true
+            Schwere Schritte und Fackelschein fluten die Treppe herab! Beim Anblick des geheilten Barons und deiner Verbündeten zerreißt Malachars Konzentration — sein Schutzbann erlischt! Rufe ein zweites Mal oder gib den Befehl zur Festnahme!
+            : return
+        Baron Konrad stürmt an der Spitze seiner Getreuen vor! Umringt lässt der kreidebleiche Großinquisitor seinen Stab fallen und ergibt sich!
+        : set $malachar_besiegt true
+        : set $sieg_art 4
+        : goto #sieg
+    ~ and $kastellan_befreit $sturmglocke_gelaeutet
+        ? not $bannkreis_gebrochen
+            : set $bannkreis_gebrochen true
+            Kastellan Wolfram stürmt mit der durch deine Sturmglocke geweckten Bürgerschaft und Burggarde die Kryptatreppe herab! Der Bannkreis zerspringt vor dem Fackelschein!
+            : return
+        Wolfram lässt seine Hellebarden vorrücken — Malachar sieht keinen Ausweg mehr und ergibt sich!
+        : set $malachar_besiegt true
+        : set $sieg_art 4
+        : goto #sieg
+    ~ $baron_geheilt
+        Baron Konrad eilt zwar mit gezogener Klinge herbei, doch ohne den befreiten Kastellan (oder das Signal der Sturmglocke) fehlt noch die gesammelte Garde!
+    ~ $kastellan_befreit
+        Kastellan Wolfram allein traut sich ohne den geheilten Baron oder ein Signal an das ganze Tal noch nicht gegen Malachars dunklen Bann an!
+    ~
+        Deine Stimme hallt einsam durch das unterirdische Gewölbe — noch wartet oben weder der geheilte Baron noch eine vereinte Garde auf deinen Ruf!
+
+@ bannkreis < tpl_gegenstand , schutzbann blutkreis runenkreis
+    ? not $bannkreis_gebrochen
+        Ein pulsierender Kreis aus dunklen Blutrunen, der den Altar und Malachar wie ein unsichtbarer Schild abschirmt.
+    ~
+        Verkohlte Asche und erloschene Linien am Steinboden zeigen, wo der Schutzbann einst verlief.
+    ! untersuche
+        ? not $bannkreis_gebrochen
+            Solange dieser Kreis leuchtet, prallt eine gewöhnliche Waffe daran ab. Nur geweihtes Silber, fressende Säure, alchemistisches Feueröl, der alte Runenstein, der Rückhalt von Baron und Garde oder eine lückenlose Beweiskette gegen seinen Verrat können ihn brechen!
+        ~
+            Der Bannkreis ist bereits zerstört.
+    ! benutze silberkreuz
+    ! zeige silberkreuz
+    ! bete
+        ? $bannkreis_gebrochen
+            Der Bannkreis ist längst gebrochen.
+        ~ player_has @silberkreuz
+            ? $kreuz_gesegnet
+                : set $bannkreis_gebrochen true
+                Du streckst das geweihte Silberkreuz in den Blut-Bannkreis! Blendende Funken stieben auseinander, und mit einem tiefen Ächzen erlöschen die roten Runen! Malachar steht nun schutzlos vor dem Altar!
+            ~
+                Das ungeweihte Silberkreuz flackert bloß schwach gegen den dunklen Bann!
+        ~
+            Du trägst kein Silberkreuz bei dir.
+    ! benutze saeure
+    ! wirf saeure
+        ? $bannkreis_gebrochen
+            Der Bannkreis ist bereits zerrissen.
+        ~ player_has @saeure
+            : set $bannkreis_gebrochen true
+            Du schüttest einen Teil der rauchenden Vitriol-Ätzsäure über die vordere Blutrune! Zischend brennt sich die Säure durch das Zeichen, und der ganze Schutzbann bricht flackernd zusammen! (Noch bleibt dir genug Säure für den finalen Schlag!)
+        ~
+            Du hast keine Vitriol-Ätzsäure bei dir.
+    ! benutze feuereoel
+    ! wirf feuereoel
+        ? $bannkreis_gebrochen
+            Der Bannkreis ist längst gebrochen.
+        ~ player_has @feuereoel
+            : set $bannkreis_gebrochen true
+            Du gießt einen flammenden Schwall von Bertholds Feueröl auf den Kreis! Grelles weißgoldenes Feuer fegt über den Stein und zerreißt die dunklen Runen in Stücke — und ein Rest glimmt noch im Fläschchen!
+        ~
+            Du hast kein Feueröl bei dir.
+    ! benutze runenstein
+    ! wirf runenstein
+        ? $bannkreis_gebrochen
+            Der Bannkreis ist längst gebrochen.
+        ~ player_has @runenstein
+            : player_use @runenstein
+            : set $bannkreis_gebrochen true
+            Du schleuderst den uralten schwarzen Runenstein genau in das Herz des Blutkreises! Der Stein saugt die finstere Macht mit einem dumpfen Knall auf und zerbricht samt dem Bannkreis!
+        ~
+            Du hast keinen Runenstein bei dir.
+    ! entlarve
+    ! zeige beweise
+    ! zeige urkunde
+    ! zeige kelch
+    ! zeige depesche
+        ? $bannkreis_gebrochen
+            Der Bannkreis ist bereits gefallen — überführe nun Malachar selbst!
+        ~
+            : set $tmp_beweise 0
+            ? $beweis_kelch
+                : set $tmp_beweise + 1 $tmp_beweise
+            ? $beweis_urkunde
+                : set $tmp_beweise + 1 $tmp_beweise
+            ? $beweis_depesche
+                : set $tmp_beweise + 1 $tmp_beweise
+            ? >= $tmp_beweise 3
+                : set $bannkreis_gebrochen true
+                Du hältst Malachar alle drei Beweise seines Verrats entgegen — Giftkelch, Urkunde und Söldner-Depesche! Vor Schreck und Wut verliert der Großinquisitor die Kontrolle über die Blutrunen und der Bannkreis erlischt!
+            ~
+                Der kalte Blut-Bannkreis weicht bloß vor einer vollständigen Beweiskette (du hast erst $tmp_beweise von 3)!
+    ! benutze schwert
+    ! kaempfe
+        ? $bannkreis_gebrochen
+            Der Bannkreis ist bereits gefallen — stelle dich jetzt direkt Malachar!
+        ~ $waffe_veredelt
+            : set $bannkreis_gebrochen true
+            Mit einem weiten Schwung durchschneidet deine mit Bertholds Feueröl veredelte Klinge den pulsierenden Blutkreis wie trockenes Pergament! Funken sprühen, der Bann ist gebrochen!
+        ~
+            Der Bannkreis schleudert deinen gewöhnlichen Stahl mit einem harten Schlag zurück! Brich erst den Schutzzauber!
+
+@ malachar < tpl_person , finsterer grossinquisitor inquisitor verraeter
+    Der machthungrige Großinquisitor in scharlachroter Samtrobe.
+    ! untersuche
+        ? not $bannkreis_gebrochen
+            Malachar steht sicher hinter seinem pulsierenden Blut-Bannkreis. Solange der Schutzbann lodert, musst du zuerst diese Barriere brechen — oder seinen Verrat vor aller Augen und Ohren zerschmettern.
+        ~
+            Der Bannkreis um ihn ist zerrissen! Malachar blickt voller Panik um sich — jetzt kannst du ihn bezwingen!
+    ! sprich
+        ? not $bannkreis_gebrochen
+            Malachar lacht kalt hinter den zischenden Runen: »Mein Blutbann schützt mich vor deinen erbärmlichen Versuchen, Wurm!«
+            \n
+            > Wie willst du Malachars Schutzbann zuerst durchbrechen?
+                0 Das geweihte Silberkreuz gegen den Bannkreis erheben ? player_has @silberkreuz
+                    ? $kreuz_gesegnet
+                        : set $bannkreis_gebrochen true
+                        Blendendes Silberlicht bricht aus der Reliquie hervor und löscht die Blutrunen am Boden aus! Malachar keucht entsetzt zurück!
+                    ~
+                        Das ungeweihte Silberkreuz flackert bloß schwach vor den Runen!
+                0 Mit Vitriol-Ätzsäure oder Bertholds Feueröl den Bannkreis zerstören ? or player_has @saeure or player_has @feuereoel $waffe_veredelt
+                    ? player_has @saeure
+                        : set $bannkreis_gebrochen true
+                        Ein erster Schwall Ätzsäure frisst die vordere Blutrune aus dem Stein, und der Schutzbann kollabiert!
+                    ~ player_has @feuereoel
+                        : set $bannkreis_gebrochen true
+                        Ein Schwall Feueröl lässt die finsteren Runen in reinem Goldfeuer verglühen — der Bannkreis ist gefallen!
+                    ~
+                        : set $bannkreis_gebrochen true
+                        Dein mit Feueröl veredeltes Schwert zerschneidet die magische Linie mit einem Schlag!
+                0 Den Runenstein in den Bannkreis schleudern ? player_has @runenstein
+                    : player_use @runenstein
+                    : set $bannkreis_gebrochen true
+                    Der alte Obsidianstein saugt die dunkle Energie des Kreises in sich auf und zerspringt mit dem Bannkreis in Stücke!
+                0 Baron Konrad und Kastellan Wolfram mit der Garde rufen ? and $baron_geheilt $kastellan_befreit
+                    : set $bannkreis_gebrochen true
+                    Schwere Schritte und Fackelschein fluten die Treppe herab! Beim Anblick des rechtmäßigen Barons und zwölf treuer Hellebarden zerreißt Malachars Konzentration — sein Schutzbann erlischt!
+                0 Malachar mit allen drei Beweisen vor Zeugen entlarven ? and_all $beweis_kelch $beweis_urkunde $beweis_depesche
+                    : set $bannkreis_gebrochen true
+                    Mit lauter Stimme schleuderst du dem Verräter seine Taten ins Gesicht: den vergifteten Kelch aus der Küche, die gefälschte Urkunde aus der Bibliothek und die Söldner-Depesche! Selbst die eigenen Schattenwächter im Hintergrund zucken zurück — in seiner Wut verliert Malachar die Macht über den Bannkreis!
+                0 Kurz zurücktreten
+                    Du beobachtest den zuckenden Blutkreis noch einen Moment.
+        ~
+            Malachar funkelt dich verzweifelt an: »Das wirst du noch bitter bereuen, Lukas!«
+            \n
+            > Wie versetzt du Malachar den entscheidenden Schlag?
+                0 Mit dem geschmiedeten Ritterschwert angreifen! ? and player_has @schwert $schwert_geschmiedet
+                    ? $waffe_veredelt
+                        Dein feuerölgetränktes Ritterschwert zischt durch die Krypta und zerschmettert Malachars Ritualstab in einem Funkenregen! Der Großinquisitor stürzt geschlagen zu Boden!
+                    ~
+                        Mit einem kühnen Satz springst du vor! Dein in Wielands Esse neu geschmiedetes Ritterschwert durchtrennt Malachars Ritualstab mit einem einzigen glänzenden Hieb!
+                    : set $malachar_besiegt true
+                    : set $sieg_art 1
+                    : goto #sieg
+                0 Das geweihte Silberkreuz von St. Severin erheben! ? and player_has @silberkreuz $kreuz_gesegnet
+                    Du reißt das von Bruder Anselm geweihte Silberkreuz empor! Ein blendender Strahl reinen Lichts bricht hervor, zerreißt die Schatten und schleudert Malachar zu Boden!
+                    : set $malachar_besiegt true
+                    : set $sieg_art 2
+                    : goto #sieg
+                0 Mit Vitriol-Ätzsäure oder Feueröl den Blutaltar vernichten! ? or player_has @saeure player_has @feuereoel
+                    ? player_has @saeure
+                        Du schleuderst den Rest der rauchenden Vitriol-Ätzsäure mitten auf die Runen des Blutaltars! Mit donnerndem Zischen zerfrisst die Säure den Opferstein, das Ritual bricht zusammen und reißt Malachar von den Füßen!
+                        : player_use @saeure
+                    ~
+                        Du schleuderst das restliche alchemistische Feueröl über den dunklen Altar! In gleißendem Feuer zerspringt der Opferstein und wirft Malachar besinnungslos zurück!
+                        : player_use @feuereoel
+                    : set $altar_zerstoert true
+                    : set $malachar_besiegt true
+                    : set $sieg_art 3
+                    : goto #sieg
+                0 Baron Konrad und Kastellan Wolfram den Verräter festnehmen lassen! ? and $baron_geheilt $kastellan_befreit
+                    Baron Konrad hebt befehlend die Hand: »Ergreift den Verräter!« Zwölf Hellebarden umringen den kreidebleichen Großinquisitor, der seinen Stab fallen lässt und sich ergibt!
+                    : set $malachar_besiegt true
+                    : set $sieg_art 4
+                    : goto #sieg
+                0 Malachar mit allen drei Beweisen öffentlich des Hochverrats überführen! ? and_all $beweis_kelch $beweis_urkunde $beweis_depesche
+                    Du hebst Kelch, gefälschte Urkunde und Söldner-Depesche hoch in den Fackelschein! Vor dieser erdrückenden Wahrheit weichen selbst seine letzten Schergen von ihm zurück — vereinsamt und bloßgestellt sinkt Malachar geschlagen in die Knie!
+                    : set $malachar_besiegt true
+                    : set $sieg_art 5
+                    : goto #sieg
+                0 Einen Augenblick abwarten
+                    Du hältst deine Stellung am Rand der Treppe.
+    ! kaempfe
+    ! benutze schwert
+        ? not $bannkreis_gebrochen
+            ? $waffe_veredelt
+                : set $bannkreis_gebrochen true
+                Dein mit Feueröl getränktes Schwert zerschneidet zunächst mit lautem Knall den flackernden Blut-Bannkreis! Jetzt steht Malachar schutzlos vor dir — greife noch einmal an!
+            ~
+                Solange der glühende Blut-Bannkreis steht, schleudert er deine Klinge funkensprühend zurück! Brich zuerst den Bann!
+        ~ player_has @schwert
+            ? $schwert_geschmiedet
+                ? $waffe_veredelt
+                    Dein feuerölgetränktes Ritterschwert zischt durch die Krypta und zerschmettert Malachars Ritualstab in einem Funkenregen! Der Großinquisitor stürzt geschlagen zu Boden!
+                ~
+                    Mit einem blitzschnellen Ausfall schlägst du Malachar den eisernen Ritualstab mit deinem neu geschmiedeten Ritterschwert aus der Hand und zwingst den Verräter in die Knie!
+                : set $malachar_besiegt true
+                : set $sieg_art 1
+                : goto #sieg
+            ~
+                Deine Klinge ist noch stumpf und rostig! Lass sie erst auf dem Amboss in der Dorfschmiede härten oder nutze ein anderes Mittel!
+        ~
+            Du hast kein Schwert bei dir!
+    ! benutze silberkreuz
+    ! zeige silberkreuz
+    ! segne
+    ! bete
+        ? player_has @silberkreuz
+            ? $kreuz_gesegnet
+                ? not $bannkreis_gebrochen
+                    : set $bannkreis_gebrochen true
+                    Das heilige Licht des Silberkreuzes zerschmettert zunächst den Blut-Bannkreis! Malachar taumelt ungeschützt zurück — erhebe das Kreuz nun gegen ihn selbst!
+                ~
+                    Du hältst Malachar das geweihte Silberkreuz von St. Severin entgegen. Ein grelles, heiliges Leuchten durchbricht den Fluch und wirft den Großinquisitor überwältigt zu Boden!
+                    : set $malachar_besiegt true
+                    : set $sieg_art 2
+                    : goto #sieg
+            ~
+                Das Silberkreuz muss zuerst auf dem geweihten Klosteraltar gesegnet werden!
+        ~
+            Du hast kein Silberkreuz bei dir.
+    ! benutze saeure
+    ! wirf saeure
+        ? player_has @saeure
+            ? not $bannkreis_gebrochen
+                : set $bannkreis_gebrochen true
+                Mit einem gezielten Tropfen der Vitriol-Ätzsäure löst du zunächst den schützenden Bannkreis am Boden auf! Jetzt steht der Blutaltar frei für den Rest des Fläschchens!
+            ~
+                Du schüttest den Rest der rauchenden Vitriol-Ätzsäure über den Blutaltar. Der dunkle Opferstein birst auseinander und die freigesetzte Kraft wirft Malachar besinnungslos zu Boden!
+                : player_use @saeure
+                : set $altar_zerstoert true
+                : set $malachar_besiegt true
+                : set $sieg_art 3
+                : goto #sieg
+        ~
+            Du hast keine Ätzsäure bei dir.
+    ! benutze feuereoel
+    ! wirf feuereoel
+        ? player_has @feuereoel
+            ? not $bannkreis_gebrochen
+                : set $bannkreis_gebrochen true
+                Das grelle Feueröl frisst den Blut-Bannkreis in einer einzigen goldenen Flamme fort! Jetzt liegt der Altar ungeschützt vor dir!
+            ~
+                Du schleuderst das restliche Feueröl auf den Blutaltar — die gewaltige Flamme sprengt das dunkle Ritual und streckt Malachar zu Boden!
+                : player_use @feuereoel
+                : set $altar_zerstoert true
+                : set $malachar_besiegt true
+                : set $sieg_art 3
+                : goto #sieg
+        ~
+            Du hast kein Feueröl bei dir.
+    ! benutze runenstein
+    ! wirf runenstein
+        ? $bannkreis_gebrochen
+            Der Schutzbann ist längst gebrochen — der Stein allein kann Malachar nun nicht mehr aufhalten.
+        ~ player_has @runenstein
+            : player_use @runenstein
+            : set $bannkreis_gebrochen true
+            Du schleuderst den schwarzen Runenstein in den Blutkreis vor Malachars Füßen! Die Magie wird aufgesogen und der Bannkreis birst entzwei!
+        ~
+            Du hast keinen Runenstein bei dir.
+    ! rufe
+        ? $baron_geheilt
+            ? $kastellan_befreit
+                ? not $bannkreis_gebrochen
+                    : set $bannkreis_gebrochen true
+                    Baron Konrad und Kastellan Wolfram stürmen mit der Burggarde die Treppe herab! Vor dem Sturmgeschrei zerreißt Malachars Bannkreis!
+                ~
+                    Die vereinte Burggarde umringt den Verräter! Malachar lässt seinen Stab fallen und ergibt sich!
+                    : set $malachar_besiegt true
+                    : set $sieg_art 4
+                    : goto #sieg
+            ~ $sturmglocke_gelaeutet
+                ? not $bannkreis_gebrochen
+                    : set $bannkreis_gebrochen true
+                    Baron Konrad und die durch die Sturmglocke geweckten Getreuen stürmen hinab! Der Bannkreis erlischt!
+                ~
+                    Baron Konrad und die bewaffneten Talbewohner nehmen den geschlagenen Malachar fest!
+                    : set $malachar_besiegt true
+                    : set $sieg_art 4
+                    : goto #sieg
+            ~
+                Baron Konrad allein braucht noch Unterstützung durch Kastellan Wolfram oder ein lautes Signal für das Tal!
+        ~
+            Noch wartet niemand kampfbereit auf deinen Ruf!
+    ! entlarve
+    ! zeige beweise
+    ! zeige urkunde
+    ! zeige kelch
+    ! zeige depesche
+    ! zeige brief
+        : set $tmp_beweise 0
+        ? $beweis_kelch
+            : set $tmp_beweise + 1 $tmp_beweise
+        ? $beweis_urkunde
+            : set $tmp_beweise + 1 $tmp_beweise
+        ? $beweis_depesche
+            : set $tmp_beweise + 1 $tmp_beweise
+        ? >= $tmp_beweise 3
+            ? not $bannkreis_gebrochen
+                : set $bannkreis_gebrochen true
+                Du hältst Malachar den Giftkelch, die gefälschte Nachfolgeurkunde und die Söldner-Depesche entgegen! Seine eigenen Mitläufer erstarren — vor Wut verliert der Inquisitor die Konzentration und sein Bannkreis bricht zusammen! Nun gib ihm den Rest!
+            ~
+                Vor dem zerrissenen Altar verliest du laut die drei Beweise seines Verrats: Giftmord, Urkundenfälschung und Söldnerkomplott! Gebrochen und entlarvt vor ganz Rabenstein bricht Malachar geschlagen zusammen!
+                : set $malachar_besiegt true
+                : set $sieg_art 5
+                : goto #sieg
+        ~
+            Du hast erst $tmp_beweise von 3 Beweisen bei dir — damit allein lacht Malachar deine Anklage noch fort!
+
+@ blutaltar < tpl_gegenstand , dunkler steinerner ritualaltar opferaltar
+    $ _name "Blutaltar"
+    Ein schwarzer Opferstein voller glimmender Blutrunen.
+    ! untersuche
+        ? not $bannkreis_gebrochen
+            Der dunkle Opferstein wird noch von dem zischenden Blut-Bannkreis geschützt.
+        ~
+            Über die Rillen des Altars fließt noch dunkle Energie in das Rabensiegel — mit Säure, Feueröl oder geweihtem Silber ließe sich der Stein jetzt vernichten!
+    ! brich
+    ! benutze saeure
+    ! wirf saeure
+        ? not $bannkreis_gebrochen
+            Der schützende Bannkreis schirmt den Altar noch ab — zerstöre erst den Bannkreis!
+        ~ player_has @saeure
+            Du gießt den Rest der Vitriol-Ätzsäure mitten über die glühenden Runen des Blutaltars. Zischend birst der schwarze Stein entzwei, das Ritual kollabiert und Malachar bricht geschlagen zusammen!
+            : player_use @saeure
+            : set $altar_zerstoert true
+            : set $malachar_besiegt true
+            : set $sieg_art 3
+            : goto #sieg
+        ~
+            Mit bloßen Händen kannst du den Stein nicht zerstören. Du bräuchtest alchemistische Ätzsäure!
+    ! benutze feuereoel
+    ! wirf feuereoel
+        ? not $bannkreis_gebrochen
+            Erst musst du den Bannkreis um den Altar brechen!
+        ~ player_has @feuereoel
+            Das restliche alchemistische Feueröl entlädt sich in reiner Glut auf dem Opferstein — der Altar birst, und Malachar stürzt besinnungslos zu Boden!
+            : player_use @feuereoel
+            : set $altar_zerstoert true
+            : set $malachar_besiegt true
+            : set $sieg_art 3
+            : goto #sieg
+        ~
+            Du hast kein Feueröl bei dir.
+    ! benutze silberkreuz
+    ! zeige silberkreuz
+    ! bete
+        ? not $bannkreis_gebrochen
+            Zuerst musst du den umgebenden Bannkreis mit dem Kreuz brechen!
+        ~ player_has @silberkreuz
+            ? $kreuz_gesegnet
+                Du berührst den Blutaltar mit dem geweihten Silberkreuz. Ein Donnerschlag erschüttert die Krypta, die Blutrunen erlöschen und Malachar sinkt besiegt zu Boden!
+                : set $malachar_besiegt true
+                : set $sieg_art 2
+                : goto #sieg
+            ~
+                Das Silberkreuz ist noch nicht geweiht!
+        ~
+            Du hast kein Silberkreuz bei dir.
+
+@ rabensiegel < tpl_gegenstand , uraltes goldenes kronreliquie siegel
+    $ _name "Rabensiegel"
+    Das uralte goldene Reichskleinod der Grafschaft Rabenstein.
+    ! untersuche
+        Ein schweres Medaillon aus Gold und Onyx in Gestalt eines gekrönten Raben. Solange Malachar davorsteht, musst du zuerst ihn oder den Blutaltar überwinden!
+    ! nimm
+        Malachar schlägt mit seinem Stab nach deiner Hand: »Erst musst du an mir vorbei, Narr!«

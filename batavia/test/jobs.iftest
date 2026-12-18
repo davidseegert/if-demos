@@ -1,0 +1,51 @@
+' Job rotation and generic take/drop coverage.
+
+TEST ada_bread_job
+    : set $$gold 0
+    : set $$job_stage 0
+    : player_take @bread
+    : goto #widow_light
+    INPUT give bread to ada
+    OUTPUT Tomas job done
+    EXPECT = 1 $$job_stage
+    EXPECT = 12 $$gold
+    EXPECT not player_has @bread
+
+TEST eat_bread
+    : player_take @bread
+    INPUT eat bread
+    OUTPUT eat the warm bread
+    EXPECT not player_has @bread
+
+TEST take_and_drop_pearl
+    : goto #turtle_pond
+    : player_take @pearl
+    INPUT drop pearl
+    OUTPUT You drop it.
+    INPUT take pearl
+    OUTPUT You take it.
+    EXPECT player_has @pearl
+
+TEST crabbe_rum_job_pays_on_first_bottle
+    : set $$gold 0
+    : set $$job_stage 1
+    : set $$crabbe_rum 0
+    : player_take @rum
+    : goto #bone_cave
+    INPUT give rum to crabbe
+    OUTPUT Tomas job done
+    EXPECT = 2 $$job_stage
+    EXPECT = 10 $$gold
+    EXPECT = 1 $$crabbe_rum
+    EXPECT not player_has @rum
+
+TEST polly_banana_job
+    : set $$gold 0
+    : set $$job_stage 2
+    : player_take @banana
+    : goto #parrot_jungle
+    INPUT give banana to polly
+    OUTPUT TOMAS JOB DONE
+    EXPECT = 0 $$job_stage
+    EXPECT = 8 $$gold
+    EXPECT not player_has @banana

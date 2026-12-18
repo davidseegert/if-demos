@@ -1,0 +1,168 @@
+$ _name "Die alte Dorfschmiede"
+[[B]]$_name [[/B]]
+[[IMAGE images/schmiede.jpg]]
+Funken stieben unter dem Vordach der rußgeschwärzten Schmiede. Die glühende Esse taucht den Raum in flackerndes Rotlicht.
+Meister Wieland steht mit verschränkten Armen neben seinem schweren Amboss.
+? not player_has @brecheisen
+    An der Steinwand lehnt ein massives eisernes Brecheisen.
+? not player_has @oelkanne
+    Auf der Werkbank steht eine gefüllte Ölkanne.
+? not player_has @schwert
+    In einer Waffentonne steckt ein altes, schartiges Ritterschwert.
+\n
+Wege: Im WESTEN führt der Pfad zurück auf den Dorfplatz.
+
+! westen
+! zurueck
+! dorfplatz
+! dorf
+    : goto #dorfplatz
+
+! entzuende fackel
+    ? player_has @fackel
+        ? not $fackel_brennt
+            : set $fackel_brennt true
+            Du hältst deine Pechfackel kurz an die weißglühende Schmiedeesse — sofort schießt eine helle Flamme aus dem Pech!
+        ~
+            Deine Pechfackel brennt bereits hell.
+    ~
+        Du trägst keine Fackel bei dir.
+
+@ schmied < tpl_person , alter meister wieland
+    Ein breitknochiger Hüne mit ledernem Schurzfell und vernarbten Unterarmen.
+    ! untersuche
+        Meister Wieland schmiedete einst die Klingen für die Garde des Barons. Er verachtet Malachars Schergen zutiefst.
+    ! sprich
+        Wieland wischt sich den Schweiß von der Stirn:
+        »Lukas! Gut, dass du im Tal bist. Wenn du in die Burg eindringen willst, nimm dir ruhig mein Brecheisen, die Ölkanne und die alte Klinge aus der Tonne. Die Klinge ist zwar stumpf und schartig, aber auf meinem Amboss härte ich sie dir im Handumdrehen zu gutem Ritterstahl!«
+    ! zeige schwert
+        ? player_has @schwert
+            ? $waffe_veredelt
+                Wieland pfeift anerkennend durch die Zähne: »Rabensteiner Stahl, getränkt mit alchemistischem Feueröl! Ein Meisterstück, Lukas!«
+            ~ $schwert_geschmiedet
+                »Saubere Klinge! Damit brauchst du keinen Inquisitor zu fürchten.«
+            ~
+                »Viel zu schartig, Junge! Leg die alte Klinge erst auf meinen Amboss!«
+        ~
+            Du führst kein Schwert bei dir.
+    ! zeige urkunde
+    ! zeige brief
+    ! zeige depesche
+        Wieland ballt die riesige Faust: »Dieses Schlangengezücht! Möge ihnen der Stahl nicht gnädig sein!«
+    ! gib schwert
+    ! schmiede
+        ? player_has @schwert
+            ? not $schwert_geschmiedet
+                : set $schwert_geschmiedet true
+                Meister Wieland nimmt die schartige Klinge mit einem Nicken entgegen, stößt sie tief in die weißglühende Esse und hämmert sie auf dem Amboss zu makellosem Rabensteiner Ritterstahl aus!
+            ~
+                »Deine Klinge ist längst rasiermesserscharf, Lukas!«
+        ~
+            »Hol dir zuerst die alte Klinge aus der Waffentonne dort drüben, dann härte ich sie dir!«
+
+@ amboss < tpl_lichtquelle , schwerer eisenamboss schmiedeesse schmiedefeuer glut
+    Ein mächtiger Stahlamboss direkt neben der weißglühenden Kohlenesse.
+    ! untersuche
+        Das Feuer in der Esse brennt heiß genug, um selbst alten Stahl neu zu schmieden — und hell genug für jede Fackel.
+    ! schmiede
+    ! benutze schwert
+    ! lege schwert
+        ? player_has @schwert
+            ? not $schwert_geschmiedet
+                Gemeinsam mit Meister Wieland hältst du die schartige Klinge in die weißglühende Esse. Unter dröhnenden Hammerschlägen auf dem Amboss und zischendem Dampf im Kühlfass entsteht ein scharfes, blitzendes Ritterschwert!
+                : set $schwert_geschmiedet true
+            ~
+                Dein Ritterschwert ist bereits meisterhaft geschärft und gehärtet.
+        ~
+            Du musst das alte Schwert erst aus der Tonne an dich nehmen, bevor du es schmieden kannst.
+    ! entzuende
+    ! entzuende fackel
+    ! benutze fackel
+        ? player_has @fackel
+            ? not $fackel_brennt
+                : set $fackel_brennt true
+                Du hältst deine Pechfackel kurz an die weißglühende Schmiedeesse — sofort schießt eine helle Flamme aus dem Pech!
+            ~
+                Deine Pechfackel brennt bereits hell.
+        ~
+            Du trägst keine Fackel bei dir.
+
+@ brecheisen < tpl_gegenstand , massives eisernes stange eisenstange hebeleisen
+    $ _name "Brecheisen"
+    ? not player_has @brecheisen
+        Eine armlange, geschmiedete Eisenstange mit abgeflachtem Hebelende.
+    ! untersuche
+        Ein unverwüstliches Brecheisen aus bestem Schmiedeeisen. Damit lassen sich verrostete Gitter, blockierte Räder, Steinsärge oder morsche Riegel aufstemmen.
+    ! nimm
+        ? not player_has @brecheisen
+            : player_take @brecheisen
+            Du nimmst das schwere Brecheisen von der Wand und hängst es an deinen Gürtel.
+        ~
+            Du hast das Brecheisen bereits bei dir.
+
+@ oelkanne < tpl_gegenstand , eiserne kanne oel schmierfett
+    $ _name "Ölkanne"
+    ? not player_has @oelkanne
+        Eine bauchige Blechkanne voll dickflüssigem Schmiedeöl.
+    ! untersuche
+        Schweres, dunkles Waffen- und Scharnieröl. Es löst selbst jahrzehntealten Rost an Gittern, Achsen und Schlössern.
+    ! rieche
+        Ein kräftiger Geruch nach Fett, Ruß und kaltem Eisen steigt aus der Tülle auf.
+    ! nimm
+        ? not player_has @oelkanne
+            : player_take @oelkanne
+            Du steckst die Ölkanne vorsichtig in deine Umhängetasche.
+        ~
+            Du trägst die Ölkanne bereits bei dir.
+
+@ schwert < tpl_gegenstand , altes rostschwert ritterschwert klinge langschwert waffe
+    $ _name "Ritterschwert"
+    ? not $schwert_geschmiedet
+        Ein altes Langschwert mit dem Rabenknauf der Burggarde, dessen Schneide jedoch stumpf und rostig ist.
+    ~ $waffe_veredelt
+        Ein meisterhaft geschmiedetes Ritterschwert, dessen Klinge von Bertholds Feueröl feurig schimmert.
+    ~
+        Ein meisterhaft neu geschmiedetes, haarscharfes Ritterschwert aus glänzendem Rabensteiner Stahl.
+    ! untersuche
+        ? not $schwert_geschmiedet
+            Die Klinge ist noch voller Scharten und Rost. Auf einem heißen Schmiedeamboss ließe sie sich wieder kampftauglich machen.
+        ~ $waffe_veredelt
+            Die Schneide ist rasiermesserscharf und überzogen von einem warmen alchemistischen Schimmer, der selbst finstere Schutzzauber zerschneidet.
+        ~
+            Die Klinge blitzt im Licht wie blankes Eis und liegt perfekt ausbalanciert in deiner Hand.
+    ! nimm
+        ? not player_has @schwert
+            : player_take @schwert
+            Du ziehst das Schwert aus der Waffentonne und gürtest es dir um.
+        ~
+            Du führst das Schwert bereits bei dir.
+    ! schmiede
+        ? player_has @schwert
+            ? not $schwert_geschmiedet
+                Unter Meister Wielands dröhnendem Hammer wird die alte Klinge in der Esse geglüht, auf dem Amboss ausgeschmiedet und geschliffen. Du hältst nun ein tödliches, scharfes Ritterschwert in den Händen!
+                : set $schwert_geschmiedet true
+            ~
+                Das Schwert ist bereits fertig geschmiedet.
+        ~
+            Nimm das Schwert zuerst aus der Tonne an dich.
+    ! benutze feuereoel
+        ? not player_has @feuereoel
+            Du hast kein Feueröl bei dir.
+        ~ not player_has @schwert
+            Nimm das Schwert erst an dich.
+        ~ not $schwert_geschmiedet
+            Auf dem stumpfen Rost würde das Öl nicht haften — schmiede die Klinge erst auf dem Amboss!
+        ~ $waffe_veredelt
+            Die Klinge trägt bereits das glimmende Feueröl.
+        ~
+            : player_use @feuereoel
+            : set $waffe_veredelt true
+            Du träufelst das kostbare Feueröl sauber über die blanke Schneide — ein feurig-goldener Schimmer legt sich schützend auf den Stahl!
+    ! benutze oelkanne
+    ! oelkanne
+        ? not player_has @oelkanne
+            Du hast keine Ölkanne bei dir.
+        ~ $waffe_veredelt
+            Die Klinge trägt bereits das glimmende Feueröl.
+        ~
+            Gewöhnliches Schmiedeöl würde die Klinge nur schmieren, nicht mit alchemistischem Feuer erfüllen. Dafür braucht es Meister Bertholds Feueröl!

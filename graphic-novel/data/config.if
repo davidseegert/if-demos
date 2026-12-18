@@ -1,0 +1,7 @@
+$ _id "graphic-novel"
+$ _prompt "> "
+$ _choice_control_codes false
+$ _start_room "#_main"
+$ _language "EN"
+$ _debug false
+

@@ -1,0 +1,27 @@
+' Base template for animals: gulls, crabs, frogs, turtles, parrots.
+@ animal < scenery
+    $ desc "A small wild creature."
+
+    ! examine
+    ! inspect
+        A wild creature. It watches you.
+
+    ! touch
+    ! feel
+    ! pat
+        You reach out slowly. It allows one quick touch.
+    ! hug
+        It wriggles free.
+    ! take
+        It slips away before you can take it.
+    ! search
+        You should not search a wild thing.
+    ! give to <word$what>
+    ! hand to <word$what>
+        It sniffs your gift, then loses interest.
+    ! use with <word$what>
+        The animal ignores it.
+    ! listen
+        You listen. Small sounds, quick and wild.
+    ! kick
+        You would never kick an animal.

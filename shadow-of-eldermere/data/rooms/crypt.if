@@ -1,0 +1,222 @@
+======================================================
+C R Y P T   O F   E L D E R M E R E
+======================================================
+The air here is ice cold and heavy with the scent of centuries-old incense and powdered grave-chalk.
+Row upon row of carved limestone sarcophagi rest upon raised dais platforms, depicting the ancient lords and warrior queens of Blackstone Ridge.
+\n
+In the center of the chamber stands a brooding stone Gargoyle Fountain, water trickling from its fanged maw into a shallow basin.
+Against the southern wall rests an iron-banded Reliquary Chest with three heraldic seals.
+An arched opening to the WEST leads deeper into the Forgotten Sunken Sanctuary.
+Stairs to the EAST lead UP toward the Guard Hallway.
+\n
+? = 1 $$chest_unlocked
+    The iron-banded reliquary chest lies open, its velvet interior exposed.
+~
+    The reliquary chest is closed tight, secured by an intricate mechanical sliding plate.
+
+! east
+! e
+! up
+! u
+    : goto #guard_hall
+
+! west
+! w
+    : goto #sanctuary
+
+! north
+! n
+! south
+! s
+    Ancient stone burial vaults and solid granite walls block movement in those directions.
+
+@ fountain
+@ gargoyle
+@ basin
+@ water
+@ gargoyle_fountain
+    A grotesque winged demon sculpted from basalt, crouched atop a mossy pedestal with hollow eyes.
+    ! x
+    ! examine
+        Cold mineral spring water flows steadily from the gargoyle's open jaws into a round basin below.
+        Chiseled upon the pedestal is an ancient Saxon inscription:
+        »OFFER UNTO STONE WHAT CLEANSES BLOOD, AND THE EYE OF FIRE SHALL AWAKEN.«
+    ! read
+        »OFFER UNTO STONE WHAT CLEANSES BLOOD, AND THE EYE OF FIRE SHALL AWAKEN.«
+    ! drink
+        You cup your hands and drink from the cold mineral basin. It is icy and refreshing, tasting faintly of iron ore.
+    ! search
+    ! look in
+    ! examine basin
+        ? = 0 $$gargoyle_offered
+            Through the crystal-clear water, you see the bottom of the basin is littered with corroded copper pennies and pebbles. A drainage valve seems linked to the pedestal mechanism.
+        ~
+            At the bottom of the drained basin rests a magnificent, uncut BLOOD RUBY GEM!
+    ! wash
+    ! clean
+    ! wash hands
+        You wash your grime-covered hands in the icy spring water. The chill invigorates your tired muscles.
+    ! use dagger
+    ! cut
+    ! give blood
+    ! offer blood
+    ! use bone_dagger
+    ! use dagger on fountain
+    ! use dagger with fountain
+        ? player_has @bone_dagger
+            ? = 0 $$gargoyle_offered
+                : set $$gargoyle_offered 1
+                You prick your palm on the razor edge of the bone dagger and press a drop of crimson blood against the gargoyle's basalt lips.
+                \n
+                *GRRRR-KLAK!*
+                \n
+                Deep within the stone pedestal, counterweights rumble into motion! The water valve opens, sucking the basin dry! Out from the gargoyle's carved throat rolls a dazzling, fist-sized BLOOD RUBY GEM into the empty stone basin!
+            ~
+                The fountain mechanism has already performed its ritual.
+        ~
+            You need a sharp edge to make an offering of blood.
+    ! give coin
+        ? player_has @gold_coin
+            You consider tossing your only gold coin in, but the inscription specifically asks for »WHAT CLEANSES BLOOD«.
+        ~
+            You don't have any coins to throw.
+
+@ ruby
+@ ruby_gem
+@ blood_ruby
+@ gem
+@ jewel
+    ? = 1 $$gargoyle_offered
+        ? not player_has @ruby_gem
+            ? = 0 $$altar_gem_placed
+                A dazzling, fist-sized blood ruby gem gleams in the drained basin!
+    ! x
+    ! examine
+        A pristine, multifaceted pigeon-blood ruby. It pulses with an inner, smoldering warmth that defies the crypt's bone-chilling cold. It looks designed to fit into a ritual recess.
+    ! take
+    ! grab
+        ? = 0 $$altar_gem_placed
+            ? not player_has @ruby_gem
+                : player_take @ruby_gem
+                You lift the heavy blood ruby from the basin. It feels warm and vibrant in your grasp!
+            ~
+                You already hold the blood ruby.
+        ~
+            The ruby has been placed into the sanctuary altar.
+    ! drop
+        ? player_has @ruby_gem
+            : player_drop @ruby_gem
+            You set the blood ruby down on the flagstones.
+
+@ chest
+@ reliquary
+@ reliquary_chest
+@ box
+@ trunk
+@ dial
+    A formidable coffer made of heart-of-oak banded with blackened steel straps and silver rivets.
+    ! x
+    ! examine
+        The front of the chest displays a rotating dial mechanism shaped like a medieval heraldic shield with three crests: A Lion, a Falcon, and a Serpent.
+        ? = 1 $$chest_unlocked
+            The lid is thrown back. The inside is lined with faded purple velvet.
+        ~
+            The lid is shut tight. The lock looks mechanical rather than keyed.
+    ! open
+        ? = 1 $$chest_unlocked
+            The chest is already open.
+        ~
+            You pull on the heavy iron handles, but the lock bolts remain firmly engaged. You need to unlock the puzzle mechanism (try UNLOCK CHEST or USE CHEST).
+    ! unlock
+    ! use
+    ! solve
+    ! turn
+    ! use chest
+    ! solve chest
+    ! turn dial
+        ? = 0 $$chest_unlocked
+            : set $$chest_unlocked 1
+            You examine the crests carefully. Remembering the ancient motto of House Eldermere: »The Falcon soars above the Serpent, beneath the Lion's gaze.«
+            You rotate the silver dial to Falcon, then Serpent, then Lion.
+            *CLINK-CLICK-CLACK!*
+            Three heavy steel latches release in sequence! The heavy oak lid pops open! Inside lies an ancient parchment scroll and a gleaming golden sovereign coin!
+        ~
+            The reliquary chest has already been solved and unlocked.
+    ! close
+        ? = 1 $$chest_unlocked
+            You swing the heavy lid shut, but leave the locking pins unclasped.
+        ~
+            The chest is already closed.
+
+@ scroll
+@ parchment
+@ ancient_scroll
+@ paper
+    ? = 1 $$chest_unlocked
+        ? not player_has @scroll
+            An ancient vellum parchment scroll lies inside the reliquary chest.
+    ! x
+    ! examine
+    ! read
+        The scroll is penned in royal gold ink on vellum:
+        »TO WHOSOEVER RESTORES THE SANCTUARY:
+        When the Stone Altar receives the Eye of Fire, the Sacred Gate of Eldermere shall open, revealing the true heir to Blackstone Ridge.«
+    ! take
+    ! grab
+        ? not player_has @scroll
+            : player_take @scroll
+            You roll up the vellum parchment and tuck it inside your tunic.
+        ~
+            You already carry the ancient scroll.
+    ! drop
+        ? player_has @scroll
+            : player_drop @scroll
+            You place the scroll on the stone floor.
+
+@ coin
+@ gold_coin
+@ sovereign
+@ money
+@ gold
+    ? = 1 $$chest_unlocked
+        ? not player_has @gold_coin
+            ? = 0 $$guard_bribed
+                A heavy, lustrous medieval gold sovereign glints inside the chest.
+    ! x
+    ! examine
+        A thick, unclipped pure gold coin bearing the crowned profile of King Edward III. It is worth enough to buy a warhorse or bribe any corrupt castle guard.
+    ! take
+    ! grab
+    ! take coin
+    ! take gold
+    ! get coin
+    ! get gold
+        ? not player_has @gold_coin
+            ? = 0 $$guard_bribed
+                : player_take @gold_coin
+                You snatch the gleaming gold sovereign and slip it into your pouch. Added to inventory.
+            ~
+                The coin was used to bribe Turnkey Roderick.
+        ~
+            You already possess the gold sovereign.
+    ! drop
+        ? player_has @gold_coin
+            : player_drop @gold_coin
+            You drop the gold coin with a sharp ringing chime onto the stones.
+
+@ sarcophagus
+@ sarcophagi
+@ tomb
+@ grave
+@ effigy
+    Carved stone coffins bearing life-sized effigies of knights in chainmail and ladies with braided coifs.
+    ! x
+    ! examine
+        Their stone hands are clasped in eternal prayer over broadswords and rosaries. The likenesses are noble and stern.
+    ! touch
+        The carved limestone is dry and cold as ice.
+    ! push
+    ! open
+        You strain against the heavy stone lid, but it weighs well over half a ton. It will not budge for mortal hands.
+    ! pray
+        You kneel beside the tomb of the ancient knights and murmur a short prayer for their rest and your safe deliverance. A subtle sense of calm fills your heart.

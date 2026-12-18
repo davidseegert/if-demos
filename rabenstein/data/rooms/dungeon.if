@@ -1,0 +1,248 @@
+$ _name "The Damp Castle Dungeon"
+[[B]]$_name [[/B]]
+[[IMAGE images/kerker.jpg]]
+? not $torch_lit
+    Down here in the dungeon vault, nearly pitch-black night reigns! You hear only the dripping of water and the faint rattling of chains. Without a lit torch, you can barely see your hand before your eyes!
+~
+    The flickering glow of your pitch torch illuminates the musty dungeon vault.
+    In an open niche, an old skeleton crouches against the wall.
+    ? not player_has @lockpick
+        Wedged between the skeleton's bony fingers is a slender iron lockpick!
+    Beyond it, a heavy iron cell door bars the dungeon where faithful Castellan Wolfram is held prisoner.
+    ? $cell_open
+        The cell door stands open!
+    On the western back wall, crumbling mortar between damp stones catches your eye.
+    ? $wall_open
+        In the west wall now gapes a breach into a secret back dungeon!
+\n
+Exits: To the EAST, the steps lead back up into the courtyard.
+? $wall_open
+    To the WEST, the breach in the wall leads into the secret dungeon cell.
+
+! east
+! back
+! courtyard
+! yard
+    : goto #courtyard
+
+! west
+! alchemist cell
+! cell
+! breach
+    ? $wall_open
+        You squeeze through the pried-open hole in the west wall.
+        : goto #alchemist_cell
+    ~
+        The damp west wall still blocks any passage there.
+
+@ skeleton < tpl_container , old bones
+    ? $torch_lit
+        The mortal remains of a long-forgotten master thief.
+    ! examine
+    ! search
+        ? not $torch_lit
+            It is far too dark! Without a lit torch you can make out nothing in the niche.
+        ~
+            The poor wretch must once have tried to free himself.
+            ? not player_has @lockpick
+                Still clutched in his bony fingers is a fine lockpick!
+            ~
+                You have already taken the lockpick.
+
+@ lockpick < tpl_item , slender iron pick hook
+    $ _name "Lockpick"
+    ? $torch_lit
+        ? not player_has @lockpick
+            A finely forged pick for opening locks.
+    ! examine
+        A handy burglar's tool of hardened wire. With it, chests, cell doors, and old shackles can be picked.
+    ! take
+        ? not $torch_lit
+            In the darkness you can find nothing. Bring light down here first!
+        ~ not player_has @lockpick
+            : player_take @lockpick
+            Carefully you draw the iron lockpick from the skeleton's bony fingers.
+        ~
+            You have already pocketed the lockpick.
+
+@ cell_door < tpl_door , heavy iron dungeon_door iron_bars door lock
+@ door
+    A massive grated door of cross-riveted strap iron.
+    ! examine
+        ? not $torch_lit
+            In the dark you feel only cold iron. You need light!
+        ~ $cell_open
+            The lock is overcome and the cell door stands wide open.
+        ~
+            A hefty iron lock keeps the door bolted. With a lockpick, an old guard key, corrosive acid, or a sturdy lever tool, something ought to give here.
+    ! open
+    ! use lockpick
+    ! open lockpick
+    ! use guard_key
+    ! open guard_key
+        ? not $torch_lit
+            In the pitch dark you cannot see the keyhole! Light a torch first.
+        ~ $cell_open
+            The cell door is already open.
+        ~ player_has @guard_key
+            : set $cell_open true
+            Albrecht's old guard captain's key glides cleanly into the rusted lock. A heavy clack, and the cell door swings open!
+        ~ player_has @lockpick
+            By torchlight you insert the lockpick deep into the dungeon lock. After brief probing, the heavy bolt snaps back — the cell door swings open with a squeak!
+            : set $cell_open true
+        ~
+            You need a tool such as a lockpick, a guard key, vitriol acid, or a crowbar to open the cell door.
+    ! use acid
+    ! open acid
+        ? not $torch_lit
+            You need light to apply the acid safely!
+        ~ $cell_open
+            The cell door already stands open.
+        ~ player_has @acid
+            You drip a few drops of the fuming vitriol acid into the iron dungeon lock. Hissing, the acid eats through the bolt pins until the cell door springs open!
+            : set $cell_open true
+        ~
+            You have no acid with you.
+    ! break
+    ! use crowbar
+    ! open crowbar
+    ! break crowbar
+        ? not $torch_lit
+            Without light you cannot see where to set the lever!
+        ~ $cell_open
+            The cell door is already open.
+        ~ player_has @crowbar
+            With tremendous leverage you wedge the crowbar between the door hinge and the damp sandstone until the bolt breaks out of the wall and the cell door swings open!
+            : set $cell_open true
+        ~
+            You have no crowbar with you.
+
+@ dungeon_wall < tpl_door , damp breach brickwork wall
+@ wall
+@ back_wall
+@ west_wall
+@ stones
+@ mortar
+@ lime_mortar
+@ joints
+@ blocks
+    The dark, damp west wall behind the stair landing.
+    ! examine
+        ? not $torch_lit
+            In the dark you feel only damp, cold stone.
+        ~ $wall_open
+            You have pried open the loose masonry; beyond lies a narrow passage to the west!
+        ~
+            : set $wall_examined true
+            By torchlight you notice that the lime mortar between four blocks is astonishingly fresh and crumbly — as if someone had hastily walled a person in here only recently!
+    ! listen
+    ! knock
+        : set $wall_examined true
+        : set $know_berthold true
+        You knock three times against the damp stones and press your ear to them. A hollow sound echoes back — and right afterward a faint, cautious knocking in reply from the other side! Someone else is locked in there!
+    ! open
+    ! open crowbar
+    ! break
+    ! break crowbar
+    ! fight
+    ! use crowbar
+        ? not $torch_lit
+            Without light you cannot make out the crumbly joints.
+        ~ $wall_open
+            The wall has long since been breached.
+        ~ player_has @crowbar
+            : set $wall_open true
+            : set $know_berthold true
+            You drive the tip of your crowbar into the fresh lime mortar and lever out one heavy stone block after another! Dust swirls up, and behind the opening a dark cell becomes visible!
+        ~
+            With bare hands you cannot pull out the stone blocks — a sturdy crowbar or corrosive acid would be needed.
+    ! use acid
+    ! open acid
+    ! break acid
+        ? not $torch_lit
+            You need light first.
+        ~ $wall_open
+            The passage is already open.
+        ~ player_has @acid
+            : set $wall_open true
+            : set $know_berthold true
+            A splash of the corrosive vitriol acid dissolves the soft lime mortar with a hiss, letting you clear away the loose stones. The way WEST is open!
+        ~
+            You have no acid with you.
+
+@ castellan < tpl_person , old loyal wolfram prisoner
+    The graying steward and master-at-arms of Castle Rabenstein.
+    ! examine
+        ? not $torch_lit
+            You hear his voice from the dark: »Lukas? Bring light down here, lad!«
+        ~ not $cell_open
+            Castellan Wolfram looks hopefully toward you through the iron bars.
+        ~
+            Castellan Wolfram rubs his wrists in relief. He is free!
+    ! talk
+        ? not $torch_lit
+            »I am here behind the bars, Lukas! But without torchlight you won't be able to open the lock!«
+        ~ not $cell_open
+            »Thank heaven, Lukas! Malachar locked me in here when I denied him access to the crypt. Check the skeleton in the niche — the poor wretch once had a lockpick on him!«
+            ? not $wall_open
+                »And at night I sometimes heard faint knocking behind the west wall... perhaps the court alchemist is still alive!«
+                : set $know_berthold true
+        ~ not $castellan_freed
+            : set $castellan_freed true
+            : set $know_crypt true
+            : player_take @signet_ring
+            Castellan Wolfram embraces you gratefully:
+            »You saved my life, Lukas! Take this golden signet ring of the Baron's. Behind the large tapestry in the Great Hall hides a stone raven statue. When you press the signet ring into the recess on the plinth, the secret stairs down into the ancestral crypt will open! Meanwhile I will secretly rally the loyal guards!«
+        ~
+            »Hurry to the Great Hall, Lukas! Heal the Baron if you have the antidote, and open the way into the crypt behind the tapestry!«
+    ! free
+    ! open
+        ? not $torch_lit
+            In the pitch dark you cannot feel the cell lock! Bring a lit torch first.
+        ~ not $cell_open
+            ? player_has @guard_key
+                : set $cell_open true
+                : set $castellan_freed true
+                : set $know_crypt true
+                : player_take @signet_ring
+                With Albrecht's old guard captain's key you swiftly unlock the cell door! Castellan Wolfram embraces you gratefully, hands you the Baron's golden signet ring, and hurries off to rally the loyal guards!
+            ~ player_has @lockpick
+                : set $cell_open true
+                : set $castellan_freed true
+                : set $know_crypt true
+                : player_take @signet_ring
+                With your lockpick you deftly pick the dungeon lock! Castellan Wolfram embraces you gratefully, slips you the Baron's golden signet ring, and secretly rallies the castle guard!
+            ~ player_has @crowbar
+                : set $cell_open true
+                : set $castellan_freed true
+                : set $know_crypt true
+                : player_take @signet_ring
+                With the crowbar you wrench the cell door bolt right out of the sandstone! Castellan Wolfram embraces you gratefully, hands you the golden signet ring, and rallies the loyal guards!
+            ~ player_has @acid
+                : set $cell_open true
+                : set $castellan_freed true
+                : set $know_crypt true
+                : player_take @signet_ring
+                A few drops of vitriol acid eat through the lock bolt! Castellan Wolfram steps out free, hands you the Baron's golden signet ring, and rallies the guard!
+            ~
+                The iron cell door still separates you — you first need a tool like a lockpick, key, crowbar, or acid.
+        ~ not $castellan_freed
+            : set $castellan_freed true
+            : set $know_crypt true
+            : player_take @signet_ring
+            You steady the castellan as he steps out of the cell. Gratefully he slips you the Baron's golden signet ring and hurries off to rally the loyal guards!
+        ~
+            Castellan Wolfram is already free.
+    ! show charter
+    ! show dispatch
+    ! show chalice
+    ! show letter
+        Wolfram clenches his fist: »That's the last straw! Keep every single piece of this evidence safe — with these we will expose Malachar before the entire castle!«
+
+@ signet_ring < tpl_item , gold heavy ring
+@ ring
+    $ _name "Signet Ring"
+    ? player_has @signet_ring
+        The massive golden signet ring of the House of Rabenstein that Castellan Wolfram gave you.
+    ! examine
+        Cut into the golden bezel is the crest of the taloned raven. It fits squarely into the recess of the raven statue behind the tapestry in the Great Hall.

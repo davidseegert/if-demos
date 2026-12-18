@@ -1,0 +1,61 @@
+' Base template for things the player can carry.
+' Kept separate from `scenery` so holding an item never competes with
+' a person, animal or fixed object in the same room.
+@ item
+    $ desc "A plain thing."
+
+    ! examine
+    ! inspect
+        $desc
+    ! look
+        You look at it, but see nothing new.
+
+    ! take
+    ! get
+    ! grab
+        : player_take $_object
+        You take it.
+    ! drop
+        ? player_has $_object
+            : player_drop $_object
+            You drop it.
+        ~
+            You do not have that.
+
+    ! touch
+    ! feel
+        You turn it over in your hands. Solid and worn.
+    ! smell
+        It smells familiar and a little worn.
+    ! listen
+        It is quiet.
+    ! search
+        You look it over. Nothing hidden.
+
+    ! read
+        There is nothing written on it.
+    ! eat
+        You cannot eat that.
+    ! taste
+        You would rather not.
+    ! drink
+        You cannot drink that.
+    ! throw
+    ! toss
+        You toss it lightly and catch it again.
+    ! wash
+        You wipe it clean.
+    ! open
+        It does not open.
+    ! close
+        It is already closed.
+    ! light
+        It will not light.
+    ! ring
+        It makes no sound.
+    ! play
+        Nothing happens.
+    ! break
+        It is stronger than it looks.
+    ! cut
+        You have nothing to cut it with.

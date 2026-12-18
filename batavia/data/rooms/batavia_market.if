@@ -1,0 +1,59 @@
+' Batavia - Ruined Market (west of square)
+
+=== Batavia Market Ruins ===
+Broken stalls under gold awnings. Ghost shoppers drift.
+Nix the ghost trader counts coins that fall through his fingers.
+The square is east. A tower climbs north.
+
+! east
+    : goto #batavia_square
+
+! north
+    : goto #batavia_tower
+
+! south
+! west
+    Ruined stalls. East is the square. North is the tower.
+
+@ nix, ghost_trader trader ghost nix_trader < person
+    Nix is a thin ghost in a rich coat. Coins shimmer in his palm.
+    ! examine
+    ! inspect
+        Nix traded here a hundred years ago. He still waits for customers.
+    ! talk
+    ! ask
+    ! hello
+        Nix bows deeply. "Pretty things! Pretty prices! ...Oh. You are alive. No sales today."
+    ! ask trade
+        "Trade? You have gold. I have... memories of trade. Search the stalls. Old gods still sit there."
+    ! ask idol
+        "The gold idol in the stalls? Joss at Brinehook pays 20 gold. I checked. Ghosts check prices too."
+    ! ask batavia
+        "We were rich, kind, loud. Then fog. Then quiet. Now ghosts shop forever."
+    ! ask reed
+        "Reed? Old captain. Lost his hat, lost his pride. The statue by the square knows."
+    ! ask tower
+        "North. Peak watches the sea from the tower top. Jon's log page rests in his desk."
+    ! ask gold
+        "Coins fall through my fingers now. Still... pretty."
+
+@ stalls, ruined_stalls market_stalls < container
+    $ searched 0
+    Broken market stalls with gold cloth.
+    ! examine
+    ! inspect
+        Old goods under dust: cloth, cups... and a gold glint.
+    ! search
+        ? = 0 $searched
+            : set $searched 1
+            : player_take @gold_idol
+            You search the stalls... a heavy gold idol!
+            Joss at Brinehook buys gold idols for 20 gold.
+        ~
+            Just dust and ghost cloth now.
+
+@ gold_idol, idol gold_statue < item
+    A heavy gold idol with ruby eyes.
+    ! examine
+    ! inspect
+        A gold idol. Joss at Brinehook dock pays 20 gold.

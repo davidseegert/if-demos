@@ -1,0 +1,14 @@
+! save <word$savename>
+    : save get $savename
+    Game state saved.
+
+! save
+    : save
+    Game state saved.
+
+! load <word$savename>
+    : load get $savename
+    Game state loaded.
+
+! load
+    Please enter the name of a save slot (e.g. LOAD 1).

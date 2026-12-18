@@ -1,0 +1,114 @@
+' Batavia - Bone Island Cave
+
+=== Bone Island Cave ===
+A low cave. A small fire. Old bones in a neat pile.
+Crabbe the hermit cooks crabs over the fire.
+The beach is south.
+
+! south
+    : goto #bone_beach
+
+! north
+    : goto #bone_garden
+
+! east
+! west
+    Cave walls. South is the beach. North is my garden. Mind the peppers.
+
+@ crabbe, hermit man crabbe_man < person
+@ hermit, crabbe man crabbe_man
+    Crabbe is thin, wild-haired, and gentle. Crab shells hang by the fire.
+    ! examine
+    ! inspect
+        Crabbe chose this cave over people. He is kind, once he knows you.
+    ! talk
+    ! ask
+    ! hello
+        Crabbe startles, then grins. "A living face! Sit. Fire is warm. Ask me things. I know this island stone by stone."
+    ! ask batavia
+        "Batavia? East, in fog. Jon's chart showed the way. Gold streets, ghost captain, a vault. Captain Reed guards it still. Dead men guard gold well."
+    ! ask wreck
+        "The Petrel broke north beach in a storm. Jon's bell is in her ribs. Search the wreck. Mara waits in Port Hazel."
+    ! ask bell
+        "Brass bell, bird carved on it. Search the wreck on the beach, south of here."
+    ! ask petrel
+        "Jon was a good lad. He shared crabs with me. The sea took his ship. I keep his memory warm here."
+    ! ask jon
+        "Jon. Kind. Brave. Foolish about gold. I miss him."
+    ! ask mara
+        "Mara still waits at Port Hazel. Give her the bell. It will hurt and heal."
+    ! ask coin
+        "Old coins sleep in the beach sand. Dig with a shovel. Pia sells shovels. Type dig on the beach, south of here."
+    ! ask dig
+        "Sand south, on the beach. A shovel. Type dig there."
+    ! ask ghost
+        "Ghosts? Reed at Batavia. Jon's ship bell in storms. The sea remembers."
+    ! ask treasure
+        "Treasure is a warm fire and a full belly. And... coins in sand. And gold at Batavia, if Reed lets you live."
+    ! ask home
+        "Home is this cave. Crabs, fire, quiet. People are loud weather."
+    ! ask food
+        "Crabs. Seaweed. Rain water. It is enough."
+    ! ask garden
+        "North of the cave. My garden drinks sea mist. Plant Bram's seeds in the plot. Wait a day. Harvest peppers."
+    ! ask pepper
+        "Hot peppers. Pia pays 6 gold each. Plant seeds north. One day wait. Type plant seeds, then harvest."
+    ! ask rum
+        ? = 1 $$crabbe_rum
+            Crabbe blinks, warm and happy. "Rum brings back songs."
+        ~
+            "Rum? Ha. Port Hazel sells rum. Bring old Crabbe a bottle... I will tell you fog secrets."
+    ! give rum
+    ! give rum to crabbe
+    ! give crabbe rum
+    ! use rum with crabbe
+    ! trade rum
+        ? player_has @rum
+            ? = 1 $$job_stage
+                : set $$job_stage 2
+                : set $$crabbe_rum 1
+                : player_use @rum
+                : set $$gold + 10 $$gold
+                : set $$score + 5 $$score
+                Crabbe takes the rum for his cave shelf. "Tomas job done! (+10 gold)"
+                ..
+                "Fog secret too: fog hates lantern light. Chart, boat, lantern. That is all. Go east, young walker."
+            ~ = 0 $$crabbe_rum
+                : set $$crabbe_rum 1
+                : player_use @rum
+                : set $$score + 10 $$score
+                Crabbe drinks and sings a low cave song. "Fog secret: fog hates lantern light, and loves... nothing. Chart, boat, lantern. That is all. Go east, young walker."
+            ~
+                Crabbe already shared your rum. He smiles anyway.
+        ~
+            Crabbe hopes for rum from Port Hazel.
+
+@ bones, bone_pile pile < container
+    A neat pile of old bones by the fire.
+    ! examine
+    ! inspect
+        Fish bones, crab shells... and a carved bone flute!
+    ! search
+        ? not player_has @bone_flute
+            : player_take @bone_flute
+            You search the pile... a bone flute! Pia buys flutes.
+        ~
+            You already have the flute.
+
+@ bone_flute, flute carved_flute < item
+@ flute, bone carved_flute
+    A carved bone flute.
+    ! examine
+    ! inspect
+        A carved bone flute. Pia buys it for 8 gold.
+    ! play
+        ? player_has @bone_flute
+            You play a soft cave tune. Crabbe hums along.
+        ~
+            You have no flute.
+
+@ fire, campfire < scenery
+    Crabbe's small cooking fire.
+    ! examine
+    ! inspect
+        Crabs cook over the fire. It smells wonderful.

@@ -1,0 +1,54 @@
+^ frage_berthold
+    ' Meister Berthold in der geheimen Kerkerzelle.
+
+    ? = &thema "berthold"
+        Berthold lächelt müde: »Ich bin der Hofalchemist des Barons und dein alter Lehrmeister, Lukas. Malachars Schergen schleppten mich hierher, weil ich sein Gift nicht brauen wollte.«
+    ~ = &thema "baron"
+        : set $wissen_katalysator true
+        »Baron Konrad ist ein gütiger Herr. Malachar nutzte seine Krankheit sofort aus. Das Gegengift muss aus Mondkraut und einem reinen Trägerstoff bestehen — Tinktur oder Quellwasser.«
+    ~ = &thema "malachar"
+        »Ein gefährlicher Mann. Er versteht genug von Alchemie, um die Schattenlilie zu kennen, aber nicht genug, um mein Gegengift zu kennen. Darin liegt unsere Chance.«
+    ~ = &thema "kastellan"
+        »Wolfram ist ein ehrlicher Mann. Ich hörte ihn durch die Westwand rufen, als man uns beide hier einsperrte. Wenn du ihn befreist, hast du einen treuen Verbündeten.«
+    ~ = &thema "albrecht"
+        »Albrecht war ein treuer Wachmeister. Ich half ihm einst, als seine Tochter Clara krank war. Ihr Tod hat ihn zerbrochen — mehr als der Verlust seiner Augen je vermochte.«
+    ~ = &thema "clara"
+        »Clara war ein sanftes Kind. Ich konnte ihr nicht mehr helfen, so sehr ich es auch versuchte. Albrecht hat ihr Medaillon auf dem Friedhof verloren.«
+    ~ = &thema "torwache"
+        »Halvar, der junge Wächter? Ein guter Junge, der für einen warmen Trunk vergisst, dass er ein Tor zu bewachen hat. So sind junge Leute nun einmal.«
+    ~ = &thema "schmied"
+        »Wieland und ich sind alte Freunde. Er schmiedet das Eisen, ich braue die Tränke. Zusammen haben wir so manchen langen Abend am Feuer verbracht.«
+    ~ = &thema "wirt"
+        »Gregor weiß, wie man Menschen zum Reden bringt. Sein Gewürzwein ist ein besseres Lösungsmittel als so manche Säure, die ich in meinem Labor mische.«
+    ~ = &thema "mara"
+        »Mara ist die Tochter des alten Müllers. Ich kaufte ihr einmal Silberwurz ab, der am Bach wuchs. Sie hat kluge Augen und ein tapferes Herz.«
+    ~ = &thema "anselm"
+        »Bruder Anselm ist ein Gelehrter. Er las mir aus den Chroniken vor, als ich noch am Hof weilte. Sein Rat war mir oft wertvoller als Gold.«
+    ~ = &thema "martha"
+        »Martha aus der Küche ist ein gutes Mädchen. Sie brachte mir früher Kräuter für meine Tränke und hütete meine Rezepte, wenn ich verreist war.«
+    ~ = &thema "fremder"
+        »Ein vermummter Bote Malachars schlich um mein Labor; ich vertraute ihm nie. Vermutlich hat er den Wein des Barons mit Schattenlilie vergiftet.«
+    ~ = &thema "geruecht"
+        : set $wissen_katalysator true
+        »Ich habe mir nie viel aus Dorfgerüchten gemacht, Lukas. Aber das Gerücht über Malachars Ritual in der Krypta ist leider wahr. Wir haben nur diese eine Nacht.«
+    ~ = &thema "gegengift"
+        : set $wissen_katalysator true
+        »Mondkraut aus dem Finsterwald braucht Silberwurz-Tinktur oder klares Quellwasser als Trägerstoff. Allein verflüchtigt sich die Essenz in der Destille, ehe ein Tropfen entsteht.«
+    ~ = &thema "mondkraut"
+        »Mondkraut wächst an der hohlen Eiche im Finsterwald. Pflücke es behutsam, Lukas — und vergiss den Trägerstoff nicht.«
+    ~ = &thema "schattenlilie"
+        »Schattenlilie ist ein tückisches Gift. Nur das Mondkraut kann ihren Schwarzen Schlaf brechen. Ich hätte Malachar nie für fähig gehalten, sie so meisterhaft zu dosieren.«
+    ~ = &thema "wein"
+        »Ich trinke lieber einen Kräutersud als Gregors Gewürzwein. Zu viel Gewürz vernebelt den Verstand — und ich brauche meinen klaren Kopf.«
+    ~ = &thema "passierschein"
+        »Papiere mit Malachars Siegel sind mir gleich. Mein Wissen öffnet andere Türen — und dein Dietrich oder mein Feueröl hoffentlich die Ketten hier.«
+    ~ = &thema "feuereoel"
+        »Mein Feueröl ist kostbar und gefährlich, Lukas. Auf einer Klinge entfacht es ein gleißendes Feuer; wirft man es in einen dunklen Bannkreis, zerreißt es die Runen. Trinken darfst du es niemals!«
+    ~ = &thema "krypta"
+        »Die Krypta liegt unter dem Rittersaal. Malachar schützt sich dort mit einem Blut-Bannkreis. Nur geweihtes Silber, Ätzsäure, mein Feueröl, der Runenstein oder die vereinte Garde können ihn brechen.«
+    ~ = &thema "rabensiegel"
+        »Das Rabensiegel ist ein uraltes Kleinod. In Malachars Händen wäre es eine Quelle schwarzer Macht. Du musst ihn unbedingt aufhalten.«
+    ~ = &thema "beweis"
+        »Beweise sind wie ein guter Katalysator: Sie verstärken die Wirkung. Mit Kelch, Urkunde und Depesche kannst du Malachar vor allen Augen entlarven.«
+    ~
+        Meister Berthold runzelt die Stirn: »Darüber weiß ich nichts, mein Junge.«

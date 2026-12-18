@@ -1,0 +1,58 @@
+' Batavia - Mara's House
+
+=== Mara's House ===
+A tidy sailor's house. Rope, charts, and a boat lamp.
+A writing desk stands by the window. Jon's log may rest there.
+The hill is south. Mara is usually in the tavern.
+
+! south
+    : goto #port_hill
+
+! north
+! east
+! west
+    House walls. South is the door.
+
+@ desk, writing_desk table drawer < container
+@ drawer, desk
+    $ page_taken 0
+    Mara's writing desk with maps and letters.
+    ! examine
+    ! inspect
+        Maps, letters... and a drawer that sticks.
+    ! search
+    ! search drawer
+        ? = 0 $page_taken
+            : set $page_taken 1
+            : player_take @log_page_one
+            You search the desk... a log page in Jon's handwriting!
+            Mara in the tavern will weep to see it. Give page to mara.
+        ~
+            Just maps and letters now.
+    ! open
+        Search the desk to find things.
+
+@ log_page_one, page torn_page log_one < item
+@ page, log_page_one log torn
+    A log page in Jon's strong handwriting.
+    ! examine
+    ! inspect
+    ! read
+        "...Day 9. Fog east smells of gold. Ada's lamp winked behind us. If I fall, Mara... the chart sleeps in three hands. Forgive me."
+    ! give
+    ! give to mara
+    ! give log page one to mara
+        : give_log_page
+
+@ photo, picture painting < scenery
+    A faded painting of a young captain and a little ship.
+    ! examine
+    ! inspect
+    ! read
+        Jon and the Petrel, painted proud. Mara painted it. She keeps it clean.
+
+@ shelf < container
+    Cups, rope, and a brass lamp.
+    ! examine
+    ! inspect
+        A sailor's shelf. Everything has a place.

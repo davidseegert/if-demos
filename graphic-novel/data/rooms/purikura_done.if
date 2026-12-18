@@ -1,0 +1,19 @@
+[[SCENE purikura Monday Rei smile]]
+*FLASH!* *WHIRRRR!*
+\n
+The dispenser slot hums and slides out a glossy, warm sheet of peelable mini-stickers bordered by star sparkles and glitter text.
+\n
+[Rei] "Here, cut it down the middle! Stick your half directly onto the back of your flip phone so you don't lose it!"
+\n
+She carefully affixes hers onto her metallic pink flip phone casing.
+\n
+[Rei] "This was such a fun afternoon... what should we do to wrap up the evening?"
+
+> Choose the finale for the day:
+  1 "Head to the quiet Kissaten cafe to relax with sweet cream sodas."
+    : goto #kissaten_cafe
+  2 "Ride the train to Akihabara Electric Town before nightfall."
+    : goto #akihabara_radio
+  3 "Listen to CD tracks at the music store across the street."
+    : goto #music_store
+

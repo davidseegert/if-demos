@@ -1,0 +1,40 @@
+^ show_status
+    ' Status display for the Chronicler
+    & proofs 0
+    ; set &proofs 0
+    ? $proof_chalice
+        ; set &proofs + 1 &proofs
+    ? $proof_charter
+        ; set &proofs + 1 &proofs
+    ? $proof_dispatch
+        ; set &proofs + 1 &proofs
+
+    [[B]]Chronicler Status[[/B]]
+    Silver thalers in pouch: $silver
+    Elapsed turns:           $turn
+    Evidence gathered:       &proofs of 3
+    ? player_has @torch
+        ? $torch_lit
+            Pitch torch: Burning brightly.
+        ~
+            Pitch torch: Still unlit.
+    ? $baron_healed
+        Baron Konrad: Healed and conscious.
+    ~
+        Baron Konrad: Still lies in the Black Sleep.
+    ? $castellan_freed
+        Castellan Wolfram: Freed from the dungeon.
+    ~
+        Castellan Wolfram: Still in captivity.
+    ? $berthold_freed
+        Master Berthold: Freed from the secret dungeon.
+    ~ $know_berthold
+        Master Berthold: Presumably imprisoned in the back dungeon wing.
+    ? $millwheel_free
+        Old Watermill: Millwheel freed and turning again.
+    ? $albrecht_helped
+        Albrecht: Granted peace of soul at the village graveyard.
+    ? $dispatch_forged
+        Mercenary Dispatch: Intercepted with a forged retreat order.
+    ? $alarm_bell_rung
+        Alarm Bell: Villagers and loyalists warned.

@@ -1,0 +1,106 @@
+' Base template for fixed scenery: boats, water, rocks, trees, signs...
+' Every noun in the game inherits these common replies, so no verb
+' can ever fall through to "No command recognized."
+@ scenery
+    $ desc "A part of the scenery."
+
+    ! examine
+    ! inspect
+        ? exists $desc
+            $desc
+        ~
+            You look closer. It is just scenery.
+    ! look
+        You look at it, but see nothing new.
+
+    ! touch
+    ! feel
+    ! rub
+    ! pat
+        You touch it. It feels solid and a little cold.
+    ! listen
+    ! hear
+        You listen. Wind and water, nothing more.
+    ! smell
+    ! sniff
+        It smells of salt and old wood.
+
+    ! search
+    ! rummage
+        You search carefully. Nothing more to find.
+    ! push
+    ! shove
+        It does not move.
+    ! pull
+    ! drag
+    ! tug
+        It does not move.
+
+    ! open
+        It does not open.
+    ! close
+    ! shut
+        It is already closed.
+    ! unlock
+    ! lock
+        It has no lock.
+
+    ! take
+    ! get
+    ! grab
+        You cannot take that.
+    ! drop
+        You are not carrying that.
+    ! throw
+    ! toss
+        You cannot throw that.
+
+    ! read
+        There is nothing written there.
+    ! climb
+        You cannot climb that.
+    ! sit
+        You cannot sit there.
+    ! sleep
+    ! lie
+        You cannot rest there.
+
+    ! drink
+        You cannot drink that.
+    ! eat
+        You cannot eat that.
+    ! taste
+    ! lick
+        You would rather not.
+    ! swim
+        You cannot swim there.
+    ! dig
+        The ground is too hard here.
+    ! fill
+        You cannot fill that.
+    ! pour
+        There is nothing to pour.
+    ! wash
+    ! clean
+        You wash it. It looks no different.
+
+    ! light
+        It will not light.
+    ! ring
+        It makes no sound.
+    ! play
+        Nothing happens.
+    ! knock
+        You knock. Silence answers.
+    ! kick
+        You kick it. Your foot hurts.
+    ! wave
+        You wave. Nothing waves back.
+    ! cut
+        You have nothing to cut it with.
+    ! break
+    ! smash
+        It is stronger than it looks.
+    ! fix
+    ! mend
+        You cannot fix that.

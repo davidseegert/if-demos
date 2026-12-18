@@ -1,0 +1,16 @@
+' Basis-Vorlage für Tränke, Zutaten, Speisen und Phiolen
+@ tpl_trank < tpl_gegenstand
+    ! untersuche
+        Ein sorgsam verwahrter Stoff — prüfe Geruch und Wirkung, bevor du ihn vorschnell einsetzt.
+    ! rieche
+        Ein deutlicher, charakteristischer Duft steigt dir in die Nase.
+    ! taste
+        Das Gefäß oder Bündel fühlt sich sicher verschlossen und unversehrt an.
+    ! oeffne
+        Du hältst es lieber verschlossen, bis du genau weißt, wo du es anwenden willst.
+    ! iss
+        Als ausgebildeter Medicus-Lehrling schluckst du nichts unbedacht hinunter!
+    ! trinke
+        Du solltest diesen wertvollen oder gefährlichen Inhalt nicht leichtfertig selbst trinken.
+    ! braue
+        Allein hier auf offener Hand lässt sich nichts brauen — dafür brauchst du die Alchemiedestille.

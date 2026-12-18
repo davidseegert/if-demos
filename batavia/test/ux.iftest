@@ -1,0 +1,120 @@
+' Onboarding and parser affordances.
+
+TEST intro_shows_goal_and_purse
+    OUTPUT Welcome to Batavia
+    OUTPUT 50 gold
+    OUTPUT open its gold vault
+    EXPECT = 1 $$intro_seen
+    INPUT look
+    INPUT status
+    OUTPUT Gold: 50
+
+TEST look_at_describes_things
+    INPUT look at board
+    OUTPUT Ferry trips from here
+    INPUT l tomas
+    OUTPUT boatman of Port Hazel
+
+TEST look_alone_still_shows_room
+    INPUT look
+    OUTPUT Port Hazel Docks
+    EXPECT = #_main $_room
+
+TEST friendly_aliases
+    INPUT hi tomas
+    OUTPUT Tomas waves
+    INPUT score
+    OUTPUT Gold: 50
+    INPUT go north
+    OUTPUT Port Hazel Market
+    EXPECT = #port_market $_room
+
+TEST take_all_gives_guidance
+    INPUT take all
+    OUTPUT one thing at a time
+
+TEST drop_all_empties_pack
+    : player_take @bread
+    : player_take @oil
+    INPUT drop all
+    OUTPUT drop everything you are carrying
+    EXPECT not player_has @bread
+    EXPECT not player_has @oil
+
+TEST drop_all_drops_stacks
+    : player_take @bread
+    : player_take @bread
+    INPUT drop all
+    OUTPUT drop everything you are carrying
+    EXPECT not player_has @bread
+
+TEST put_does_not_silently_drop
+    : player_take @bread
+    INPUT put bread in board
+    OUTPUT cannot put that there
+    EXPECT player_has @bread
+    INPUT put bread down
+    OUTPUT put it down
+    EXPECT not player_has @bread
+
+TEST board_is_a_noun_not_a_sail_command
+    INPUT open board
+    OUTPUT It does not open.
+
+TEST sail_inland_says_go_to_dock
+    : set $$own_boat 1
+    : goto #port_market
+    INPUT sail turtle
+    OUTPUT must be at a dock
+
+TEST hint_names_the_first_chart_piece
+    : set $$own_boat 1
+    INPUT hint
+    OUTPUT Chart piece 1
+    OUTPUT give oil to Ada
+
+TEST unknown_command_gives_help
+    INPUT flurb
+    OUTPUT I do not understand that
+    OUTPUT hint for a nudge
+
+TEST unknown_nouns_say_so
+    INPUT look at dragon
+    OUTPUT You do not see dragon here.
+    INPUT take dragon
+    OUTPUT You do not see dragon here.
+    INPUT drop dragon
+    OUTPUT are not carrying that
+
+TEST widow_dock_has_fishing
+    : goto #widow_dock
+    INPUT fish
+    OUTPUT black rock
+
+TEST lighthouse_text_updates_after_oil
+    : set $$ada_done 1
+    : goto #widow_light
+    INPUT look
+    OUTPUT smiles beside a warm lamp
+
+TEST drop_all_can_recover_the_boat
+    : set $$own_boat 1
+    : player_take @little_gull
+    INPUT drop all
+    OUTPUT drop everything you are carrying
+    EXPECT not player_has @little_gull
+    INPUT take boat
+    OUTPUT step back aboard
+    EXPECT player_has @little_gull
+
+TEST square_text_updates_after_guard
+    : set $$guard_done 1
+    : goto #batavia_square
+    INPUT look
+    OUTPUT vault door stands open
+
+TEST vault_text_updates_after_open
+    : set $$vault_open 1
+    : goto #batavia_vault
+    INPUT look
+    OUTPUT open and empty

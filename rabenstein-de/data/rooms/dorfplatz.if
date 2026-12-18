@@ -1,0 +1,193 @@
+$ _name "Der Dorfplatz von Rabental"
+[[B]]$_name [[/B]]
+[[IMAGE images/dorfplatz.jpg]]
+Kalte Regentropfen trommeln auf das Kopfsteinpflaster des verlassenen Dorfplatzes. In der Mitte steht ein alter steinerner Ziehbrunnen, daneben ein verwittertes Anschlagbrett.
+? and $brunnen_oben not player_has @rostschluessel
+    Im hochgezogenen Brunneneimer glitzert ein alter Eisenschlüssel!
+Unter dem Vordach kauert der alte blinde Bettler Albrecht in seinen Lumpen.
+\n
+Wege: Im NORDEN führt der steile Weg hinauf zum Burgtor. Im WESTEN leuchtet warm die Schenke »Zum Schwarzen Raben«. Im OSTEN glüht das Feuer der Dorfschmiede. Im SÜDEN beginnt der düstere Finsterwald.
+
+! norden
+! burgpforte
+! burgtor
+! burg
+    : goto #burgpforte
+
+! westen
+! schenke
+    : goto #schenke
+
+! osten
+! schmiede
+    : goto #schmiede
+
+! sueden
+! finsterwald
+! wald
+    : goto #finsterwald
+
+@ brunnen < tpl_behaelter , alter steinerner dorfbrunnen ziehbrunnen eimer kurbel
+    $ _name "Dorfbrunnen"
+    Ein tiefer, bemooster Ziehbrunnen aus grauem Feldstein mit einer eisernen Kurbel.
+    ? not $brunnen_oben
+        Die Kette hängt tief in den dunklen Schacht hinab.
+    ~
+        Der hölzerne Eimer hängt oben am Brunnenrand.
+        ? not player_has @rostschluessel
+            Zwischen nassem Schlamm liegt ein alter Eisenschlüssel im Eimer.
+    ! untersuche
+        Du beugst dich über den steinernen Rand.
+        ? not $brunnen_oben
+            Unten im schwarzen Wasser schimmert etwas an der Kette. Die schwere Eisenkurbel am Rand sieht zwar verrostet aus, scheint aber noch beweglich zu sein.
+        ~
+            Der Eimer wurde bereits nach oben gekurbelt.
+            ? not player_has @rostschluessel
+                Zwischen Laub und Schlick liegt darin ein rostiger Eisenschlüssel.
+            ~
+                Der Eimer enthält nur noch trübes Regenwasser.
+    ! lausche
+        Ein hohles Tropfen hallt aus der feuchten Tiefe des Brunnenschachts empor.
+    ! rieche
+        Aus dem Schacht steigt kühler Geruch nach nassem Moos und alten Steinen auf.
+    ! ziehe
+    ! drehe
+    ! benutze
+    ! oeffne
+    ! oben
+        ? not $brunnen_oben
+            Mit quietschender Kette drehst du die schwere Eisenkurbel, bis der triefende Holzeimer am Brunnenrand einrastet. Zwischen Schlick und Laub blitzt ein alter rostiger Eisenschlüssel auf!
+            : set $brunnen_oben true
+        ~
+            Der Brunneneimer ist bereits ganz oben.
+    ! benutze oelkanne
+        ? not $brunnen_oben
+            ? player_has @oelkanne
+                : set $brunnen_oben true
+                Du schmierst die verrostete Eisenkurbel mit etwas Öl — lautlos und leicht gleitet der triefende Eimer nach oben und offenbart einen rostigen Eisenschlüssel!
+            ~
+                Du hast keine Ölkanne bei dir.
+        ~
+            Die Kurbel läuft bereits geschmiert, und der Eimer ist oben.
+    ! benutze seil
+        ? not $brunnen_oben
+            ? player_has @seil
+                : set $brunnen_oben true
+                Mit dem Enterhaken angelst du den alten Holzeimer mühelos aus dem Brunnenschacht herauf! Im nassen Schlamm blitzt ein rostiger Eisenschlüssel auf!
+            ~
+                Du hast kein Seil bei dir.
+        ~
+            Der Brunneneimer hängt bereits oben am Brunnenrand.
+    ! wirf silber
+        ? >= $silber 1
+            : set $silber - $silber 1
+            Ein leises »Pling!« hallt aus dem tiefen Brunnenschacht herauf. Möge der kleine Wunschbrunnen dir für diese schwere Nacht Glück schenken!
+        ~
+            Dein Beutel enthält keinen einzigen Silbertaler mehr.
+    ! klettere
+        Der Brunnenschacht ist eng, schleimig und bodenlos — da hinabzuklettern wäre der sichere Tod.
+    ! trinke
+        ? $brunnen_oben
+            Das abgestandene Brunnenwasser im Eimer ist voller Laub und Schlick — lieber nicht trinken!
+        ~
+            Der Eimer hängt tief unten im Schacht.
+    ! schoepfe
+    ! benutze flasche
+        ? player_has @flasche
+            Das Brunnenwasser ist viel zu schlammig und trüb für feine Alchemie.
+        ~
+            Du hast kein Gefäß bei dir.
+
+@ rostschluessel < tpl_gegenstand , rostiger alter eisenschluessel schluessel
+    $ _name "rostiger Eisenschlüssel"
+    ? $brunnen_oben
+        ? not player_has @rostschluessel
+            Ein schwerer, vom Brunnenwasser angerosteter Schlüssel mit dem Wappen des Hofalchemisten.
+    ! untersuche
+        Ein schwerer Eisenschlüssel, dessen Bart wie eine Schlange geformt ist. Auf dem Griff ist das Zeichen des Alchemistenturms eingraviert.
+    ! nimm
+        ? $brunnen_oben
+            ? not player_has @rostschluessel
+                : player_take @rostschluessel
+                : set $schluessel_genommen true
+                Du nimmst den rostigen Eisenschlüssel aus dem Brunneneimer und steckst ihn ein.
+            ~
+                Du trägst den rostigen Schlüssel bereits bei dir.
+        ~
+            Noch ist in Reichweite kein Schlüssel zu sehen. Der Brunnenschacht dürfte eher etwas verbergen.
+
+@ anschlagbrett < tpl_dokument , verwittertes brett bekanntmachung aushang
+    $ _name "Anschlagbrett"
+    Ein hölzernes Brett mit einem mit Siegellack befestigten Pergament.
+    ! untersuche
+    ! lies
+        Auf dem Pergament steht in strenger Kanzleischrift:
+        »KUNDMACHUNG DES GROSSINQUISITORS MALACHAR: Wegen der schweren Erkrankung unseres Herrn Baron Konrad ist der Zutritt zur Burg Rabenstein bei Todesstrafe verboten! Nur Inhaber eines gesiegelten Passierscheins dürfen das Haupttor passieren.«
+    ! nimm
+        Das Pergament ist mit dicken Eisennägeln tief ins Holz geschlagen — es würde beim Abreißen nur zerfetzen.
+
+@ albrecht < tpl_person , alter blinder bettler greis waechter
+    Ein gebeugter Greis in einem geflickten Wollmantel, der leise vor sich hin murmelt.
+    ! untersuche
+        Albrecht war einst Wachmeister auf der Burg, bevor Malachar ihn verjagte. Seine Augen sind trüb, doch seine Ohren sind scharf wie die eines Luchses.
+    ! sprich
+        : set $wissen_mondkraut true
+        : set $wissen_brunnen true
+        Albrecht hebt lauschend den Kopf: »Bist du das, junger Lukas? Höre gut zu! Der Baron wurde vergiftet — mit Schattenlilie! Nur ein Sud aus dem silbrigen Mondkraut aus dem Finsterwald kann den Schwarzen Schlaf brechen. Und als Malachars Schergen gestern den Hofalchemisten und den Kastellan fortschleppten, hörte ich, wie dein alter Meister Berthold vorher noch etwas Schweres hier in den Dorfbrunnen warf!«
+        ? not $albrecht_geholfen
+            : set $albrecht_auftrag true
+            \n
+            ? $grab_kerze_an
+                »Spürst du diesen warmen Frieden in der Luft? Mir ist, als brenne endlich wieder ein Licht bei meiner Clara auf dem Friedhof... nur ihr kleines Silbermedaillon fehlt mir noch...«
+            ~
+                Er senkt die Stimme zu einem brüchigen Flüstern: »Und wenn dich dein Weg hinter die Klosterruine zum alten Dorffriedhof führt... dort ruht meine Tochter Clara unter Efeu. Seit man mich aus dem Tal verjagte, konnte ich ihr keine Kerze mehr entzünden — und irgendwo dort verlor ich ihr silbernes Medaillon...«
+    ! gib wein
+        ? player_has @wein
+            : set $wissen_gitter true
+            Albrecht schnuppert erfreut am warmen Gewürzdampf: »Behalt deinen kostbaren Krug nur für die Wachen droben, Lukas — aber allein für die Geste verrate ich dir: Rechts neben dem Burgtor gibt es ein verrostetes Abflussgitter in den Hof! Mit Öl und einem Hebel ließe es sich lautlos öffnen!«
+        ~
+            Du hast keinen Gewürzwein bei dir.
+    ! gib silber
+    ! gib beutel
+        ? >= $silber 1
+            : set $silber - $silber 1
+            : set $wissen_gitter true
+            Du drückst dem alten Albrecht einen Silbertaler in die zitternde Hand.
+            »Habt tausend Dank, edler Herr! Wisset noch eines: Das alte Abflussgitter rechts neben dem Burgtor führt direkt in den Burghof. Es ist völlig eingerostet, aber mit etwas Schmiedeöl und einer Eisenstange ließe es sich gewiss lautlos aufstemmen!«
+        ~
+            Du hast leider keinen einzigen Silbertaler mehr im Beutel.
+    ! gib brot
+        ? player_has @brot
+            : player_use @brot
+            : set $wissen_gitter true
+            Albrecht bricht ein Stück vom warmen Roggenbrot ab und lächelt zahnlos: »Gottes Lohn, Lukas! Wusstest du, dass rechts neben dem Burgtor ein altes Abflussgitter liegt? Mit Öl und Hebelwerkzeug kommt man dort ungesehen in den Burghof.«
+        ~
+            Du hast kein Brot bei dir.
+    ! gib medaillon
+    ! zeige medaillon
+        ? $albrecht_geholfen
+            Albrecht drückt das Silbermedaillon fest ans Herz: »Hab Dank für alles, Lukas.«
+        ~ player_has @medaillon
+            : player_use @medaillon
+            : set $albrecht_geholfen true
+            : set $wissen_geheimfach true
+            : player_take @wachschluessel
+            Albrechts zitternde Finger ertasten die feine Gravur des Medaillons. Tränen rinnen über seine Wangen.
+            ? $grab_kerze_an
+                »Und jemand hat sogar ein Licht auf Claras Grab entzündet — ich spüre den Frieden bis hierher!«
+                : set $silber + 2 $silber
+                Er löst einen schweren Messingschlüssel und zwei letzte Silbertaler aus seinem Futter: »Nimm meinen alten Wachmeisterschlüssel — er öffnet alte Verlies- und Truhenschlösser auf der Burg! Und merke dir: In der Burgbibliothek verbirgt sich hinter der Chronik der Schwarzen Schwingen ein Geheimfach!«
+            ~
+                »Das ist Claras Medaillon! Hab tausend Dank, Lukas. Wenn du noch Zeit findest, entzünde ihr auch eine Kerze auf dem Grab — hier, nimm zum Dank meinen alten Wachmeisterschlüssel für Truhen und Kerker der Burg, und vergiss nicht das Geheimfach hinter der Chronik der Schwarzen Schwingen in der Burgbibliothek!«
+        ~
+            Du hast kein Medaillon bei dir.
+    ! zeige brief
+    ! zeige urkunde
+        Albrecht horcht auf deine Beschreibung der Papiere: »Malachar war schon immer gierig nach dem Rabensiegel — bewahr solche Beweise gut auf!«
+
+@ wachschluessel < tpl_gegenstand , alter messingschluessel wachmeisterschluessel
+    $ _name "Wachschlüssel"
+    ? player_has @wachschluessel
+        Ein abgewetzter Messingschlüssel mit der alten Wachmeister-Marke von Burg Rabenstein.
+    ! untersuche
+        Albrechts ehemaliger Generalschlüssel für Truhen und Arrestzellen der Burg.

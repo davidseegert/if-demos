@@ -1,0 +1,196 @@
+' 04 - Dorfschmiede (Werkzeug, Schwert schmieden/veredeln),
+' Wassermuehle (Muehlrad, Mara, Enterhakenseil) und
+' Kräuterhütte (Notiz, Tinktur, Flasche, Feuerstein).
+
+TEST schmiede_werkzeug_nehmen_und_doppelt
+    : goto #schmiede
+    INPUT nimm brecheisen
+    OUTPUT hängst es an deinen Gürtel
+    INPUT nimm oelkanne
+    OUTPUT Umhängetasche
+    INPUT nimm schwert
+    OUTPUT Waffentonne und gürtest es dir um
+    EXPECT player_has @brecheisen
+    EXPECT player_has @oelkanne
+    EXPECT player_has @schwert
+    INPUT nimm schwert
+    OUTPUT führst das Schwert bereits bei dir
+
+TEST schmied_sprechen_und_schwert_zeigen
+    : goto #schmiede
+    INPUT sprich schmied
+    OUTPUT nimm dir ruhig mein Brecheisen
+    INPUT zeige schwert schmied
+    OUTPUT führst kein Schwert bei dir
+    : player_take @schwert
+    INPUT zeige schwert schmied
+    OUTPUT Viel zu schartig, Junge
+
+TEST schwert_schmieden_beim_schmied
+    : goto #schmiede
+    INPUT schmiede schwert
+    OUTPUT Nimm das Schwert zuerst aus der Tonne an dich
+    EXPECT not $$schwert_geschmiedet
+    : player_take @schwert
+    INPUT schmiede schwert
+    OUTPUT Ritter
+    EXPECT $$schwert_geschmiedet
+    INPUT schmiede schwert
+
+TEST schwert_schmieden_auf_dem_amboss
+    : goto #schmiede
+    : player_take @schwert
+    INPUT benutze schwert mit amboss
+    OUTPUT entsteht ein scharfes, blitzendes Ritterschwert
+    EXPECT $$schwert_geschmiedet
+
+TEST schwert_veredeln_mit_feueroel
+    : goto #schmiede
+    : player_take @schwert
+    : set $$schwert_geschmiedet true
+    : player_take @feuereoel
+    INPUT benutze schwert mit feuereoel
+    OUTPUT feurig-goldener Schimmer
+    EXPECT $$waffe_veredelt
+    EXPECT not player_has @feuereoel
+
+TEST schwert_veredeln_schutzfaelle
+    : goto #schmiede
+    : player_take @feuereoel
+    INPUT benutze schwert mit feuereoel
+    OUTPUT Nimm das Schwert erst an dich
+    : player_take @schwert
+    INPUT benutze schwert mit feuereoel
+    OUTPUT würde das Öl nicht haften
+    EXPECT not $$waffe_veredelt
+
+TEST fackel_an_schmiedeesse_entzuenden
+    : goto #schmiede
+    : player_take @fackel
+    INPUT entzuende fackel
+    OUTPUT weißglühende Schmiedeesse
+    EXPECT $$fackel_brennt
+
+TEST mara_sprechen_gibt_auftrag_und_hinweis
+    : goto #muehle
+    INPUT sprich mara
+    OUTPUT Mein Mühlrad klemmt
+    OUTPUT schenke ich dir meines Vaters altes Enterhakenseil
+    EXPECT $$mara_gesprochen
+    EXPECT $$wissen_wein
+
+TEST muehlrad_erst_oelen_dann_hebeln
+    : goto #muehle
+    : player_take @brecheisen
+    INPUT benutze brecheisen mit muehlrad
+    OUTPUT trockenen Eisenlager knirschen warnend
+    EXPECT not $$muehlrad_frei
+    : player_take @oelkanne
+    INPUT benutze oelkanne mit muehlrad
+    OUTPUT rote Staub weicht sofort auf
+    EXPECT @muehlrad$rad_geoelt
+    INPUT benutze brecheisen mit muehlrad
+    OUTPUT Mühlrad setzt sich ächzend in Bewegung
+    EXPECT $$muehlrad_frei
+    EXPECT = 7 $$silber
+    EXPECT player_has @seil
+
+TEST muehlrad_mit_fab_schwert_loesen
+    : goto #muehle
+    : player_take @schwert
+    : set @muehlrad$rad_geoelt true
+    INPUT benutze schwert mit muehlrad
+    OUTPUT prallt wirkungslos an dem harten Eichenast ab
+    EXPECT not $$muehlrad_frei
+    : set $$schwert_geschmiedet true
+    INPUT benutze schwert mit muehlrad
+    OUTPUT schlägst du den verkeilten Eichenast zwischen den Schaufeln durch
+    EXPECT $$muehlrad_frei
+    EXPECT player_has @seil
+
+TEST muehlrad_saeure_und_bereits_frei
+    : goto #muehle
+    : player_take @saeure
+    INPUT benutze saeure mit muehlrad
+    OUTPUT löst sich der alte Rost in Sekunden auf
+    EXPECT @muehlrad$rad_geoelt
+    : set $$muehlrad_frei true
+    : player_take @brecheisen
+    INPUT benutze brecheisen mit muehlrad
+    OUTPUT dreht sich bereits ungehindert
+
+TEST seil_vor_der_reparatur_zurueckgehalten
+    : goto #muehle
+    INPUT nimm seil
+    OUTPUT Hilf mir erst mit dem Mühlrad
+    EXPECT not player_has @seil
+    : set $$muehlrad_frei true
+    INPUT nimm seil
+    OUTPUT hängst das schwere Hanfseil mit Enterhaken über deine Schulter
+    EXPECT player_has @seil
+
+TEST mara_nach_reparatur_und_bach_wasser
+    : goto #muehle
+    : set $$muehlrad_frei true
+    INPUT sprich mara
+    OUTPUT Seit das Rad wieder läuft
+    INPUT trinke muehlbach
+    OUTPUT benetzt dir kurz die Lippen
+    INPUT benutze flasche mit muehlbach
+    OUTPUT kein passendes Gefäß zum Schöpfen
+
+TEST bachwasser_zu_truebe_fuer_flasche
+    : goto #muehle
+    : player_take @flasche
+    INPUT benutze flasche mit muehlbach
+    OUTPUT zu trüb und voller Laubschwebstoffe
+
+TEST kraeuternotiz_lesen_und_nehmen
+    : goto #kraeuterhuette
+    INPUT lies notiz
+    OUTPUT reinen Trägerstoff
+    OUTPUT hintere Westwand stets seltsam hohl
+    EXPECT $$wissen_mondkraut
+    EXPECT $$wissen_katalysator
+    EXPECT $$wissen_berthold
+    INPUT nimm notiz
+    OUTPUT steckst die vergilbte Kräuternotiz
+    EXPECT player_has @notiz
+
+TEST tinktur_flasche_feuerstein_nehmen
+    : goto #kraeuterhuette
+    INPUT nimm tinktur
+    OUTPUT Gläschen mit der Silberwurz-Tinktur
+    EXPECT $$tinktur_genommen
+    INPUT nimm flasche
+    OUTPUT leere Kristallflasche behutsam in deine Tasche
+    EXPECT $$flasche_genommen
+    INPUT nimm feuerstein
+    OUTPUT Feuerzeug samt Zunder an dich
+    EXPECT $$feuerstein_genommen
+    INPUT nimm tinktur
+    OUTPUT trägst die Silberwurz-Tinktur bereits bei dir
+
+TEST flasche_nach_quellwasser_genommen
+    : goto #kraeuterhuette
+    : set $$quellwasser_genommen true
+    : player_take @quellwasser
+    INPUT nimm flasche
+    OUTPUT längst mit reinem Quellwasser gefüllt
+    EXPECT not player_has @flasche
+
+TEST moerser_riechen_und_kaltes_brauen_verweigern
+    : goto #kraeuterhuette
+    INPUT rieche moerser
+    OUTPUT Schattenlilie zerrieben
+    EXPECT $$wissen_mondkraut
+    INPUT benutze mondkraut mit moerser
+    OUTPUT erfordert echte Hitze und eine kupferne Destille
+
+TEST fackel_mit_feuerstein_in_der_huette
+    : goto #kraeuterhuette
+    : player_take @fackel
+    : player_take @feuerstein
+    INPUT entzuende fackel
+    OUTPUT schlägst mit deinem Feuerstein Funken
+    EXPECT $$fackel_brennt

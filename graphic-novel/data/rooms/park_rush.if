@@ -1,0 +1,15 @@
+[[SCENE park Monday Rei serious]]
+[Rei] "Shibuya already? You're obsessed with beating that high score on Beatmania, aren't you?"
+\n
+She adjusts the ribbon in her bright peach-pink hair and smiles warmly.
+\n
+[Rei] "Fine, fine! But if we're hitting Shibuya, you have to buy me a purikura sticker photo sheet afterwards!"
+
+> Your reaction:
+  1 "Deal! Let's sprint to the Yamanote Line platform!"
+    : goto #shibuya_crossing
+  2 "Actually, let's take our time with coffee at the Kissaten first."
+    : goto #kissaten_cafe
+  3 "Change of plans—let's explore the neon alleys of Akihabara."
+    : goto #akihabara_radio
+

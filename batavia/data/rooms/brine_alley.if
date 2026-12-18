@@ -1,0 +1,48 @@
+' Batavia - Brinehook Alley (north of market)
+
+=== Brinehook Alley ===
+A dark alley of whispers. Lanterns swing.
+Nox the whisperer waits in shadow.
+The market is south. A warehouse door stands east.
+
+! south
+    : goto #brine_market
+
+! east
+    : goto #brine_warehouse
+
+! north
+! west
+    Alley walls. South is the market. East is the warehouse.
+
+@ nox, whisperer man informer shadow < person
+    Nox is thin, hooded, and all ears.
+    ! examine
+    ! inspect
+        Nox hears everything on Brinehook. He sells words for rum... mostly he gives them free.
+    ! talk
+    ! ask
+    ! hello
+        Nox whispers: "Words are cheap. Rum makes them cheaper."
+    ! ask rumour
+        Nox leans close: "Tomas jobs rotate: bread to Ada, rum to Crabbe, banana to Polly. Type job. Steady gold."
+    ! ask jobs
+        "Bread to Ada pays 12. Rum to Crabbe pays 10. Banana to Polly pays 8. Tomas at Port Hazel docks. Type job."
+    ! ask batavia
+        "Ghost city east. Reed guards gold with a skeleton. A hat scares skeletons. A cutlass too. Vex sells cutlasses."
+    ! ask log
+        "Jon's log pages? House desk on Port Hazel hill. Ship cabin on Bone Island. Tower top in Batavia. Mara weeps for them."
+    ! ask shell
+        "Saba's shells? This beach hides one, in the old boat. Search boat south of the dock."
+    ! ask guard
+        "Skeleton guard? Fight guard with a cutlass from Vex. Or give Reed his hat and watch bones run."
+    ! ask joss
+        "Joss buys coins, jewels, obsidian, gems, idols. Dock south. He pays well."
+    ! ask vex
+        "Vex sells cutlasses and lockpicks in the market. South."
+
+@ shadows < scenery
+    Alley shadows move when you look away.
+    ! examine
+    ! inspect
+        Every shadow might be Nox. Every shadow might be ears.

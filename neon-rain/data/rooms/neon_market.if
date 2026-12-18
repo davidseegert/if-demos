@@ -1,0 +1,143 @@
+[[IMAGE neon_market.jxl 0 0]]
+
+A rainy plaza with glowing ads. Neon lights reflect in
+.. deep puddles.
+..
+? = 0 $$door_open
+    To the east, a heavy mag-door blocks the Transit Hub.
+~
+    To the east, the mag-door to the Transit Hub is open.
+..
+West: Alley. North: Cyber Clinic. South: Afterglow Club.
+
+' --- Navigation ---
+
+! west
+    : goto #back_alley
+
+! north
+    : goto #cyber_clinic
+
+! south
+    : goto #afterglow_club
+
+! east
+    ? = 1 $$door_open
+        : goto #transit_hub
+    ~
+        The mag-door is sealed shut. You need the passcode
+        .. or another way to bypass it.
+
+' --- Room Commands ---
+
+! enter <word$code>
+! type <word$code>
+    ? = 1 $$door_open
+        The mag-door is already open.
+
+    ? = 0 $$door_open
+        ? = 1024 $code
+            You punch 1-0-2-4 into the keypad. The light
+            .. turns green and the mag-door slides open.
+            : set $$door_open 1
+
+    ? = 0 $$door_open
+        ? not = 1024 $code
+            The keypad buzzes red. Invalid code.
+
+! use keypad
+    I need to enter a numeric code into the keypad.
+
+! use cracker
+! hack
+! hack door
+! use module with door
+    ? = 0 $$door_open
+        ? player_has @cracker
+            You slap the datacracker module onto the
+            .. exposed keypad circuitry. It runs a brute-force
+            .. algorithm, numbers cascading across its tiny screen.
+            ..
+            Three seconds later, the light turns green and
+            .. the mag-door slides open with a heavy pneumatic hiss.
+            : set $$door_open 1
+        ~
+            You don't have the hardware to override this
+            .. electronically.
+    ~
+        The mag-door is already open.
+
+! use crowbar with door
+! use crowbar on door
+! pry door
+! force door
+    ? = 0 $$door_open
+        The mag-locks are far too powerful for manual 
+        .. leverage. You'll need a military-grade cracker 
+        .. or the correct code to get through this.
+    ~
+        The door is already open.
+
+' --- Objects ---
+
+@ door, mag-door gate portal
+    A thick plasteel door.
+    ? = 0 $$door_open
+        It's locked. A keypad is mounted nearby.
+    ~
+        It's open and humming with power.
+
+    ! x
+    ! examine
+        You can see the magnetic locks holding it in place.
+        .. High-tech, and definitely electronically sealed.
+        .. A keypad is mounted on the wall nearby. You'll need
+        .. a passcode or a way to bypass the circuits to get 
+        .. into the Transit Hub.
+
+    ! kick
+    ! hit
+        You kick the door. It makes a dull thud. Your leg
+        .. hurts now.
+
+    ! touch
+        The metal is cold to the touch.
+
+    ! search
+        You look around the door frame. Nothing but
+        .. exposed wires and grime.
+
+' --- Scenery ---
+
+@ puddles
+    Reflecting the neon signs above.
+    ! x
+    ! examine
+        The water is oily and dark. 
+
+@ ads
+    Holographic billboards for neural implants.
+    ! x
+    ! examine
+        Bright, colorful, and completely fake.
+
+@ plaza
+    The common area of the market.
+    ! x
+    ! examine
+        Usually crowded, but currently empty due to the
+        .. Enforcer sweeps.
+
+@ wiring
+@ electronics
+    Bundles of fiber-optic cables hang from the ceiling.
+    ! x
+    ! examine
+        They're messy and poorly maintained. A fire hazard.
+
+@ signage
+@ billboards
+    Large neon signs advertising cheap neon signs advertising cheap implants.
+    ! x
+    ! examine
+        The colors are so bright they almost hurt to look at.

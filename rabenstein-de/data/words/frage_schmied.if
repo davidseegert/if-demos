@@ -1,0 +1,47 @@
+^ frage_schmied
+    ' Meister Wieland in der Dorfschmiede.
+
+    ? = &thema "schmied"
+        Wieland klopft mit der Faust auf den Amboss: »Seit vierzig Jahren schlage ich hier Eisen. Meine Klingen trugen das Rabenwappen, lange bevor Malachar sich im Tal breitmachte.«
+    ~ = &thema "baron"
+        »Baron Konrad war ein gerechter Herr. Er hat meine Klingen nie für Unrecht verlangt. Wenn er wirklich vergiftet wurde, dann soll der Schuldige meinen Hammer spüren.«
+    ~ = &thema "kastellan"
+        »Kastellan Wolfram war der beste Waffenmeister, den die Burg je hatte. Ein Mann von Wort und geradem Rücken. Dass Malachar ihn eingesperrt hat, ist eine Schande.«
+    ~ = &thema "berthold"
+        »Meister Berthold? Ein kluger Kopf, wenn auch seine Tränke manchmal gefährlich qualmen. Du bist sein Lehrling, Lukas? Dann steh ihm bei — er ist ein guter Lehrer.«
+    ~ = &thema "albrecht"
+        »Der alte Wachmeister Albrecht! Ein ehrlicher Kerl. Vor Malachar hielt er die Burg wie ein Schloss zusammen. Dass er seine Clara verloren hat, hat mich tiefer getroffen als jeder Hammerschlag.«
+    ~ = &thema "clara"
+        »Clara, die Tochter des alten Albrecht? Ich schmiedete ihr einmal ein kleines Eisenherz. Ihr Tod hat den Wachmeister schwer getroffen — und mich auch.«
+    ~ = &thema "torwache"
+        »Halvar ist ein guter Junge, aber kein Held. Er zittert am Tor lieber in der Kälte, als Mut zu zeigen. Gib ihm etwas Warmes zu trinken, dann ist er dir gewogen.«
+    ~ = &thema "wirt"
+        »Gregor ist ein gerissener Wirt, aber er hat ein gutes Herz. Manchmal schenkt er mir einen Krug aufs Haus. Wer etwas über das Tal wissen will, fragt ihn.«
+    ~ = &thema "mara"
+        »Mara ist zäh wie alter Eichenstahl. Ihr Vater war ein ehrlicher Müller, und sie hält die Mühle allein in Gang. Eine Frau mit Mut, das muss man ihr lassen.«
+    ~ = &thema "anselm"
+        »Bruder Anselm ist ein frommer Mann. Er segnete einst meine erste Klinge und sagte, Stahl sei nur so ehrenhaft wie die Hand, die ihn führt. Recht hatte er.«
+    ~ = &thema "martha"
+        »Die Küchenmagd aus der Burg? Ich sehe sie selten. Manchmal bringt sie stumpfe Messer zum Schärfen herunter. Ein schüchternes Ding, aber freundlich.«
+    ~ = &thema "malachar"
+        »Dieses Schlangengezücht! Er ließ unschuldige Leute verschleppen und spielt mit schwarzer Magie. Für ihn schlage ich kein Eisen — lieber schmelze ich meine Zange ein.«
+    ~ = &thema "fremder"
+        »Der Vermummte aus der Schenke? Ein Bote der Inquisition, er trägt Malachars Rabenring. Sein Blick gefällt mir nicht. Wenn du mich fragst, ist er nicht nur zum Trinken hier.«
+    ~ = &thema "geruecht"
+        »Im Dorf munkelt man, der Baron sei vergiftet und Malachar wolle sich heute Nacht das Rabensiegel holen. Ich bin kein Freund von Gerüchten, aber dieses scheint mir leider wahr.«
+    ~ = &thema "wein"
+        »Gregors Gewürzwein? Der einzige Tropfen, der Halvar am Tor weich macht. Ich selbst trinke lieber klares Wasser, das kühlt die Esse im Kopf.«
+    ~ = &thema "passierschein"
+        »Ein Siegel öffnet Türen, aber mein Brecheisen öffnet Gitter — und braucht keinen Inquisitor dazu. Nimm du lieber den Schein, wenn du einen bekommen kannst.«
+    ~ = &thema "gegengift"
+        »Von Gegengiften verstehe ich nichts. Das ist Bertholds Kunst. Ich kenne mich mit Eisen, Kohle und Feuer aus.«
+    ~ = &thema "schattenlilie"
+        »Schattenlilie? Klingt nach einem garstigen Kraut. Wenn das den Baron so dahinstreckt, dann ist Malachars Giftmischerei das Letzte.«
+    ~ = &thema "rabensiegel"
+        »Das Rabensiegel ist ein altes Goldstück, sagt man. Malachar giert danach wie ein hungriger Wolf. Wenn es nach mir ginge, hätte er längst meinen Hammer zu schmecken bekommen.«
+    ~ = &thema "krypta"
+        »Die Krypta unter dem Rittersaal? Da unten war ich nie. Ich halte mich lieber in meiner Esse auf, wo es warm und hell ist.«
+    ~ = &thema "burg"
+        »Die Burg ist ein stolzer Bau, aber seit Malachar darin sitzt, ist sie ein dunkles Nest. Mein Brecheisen und meine Ölkanne stehen dir offen, wenn du hineinwillst.«
+    ~
+        Wieland zuckt mit den breiten Schultern: »Über so etwas weiß ich nichts. Ich kenne Eisen und Stahl, nicht jedes Geschwätz.«

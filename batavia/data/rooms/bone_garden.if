@@ -1,0 +1,117 @@
+' Batavia - Crabbe's Garden (north of cave)
+
+=== Crabbe's Garden ===
+Sea-mist beds. A scarecrow in a sailor hat.
+A dark soil plot waits for seeds.
+Crabbe's cave is south.
+
+! south
+    : goto #bone_cave
+
+! north
+! east
+! west
+    Garden fence. South is the cave.
+
+! plant
+! plant seeds
+    ? player_has @seeds
+        ? = 0 #bone_garden@plot$planted
+            : player_use @seeds
+            : set #bone_garden@plot$planted $$days
+            You plant the seeds in the misty soil. Come back tomorrow to harvest.
+        ~
+            The plot is full. Harvest first.
+    ~
+        You need garden seeds. Bram east of Port Hazel market sells seeds (buy seeds).
+
+! harvest
+    ? = 0 #bone_garden@plot$planted
+        Nothing grows here. Plant seeds first. Type plant seeds.
+    ~
+        ? > $$days #bone_garden@plot$planted
+            : set #bone_garden@plot$planted 0
+            : player_take @pepper
+            You harvest a hot red pepper! Pia buys peppers for 6 gold.
+        ~
+            Not ready. Wait a day. Sail or wait, then come back.
+
+! examine hat
+! examine sailor hat
+    A battered straw hat. The scarecrow wore it well.
+
+! take hat
+    ? = 0 #bone_garden@straw_hat$straw_taken
+        : set #bone_garden@straw_hat$straw_taken 1
+        : player_take @straw_hat
+        You lift the old sailor hat from the scarecrow. It smells of sun and salt.
+    ~
+        You already took the scarecrow's hat.
+
+@ plot, garden_plot soil bed < scenery
+    $ planted 0
+    Dark soft soil in wooden frames.
+    ! examine
+    ! inspect
+        ? = 0 $planted
+            Empty soil. Plant seeds here. Type plant seeds.
+        ~
+            ? > $$days $planted
+                Tiny pepper plants, ready to harvest! Type harvest.
+            ~
+                Seeds sleep under the soil. Come back tomorrow.
+    ! plant
+    ! plant seeds
+    ! sow
+        ? player_has @seeds
+            ? = 0 $planted
+                : player_use @seeds
+                : set $planted $$days
+                You plant the seeds in the misty soil. Come back tomorrow to harvest.
+            ~
+                The plot is full. Harvest first.
+        ~
+            You need garden seeds. Bram in his garden east of Port Hazel market sells seeds (buy seeds).
+    ! harvest
+        ? = 0 $planted
+            Nothing grows here. Plant seeds first. Type plant seeds.
+        ~
+            ? > $$days $planted
+                : set $planted 0
+                : player_take @pepper
+                You harvest a hot red pepper! Pia buys peppers for 6 gold.
+            ~
+                Not ready. Wait a day. Sail or wait, then come back.
+
+@ scarecrow < scenery
+    A scarecrow in Jon's old sailor hat.
+    ! examine
+    ! inspect
+        Crabbe dressed it kindly. Birds are not fooled, but they play along.
+
+@ pepper, hot_pepper red_pepper < item
+@ peppers, pepper
+    A hot red pepper from Crabbe's garden.
+    ! examine
+    ! inspect
+        A hot red pepper. Pia buys peppers for 6 gold.
+    ! eat
+        ? player_has @pepper
+            : player_use @pepper
+            You bite the pepper. FIRE! Water! Pia laughs at your tears.
+        ~
+            You have no pepper.
+
+@ straw_hat, sailor_hat old_sailor_hat < item
+    Jon's old straw sailor hat, salt-stained and sun-bleached.
+    $ straw_taken 0
+    ! take
+        ? = 0 $straw_taken
+            : set $straw_taken 1
+            : player_take @straw_hat
+            You lift the old sailor hat from the scarecrow. It smells of sun and salt.
+        ~
+            You already took the scarecrow's hat.
+    ! examine
+    ! inspect
+        A battered straw hat. The scarecrow wore it well.

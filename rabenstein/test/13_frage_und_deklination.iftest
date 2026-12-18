@@ -1,0 +1,521 @@
+' 13 - Deklinierte Anreden (fremden, boten ...) und das Befragungssystem
+' FRAGE <Person> NACH <Person/Thema> mit unterschiedlichem Wissen pro Figur.
+
+TEST fremden_als_anrede_funktioniert
+    : goto #schenke
+    INPUT untersuche fremden
+    OUTPUT schwarzen Rabenring der Inquisition
+    : player_take @wein
+    INPUT gib fremden wein
+    OUTPUT gleitet sein Blick endlich von der Gürteltasche fort
+    EXPECT $$spion_abgelenkt
+    EXPECT player_has @wein
+
+TEST frage_wieland_nach_albrecht_und_clara
+    : goto #schmiede
+    INPUT frage wieland nach albrecht
+    OUTPUT alte Wachmeister Albrecht
+    INPUT frage schmied nach clara
+    OUTPUT kleines Eisenherz
+
+TEST frage_gregor_nach_geruechten_wein_und_halvar
+    : goto #schenke
+    INPUT frage gregor nach gerüchten
+    OUTPUT Man munkelt allerhand
+    OUTPUT Halvar am Tor hat eine Schwäche für Wein
+    EXPECT $$wissen_wein
+    EXPECT $$wissen_spion
+    INPUT frage wirt nach wein
+    OUTPUT Gewürzwein ist der beste im ganzen Tal
+    INPUT frage wirt über halvar
+    OUTPUT friert wie ein nasser Hund
+
+TEST frage_fremden_nach_passierschein_und_malachar
+    : goto #schenke
+    INPUT frage fremden nach passierschein
+    OUTPUT gesiegelte Passierschein des Großinquisitors
+    INPUT frage bote nach malachar
+    OUTPUT Großinquisitor Malachar ist mein Herr
+
+TEST frage_person_bleibt_trotz_thema_im_raum_richtig
+    : goto #schenke
+    INPUT frage wirt nach fremder
+    OUTPUT Gregor senkt die Stimme
+    INPUT frage fremder nach wirt
+    OUTPUT Gregor plappert zu viel
+
+TEST frage_abwesende_und_unbekannte_person
+    : goto #dorfplatz
+    INPUT frage anselm nach albrecht
+    OUTPUT Hier ist niemand, den du als »anselm« ansprechen könntest.
+    INPUT frage brunnen nach wasser
+    OUTPUT Mit »brunnen« lässt sich hier kein Gespräch führen.
+
+TEST frage_unbekanntes_thema_mit_charakterantwort
+    : goto #dorfplatz
+    INPUT frage albrecht nach luftschiff
+    OUTPUT Davon weiß ich nichts, Lukas
+
+TEST frage_baron_schlafend_und_wach
+    : goto #rittersaal
+    INPUT frage baron nach malachar
+    OUTPUT Schwarzen Schlaf und kann dir nicht antworten
+    : set $$baron_geheilt true
+    INPUT frage baron nach malachar
+    OUTPUT diente mir mit klugen Worten
+    INPUT frage konrad nach krypta
+    OUTPUT Wandteppich verbirgt sich die Rabenstatue
+
+TEST frage_kastellan_nach_berthold_setzt_wissen
+    : goto #kerker
+    : set $$fackel_brennt true
+    INPUT frage kastellan nach berthold
+    OUTPUT westliche Wand klopfen
+    EXPECT $$wissen_berthold
+
+TEST frage_mara_nach_clara_und_muehle
+    : goto #muehle
+    INPUT frage muellerin nach clara
+    OUTPUT spielten oft am Bach
+    INPUT frage mara nach mühlrad
+    OUTPUT Mein Mühlrad klemmt
+
+TEST frage_anselm_nach_gegengift_und_clara
+    : goto #klosterruine
+    INPUT frage anselm nach gegengift
+    OUTPUT Silberwurz-Tinktur
+    EXPECT $$wissen_katalysator
+    INPUT frage bruder nach clara
+    OUTPUT Dorffriedhof östlich von hier
+
+TEST frage_martha_nach_fremden_setzt_wissen
+    : goto #burgkueche
+    INPUT frage magd nach fremden
+    OUTPUT goss etwas Bläuliches in den Wein
+    EXPECT $$wissen_mondkraut
+    INPUT frage martha nach kelch
+    OUTPUT Silberkelch des Barons steht noch auf dem Anrichtetisch
+
+TEST frage_berthold_nach_gegengift
+    : goto #alchemisten_zelle
+    INPUT frage berthold nach gegengift
+    OUTPUT Mondkraut aus dem Finsterwald braucht Silberwurz-Tinktur
+    EXPECT $$wissen_katalysator
+
+TEST frage_torwache_nach_passierschein_und_wein
+    : goto #burgpforte
+    INPUT frage halvar nach passierschein
+    OUTPUT gesiegelten Passierschein Malachars
+    INPUT frage wache nach wein
+    OUTPUT Gregors Gewürzwein
+
+TEST frage_malachar_nach_baron_und_rabensiegel
+    : goto #krypta
+    INPUT frage malachar nach baron
+    OUTPUT schwacher Narr
+    INPUT frage inquisitor nach rabensiegel
+    OUTPUT Schlüssel zu alter Macht
+
+TEST frage_mit_artikeln_und_gebeugten_themata
+    : goto #schenke
+    INPUT frage dem fremden nach dem passierschein
+    OUTPUT gesiegelte Passierschein des Großinquisitors
+    INPUT frage wirt nach geruechten
+    OUTPUT Man munkelt allerhand
+
+TEST hilfe_erwaehnt_frage_nach
+    INPUT hilfe
+    OUTPUT FRAGE <Person> NACH <Person/Thema>
+
+TEST frage_anselm_nach_sarg_und_sarkopharg_mit_typvariante
+    : goto #klosterruine
+    INPUT frage anselm nach sarg
+    OUTPUT Abt Severin, der erste Hüter unserer Abtei
+    INPUT frage anselm nach sarkopharg
+    OUTPUT Brecheisen oder fressender Säure
+    INPUT u sarkopharg
+    OUTPUT Relief von Abt Severin eingemeißelt
+
+TEST sarkophag_oeffnen_mit_brecheisen_phrase
+    : goto #klosterruine
+    : player_take @brecheisen
+    INPUT öffne sarg mit brecheisen
+    OUTPUT gleitet die schwere Steinplatte zur Seite
+    EXPECT $$sarkophag_offen
+
+TEST sarkophag_brich_mit_brecheisen_phrase
+    : goto #klosterruine
+    : player_take @brecheisen
+    INPUT brich sarg mit brecheisen
+    OUTPUT gleitet die schwere Steinplatte zur Seite
+    EXPECT $$sarkophag_offen
+
+TEST eisentruhe_oeffnen_mit_dietrich_phrase
+    : goto #alchemielabor
+    : player_take @dietrich
+    INPUT öffne truhe mit dietrich
+    OUTPUT gibt einen Geheimbrief Malachars und eine grüne Giftphiole frei
+    EXPECT $$truhe_offen
+
+TEST zellentuer_oeffnen_mit_dietrich_phrase
+    : goto #kerker
+    : set $$fackel_brennt true
+    : player_take @dietrich
+    INPUT öffne zellentür mit dietrich
+    OUTPUT Zellentür schwingt quietschend auf
+    EXPECT $$zelle_offen
+
+TEST ketten_oeffnen_mit_dietrich_phrase
+    : goto #alchemisten_zelle
+    : player_take @dietrich
+    INPUT öffne ketten mit dietrich
+    OUTPUT tastest du die Federn im Kettenschloss ab
+    EXPECT $$berthold_befreit
+    EXPECT player_has @feuereoel
+
+TEST berthold_befreien_mit_dietrich_phrase
+    : goto #alchemisten_zelle
+    : player_take @dietrich
+    INPUT befreie berthold mit dietrich
+    OUTPUT knackst du das alte Kettenschloss
+    EXPECT $$berthold_befreit
+    EXPECT player_has @feuereoel
+
+TEST gitterrost_oeffnen_mit_brecheisen_phrase
+    : goto #burgpforte
+    : player_take @oelkanne
+    : player_take @brecheisen
+    INPUT benutze oelkanne mit gitterrost
+    INPUT öffne gitter mit brecheisen
+    OUTPUT geheime Einstieg nach NORDEN in den Burghof ist frei
+    EXPECT $$gitter_offen
+
+TEST anselm_menue_bietet_themenoptionen
+    : goto #klosterruine
+    INPUT sprich anselm
+    OUTPUT Nach dem Sarkophag und Abt Severin fragen
+    OUTPUT Nach der Ahnenkrypta und dem Geheimweg fragen
+    OUTPUT Nach dem Kloster und dem Dorffriedhof fragen
+    OUTPUT Nach Malachar und dem Rabensiegel fragen
+    INPUT Nach dem Sarkophag und Abt Severin fragen
+    OUTPUT Abt Severin, der erste Hüter unserer Abtei
+
+TEST anselm_menue_kloster_und_friedhof_option
+    : goto #klosterruine
+    INPUT sprich anselm
+    INPUT Nach dem Kloster und dem Dorffriedhof fragen
+    OUTPUT St. Severin war einst eine blühende Abtei
+    OUTPUT Dorffriedhof liegt gleich östlich
+
+TEST wirt_menue_bietet_themenoptionen
+    : goto #schenke
+    INPUT sprich wirt
+    OUTPUT Nach Gerüchten im Tal fragen
+    OUTPUT Nach dem vermummten Boten fragen
+    OUTPUT Nach Halvar am Burgtor fragen
+    INPUT Nach Gerüchten im Tal fragen
+    OUTPUT Man munkelt allerhand
+
+TEST frage_anselm_nach_chroniken_und_kerze
+    : goto #klosterruine
+    INPUT frage anselm nach chroniken
+    OUTPUT Chronik der Schwarzen Schwingen
+    OUTPUT Geheimfach
+    EXPECT $$wissen_geheimfach
+    INPUT frage anselm nach kerze
+    OUTPUT Wachskerze auf dem Altar
+    INPUT frage anselm nach wachskerze
+    OUTPUT Clara Grab
+    INPUT frage anselm nach luftschiff
+    OUTPUT Frag mich gern nach dem Sarkophag
+
+TEST friedhof_weide_laub_metall_und_sockel_untersuchen
+    : goto #friedhof
+    INPUT untersuche weide
+    OUTPUT Trauerweiden im Nebel
+    INPUT untersuche trauerweide
+    OUTPUT Trauerweiden im Nebel
+    INPUT untersuche laub
+    OUTPUT Zwischen den feuchten Efeublättern schimmert ein kalter Silberglanz
+    INPUT untersuche metall
+    OUTPUT Zwischen den Blättern blitzt ein kleines, angelaufenes Silbermedaillon auf
+    INPUT untersuche sockel
+    OUTPUT Sockel des Grabsteins
+    INPUT untersuche boden
+    OUTPUT Friedhofserde
+
+TEST friedhof_nimm_laub_und_efeu_varianten
+    : goto #friedhof
+    INPUT nimm laub
+    OUTPUT Silbermedaillon zum Vorschein
+    INPUT nimm efeu
+    OUTPUT Silbermedaillon zum Vorschein
+    INPUT schiebe efeu beiseite
+    OUTPUT Silbermedaillon zum Vorschein
+    INPUT ziehe efeu zur seite
+    OUTPUT Silbermedaillon zum Vorschein
+    INPUT entferne efeu
+    OUTPUT Silbermedaillon zum Vorschein
+    INPUT pflücke efeu
+    OUTPUT Silbermedaillon zum Vorschein
+    INPUT greif nach medaillon
+    OUTPUT löst du das Silbermedaillon aus dem Efeu
+    EXPECT player_has @medaillon
+
+TEST friedhof_grab_hinweis_und_metall_nach_medaillon
+    : goto #friedhof
+    INPUT untersuche grab
+    OUTPUT Unter den dunklen Blättern blitzt etwas Silbernes auf
+    INPUT nimm medaillon
+    EXPECT player_has @medaillon
+    INPUT untersuche metall
+    OUTPUT Wo das Metall schimmerte, ist nun nichts mehr zu sehen
+    INPUT untersuche grab
+    OUTPUT Wo das Medaillon lag, schlingt sich nun nur noch feuchtes Efeu um den Stein
+
+TEST grabkerze_entzuenden_mit_fackel_phrase
+    : goto #friedhof
+    : player_take @fackel
+    : set $$fackel_brennt true
+    INPUT entzünde kerze mit fackel
+    OUTPUT neigst deine brennende Pechfackel kurz an den Docht
+    EXPECT $$grab_kerze_an
+
+TEST fackel_entzuenden_mit_kamin_schmiede_herd
+    : goto #schenke
+    : player_take @fackel
+    INPUT entzünde fackel mit kamin
+    OUTPUT lodernde Glut des Kamins
+    EXPECT $$fackel_brennt
+    : set $$fackel_brennt false
+    : goto #schmiede
+    INPUT entzünde fackel mit amboss
+    OUTPUT weißglühende Schmiedeesse
+    EXPECT $$fackel_brennt
+    : set $$fackel_brennt false
+    : goto #burgkueche
+    INPUT entzünde fackel mit herd
+    OUTPUT prasselnde Herdfeuer
+    EXPECT $$fackel_brennt
+
+TEST intro_erwaehnt_frage_und_untersuche
+    OUTPUT FRAGE PERSON NACH THEMA
+
+TEST spreche_mit_mara_und_muellerin
+    : goto #muehle
+    INPUT spreche mit mara
+    OUTPUT Mein Mühlrad klemmt
+    INPUT spreche mit müllerin
+    OUTPUT schenke ich dir meines Vaters altes Enterhakenseil
+    EXPECT $$mara_gesprochen
+
+TEST muehle_ast_als_ziel_fuer_oel_und_hebel
+    : goto #muehle
+    INPUT nimm ast
+    OUTPUT Ast klemmt viel zu fest zwischen den Schaufeln
+    : player_take @brecheisen
+    INPUT benutze brecheisen mit ast
+    OUTPUT trockenen Eisenlager knirschen warnend
+    EXPECT not $$muehlrad_frei
+    : player_take @oelkanne
+    INPUT benutze öl mit ast
+    OUTPUT Der Rost weicht auf und der Ast lockert sich knirschend
+    EXPECT @muehlrad$rad_geoelt
+    INPUT hebel ast mit brecheisen
+    OUTPUT Mühlrad setzt sich ächzend in Bewegung
+    EXPECT $$muehlrad_frei
+    EXPECT = 7 $$silber
+    EXPECT player_has @seil
+
+TEST muehle_ast_ohne_werkzeug_und_bare_eingabe
+    : goto #muehle
+    INPUT ast
+    OUTPUT Ein verkeilter Ast.
+    INPUT öle ast
+    OUTPUT Der Ast sitzt fest zwischen den Schaufeln
+    INPUT benutze brecheisen mit ast
+    OUTPUT knirschen warnend
+    EXPECT not $$muehlrad_frei
+
+TEST muehle_ast_nomen_als_befehl_varianten
+    : goto #muehle
+    : player_take @oelkanne
+    : player_take @brecheisen
+    INPUT öl ast
+    OUTPUT Der Rost weicht auf und der Ast lockert sich knirschend
+    EXPECT @muehlrad$rad_geoelt
+    INPUT brecheisen ast
+    OUTPUT Mühlrad setzt sich ächzend in Bewegung
+    EXPECT $$muehlrad_frei
+    EXPECT player_has @seil
+
+TEST muehle_tipp_mit_ortstipp
+    : goto #muehle
+    INPUT tipp
+    OUTPUT Ortstipp Mühle
+    OUTPUT Rost an der Welle muss zuerst mit Schmieröl gelöst werden
+
+TEST fuelle_flasche_und_mit_brunnen_am_burghof
+    : goto #burghof
+    : player_take @flasche
+    INPUT fülle flasche
+    OUTPUT tauchst die saubere Kristallflasche unter den steinernen Rabenschnabel
+    EXPECT $$quellwasser_genommen
+    EXPECT player_has @quellwasser
+    EXPECT not player_has @flasche
+    : set $$quellwasser_genommen false
+    : player_use @quellwasser
+    : player_take @flasche
+    INPUT fülle flasche an brunnen
+    OUTPUT füllst sie bis zum Rand mit glasklarem Quellwasser
+    EXPECT $$quellwasser_genommen
+    EXPECT player_has @quellwasser
+
+TEST benutze_flasche_mit_brunnen_am_burghof
+    : goto #burghof
+    : player_take @flasche
+    INPUT benutze flasche mit brunnen
+    OUTPUT füllst sie bis zum Rand mit glasklarem Quellwasser
+    EXPECT $$quellwasser_genommen
+    EXPECT player_has @quellwasser
+
+TEST fuelle_flasche_mit_wasser_am_burghof
+    : goto #burghof
+    : player_take @flasche
+    INPUT fülle flasche mit wasser
+    OUTPUT füllst sie bis zum Rand mit glasklarem Quellwasser
+    EXPECT $$quellwasser_genommen
+
+TEST fuelle_flasche_anderes_wasser_erkennt_unterschied
+    : goto #dorfplatz
+    : player_take @flasche
+    INPUT fülle flasche an brunnen
+    OUTPUT viel zu schlammig und trüb
+    EXPECT not $$quellwasser_genommen
+    EXPECT player_has @flasche
+    : goto #muehle
+    INPUT fülle flasche
+    OUTPUT trübe Bachwasser ist voller Laub und Schlick
+    EXPECT not $$quellwasser_genommen
+
+
+TEST kerker_steine_und_moertel_klopfen_und_brecheisen
+    : goto #kerker
+    : set $$fackel_brennt true
+    : player_take @brecheisen
+    INPUT untersuche steine
+    OUTPUT Kalkmörtel
+    INPUT klopfe steine
+    OUTPUT Gegenklopfen von der anderen Seite
+    EXPECT $$wand_untersucht
+    EXPECT $$wissen_berthold
+    : set $$wand_untersucht false
+    : set $$wissen_berthold false
+    INPUT klopfe mörtel
+    OUTPUT Gegenklopfen von der anderen Seite
+    EXPECT $$wissen_berthold
+    INPUT benutze brecheisen mit mörtel
+    OUTPUT treibst die Spitze deines Brecheisens in den frischen Kalkmörtel
+    EXPECT $$wand_offen
+
+TEST kerkerwand_oeffnen_mit_brecheisen_auf_steinen
+    : goto #kerker
+    : set $$fackel_brennt true
+    : player_take @brecheisen
+    INPUT öffne steine mit brecheisen
+    OUTPUT treibst die Spitze deines Brecheisens in den frischen Kalkmörtel
+    EXPECT $$wand_offen
+
+TEST berthold_sprechen_ohne_loesungsliste
+    : goto #alchemisten_zelle
+    INPUT sprich berthold
+    OUTPUT Ich warf meinen Schlüssel in den Dorfbrunnen
+    OUTPUT mit dem richtigen Werkzeug oder einem kräftigen Ruck
+    INPUT untersuche ketten
+    OUTPUT Das Schloss der Fesseln ist alt und schwer
+
+TEST frage_berthold_nach_feueröl
+    : goto #alchemisten_zelle
+    INPUT frage berthold nach feueröl
+    OUTPUT Mein Feueröl ist kostbar und gefährlich
+    OUTPUT zerreißt es die Runen
+
+TEST ketten_oeffne_mit_aezsaeure_trotz_dietrich
+    : goto #alchemisten_zelle
+    : player_take @dietrich
+    : player_take @saeure
+    INPUT öffne ketten mit ätzsäure
+    OUTPUT Ein paar Tropfen Ätzsäure fressen die verrosteten Kettenglieder
+    EXPECT not player_has @saeure
+    EXPECT $$berthold_befreit
+    EXPECT player_has @feuereoel
+
+TEST berthold_oeffne_mit_aezsaeure_trotz_dietrich
+    : goto #alchemisten_zelle
+    : player_take @dietrich
+    : player_take @saeure
+    INPUT öffne berthold mit ätzsäure
+    OUTPUT Tropfen Vitriol-Ätzsäure auf das Kettenschloss
+    EXPECT not player_has @saeure
+    EXPECT $$berthold_befreit
+    EXPECT player_has @feuereoel
+
+TEST feueröl_und_schmiedeöl_auf_der_klinge
+    : goto #schmiede
+    : player_take @schwert
+    : set $$schwert_geschmiedet true
+    : player_take @oelkanne
+    : player_take @feuereoel
+    INPUT benutze öl mit schwert
+    OUTPUT Gewöhnliches Schmiedeöl würde die Klinge nur schmieren
+    EXPECT not $$waffe_veredelt
+    INPUT benetze klinge mit öl
+    OUTPUT Gewöhnliches Schmiedeöl würde die Klinge nur schmieren
+    EXPECT not $$waffe_veredelt
+    INPUT benetze klinge mit feueröl
+    OUTPUT feurig-goldener Schimmer
+    EXPECT $$waffe_veredelt
+    EXPECT not player_has @feuereoel
+
+TEST krypta_greife_malach_an_varianten
+    : goto #krypta
+    INPUT greife an
+    OUTPUT Wen willst du angreifen?
+    INPUT greife malachar an
+    OUTPUT Solange der glühende Blut-Bannkreis steht
+    EXPECT not $$bannkreis_gebrochen
+    : set $$waffe_veredelt true
+    INPUT greife malachar an
+    OUTPUT Dein mit Feueröl getränktes Schwert zerschneidet zunächst
+    EXPECT $$bannkreis_gebrochen
+    : set $$bannkreis_gebrochen false
+
+TEST krypta_feueroel_mit_schutzkreis_und_malach
+    : goto #krypta
+    : player_take @feuereoel
+    INPUT benutze feueröl mit schutzkreis
+    OUTPUT Du gießt einen flammenden Schwall von Bertholds Feueröl auf den Kreis
+    EXPECT $$bannkreis_gebrochen
+    EXPECT player_has @feuereoel
+    INPUT wirf feueröl auf malach
+    OUTPUT Du schleuderst das restliche Feueröl auf den Blutaltar
+    EXPECT $$malachar_besiegt
+    EXPECT not player_has @feuereoel
+
+TEST krypta_feueroel_ohne_ziel
+    : goto #krypta
+    : player_take @feuereoel
+    INPUT wirf feueröl
+    OUTPUT Du gießt einen flammenden Schwall von Bertholds Feueröl auf den Kreis
+    EXPECT $$bannkreis_gebrochen
+    INPUT wirf feueröl
+    OUTPUT Du schleuderst das restliche Feueröl auf den Blutaltar
+    EXPECT $$malachar_besiegt
+
+
+TEST krypta_beschreibung_nach_bannkreisbruch
+    : goto #krypta
+    : set $$bannkreis_gebrochen true
+    INPUT umschauen
+    OUTPUT Der Schutzbann am Boden ist zerrissen! Malachar weicht taumelnd vor dem Altar zurück
+    OUTPUT die Hände schützend erhoben

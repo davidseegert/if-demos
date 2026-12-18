@@ -1,0 +1,109 @@
+' 11 - Regressionen aus dem Explorer-Durchlauf
+' (Text-Interpolation, strikte Füller, beschriebene Objekte, natürliche Befehle).
+
+TEST medaillon_mit_ampersand_ohne_variablenfehler
+    : goto #friedhof
+    : player_take @medaillon
+    INPUT untersuche medaillon
+    OUTPUT »A. & C.«
+
+TEST u_abkuerzung_fuer_untersuche
+    INPUT u brunnen
+    OUTPUT Eisenkurbel am Rand sieht
+    INPUT u
+    OUTPUT Der Dorfplatz von Rabental
+
+TEST untersuche_zelle_bewegt_nicht
+    : goto #kerker
+    : set $$fackel_brennt true
+    INPUT untersuche zelle
+    OUTPUT bröckelige Westwand
+    EXPECT = "#kerker" $_room
+    : set $$wand_offen true
+    INPUT untersuche zelle
+    OUTPUT Geheimzelle
+    EXPECT = "#kerker" $_room
+
+TEST kerkerwand_synonyme_und_striktes_matching
+    : goto #kerker
+    : set $$fackel_brennt true
+    INPUT untersuche rückwand
+    OUTPUT Kalkmörtel
+    INPUT untersuche mauer
+    OUTPUT Kalkmörtel
+    INPUT untersuche zelle
+    OUTPUT bröckelige Westwand
+    EXPECT = "#kerker" $_room
+
+TEST kloster_beschriebene_umgebung_untersuchen
+    : goto #klosterruine
+    INPUT untersuche säulen
+    OUTPUT Zerbrochene Säulen
+    INPUT untersuche gewölbe
+    OUTPUT eingestürzte Gewölbe
+    INPUT untersuche pforte
+    OUTPUT niedrige Steinpforte
+    INPUT untersuche kerze
+    OUTPUT Wachskerze
+
+TEST weitere_beschriebene_objekte_untersuchen
+    : goto #burgkueche
+    INPUT untersuche kamin
+    OUTPUT Flammen brennen hoch
+    INPUT untersuche kessel
+    OUTPUT Kupferkessel
+    : goto #kraeuterhuette
+    INPUT untersuche herd
+    OUTPUT Lehmherd ist längst erkaltet
+    : goto #alchemielabor
+    INPUT untersuche arbeitstisch
+    OUTPUT Arbeitstisch
+    INPUT untersuche spiritusflamme
+    OUTPUT Destille ist betriebsbereit
+    : goto #burghof
+    INPUT untersuche brunnen
+    OUTPUT steinerner Brunnen
+
+TEST silberwurz_tinktur_mit_bindestrich
+    : goto #kraeuterhuette
+    INPUT untersuche silberwurz-tinktur
+    OUTPUT Silberwurz-Tinktur
+    INPUT nimm silberwurz-tinktur
+    EXPECT player_has @tinktur
+
+TEST schwert_auf_amboss_legen_schaerft_klinge
+    : goto #schmiede
+    : player_take @schwert
+    INPUT lege schwert auf amboss
+    OUTPUT scharfes, blitzendes Ritterschwert
+    EXPECT $$schwert_geschmiedet
+
+TEST mondkraut_an_destille_mit_quellwasser
+    : goto #alchemielabor
+    : player_take @mondkraut
+    : player_take @quellwasser
+    INPUT benutze mondkraut an destille
+    OUTPUT Quellwasser
+    EXPECT $$gegengift_gebraut
+    EXPECT player_has @gegengift
+    EXPECT not player_has @mondkraut
+    EXPECT not player_has @quellwasser
+
+TEST strikter_parser_ignoriert_richtung_und_fuellwoerter
+    : goto #dorfplatz
+    INPUT geh bitte in die schenke
+    EXPECT = "#schenke" $_room
+    INPUT geh bitte zurück
+    EXPECT = "#dorfplatz" $_room
+
+TEST explizites_quellwasser_bei_vorhandener_tinktur
+    : goto #alchemielabor
+    : player_take @mondkraut
+    : player_take @tinktur
+    : player_take @quellwasser
+    INPUT benutze quellwasser an destille
+    OUTPUT Quellwasser
+    EXPECT $$gegengift_gebraut
+    EXPECT player_has @tinktur
+    EXPECT not player_has @quellwasser
+    EXPECT not player_has @mondkraut

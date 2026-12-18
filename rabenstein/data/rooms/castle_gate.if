@@ -1,0 +1,221 @@
+$ _name "The Outer Castle Gate"
+[[B]]$_name [[/B]]
+[[IMAGE images/burgpforte.jpg]]
+Before you rise the grim ramparts of Castle Rabenstein.
+? not $gate_open
+    The heavy iron portcullis is lowered. In front of it stands gate guard Halvar with his halberd, shivering in the damp night chill.
+~
+    Gate guard Halvar has unbolted the portcullis for you; passage through the main gate is clear!
+To the right of the archway, set into the fortress wall, is an old iron drain grate.
+? $grate_open
+    The drain grate is pried open, revealing a narrow stealthy passage into the courtyard!
+To the left of the gate, the rough castle wall rises up to the high battlements.
+? $rope_attached
+    From the battlements hangs your anchored grappling rope, ready for use!
+\n
+Exits: To the SOUTH, the path leads down to the village square. To the NORTH lies the inner courtyard.
+? $rope_attached
+    By way of the rope on the castle wall, you can climb UP onto the battlements.
+
+! south
+! back
+! village square
+! village
+    : goto #village_square
+
+! north
+! inside
+! courtyard
+! castle
+    ? $gate_open
+        You stride unhindered through the opened castle gate into the inner courtyard.
+        : goto #courtyard
+    ~ $grate_open
+        Unnoticed by the gate guard, you squeeze through the pried-open drain shaft and emerge in the inner courtyard!
+        : goto #courtyard
+    ~
+        Gate guard Halvar bars your path with his halberd: »Halt! Without a pass from His Grace Malachar, no one enters here!«
+
+! up
+! battlements
+! climb
+    ? $rope_attached
+        Quietly you haul yourself up the taut hemp rope along the dark castle wall and swing over the merlons onto the battlements!
+        : goto #battlements
+    ~ player_has @rope
+        : set $rope_attached true
+        : player_use @rope
+        With a practiced swing you hurl the forged grappling hook high into the dark battlements. On the second tug the iron bites rock-solid into the stone! The rope now hangs ready — one more climb will bring you up onto the battlements!
+    ~
+        Without equipment, the sheer fortress walls are far too high to climb.
+
+! throw rope
+! use rope
+    ? $rope_attached
+        The rope already hangs securely from the battlements — you can climb UP at any time.
+    ~ player_has @rope
+        : set $rope_attached true
+        : player_use @rope
+        With a sure swing you hurl the grappling rope high into the battlements of the castle wall. The iron hook catches! Now you can climb up onto the battlements.
+    ~
+        You have no rope with you.
+
+@ gate_guard < tpl_person , freezing guard halvar sentry soldier
+@ halvar
+@ guard
+    A bearded guardsman in mail and a damp surcoat.
+    ! examine
+        Halvar rubs his hands, shivering. He looks as though he has been shaking at his post for hours and is longing for a warm sip.
+    ! talk
+        ? $gate_open
+            Halvar salutes with a grin: »Pass on through, Lukas! Just don't let Malachar's people catch you inside!«
+        ~ $alarm_bell_rung
+            Halvar glances nervously up toward the battlements: »The alarm bell... what is going on up there?! Without clear authority I still cannot let anyone through — unless you have something proving Malachar's treason or something to warm my evening!«
+        ~
+            : set $know_wine true
+            Halvar sniffles in the cold: »Orders from the Grand Inquisitor: no one is allowed through the gate without a sealed pass! Brrr... in this dog's cold I'd give almost anything for a jug of hot spiced wine from Gregor's tavern...«
+    ! give pass
+    ! show pass
+    ! use pass
+        ? player_has @pass
+            ? not $gate_open
+                You hold the pass bearing Malachar's seal right under Halvar's nose.
+                Halvar inspects the red wax seal in the torchlight and nods reverently: »Indeed, the seal of the Grand Inquisitor! Enter!«
+                With a loud clatter he hauls the portcullis up a notch. The way NORTH into the courtyard is clear!
+                : set $gate_open true
+            ~
+                The castle gate already stands open to you.
+        ~
+            You do not possess a pass.
+    ! give wine
+    ! use wine
+        ? player_has @wine
+            ? not $gate_open
+                You hand the freezing Halvar the steaming jug of spiced wine.
+                His eyes light up. Greedily he takes a deep draught: »Ah! Gregor's finest drop! You know what, Lukas? I simply didn't see you tonight. Slip quickly through the side postern!«
+                Halvar unlocks the postern gate beside the main gate for you. The way NORTH into the courtyard is clear!
+                : player_use @wine
+                : set $gate_open true
+            ~
+                Halvar has already let you in.
+        ~
+            You have no jug of spiced wine with you.
+    ! give silver
+        Halvar shakes his head and casts a fearful glance toward the wall: »With mere silver I won't buy myself trouble with the Grand Inquisitor — at most something hot for my frozen belly or a real paper!«
+    ! give bread
+        ? player_has @bread
+            »Kind of you, Lukas, but a dry loaf like that sadly won't keep a man warm out here...«
+        ~
+            You have no bread with you.
+    ! give
+        ? player_has @wine
+            ? not $gate_open
+                Without further ado you hand the freezing Halvar your steaming jug of spiced wine. He grins gratefully, takes a deep gulp, and secretly unbolts the side postern!
+                : player_use @wine
+                : set $gate_open true
+            ~
+                Halvar long ago unlocked the side postern for you.
+        ~
+            »Without a pass or a hot sip against the cold, the gate stays shut!«
+    ! show letter
+        ? player_has @letter
+            Halvar furrows his brow: »A strange letter — yet on a single letter alone I won't risk my neck against the Grand Inquisitor!«
+    ! show charter
+    ! show dispatch
+    ! show chalice
+        ? $gate_open
+            Halvar mutters grimly: »By St. George... if only we had all known of this sooner!«
+        ~
+            : set $tmp_proofs 0
+            ? $proof_chalice
+                : set $tmp_proofs + 1 $tmp_proofs
+            ? $proof_charter
+                : set $tmp_proofs + 1 $tmp_proofs
+            ? $proof_dispatch
+                : set $tmp_proofs + 1 $tmp_proofs
+            ? >= $tmp_proofs 2
+                : set $gate_open true
+                Halvar freezes in the torchlight as you show him this evidence: »Mercenaries and poison murder... damn Malachar! Come inside, Lukas — put an end to this traitor!« He swiftly unbolts the side gate!
+            ~
+                Halvar hesitates suspiciously: »A single accusation isn't enough for me against the Grand Inquisitor — if you had more solid proof, that would be another matter.«
+
+@ portcullis < tpl_door , heavy iron castle_gate gate main_gate postern
+    A massive portcullis of forged iron bars.
+    ! examine
+        ? not $gate_open
+            The main gate is guarded by gate guard Halvar. Beside it, however, sits that old drain grate in the side wall — and high above rise the battlements of the castle wall.
+        ~
+            The postern beside the main gate is unbolted.
+    ! open
+        ? $gate_open
+            The gate is already open. The way NORTH is clear.
+        ~
+            As long as Halvar stands guard in front of it, you cannot simply open the main gate yourself.
+
+@ grate < tpl_door , old rusted drain_grate side_grate grate_bars rust
+    An overgrown iron grate in the lower part of the fortress wall, somewhat out of the gate guard's line of sight.
+    ! examine
+        ? $grate_open
+            The grate bars are bent open. The shaft behind leads straight into the courtyard.
+        ~ $grate_oiled
+            The hinges and sockets are already dripping with good smith's oil! Now all that is needed is a sturdy lever tool.
+        ~
+            The grate leads into the old drainage channel of the courtyard. However, the hinges are completely rusted — if you pry at it by force now, the loud screech would alert the gate guard at once!
+    ! use oil_can
+        ? $grate_open
+            The grate is already open.
+        ~ player_has @oil_can
+            : set $grate_oiled true
+            Carefully you drip plenty of smith's oil from the can onto the rusted hinges and anchors of the drain grate. The rust loosens silently!
+        ~
+            You have no oil can with you.
+    ! use acid
+    ! open acid
+        ? $grate_open
+            The grate has long been open.
+        ~ player_has @acid
+            : set $grate_open true
+            Carefully you drip a few drops of the fuming vitriol acid onto the rusted hinges. A soft hiss — and completely silently the old iron bolts dissolve! The stealthy passage into the courtyard is open!
+        ~
+            You have no acid with you.
+    ! climb
+        ? $grate_open
+            Unnoticed by the gate guard, you squeeze through the pried-open shaft straight into the inner courtyard!
+            : goto #courtyard
+        ~
+            The locked drain grate still blocks your way through.
+    ! open
+    ! break
+    ! use crowbar
+    ! open crowbar
+    ! break crowbar
+        ? $grate_open
+            The drain grate is already pried open.
+        ~ player_has @crowbar
+            ? $grate_oiled
+                You set the crowbar to the oiled hinges and push hard. Completely silently the rusted bolts slide out of the masonry! The secret entry NORTH into the courtyard is clear!
+                : set $grate_open true
+            ~
+                As you apply the crowbar, the dry iron lets out a dangerous screech! You stop at once before gate guard Halvar notices. Without oiling it first, the rust will give you away!
+        ~
+            With bare hands the massive iron grate cannot be budged. You need a sturdy lever tool.
+
+@ battlements < tpl_item , high castle_wall wall rampart
+    The dark, rough ashlar wall west of the main gate, crowned by projecting merlons.
+    ! examine
+        ? $rope_attached
+            Your grappling hook hangs hooked fast up on the battlements; the rope offers a sure hold for climbing.
+        ~
+            Twenty feet above you rise merlons around which a grappling hook could easily be cast — well out of Halvar's sight.
+    ! throw rope
+    ! use rope
+    ! climb
+        ? $rope_attached
+            You grip the anchored rope and climb swiftly and silently onto the battlements!
+            : goto #battlements
+        ~ player_has @rope
+            : set $rope_attached true
+            : player_use @rope
+            With a practiced swing you hurl the forged grappling hook high into the dark battlements. On the second tug the iron bites rock-solid into the stone! The climbing rope now hangs ready for the ascent UP!
+        ~
+            The wall is too steep and high for bare hands — without a long rope with a grappling hook you cannot get up here.

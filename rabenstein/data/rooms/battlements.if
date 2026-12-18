@@ -1,0 +1,122 @@
+$ _name "Battlements and Bell Tower"
+[[B]]$_name [[/B]]
+[[IMAGE images/wehrgang.jpg]]
+High atop the battlements of Castle Rabenstein, an icy wind lashes your face. Below you glitter the lights of Rabental and the black treetops of the Darkwood.
+From a wooden belfry hangs the mighty alarm bell of the fortress.
+Leaning against the north parapet is a wooden dovecote from which soft cooing can be heard.
+? $rope_attached
+    From the merlons hangs your firmly anchored grappling rope down to the outer castle gate.
+\n
+Exits: DOWN, the stone wall stairs lead back into the courtyard.
+? $rope_attached
+    By way of your rope on the battlements, you can climb SOUTH straight down to the castle gate.
+
+! down
+! courtyard
+! yard
+    : goto #courtyard
+
+! south
+! climb
+! back
+! castle gate
+! gate
+    ? $rope_attached
+        Deftly you grip the taut hemp rope and rappel safely down the outside of the castle wall to the castle gate.
+        : goto #castle_gate
+    ~
+        Without a secure rope, leaping from these battlements would be certain death!
+
+@ battlements < tpl_item , high castle_wall wall rampart
+    Crenellated battlements of dark granite overlooking the entire valley.
+    ! examine
+        From up here you survey both the village square and the abbey ruins. Far below stands Halvar at the outer castle gate.
+        ? $rope_attached
+            Your grappling rope hangs securely looped around a merlon and reaches all the way down outside the castle wall.
+    ! use rope
+        ? $rope_attached
+            Your rope is already anchored securely to the wall.
+        ~ player_has @rope
+            : set $rope_attached true
+            : player_use @rope
+            You tie the rope firmly around one of the stone merlons and lower it down the outside — now you have a direct way back to the castle gate anytime.
+        ~
+            You have no rope with you.
+
+@ alarm_bell < tpl_item , mighty bronze bell tower_bell
+@ bell
+    A heavy bronze bell with a twisted hemp rope, consecrated in the name of St. George.
+    ! examine
+        A single full toll of this bell carries across all of Rabental and wakes even sleeping villagers and loyalists of the Baron.
+    ! ring
+    ! pull
+    ! fight
+    ! use
+        ? not $alarm_bell_rung
+            : set $alarm_bell_rung true
+            You seize the thick bell rope with both hands and pull hard! A mighty, brazen clang thunders across battlements, courtyard, and village: DONG! DONG! DONG! Down in the valley torches flare up at once, and loyal guards begin whispering in the courtyard — Malachar's secrecy is shattered!
+        ~
+            The brazen echo of the alarm bell still vibrates over the valley; all loyalists are already alert!
+
+@ dovecote < tpl_container , wooden pigeon carrier_pigeon
+    A small coop of weathered planks.
+    ! examine
+        Between two sleeping birds sits a gray carrier pigeon with a red brass capsule on its leg — ready for flight!
+    ! listen
+        Soft cooing and the rustle of feathers issue from the coop.
+    ! open
+    ! search
+    ! take
+        ? not $dispatch_found
+            Carefully you open the little door of the dovecote and stroke the carrier pigeon's feathers. From its leg capsule you draw a freshly sealed parchment scroll: an express dispatch!
+            : set $dispatch_found true
+            : set $know_mercenaries true
+            ? not player_has @dispatch
+                : player_take @dispatch
+                : set $proof_dispatch true
+        ~
+            ? $dispatch_forged
+                The carrier pigeon has already flown off into the night with your forged counter-order.
+            ~
+                Inside the dovecote sit only two sleepy pigeons without a message.
+
+@ dispatch < tpl_document , sealed mercenary_letter message
+    $ _name "Mercenary Dispatch"
+    ? $dispatch_found
+        A rolled-up parchment message from the carrier pigeon's capsule.
+    ! examine
+    ! read
+        ? not $dispatch_found
+            : set $dispatch_found true
+            : set $know_mercenaries true
+            Carefully you reach into the dovecote, take the sealed scroll from the carrier pigeon, and read it with a pounding heart:
+            »To Captain Hagen in the Raven Pass: March into Rabental at first cockcrow with thirty mercenaries and occupy the castle. Baron Konrad will not see dawn as lord. — M.«
+            ? not player_has @dispatch
+                : player_take @dispatch
+                : set $proof_dispatch true
+        ~ not $dispatch_forged
+            : set $know_mercenaries true
+            You unroll the paper with a pounding heart:
+            »To Captain Hagen in the Raven Pass: March into Rabental at first cockcrow with thirty mercenaries and occupy the castle. Baron Konrad will not see dawn as lord. — M.«
+        ~
+            On the back of the dispatch now gleams your own forged counter-order beneath the seal of the Inquisition: the mercenaries will turn back instead of attacking the valley!
+    ! take
+        ? player_has @dispatch
+            You are already carrying the dispatch as Proof (3/3).
+        ~
+            : set $dispatch_found true
+            : set $know_mercenaries true
+            : player_take @dispatch
+            : set $proof_dispatch true
+            You open the nearby dovecote, detach the small parchment scroll from the carrier pigeon, and take the mercenary dispatch as Proof (3/3).
+    ! forge_doc
+    ! use wax_seal
+        ? not player_has @dispatch
+            You must first retrieve the dispatch from the dovecote.
+        ~ $dispatch_forged
+            You have already added a forged counter-order to the dispatch and sent the pigeon off.
+        ~ player_has @wax_seal
+            : set $dispatch_forged true
+            Calmly you cross out the original order, write a counter-order for immediate withdrawal, and press Malachar's bronze wax seal cleanly over it. Afterward you release the carrier pigeon into the night with a copy while keeping the original as proof!
+        ~
+            Without the official wax seal of the Inquisition (perhaps from the castle library), no convincing counter-order can be issued.

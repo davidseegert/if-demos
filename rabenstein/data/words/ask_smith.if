@@ -1,0 +1,47 @@
+^ ask_smith
+    ' Master Wieland in the village smithy.
+
+    ? = &topic "smith"
+        Wieland bangs his fist on the anvil: »For forty years I've hammered iron here. My blades bore the raven crest long before Malachar spread himself across the valley.«
+    ~ = &topic "baron"
+        »Baron Konrad was a just lord. He never demanded my blades for injustice. If he was truly poisoned, the culprit shall feel my hammer.«
+    ~ = &topic "castellan"
+        »Castellan Wolfram was the finest master-at-arms the castle ever had. A man of his word and a straight spine. That Malachar locked him up is a disgrace.«
+    ~ = &topic "berthold"
+        »Master Berthold? A sharp mind, even if his potions sometimes smoke dangerously. You're his apprentice, Lukas? Then stand by him — he's a good teacher.«
+    ~ = &topic "albrecht"
+        »Old guard captain Albrecht! An honest fellow. Before Malachar, he held the castle together like a lock. Losing his Clara hit him harder than any hammer blow — and hit me too.«
+    ~ = &topic "clara"
+        »Clara, old Albrecht's daughter? I once forged her a little iron heart. Her death struck the captain hard — and me as well.«
+    ~ = &topic "gate_guard"
+        »Halvar is a good lad, but no hero. He'd rather shiver in the cold at the gate than show courage. Give him something warm to drink and he'll be well disposed toward you.«
+    ~ = &topic "innkeeper"
+        »Gregor is a cunning innkeeper, though he has a good heart. Sometimes he pours me a mug on the house. Anyone wanting news of the valley asks him.«
+    ~ = &topic "mara"
+        »Mara is tough as old oak-steel. Her father was an honest miller, and she keeps the mill running all on her own. A woman with grit, you have to hand it to her.«
+    ~ = &topic "anselm"
+        »Brother Anselm is a devout man. He once blessed my first blade and said steel is only as honorable as the hand that wields it. He was right.«
+    ~ = &topic "martha"
+        »The kitchen maid from the castle? I rarely see her. Sometimes she brings dull knives down for sharpening. A shy thing, but friendly.«
+    ~ = &topic "malachar"
+        »That spawn of a serpent! He had innocent folk dragged away and dabbles in dark magic. I'll strike no iron for him — I'd sooner melt down my tongs.«
+    ~ = &topic "stranger"
+        »The hooded man from the tavern? A messenger of the Inquisition; he wears Malachar's raven ring. I don't like his look. If you ask me, he's not here just to drink.«
+    ~ = &topic "rumor"
+        »In the village they whisper the Baron was poisoned and Malachar means to take the Raven Seal tonight. I'm no friend to rumors, yet this one sadly rings true.«
+    ~ = &topic "wine"
+        »Gregor's spiced wine? The only drop that softens Halvar at the gate. Myself, I prefer clear water; it cools the forge in my head.«
+    ~ = &topic "pass"
+        »A seal opens doors, but my crowbar opens grates — and needs no inquisitor to do it. Take the pass if you can get one, though.«
+    ~ = &topic "antidote"
+        »I know nothing of antidotes. That is Berthold's craft. I know iron, coal, and fire.«
+    ~ = &topic "shadowlily"
+        »Shadowlily? Sounds like a nasty herb. If that laid the Baron low, Malachar's poison-brewing is the lowest of the low.«
+    ~ = &topic "raven_seal"
+        »The Raven Seal is an ancient piece of gold, they say. Malachar lusts after it like a starving wolf. If it were up to me, he'd have tasted my hammer long ago.«
+    ~ = &topic "crypt"
+        »The crypt beneath the Great Hall? I've never been down there. I prefer to stay in my forge where it's warm and bright.«
+    ~ = &topic "castle"
+        »The castle is a proud structure, yet since Malachar sat down inside, it's become a dark nest. My crowbar and oil can are open to you if you want to get inside.«
+    ~
+        Wieland shrugs his broad shoulders: »I know nothing about such things. I know iron and steel, not every bit of idle talk.«

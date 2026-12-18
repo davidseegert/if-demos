@@ -1,0 +1,19 @@
+^ fill_flask
+    ' Fills the empty crystal flask at a suitable water source.
+    ? $spring_water_taken
+        You already have a full flask of pure spring water with you.
+        : return
+    ? = $_room "#courtyard"
+        ? player_has @flask
+            : player_use @flask
+            : player_take @spring_water
+            : set $spring_water_taken true
+            You dip the clean crystal flask beneath the stone raven's beak and fill it to the brim with crystal-clear spring water!
+        ~
+            You have no clean vessel with you for drawing water.
+    ~ = $_room "#mill"
+        The murky stream water is full of leaves and silt — your flask is not meant for that.
+    ~ = $_room "#village_square"
+        The well water is far too muddy and cloudy for fine alchemy.
+    ~
+        There is no clear water here to fill the flask with.

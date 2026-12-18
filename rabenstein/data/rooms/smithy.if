@@ -1,0 +1,169 @@
+$ _name "The Old Village Smithy"
+[[B]]$_name [[/B]]
+[[IMAGE images/schmiede.jpg]]
+Sparks fly beneath the awning of the soot-blackened smithy. The glowing forge bathes the room in flickering red light.
+Master Wieland stands with folded arms beside his heavy anvil.
+? not player_has @crowbar
+    Leaning against the stone wall is a massive iron crowbar.
+? not player_has @oil_can
+    Standing on the workbench is a filled oil can.
+? not player_has @sword
+    Sticking out of a weapon barrel is an old, notched knight's sword.
+\n
+Exits: To the WEST, the path leads back to the village square.
+
+! west
+! back
+! village square
+! village
+    : goto #village_square
+
+! light torch
+    ? player_has @torch
+        ? not $torch_lit
+            : set $torch_lit true
+            You hold your pitch torch briefly to the white-hot forge — at once a bright flame shoots from the pitch!
+        ~
+            Your pitch torch is already burning brightly.
+    ~
+        You are not carrying a torch.
+
+@ smith < tpl_person , old master wieland blacksmith
+    A broad-shouldered giant with a leather apron and scarred forearms.
+    ! examine
+        Master Wieland once forged the blades for the Baron's guard. He despises Malachar's henchmen to the core.
+    ! talk
+        Wieland wipes the sweat from his brow:
+        »Lukas! Good that you're in the valley. If you mean to break into the castle, feel free to take my crowbar, the oil can, and the old blade from the barrel. The blade is dull and notched, aye, yet on my anvil I'll temper it into fine knight's steel in no time!«
+    ! show sword
+        ? player_has @sword
+            ? $weapon_tempered
+                Wieland whistles appreciatively through his teeth: »Rabenstein steel, steeped in alchemical fire oil! A masterpiece, Lukas!«
+            ~ $sword_forged
+                »Clean blade! With that you need fear no inquisitor.«
+            ~
+                »Far too notched, lad! Lay the old blade on my anvil first!«
+        ~
+            You are not carrying a sword.
+    ! show charter
+    ! show letter
+    ! show dispatch
+        Wieland clenches his huge fist: »That spawn of a serpent! May steel show them no mercy!«
+    ! give sword
+    ! forge
+        ? player_has @sword
+            ? not $sword_forged
+                : set $sword_forged true
+                Master Wieland takes the notched blade with a nod, thrusts it deep into the white-hot forge, and hammers it on the anvil into flawless Rabenstein knight's steel!
+            ~
+                »Your blade has long since been razor-sharp, Lukas!«
+        ~
+            »Fetch the old blade from the weapon barrel over there first, then I'll temper it for you!«
+
+@ anvil < tpl_lightsource , heavy iron_anvil forge smithy_fire embers
+    A mighty steel anvil right beside the white-hot coal forge.
+    ! examine
+        The fire in the forge burns hot enough to reforge even old steel — and bright enough for any torch.
+    ! forge
+    ! use sword
+    ! drop sword
+        ? player_has @sword
+            ? not $sword_forged
+                Together with Master Wieland you hold the notched blade into the white-hot forge. Beneath booming hammer blows on the anvil and hissing steam in the quenching tub, a sharp, gleaming knight's sword is born!
+                : set $sword_forged true
+            ~
+                Your knight's sword is already masterfully sharpened and tempered.
+        ~
+            You must first take the old sword from the barrel before you can forge it.
+    ! light
+    ! light torch
+    ! use torch
+        ? player_has @torch
+            ? not $torch_lit
+                : set $torch_lit true
+                You hold your pitch torch briefly to the white-hot forge — at once a bright flame shoots from the pitch!
+            ~
+                Your pitch torch is already burning brightly.
+        ~
+            You are not carrying a torch.
+
+@ crowbar < tpl_item , massive iron iron_bar prybar
+    $ _name "Crowbar"
+    ? not player_has @crowbar
+        An arm-length forged iron bar with a flattened lever end.
+    ! examine
+        An indestructible crowbar of finest wrought iron. With it, rusted grates, jammed wheels, stone coffins, or rotten bolts can be pried open.
+    ! take
+        ? not player_has @crowbar
+            : player_take @crowbar
+            You take the heavy crowbar from the wall and hang it on your belt.
+        ~
+            You already have the crowbar with you.
+
+@ oil_can < tpl_item , iron can oil grease
+@ oil
+    $ _name "Oil Can"
+    ? not player_has @oil_can
+        A bulbous tin can full of thick smith's oil.
+    ! examine
+        Heavy, dark weapon and hinge oil. It loosens even decades-old rust on grates, axles, and locks.
+    ! smell
+        A strong scent of grease, soot, and cold iron rises from the spout.
+    ! take
+        ? not player_has @oil_can
+            : player_take @oil_can
+            You tuck the oil can carefully into your satchel.
+        ~
+            You are already carrying the oil can.
+
+@ sword < tpl_item , old rusty_sword knight's_sword blade longsword weapon
+    $ _name "Knight's Sword"
+    ? not $sword_forged
+        An old longsword with the raven pommel of the castle guard, though its edge is dull and rusted.
+    ~ $weapon_tempered
+        A masterfully forged knight's sword whose blade shimmers fierily with Berthold's fire oil.
+    ~
+        A masterfully reforged, razor-sharp knight's sword of gleaming Rabenstein steel.
+    ! examine
+        ? not $sword_forged
+            The blade is still full of notches and rust. On a hot smithy anvil it could be made battle-ready again.
+        ~ $weapon_tempered
+            The edge is razor-sharp and coated in a warm alchemical shimmer that slices through even dark protective wards.
+        ~
+            The blade flashes in the light like bare ice and sits perfectly balanced in your hand.
+    ! take
+        ? not player_has @sword
+            : player_take @sword
+            You draw the sword from the weapon barrel and belt it on.
+        ~
+            You are already carrying the sword.
+    ! forge
+        ? player_has @sword
+            ? not $sword_forged
+                Beneath Master Wieland's booming hammer, the old blade is heated in the forge, hammered out on the anvil, and ground keen. You now hold a deadly, sharp knight's sword in your hands!
+                : set $sword_forged true
+            ~
+                The sword is already forged and finished.
+        ~
+            Take the sword from the barrel first.
+    ! use fire_oil
+        ? not player_has @fire_oil
+            You have no fire oil with you.
+        ~ not player_has @sword
+            Take the sword first.
+        ~ not $sword_forged
+            The oil would not adhere to the dull rust — forge the blade on the anvil first!
+        ~ $weapon_tempered
+            The blade already bears the glowing fire oil.
+        ~
+            : player_use @fire_oil
+            : set $weapon_tempered true
+            You drip the precious fire oil cleanly along the bare edge — a fiery-golden shimmer settles protectively onto the steel!
+    ! use oil_can
+    ! oil_can
+        ? not player_has @oil_can
+            You have no oil can with you.
+        ~ $weapon_tempered
+            The blade already bears the glowing fire oil.
+        ~
+            Ordinary smith's oil would only grease the blade, not imbue it with alchemical fire. For that you need Master Berthold's fire oil!

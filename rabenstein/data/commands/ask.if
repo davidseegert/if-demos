@@ -1,0 +1,90 @@
+' Questioning a present person about another person or topic.
+' Examples: ASK WIELAND ABOUT ALBRECHT, ASK INNKEEPER ABOUT RUMORS,
+' ASK THE STRANGER ABOUT THE PASS, ASK BARON ABOUT MALACHAR.
+
+! ask <word$person> about <text$topic>
+! ask <word$person> <text$topic>
+    : set &raw_person $person
+    : set &raw_topic $topic
+    : set &raw &raw_person
+    : ask_norm
+    : set &person &target
+    : set &raw &raw_topic
+    : ask_norm
+    : set &topic &target
+    ? = &person "albrecht"
+        ? = $_room "#village_square"
+            : ask_albrecht
+        ~
+            : ask_not_here
+        : return
+    ~ = &person "innkeeper"
+        ? = $_room "#tavern"
+            : ask_innkeeper
+        ~
+            : ask_not_here
+        : return
+    ~ = &person "stranger"
+        ? = $_room "#tavern"
+            : ask_stranger
+        ~
+            : ask_not_here
+        : return
+    ~ = &person "smith"
+        ? = $_room "#smithy"
+            : ask_smith
+        ~
+            : ask_not_here
+        : return
+    ~ = &person "mara"
+        ? = $_room "#mill"
+            : ask_mara
+        ~
+            : ask_not_here
+        : return
+    ~ = &person "anselm"
+        ? = $_room "#abbey_ruins"
+            : ask_anselm
+        ~
+            : ask_not_here
+        : return
+    ~ = &person "gate_guard"
+        ? = $_room "#castle_gate"
+            : ask_gate_guard
+        ~
+            : ask_not_here
+        : return
+    ~ = &person "castellan"
+        ? = $_room "#dungeon"
+            : ask_castellan
+        ~
+            : ask_not_here
+        : return
+    ~ = &person "berthold"
+        ? = $_room "#alchemist_cell"
+            : ask_berthold
+        ~
+            : ask_not_here
+        : return
+    ~ = &person "baron"
+        ? = $_room "#great_hall"
+            : ask_baron
+        ~
+            : ask_not_here
+        : return
+    ~ = &person "martha"
+        ? = $_room "#castle_kitchen"
+            : ask_martha
+        ~
+            : ask_not_here
+        : return
+    ~ = &person "malachar"
+        ? = $_room "#crypt"
+            : ask_malachar
+        ~
+            : ask_not_here
+        : return
+    ~ = &person "unknown"
+        You cannot hold a conversation with » .. $person .. « here.
+    ~
+        There is no one here whom you could address as » .. $person .. «.

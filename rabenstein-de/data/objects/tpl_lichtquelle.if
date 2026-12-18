@@ -1,0 +1,12 @@
+' Basis-Vorlage für Fackeln, Feuerstellen, Kerzen und Zunder
+@ tpl_lichtquelle < tpl_gegenstand
+    ! untersuche
+        Eine nützliche Licht- oder Feuerquelle für die dunklen Gewölbe dieser Nacht.
+    ! rieche
+        Ein herber Geruch nach Pech, Harz, Wachs oder heißer Holzkohle liegt in der Luft.
+    ! taste
+        Vorsicht — verbrenn dir an heißen Teilen nicht die Finger!
+    ! entzuende
+        Entweder brennt sie bereits oder du benötigst eine offene Flamme beziehungsweise Zunder dazu.
+    ! loesche
+        Es wäre töricht, dir in dieser dunklen Nacht das Licht auszulöschen.

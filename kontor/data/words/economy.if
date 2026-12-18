@@ -1,0 +1,184 @@
+^ drift_prices
+    : set &d random -1 1
+    : set $$p_aldenmark_grain + $$p_aldenmark_grain &d
+    ? < $$p_aldenmark_grain 4
+        : set $$p_aldenmark_grain 4
+    : set &d random -1 1
+    : set $$p_aldenmark_salt + $$p_aldenmark_salt &d
+    ? < $$p_aldenmark_salt 4
+        : set $$p_aldenmark_salt 4
+    : set &d random -1 1
+    : set $$p_aldenmark_herring + $$p_aldenmark_herring &d
+    ? < $$p_aldenmark_herring 4
+        : set $$p_aldenmark_herring 4
+    : set &d random -1 1
+    : set $$p_aldenmark_timber + $$p_aldenmark_timber &d
+    ? < $$p_aldenmark_timber 4
+        : set $$p_aldenmark_timber 4
+    : set &d random -1 1
+    : set $$p_aldenmark_wool + $$p_aldenmark_wool &d
+    ? < $$p_aldenmark_wool 4
+        : set $$p_aldenmark_wool 4
+    : set &d random -1 1
+    : set $$p_aldenmark_amber + $$p_aldenmark_amber &d
+    ? < $$p_aldenmark_amber 4
+        : set $$p_aldenmark_amber 4
+    : set &d random -1 1
+    : set $$p_ravensholm_grain + $$p_ravensholm_grain &d
+    ? < $$p_ravensholm_grain 4
+        : set $$p_ravensholm_grain 4
+    : set &d random -1 1
+    : set $$p_ravensholm_salt + $$p_ravensholm_salt &d
+    ? < $$p_ravensholm_salt 4
+        : set $$p_ravensholm_salt 4
+    : set &d random -1 1
+    : set $$p_ravensholm_herring + $$p_ravensholm_herring &d
+    ? < $$p_ravensholm_herring 4
+        : set $$p_ravensholm_herring 4
+    : set &d random -1 1
+    : set $$p_ravensholm_timber + $$p_ravensholm_timber &d
+    ? < $$p_ravensholm_timber 4
+        : set $$p_ravensholm_timber 4
+    : set &d random -1 1
+    : set $$p_ravensholm_wool + $$p_ravensholm_wool &d
+    ? < $$p_ravensholm_wool 4
+        : set $$p_ravensholm_wool 4
+    : set &d random -1 1
+    : set $$p_ravensholm_amber + $$p_ravensholm_amber &d
+    ? < $$p_ravensholm_amber 4
+        : set $$p_ravensholm_amber 4
+    : set &d random -1 1
+    : set $$p_vinterholm_grain + $$p_vinterholm_grain &d
+    ? < $$p_vinterholm_grain 4
+        : set $$p_vinterholm_grain 4
+    : set &d random -1 1
+    : set $$p_vinterholm_salt + $$p_vinterholm_salt &d
+    ? < $$p_vinterholm_salt 4
+        : set $$p_vinterholm_salt 4
+    : set &d random -1 1
+    : set $$p_vinterholm_herring + $$p_vinterholm_herring &d
+    ? < $$p_vinterholm_herring 4
+        : set $$p_vinterholm_herring 4
+    : set &d random -1 1
+    : set $$p_vinterholm_timber + $$p_vinterholm_timber &d
+    ? < $$p_vinterholm_timber 4
+        : set $$p_vinterholm_timber 4
+    : set &d random -1 1
+    : set $$p_vinterholm_wool + $$p_vinterholm_wool &d
+    ? < $$p_vinterholm_wool 4
+        : set $$p_vinterholm_wool 4
+    : set &d random -1 1
+    : set $$p_vinterholm_amber + $$p_vinterholm_amber &d
+    ? < $$p_vinterholm_amber 4
+        : set $$p_vinterholm_amber 4
+    : set &d random -1 1
+    : set $$p_veldemark_grain + $$p_veldemark_grain &d
+    ? < $$p_veldemark_grain 4
+        : set $$p_veldemark_grain 4
+    : set &d random -1 1
+    : set $$p_veldemark_salt + $$p_veldemark_salt &d
+    ? < $$p_veldemark_salt 4
+        : set $$p_veldemark_salt 4
+    : set &d random -1 1
+    : set $$p_veldemark_herring + $$p_veldemark_herring &d
+    ? < $$p_veldemark_herring 4
+        : set $$p_veldemark_herring 4
+    : set &d random -1 1
+    : set $$p_veldemark_timber + $$p_veldemark_timber &d
+    ? < $$p_veldemark_timber 4
+        : set $$p_veldemark_timber 4
+    : set &d random -1 1
+    : set $$p_veldemark_wool + $$p_veldemark_wool &d
+    ? < $$p_veldemark_wool 4
+        : set $$p_veldemark_wool 4
+    : set &d random -1 1
+    : set $$p_veldemark_amber + $$p_veldemark_amber &d
+    ? < $$p_veldemark_amber 4
+        : set $$p_veldemark_amber 4
+
+^ day_tick
+    : set $$day + 1 $$day
+    : drift_prices
+    : set &w random 1 6
+    ? = 1 &w
+        : set $$weather "fair"
+    ~ = 2 &w
+        : set $$weather "fair"
+    ~ = 3 &w
+        : set $$weather "overcast"
+    ~ = 4 &w
+        : set $$weather "overcast"
+    ~ = 5 &w
+        : set $$weather "rain"
+    ~
+        : set $$weather "storm"
+    ? = 1 $$contract_active
+        ? > $$day $$contract_deadline
+            : set $$contract_active 0
+            : set $$contract_stage + 1 $$contract_stage
+            ? >= $$contract_stage 4
+                : set $$contract_stage 0
+            [[EVENT]] contract_expired
+            A guild contract slipped past its deadline and was chalked off the slate.
+    ? = 0 $$ended
+        ? > $$day $$max_days
+            : set $$ended 1
+            [[EVENT]] season_end
+            The autumn trading season has closed. Type RETIRE to tally your ledger.
+
+^ show_port
+    [[PORT]] $city
+    === The Kontor of the Hanse ===
+    ? = $$city "aldenmark"
+        Aldenmark
+        Aldenmark: salt-crusted gables and counting houses crowded around the River Alden.
+        The guild bells ring across the harbour. Here the factors prize fine wool and northern amber.
+    ~ = $$city "ravensholm"
+        Ravensholm
+        Ravensholm: timber yards and tar-smoked quays beneath the grey Baltic sky.
+        Flat-bottomed barges unload salt and grain. Timber is plentiful and cheap along the Duskwater.
+    ~ = $$city "vinterholm"
+        Vinterholm
+        Vinterholm: wooden wharves climbing the wet hillside, reeking of salt fish and tar.
+        Herring barrels are stacked high beneath the old wharf warehouses. The fishermen ask little for their catch.
+    ~ = $$city "veldemark"
+        Veldemark
+        Veldemark: canals, cloth halls and wealthy Lowland merchants in velvet and fur.
+        Wool, grain and curiosities fetch handsome prices in the bustling cloth market.
+    Day $day of $max_days
+    Cash: $cash marks   Cargo: $load of $capacity
+    Weather: $weather
+
+^ show_market
+    ? = $$city "aldenmark"
+        Market of Aldenmark:
+        grain: $p_aldenmark_grain marks
+        salt: $p_aldenmark_salt marks
+        herring: $p_aldenmark_herring marks
+        timber: $p_aldenmark_timber marks
+        wool: $p_aldenmark_wool marks
+        amber: $p_aldenmark_amber marks
+    ~ = $$city "ravensholm"
+        Market of Ravensholm:
+        grain: $p_ravensholm_grain marks
+        salt: $p_ravensholm_salt marks
+        herring: $p_ravensholm_herring marks
+        timber: $p_ravensholm_timber marks
+        wool: $p_ravensholm_wool marks
+        amber: $p_ravensholm_amber marks
+    ~ = $$city "vinterholm"
+        Market of Vinterholm:
+        grain: $p_vinterholm_grain marks
+        salt: $p_vinterholm_salt marks
+        herring: $p_vinterholm_herring marks
+        timber: $p_vinterholm_timber marks
+        wool: $p_vinterholm_wool marks
+        amber: $p_vinterholm_amber marks
+    ~ = $$city "veldemark"
+        Market of Veldemark:
+        grain: $p_veldemark_grain marks
+        salt: $p_veldemark_salt marks
+        herring: $p_veldemark_herring marks
+        timber: $p_veldemark_timber marks
+        wool: $p_veldemark_wool marks
+        amber: $p_veldemark_amber marks

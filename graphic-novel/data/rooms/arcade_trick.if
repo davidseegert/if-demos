@@ -1,0 +1,13 @@
+[[SCENE arcade Monday Rei smile]]
+[Rei] "Wahhh! You tried the spin move and nearly tripped over my platform cable! Hehehe!"
+\n
+She pulls you back up by the wrist, giggling uncontrollably.
+\n
+[Rei] "That was both the dorkiest and coolest move ever. You definitely deserve a sticker for effort!"
+
+> Where to next?
+  1 "Let's capture this ridiculous moment in the Purikura booth!"
+    : goto #purikura_booth
+  2 "I need to recover my dignity over a cold drink at the cafe."
+    : goto #kissaten_cafe
+

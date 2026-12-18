@@ -1,0 +1,58 @@
+^ ask_baron
+    ' Baron Konrad in the Great Hall. While asleep, he cannot answer.
+
+    ? not $baron_healed
+        Baron Konrad lies in the Black Sleep and cannot answer you.
+        : return
+    ? = &topic "baron"
+        Baron Konrad smiles exhaustedly: »I am Konrad, Lord of Rabenstein. Malachar was my counselor — until he poisoned me with shadowlily and coveted the Raven Seal.«
+    ~ = &topic "malachar"
+        »He served me with clever words, yet his heart thirsted for power. I realized too late that his counsel was poison. You saved me, Lukas.«
+    ~ = &topic "berthold"
+        »Master Berthold is a loyal court alchemist. I hope he survived. You are his apprentice, are you not? Then his craft stands beside you.«
+    ~ = &topic "castellan"
+        »Wolfram is my loyal castellan and master-at-arms. Malachar imprisoned him because he denied him the way to the crypt. Free him if you can.«
+    ~ = &topic "albrecht"
+        »Albrecht was once my guard captain; an upright man. Malachar pinned treason on him and drove him away. It pains me that I could not help him.«
+    ~ = &topic "clara"
+        »Clara was Albrecht's daughter. I remember her laughter in the courtyard. Her early death was a blow to us all, especially her father.«
+    ~ = &topic "gate_guard"
+        »Halvar is a young guardsman at the gate. No traitor, just a weak fellow whom Malachar bound with orders. A warm sip might soften him.«
+    ~ = &topic "smith"
+        »Wieland forged the blades of my guard. An honest master whom I have trusted for as long as I can remember.«
+    ~ = &topic "innkeeper"
+        »Gregor runs my tavern in the village. He hears much and knows much; a shrewd fellow, yet not a bad man.«
+    ~ = &topic "mara"
+        »Mara is the miller. Her father supplied the castle with flour, and she keeps the mill running with the same strength. A brave woman.«
+    ~ = &topic "anselm"
+        »Brother Anselm is a devout scholar. He guards the chronicles of St. Severin and knows the history of my house.«
+    ~ = &topic "martha"
+        »Martha serves in my kitchen; she is a faithful soul. What she saw that night will count in court. Shield her from Malachar's wrath.«
+    ~ = &topic "stranger"
+        »The hooded messenger was Malachar's tool. He smuggled the poisoned wine into my chambers. His seal deceived my servants.«
+    ~ = &topic "rumor"
+        »I lay asleep, yet I dreamed of whispers in the corridors. The whole court murmured of Malachar's ritual in the crypt. Now I know it was no dream.«
+    ~ = &topic "raven_seal"
+        »The Raven Seal is the heritage of my house. It must never fall into Malachar's hands, Lukas.«
+    ~ = &topic "crypt"
+        »Behind the tapestry hides the raven statue. My signet ring, the abbot's runestone, or the word CORVUS opens the way into the ancestral crypt.«
+    ~ = &topic "antidote"
+        »Your antidote brought me back to life, Lukas. I know you brewed it from moonherb and a pure carrier. I am deeply in your debt.«
+    ~ = &topic "moonherb"
+        »Moonherb from the Darkwood? Yes, I remember Berthold speaking of it. It is the only plant that defies shadowlily.«
+    ~ = &topic "shadowlily"
+        »Malachar mixed shadowlily into my wine. I remember only a bitter taste, then everything went black. Never again will I drain an untested chalice.«
+    ~ = &topic "wine"
+        »A good drop of wine is a blessing. Yet since Malachar's poison, I check every chalice twice — and prefer to have someone I trust taste it first.«
+    ~ = &topic "pass"
+        »Malachar abused my seals to slip his people through the gates. A pass in his hand is a tool of treason.«
+    ~ = &topic "runestone"
+        »The black runestone from the abbey sarcophagus fits into the raven statue and opens the secret passage, just like my signet ring.«
+    ~ = &topic "library"
+        »In my library hides the Chronicle of the Black Wings. Malachar had a forged succession charter hidden there — another proof of his treason.«
+    ~ = &topic "proof"
+        »With the poisoned chalice, the forged charter, and the mercenary dispatch, you hold enough to expose Malachar before the whole valley. I will testify for you.«
+    ~ = &topic "castle"
+        »Castle Rabenstein is my heritage and my duty. I will free it from Malachar's shadow — with your help, Lukas.«
+    ~
+        Baron Konrad shakes his head wearily: »I know nothing of that, Lukas.«

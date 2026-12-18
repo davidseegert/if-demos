@@ -1,0 +1,65 @@
+$ _name "A New Dawn Over Rabenstein"
+[[B]]$_name [[/B]]
+[[IMAGE images/sieg.jpg]]
+\n
+The dark clouds over the valley of Rabental part, and the first golden rays of the morning sun fall upon the battlements of Castle Rabenstein.
+\n
+? = 1 $victory_type
+    ? $weapon_tempered
+        With Master Wieland's forged knight's sword — tempered with Berthold's glowing fire oil — you vanquished Grand Inquisitor Malachar in single combat and saved the Raven Seal!
+    ~
+        With Master Wieland's forged knight's sword you vanquished Grand Inquisitor Malachar in single combat and preserved the Raven Seal from desecration!
+? = 2 $victory_type
+    Through the holy power of the consecrated silver cross of St. Severin, you broke Malachar's dark ritual and drove the darkness out of the crypt!
+? = 3 $victory_type
+    With your alchemical craft you shattered the dark blood altar and reduced Malachar's conspiracy to smoke and ash!
+? = 4 $victory_type
+    ? $castellan_freed
+        Through your foresight you were able both to heal Baron Konrad and to free Castellan Wolfram, so that the united castle guard could arrest the traitor Malachar without bloodshed!
+    ~
+        At your call, the loyalists of Rabental awakened by your alarm bell led the charge into the crypt alongside the Baron or Castellan and arrested the traitor Malachar without needless bloodshed!
+? = 5 $victory_type
+    With an airtight chain of proof — poisoned chalice, forged charter, and mercenary dispatch — you publicly convicted Grand Inquisitor Malachar of high treason before his own men and all of Rabenstein!
+\n
+? $baron_healed
+    Baron Konrad steps before the gathered townsfolk in the Great Hall and solemnly appoints you First Court Physician and Keeper of the Seal of Castle Rabenstein!
+? not $baron_healed
+    With the recovered Raven Seal you return up above, so that the Baron may now be healed in peace and order restored to the county.
+\n
+? $castellan_freed
+    Castellan Wolfram has the defeated Malachar thrown into the very dungeon cell where he himself had been forced to languish.
+? $berthold_freed
+    Your old master, Master Berthold, returns proudly to his alchemy lab and welcomes you back as an equal master at his side.
+? $dispatch_forged
+    Thanks to your forged dispatch, Malachar's summoned mercenaries march back out of the Raven Pass before dawn without a fight.
+? $alarm_bell_rung
+    Thanks to your ringing of the alarm bell, the citizens of Rabental were up in time to secure the gates.
+? $millwheel_free
+    In the valley, Miller Mara's waterwheel turns once more, supplying the freed village with fresh flour.
+? $albrecht_helped
+    Old blind Albrecht finally finds his peace, as Clara's grave stands in candlelight once more and her locket rests in his hands.
+\n
+& proofs 0
+: set &proofs 0
+? $proof_chalice
+    : set &proofs + 1 &proofs
+? $proof_charter
+    : set &proofs + 1 &proofs
+? $proof_dispatch
+    : set &proofs + 1 &proofs
+
+[[B]]Congratulations![[/B]]
+You have mastered »The Curse of Castle Rabenstein«!
+Your statistics:
+Turns taken:      $turn
+Remaining silver: $silver
+Evidence found:   &proofs of 3
+
+Type RESTART to begin a new adventure, or QUIT to exit.
+
+! restart
+    : stack_clear
+    : reset
+
+! quit
+    : quit

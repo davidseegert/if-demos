@@ -1,0 +1,312 @@
+$ _name "Schenke »Zum Schwarzen Raben«"
+[[B]]$_name [[/B]]
+[[IMAGE images/schenke.jpg]]
+Dichter Pfeifenrauch und der Duft von gebratenem Speck und heißem Gewürzwein schlagen dir entgegen. Im Kamin prasselt ein warmes Torffeuer.
+Hinter dem schweren Eichentresen poliert Wirt Gregor seine Krüge.
+In einer dunklen Ecke sitzt ein vermummter Fremder an einem Eichentisch; aus seiner Gürteltasche ragt ein gesiegelter Passierschein.
+\n
+Wege: Im OSTEN führt die Tür zurück auf den Dorfplatz.
+
+! osten
+! zurueck
+! dorfplatz
+! dorf
+    : goto #dorfplatz
+
+! entzuende fackel
+    ? player_has @fackel
+        ? not $fackel_brennt
+            : set $fackel_brennt true
+            Du hältst deine Pechfackel kurz in das prasselnde Torffeuer des Kamins — sogleich lodert sie hell auf!
+        ~
+            Deine Pechfackel brennt bereits hell.
+    ~
+        Du trägst keine Fackel bei dir.
+
+! kaufe wein
+    ? player_has @wein
+        Du trägst bereits einen Krug Gewürzwein bei dir.
+    ~ $wein_gekauft
+        Du hast den letzten Krug des guten Gewürzweins bereits erworben.
+    ~ >= $silber 3
+        : set $silber - $silber 3
+        : set $wein_gekauft true
+        : player_take @wein
+        Du zahlst 3 Silbertaler und erhältst von Wirt Gregor einen duftenden Krug Gewürzwein.
+    ~
+        Dir fehlen die nötigen 3 Silbertaler. Vielleicht gewinnst du beim Würfelspiel etwas hinzu!
+
+@ wirt < tpl_person , dicker gregor schenkwirt tresen
+    Ein stämmiger Mann mit rußiger Schürze und wachsamem Blick.
+    ! untersuche
+        Wirt Gregor kennt jedes Gerücht im Tal. Hinter ihm stehen Krüge voll schwerem, dampfendem Gewürzwein — ein ganzer Krug kostet drei Silbertaler.
+    ! sprich
+        : set $wissen_wein true
+        : set $wissen_spion true
+        Gregor beugt sich verschwörerisch über den Tresen:
+        »Schlimme Zeiten, Lukas! Oben am Burgtor schiebt heute Halvar Wache — der Kerl würde für einen Krug meines besten Gewürzweins glatt beide Augen zudrücken. Ein Krug kostet 3 Silbertaler. Und siehst du den Kerl in der Ecke? Das ist ein Bote Malachars mit einem Passierschein! Wenn in der Schenke plötzlich ein kleiner Aufruhr entsteht, lässt der seine Tasche bestimmt aus den Augen.«
+        \n
+        > Was möchtest du bei Wirt Gregor tun?
+            0 Einen Krug Gewürzwein kaufen (3 Silbertaler) ? and not player_has @wein not $wein_gekauft
+                ? >= $silber 3
+                    : set $silber - $silber 3
+                    : set $wein_gekauft true
+                    : player_take @wein
+                    Du legst 3 Silbertaler auf den Tresen. Wirt Gregor zapft dir einen schweren Tonkrug dampfenden Gewürzweins und schiebt ihn dir zu.
+                ~
+                    »Ein Krug kostet 3 Silbertaler, Junge! Du könntest höchstens beim Würfelspiel etwas Silber dazugewinnen.«
+            0 Um Silbertaler würfeln ? and < $wuerfel_siege 3 >= $silber 1
+                > Wie viel Silber möchtest du gegen Gregor setzen?
+                    0 1 Silbertaler setzen
+                        : set $tmp_einsatz 1
+                    0 2 Silbertaler setzen ? >= $silber 2
+                        : set $tmp_einsatz 2
+                    0 3 Silbertaler setzen ? >= $silber 3
+                        : set $tmp_einsatz 3
+                : set $tmp_mein_wurf random 1 6
+                ? $wuerfel_entdeckt
+                    : set $tmp_mein_wurf min 6 + 1 $tmp_mein_wurf
+                : set $tmp_wirt_wurf random 1 6
+                Die Knochenwürfel klackern über das Eichenholz: Du wirfst eine $tmp_mein_wurf .. , Wirt Gregor eine $tmp_wirt_wurf .. !
+                ? > $tmp_mein_wurf $tmp_wirt_wurf
+                    : set $silber + $tmp_einsatz $silber
+                    : set $wuerfel_siege + 1 $wuerfel_siege
+                    : set $wuerfel_gewonnen true
+                    »Verflixt und zugenäht, du hast ein glückliches Händchen!« lacht Gregor und zahlt dir $tmp_einsatz Silbertaler aus.
+                ~ = $tmp_mein_wurf $tmp_wirt_wurf
+                    »Unentschieden! Das Silber bleibt auf dem Tisch.«
+                ~
+                    : set $silber - $silber $tmp_einsatz
+                    »Diesmal lacht das Glück mir zu, Lukas!« brummt Gregor und streicht deinen Einsatz ein.
+            0 Den Wirt bitten, den Boten abzulenken (2 Silbertaler) ? not $spion_abgelenkt
+                ? >= $silber 2
+                    : set $silber - $silber 2
+                    : set $spion_abgelenkt true
+                    Du schiebst Gregor heimlich 2 Silbertaler zu. Mit einem lauten Poltern lässt der Wirt ein ganzes Tablett Zinnbecher neben dem Kamin scheppern! Der vermummte Fremde fährt erschrocken herum — seine Gürteltasche am Tisch ist jetzt völlig unbewacht!
+                ~
+                    »Für 2 Silbertaler Trinkgeld sorge ich gern für ein kleines Missgeschick, Lukas!«
+            0 Nach Gerüchten im Tal fragen
+                : set &thema "geruecht"
+                : frage_wirt
+            0 Nach dem vermummten Boten fragen
+                : set &thema "fremder"
+                : frage_wirt
+            0 Nach Halvar am Burgtor fragen
+                : set &thema "torwache"
+                : frage_wirt
+            0 Nichts weiter
+                Du nickst dem Wirt zu und trittst einen Schritt vom Tresen zurück.
+    ! kaufe wein
+    ! gib silber
+        ? player_has @wein
+            Du trägst bereits einen Krug Gewürzwein bei dir.
+        ~ $wein_gekauft
+            Du hast den letzten Krug des guten Gewürzweins bereits erworben.
+        ~ >= $silber 3
+            : set $silber - $silber 3
+            : set $wein_gekauft true
+            : player_take @wein
+            Du zahlst 3 Silbertaler und erhältst einen duftenden Krug Gewürzwein.
+        ~
+            Dir fehlen die nötigen 3 Silbertaler. Vielleicht gewinnst du beim Würfelspiel etwas hinzu!
+    ! spiele
+        ? >= $wuerfel_siege 3
+            Gregor winkt lachend ab: »Heute Abend würfle ich nicht noch einmal gegen dich!«
+        ~ < $silber 1
+            »Du hast keinen einzigen Silbertaler für den Einsatz mehr übrig!«
+        ~
+            : set $tmp_mein_wurf random 1 6
+            ? $wuerfel_entdeckt
+                : set $tmp_mein_wurf min 6 + 1 $tmp_mein_wurf
+            : set $tmp_wirt_wurf random 1 6
+            Du setzt einen Silbertaler und wirfst eine $tmp_mein_wurf gegen Gregors $tmp_wirt_wurf .. .
+            ? >= $tmp_mein_wurf $tmp_wirt_wurf
+                : set $silber + 1 $silber
+                : set $wuerfel_siege + 1 $wuerfel_siege
+                : set $wuerfel_gewonnen true
+                »Gewonnen!« murmelt Gregor und schiebt dir einen Silbertaler zu.
+            ~
+                : set $silber - $silber 1
+                »Diesmal geht der Silbertaler an das Haus!« grinst Gregor.
+    ! zeige brief
+    ! zeige urkunde
+    ! zeige depesche
+        Gregor reißt die Augen auf und wispert hastig: »Schaff das schnell weg, bevor der Spion in der Ecke es sieht! Das ist reiner Sprengstoff gegen Malachar!«
+    ! zeige kelch
+        Gregor schnuppert flüchtig und schüttelt sich: »So bitter riecht keiner meiner Weine! Da hat jemand Gift gemischt!«
+    ! gib
+        »Für 3 Silbertaler zapfe ich dir einen Krug heißen Gewürzwein — und für 2 Silbertaler sorge ich gern für ein kleines Scheppern am Kamin!«
+
+@ kamin < tpl_lichtquelle , prasselndes torffeuer
+    Ein breiter Rauchfang, in dem Torf und Buchenholz ruhig vor sich hin glimmen.
+    ! untersuche
+        Die Hitze des Torffeuers wärmt die ganze Gaststube. Eine unentzündete Fackel würde hier sofort Feuer fangen.
+    ! entzuende
+    ! entzuende fackel
+    ! benutze fackel
+        ? player_has @fackel
+            ? not $fackel_brennt
+                : set $fackel_brennt true
+                Du hältst deine Pechfackel kurz an die lodernde Glut des Kamins. Sofort brennt sie hell!
+            ~
+                Deine Pechfackel brennt bereits.
+        ~
+            Du hast keine Fackel bei dir.
+    ! druecke
+    ! brich
+    ! benutze brecheisen
+    ! benutze oelkanne
+        ? not $spion_abgelenkt
+            : set $spion_abgelenkt true
+            Du stocherst kräftig im brennenden Torf herum (oder schürst eine Stichflamme auf), sodass ein ganzer Regen knisternder Funken prasselnd in die Gaststube stiebt! Der vermummte Bote springt erschrocken auf und starrt gebannt zum Kamin — seine Gürteltasche am Tisch ist jetzt unbewacht!
+        ~
+            Der Bote starrt ohnehin noch wie gebannt hinüber zum Kamin.
+
+@ wein < tpl_trank , schwerer krug gewuerzwein weinkrug
+    $ _name "Gewürzwein"
+    Ein versiegelter Tonkrug voll heißem, mit Nelken und Zimt gewürztem Rotwein.
+    ! untersuche
+        Wirt Gregors berühmter Gewürzwein. Allein der Duft könnte eine durchfrorene Torwache schwach werden lassen.
+    ! rieche
+        Zimt, Nelken, Honig und schwerer Rotwein steigen dir warm in die Nase.
+    ! kaufe
+    ! gib silber
+        ? player_has @wein
+            Du trägst bereits einen Krug Gewürzwein bei dir.
+        ~ $wein_gekauft
+            Du hast den letzten Krug des guten Gewürzweins bereits erworben.
+        ~ >= $silber 3
+            : set $silber - $silber 3
+            : set $wein_gekauft true
+            : player_take @wein
+            Du zahlst 3 Silbertaler und erhältst von Wirt Gregor einen duftenden Krug Gewürzwein.
+        ~
+            Dir fehlen die nötigen 3 Silbertaler.
+    ! nimm
+        ? player_has @wein
+            Du hast den Gewürzwein bereits im Gepäck.
+        ~
+            Der Gewürzwein gehört dem Wirt — ohne Bezahlung rückt Gregor den Krug nicht heraus.
+    ! trinke
+        Besser nicht! Diesen edlen Tropfen brauchst du vielleicht noch als Bestechung für die Torwache.
+
+@ fremder < tpl_person , vermummter spion bote kapuzenmann
+    Ein hagerer Mann in schwarzer Inquisitoren-Tracht.
+    ! untersuche
+        Er trägt den schwarzen Rabenring der Inquisition.
+        ? not $spion_abgelenkt
+            Er bewacht seine Gürteltasche mit dem Passierschein mit misstrauischem Blick.
+        ~
+            Er ist durch den Lärm am Kamin abgelenkt!
+            ? not player_has @passierschein
+                Der Passierschein ragt griffbereit aus seiner Tasche auf der Tischbank.
+    ! lausche
+        Leise flucht er unter seiner Kapuze über das nasskalte Wetter und die verspäteten Söldner im Pass.
+    ! rieche
+        An seinem nassen Umhang haftet billiger Wachsgeruch und Stalldunst.
+    ! sprich
+        »Scher dich fort, Bauernlümmel!« zischt der Bote. »Ich warte auf Befehle Seiner Gnaden Malachar.«
+    ! durchsuche
+        ? not $spion_abgelenkt
+            Als du ihm zu nahe kommst, funkelt er dich drohend an und legt die Hand an seinen Dolch.
+        ~ not player_has @passierschein
+            Jetzt, da er wegschaut, kannst du bequem nach dem Passierschein greifen.
+        ~
+            Mehr als den entwendeten Passierschein willst du bei ihm nicht riskieren.
+    ! kaempfe
+        Hier in der Schenke ein Gefecht anzufangen würde sofort die Dorfwache alarmieren. List ist hier klüger als Gewalt!
+    ! zeige passierschein
+        ? player_has @passierschein
+            Du hältst den Schein wohlweislich versteckt — dem Boten sein eigenes Dokument unter die Nase zu halten wäre höchst unklug!
+    ! gib wein
+        ? player_has @wein
+            ? not $spion_abgelenkt
+                : set $spion_abgelenkt true
+                Du trittst freundlich an den Tisch und reichst ihm deinen Krug zum Anstoßen — während er misstrauisch riecht und sich abwendet, gleitet sein Blick endlich von der Gürteltasche fort! (Deinen guten Krug behältst du dabei fest in der Hand.)
+            ~
+                Der Bote ist bereits abgelenkt.
+        ~
+            Du hast keinen Krug Wein bei dir.
+    ! gib
+        Der finstere Bote schnaubt verächtlich: »Verschwinde! Mit Gesindel handle ich nicht.«
+
+@ tisch < tpl_behaelter , schwerer eichentisch stammtisch
+    Ein vernarbter Eichentisch in der schummrigen Ecke der Schenke.
+    ! untersuche
+        Auf dem Tisch liegen zwei abgewetzte Knochenwürfel.
+        ? not $pass_genommen
+            Am Rand der Bank liegt die Tasche des Boten mit dem Passierschein.
+    ! spiele
+        ? >= $wuerfel_siege 3
+            Gregor ruft vom Tresen herüber: »Genug gewürfelt für heute, Lukas!«
+        ~ < $silber 1
+            Du hast keinen einzigen Silbertaler Einsatz mehr bei dir.
+        ~
+            : set $tmp_mein_wurf random 1 6
+            ? $wuerfel_entdeckt
+                : set $tmp_mein_wurf min 6 + 1 $tmp_mein_wurf
+            : set $tmp_wirt_wurf random 1 6
+            Du wirfst die Knochenwürfel über das vernarbte Eichenholz gegen den Wirt: eine $tmp_mein_wurf gegen Gregors $tmp_wirt_wurf .. !
+            ? >= $tmp_mein_wurf $tmp_wirt_wurf
+                : set $silber + 1 $silber
+                : set $wuerfel_siege + 1 $wuerfel_siege
+                : set $wuerfel_gewonnen true
+                »Gewonnen!« ruft Gregor lachend und wirft dir einen Silbertaler zu.
+            ~
+                : set $silber - $silber 1
+                »Der geht ans Haus!« grinst Gregor und kassiert einen Silbertaler ein.
+    ! brich
+    ! druecke
+    ! benutze
+        ? not $spion_abgelenkt
+            Du stößt absichtlich kräftig gegen den Tisch, sodass der Krug des Boten umkippt! Fluchend springt der Bote auf, um seinen Mantel abzuwischen — seine Gürteltasche mit dem Passierschein liegt für einen Moment frei!
+            : set $spion_abgelenkt true
+        ~
+            Der Bote ist bereits abgelenkt.
+
+@ wuerfel < tpl_gegenstand , knochenwuerfel
+    $ _name "Knochenwürfel"
+    Zwei glatt geriebene Knochenwürfel auf dem Eichentisch.
+    ! untersuche
+    ! taste
+        ? not $wuerfel_entdeckt
+            : set $wuerfel_entdeckt true
+            Als du die Würfel genau zwischen den Fingern wiegst, bemerkst du, dass einer davon leicht mit Blei auf der Gegenseite der Sechs beschwert ist! Dieser kleine Vorteil könnte dir beim Spiel mit Gregor helfen.
+        ~
+            Du kennst das kleine Geheimnis dieses beschwerten Würfels bereits.
+    ! spiele
+        ? >= $wuerfel_siege 3
+            »Dreimal hintereinander reicht!« winkt Gregor ab.
+        ~ < $silber 1
+            Dir fehlt ein Silbertaler als Einsatz.
+        ~
+            : set $tmp_mein_wurf random 1 6
+            ? $wuerfel_entdeckt
+                : set $tmp_mein_wurf min 6 + 1 $tmp_mein_wurf
+            : set $tmp_wirt_wurf random 1 6
+            Die Knochenwürfel rollen — du zeigst eine $tmp_mein_wurf gegen Gregors $tmp_wirt_wurf .. !
+            ? >= $tmp_mein_wurf $tmp_wirt_wurf
+                : set $silber + 1 $silber
+                : set $wuerfel_siege + 1 $wuerfel_siege
+                : set $wuerfel_gewonnen true
+                Gregor zahlt dir schmunzelnd einen Silbertaler aus!
+            ~
+                : set $silber - $silber 1
+                Diesmal gewinnt Gregor einen Silbertaler.
+
+@ passierschein < tpl_dokument , gesiegelter schein vollmacht dokument geleitbrief
+    $ _name "Passierschein"
+    ? not $pass_genommen
+        Ein mit dem roten Wachssiegel der Inquisition versehenes Pergament.
+    ! untersuche
+    ! lies
+        Eine offizielle Vollmacht mit Großinquisitor Malachars Unterschrift: »Dem Überbringer dieses Schreibens ist zu jeder Stunde ungehinderter Einlass in die Burg Rabenstein zu gewähren.«
+    ! nimm
+        ? player_has @passierschein
+            Du hast den Passierschein längst eingesteckt.
+        ~ $spion_abgelenkt
+            : player_take @passierschein
+            : set $pass_genommen true
+            Mit flinken Fingern ziehst du den gesiegelten Passierschein aus der Tasche des abgelenkten Boten und lässt ihn unter deinem Wams verschwinden!
+        ~
+            Als du nach dem Schein greifen willst, schlägt der Bote nach deiner Hand: »Finger weg, Dieb!« Solange er aufpasst, kommst du nicht heran — eine geschickte Ablenkung müsste her.

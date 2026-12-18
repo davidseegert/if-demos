@@ -1,0 +1,49 @@
+^ frage_torwache
+    ' Torwache Halvar am äußeren Burgtor.
+
+    ? = &thema "torwache"
+        Halvar schlägt die Arme um sich: »Ich bin nur ein Wachsoldat am äußeren Tor. Ich tue, was man mir befiehlt — auch wenn mir die Kälte bis in die Knochen kriecht.«
+    ~ = &thema "malachar"
+        »Großinquisitor Malachar befahl, niemand ohne Siegel einzulassen. Er hat eine Stimme, bei der selbst mir kalt wird. Was er heute Nacht in der Krypta vorhat, weiß ich nicht — und will ich nicht wissen.«
+    ~ = &thema "baron"
+        »Baron Konrad? Ein guter Herr, aber ich sehe ihn nie. Seit seiner Krankheit führen Malachars Leute das Kommando auf der Burg.«
+    ~ = &thema "kastellan"
+        »Kastellan Wolfram war unser Hauptmann; ein harter Lehrer, aber gerecht. Seit Malachar ihn abführte, weiß ich nicht, ob er noch lebt — vermutlich sitzt er im Kerker.«
+    ~ = &thema "berthold"
+        »Der Hofalchemist wurde gestern von Malachars Leuten weggebracht. Er wehrte sich und rief etwas von seinen Kräutern. Ich konnte nichts tun, ich habe doch nur meine Hellebarde.«
+    ~ = &thema "albrecht"
+        »Den alten Albrecht kennt man noch als früheren Wachmeister. Man sagt, Malachar habe ihn verjagt. Schade um den alten Mann, er war immer gerecht.«
+    ~ = &thema "schmied"
+        »Wieland schmiedet unsere Klingen und repariert die Torangeln. Ein guter Schmied, der mir manchmal einen heißen Eisenbarren in die Hand drückt, wenn es zu kalt ist.«
+    ~ = &thema "wirt"
+        : set $wissen_wein true
+        »Gregor in der Schenke ist ein Freund in der Not. Sein Gewürzwein wärmt besser als jede Decke — sag ihm, Halvar lässt grüßen.«
+    ~ = &thema "mara"
+        »Die Müllerin? Ich kenne sie nur vom Vorbeigehen. Sie soll tüchtig sein und das beste Mehl im Tal mahlen.«
+    ~ = &thema "anselm"
+        »Bruder Anselm vom Kloster? Früher kamen seine Gebete bis zum Tor. Ein frommer Mann, aber er bringt mir leider keinen warmen Schluck.«
+    ~ = &thema "martha"
+        »Martha aus der Küche schickt manchmal heiße Brühe ans Tor. Sie ist schüchtern, aber gutherzig. Ohne sie wäre ich hier längst erfroren.«
+    ~ = &thema "fremder"
+        »Der vermummte Bote mit dem Passierschein ist einer von Malachars Leuten. Er zeigt sein Siegel und rauscht durchs Tor, als gehörte ihm die Burg. Ich darf ihn nicht aufhalten.«
+    ~ = &thema "geruecht"
+        »Unter den Wachen munkelt man, Malachar wolle heute Nacht in der Krypta etwas vollenden. Ich habe aber keinen Befehl, euch etwas davon zu sagen — und einen Krug Wein hätte ich trotzdem gern.«
+    ~ = &thema "wein"
+        : set $wissen_wein true
+        »Ein Krug von Gregors Gewürzwein! Allein der Gedanke lässt mich nicht ganz so frieren. Aber Vorschrift ist Vorschrift — ohne Siegel oder einen heißen Schluck bleibe ich hier stehen.«
+    ~ = &thema "passierschein"
+        »Nur mit dem gesiegelten Passierschein Malachars darfst du durch das Haupttor. Ohne Siegel bleibe ich unbestechlich — nun ja, fast unbestechlich.«
+    ~ = &thema "gegengift"
+        »Gegengift? Davon verstehe ich nichts. Ich passe auf das Tor auf, nicht auf Krankenbetten.«
+    ~ = &thema "mondkraut"
+        »Mondkraut wächst im Finsterwald, habe ich gehört. Ich gehe da nicht hinein, im Wald spukt es.«
+    ~ = &thema "schattenlilie"
+        »Schattenlilie? Noch nie gehört. Klingt nach etwas, das der Baron nicht im Wein haben wollte.«
+    ~ = &thema "krypta"
+        »Die Krypta liegt tief unter dem Rittersaal. Dort unten soll Malachar heute Nacht sein Ritual abhalten. Ich bin froh, dass ich oben am Tor stehe.«
+    ~ = &thema "rabensiegel"
+        »Das Rabensiegel? Ein altes Goldstück der Grafen. Malachar will es haben, sagt man. Ich habe nur Befehl, das Tor zu hüten.«
+    ~ = &thema "burg"
+        »Die Burg Rabenstein ist ein kalter, finsterer Steinbau. Seit Malachar regiert, ist es hier noch ungemütlicher geworden. Aber immerhin bin ich nicht drinnen eingesperrt.«
+    ~
+        Halvar zuckt die Schultern: »Davon weiß ich nichts, Lukas. Ich stehe hier am Tor und passe auf.«

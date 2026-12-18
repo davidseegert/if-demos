@@ -1,0 +1,54 @@
+^ ask_berthold
+    ' Master Berthold in the secret dungeon cell.
+
+    ? = &topic "berthold"
+        Berthold smiles wearily: »I am the Baron's court alchemist and your old master, Lukas. Malachar's henchmen dragged me here because I refused to brew his poison.«
+    ~ = &topic "baron"
+        : set $know_catalyst true
+        »Baron Konrad is a kind lord. Malachar seized on his illness at once. The antidote must consist of moonherb and a pure carrier — tincture or spring water.«
+    ~ = &topic "malachar"
+        »A dangerous man. He knows enough alchemy to know shadowlily, yet not enough to know my antidote. Therein lies our chance.«
+    ~ = &topic "castellan"
+        »Wolfram is an honest man. I heard him calling through the west wall when they locked us both in here. If you free him, you will have a loyal ally.«
+    ~ = &topic "albrecht"
+        »Albrecht was a faithful guard captain. I once helped him when his daughter Clara was ill. Her death broke him — more than losing his eyes ever could.«
+    ~ = &topic "clara"
+        »Clara was a gentle child. I could no longer help her, hard as I tried. Albrecht lost her locket in the graveyard.«
+    ~ = &topic "gate_guard"
+        »Halvar, the young guard? A good lad who forgets he has a gate to watch for a warm drink. That is just how young folk are.«
+    ~ = &topic "smith"
+        »Wieland and I are old friends. He forges the iron, I brew the potions. Together we have spent many a long evening by the fire.«
+    ~ = &topic "innkeeper"
+        »Gregor knows how to get people talking. His spiced wine is a better solvent than many an acid I mix in my lab.«
+    ~ = &topic "mara"
+        »Mara is the old miller's daughter. I once bought silverroot from her that grew by the stream. She has sharp eyes and a brave heart.«
+    ~ = &topic "anselm"
+        »Brother Anselm is a scholar. He read to me from the chronicles back when I still stayed at court. His counsel was often worth more to me than gold.«
+    ~ = &topic "martha"
+        »Martha from the kitchen is a good girl. She used to bring me herbs for my potions and guarded my recipes when I traveled.«
+    ~ = &topic "stranger"
+        »A hooded messenger of Malachar's crept around my lab; I never trusted him. Likely he was the one who poisoned the Baron's wine with shadowlily.«
+    ~ = &topic "rumor"
+        : set $know_catalyst true
+        »I never put much stock in village rumors, Lukas. Yet the rumor of Malachar's ritual in the crypt is sadly true. We have only this one night.«
+    ~ = &topic "antidote"
+        : set $know_catalyst true
+        »Moonherb from the Darkwood needs silverroot tincture or clear spring water as a carrier. Alone, the essence evaporates in the alembic before a single drop forms.«
+    ~ = &topic "moonherb"
+        »Moonherb grows by the hollow oak in the Darkwood. Pick it carefully, Lukas — and do not forget the carrier.«
+    ~ = &topic "shadowlily"
+        »Shadowlily is a treacherous poison. Only moonherb can break its Black Sleep. I would never have thought Malachar capable of dosing it so masterfully.«
+    ~ = &topic "wine"
+        »I'd rather drink an herbal brew than Gregor's spiced wine. Too many spices cloud the mind — and I need a clear head.«
+    ~ = &topic "pass"
+        »Papers bearing Malachar's seal mean nothing to me. My knowledge opens other doors — and your lockpick or my fire oil will hopefully open the chains here.«
+    ~ = &topic "fire_oil"
+        »My fire oil is precious and dangerous, Lukas. On a blade it kindles a blinding fire; if thrown into a dark warding circle, it tears the runes apart. You must never drink it!«
+    ~ = &topic "crypt"
+        »The crypt lies beneath the Great Hall. Malachar protects himself there with a blood warding circle. Only consecrated silver, acid, my fire oil, the runestone, or the united guard can break it.«
+    ~ = &topic "raven_seal"
+        »The Raven Seal is an ancient heirloom. In Malachar's hands it would be a font of dark power. You must stop him at all costs.«
+    ~ = &topic "proof"
+        »Proofs are like a good catalyst: they amplify the effect. With chalice, charter, and dispatch you can expose Malachar before all eyes.«
+    ~
+        Master Berthold furrows his brow: »I know nothing of that, my boy.«

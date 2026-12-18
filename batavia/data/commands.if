@@ -1,0 +1,989 @@
+' Batavia - global commands
+
+! help
+    Batavia commands (type them like this):
+    ..
+    look - look again
+    look at boat, examine boat - study a thing
+    north, south, east, west - walk that way (or go north, n, s, e, w)
+    take bread - take a thing
+    drop bread, drop all - put things down
+    touch boat, smell water, listen gulls - every noun answers common verbs
+    ask mara about batavia - ask a person a thing
+    talk to mara - talk to a person (or hi mara)
+    sail turtle - sail to Turtle Cay from a dock
+    sail hazel, sail brine, sail widow, sail parrot, sail bone - other trips
+    sail batavia - the lost city (needs full chart, own boat, lantern)
+    sail ember - Ember Cay, the warm rock island
+    fish - fish at a dock (one try per day)
+    job - see Tomas jobs at Port Hazel docks
+    buy bread - buy a thing (only in a shop)
+    sell pearl - sell a thing (Pia buys shells and pearls)
+    status - your day, gold, heart and score (also: score)
+    chart - islands you have seen
+    inventory - things you carry
+    hint - what to do next (also: journal, quests)
+    wait - wait one day (also: rest, sleep)
+    save, load, reset, quit
+
+! look
+! examine
+    : look
+
+! examine around
+! examine here
+! examine again
+    : look
+
+! examine me
+! examine self
+! examine myself
+    You are a sun-browned sailor with salt in your hair and adventure in your
+    boots. Type inventory to see what you carry, or status for your purse.
+! examine <text$what>
+    & roomword 0
+    ? str_contains $what "tavern"
+        : set &roomword 1
+    ~ str_contains $what "market"
+        : set &roomword 1
+    ~ str_contains $what "dock"
+        : set &roomword 1
+    ~ str_contains $what "square"
+        : set &roomword 1
+    ~ str_contains $what "village"
+        : set &roomword 1
+    ~ str_contains $what "garden"
+        : set &roomword 1
+    ~ str_contains $what "beach"
+        : set &roomword 1
+    ~ str_contains $what "cliff"
+        : set &roomword 1
+    ~ str_contains $what "hill"
+        : set &roomword 1
+    ~ str_contains $what "sea"
+        : set &roomword 1
+    ~ str_contains $what "wave"
+        : set &roomword 1
+    ~ str_contains $what "jungle"
+        : set &roomword 1
+    ~ str_contains $what "waterfall"
+        : set &roomword 1
+    ~ str_contains $what "lighthouse"
+        : set &roomword 1
+    ~ str_contains $what "house"
+        : set &roomword 1
+    ~ str_contains $what "hut"
+        : set &roomword 1
+    ~ str_contains $what "cave"
+        : set &roomword 1
+    ~ str_contains $what "ghost"
+        : set &roomword 1
+    ~ str_contains $what "widow"
+        : set &roomword 1
+    ~ str_contains $what "guard"
+        : set &roomword 1
+    ~ str_contains $what "cabin"
+        : set &roomword 1
+    ~ str_contains $what "petrel"
+        : set &roomword 1
+    ~ str_contains $what "shop"
+        : set &roomword 1
+    ~ str_contains $what "stall"
+        : set &roomword 1
+    ~ str_contains $what "shrine"
+        : set &roomword 1
+    ~ str_contains $what "tower"
+        : set &roomword 1
+    ~ str_contains $what "vault"
+        : set &roomword 1
+    ~ str_contains $what "spring"
+        : set &roomword 1
+    ~ str_contains $what "crater"
+        : set &roomword 1
+    ~ str_contains $what "ash"
+        : set &roomword 1
+    ~ str_contains $what "pond"
+        : set &roomword 1
+    ~ str_contains $what "nest"
+        : set &roomword 1
+    ~ str_contains $what "path"
+        : set &roomword 1
+    ~ str_contains $what "ship"
+        : set &roomword 1
+    ~ str_contains $what "wreck"
+        : set &roomword 1
+    ~ str_contains $what "statue"
+        : set &roomword 1
+    ~ str_contains $what "fountain"
+        : set &roomword 1
+    ~ str_contains $what "dresser"
+        : set &roomword 1
+    ~ str_contains $what "chest"
+        : set &roomword 1
+    ~ str_contains $what "desk"
+        : set &roomword 1
+    ~ str_contains $what "bed"
+        : set &roomword 1
+    ~ str_contains $what "wall"
+        : set &roomword 1
+    ~ str_contains $what "rock"
+        : set &roomword 1
+    ~ str_contains $what "sand"
+        : set &roomword 1
+    ~ str_contains $what "water"
+        : set &roomword 1
+    ~ str_contains $what "peak"
+        : set &roomword 1
+    ~ str_contains $what "memorial"
+        : set &roomword 1
+    ~ str_contains $what "ruin"
+        : set &roomword 1
+    ~ str_contains $what "city"
+        : set &roomword 1
+    ~ str_contains $what "fog"
+        : set &roomword 1
+    ? = 1 &roomword
+        : look
+    ~
+        You do not see $what here.
+! examine at <text$what>
+    & roomword 0
+    ? str_contains $what "tavern"
+        : set &roomword 1
+    ~ str_contains $what "market"
+        : set &roomword 1
+    ~ str_contains $what "dock"
+        : set &roomword 1
+    ~ str_contains $what "square"
+        : set &roomword 1
+    ~ str_contains $what "village"
+        : set &roomword 1
+    ~ str_contains $what "garden"
+        : set &roomword 1
+    ~ str_contains $what "beach"
+        : set &roomword 1
+    ~ str_contains $what "cliff"
+        : set &roomword 1
+    ~ str_contains $what "hill"
+        : set &roomword 1
+    ~ str_contains $what "sea"
+        : set &roomword 1
+    ~ str_contains $what "wave"
+        : set &roomword 1
+    ~ str_contains $what "jungle"
+        : set &roomword 1
+    ~ str_contains $what "waterfall"
+        : set &roomword 1
+    ~ str_contains $what "lighthouse"
+        : set &roomword 1
+    ~ str_contains $what "house"
+        : set &roomword 1
+    ~ str_contains $what "hut"
+        : set &roomword 1
+    ~ str_contains $what "cave"
+        : set &roomword 1
+    ~ str_contains $what "ghost"
+        : set &roomword 1
+    ~ str_contains $what "widow"
+        : set &roomword 1
+    ~ str_contains $what "guard"
+        : set &roomword 1
+    ~ str_contains $what "cabin"
+        : set &roomword 1
+    ~ str_contains $what "petrel"
+        : set &roomword 1
+    ~ str_contains $what "shop"
+        : set &roomword 1
+    ~ str_contains $what "stall"
+        : set &roomword 1
+    ~ str_contains $what "shrine"
+        : set &roomword 1
+    ~ str_contains $what "tower"
+        : set &roomword 1
+    ~ str_contains $what "vault"
+        : set &roomword 1
+    ~ str_contains $what "spring"
+        : set &roomword 1
+    ~ str_contains $what "crater"
+        : set &roomword 1
+    ~ str_contains $what "ash"
+        : set &roomword 1
+    ~ str_contains $what "pond"
+        : set &roomword 1
+    ~ str_contains $what "nest"
+        : set &roomword 1
+    ~ str_contains $what "path"
+        : set &roomword 1
+    ~ str_contains $what "ship"
+        : set &roomword 1
+    ~ str_contains $what "wreck"
+        : set &roomword 1
+    ~ str_contains $what "statue"
+        : set &roomword 1
+    ~ str_contains $what "fountain"
+        : set &roomword 1
+    ~ str_contains $what "dresser"
+        : set &roomword 1
+    ~ str_contains $what "chest"
+        : set &roomword 1
+    ~ str_contains $what "desk"
+        : set &roomword 1
+    ~ str_contains $what "bed"
+        : set &roomword 1
+    ~ str_contains $what "wall"
+        : set &roomword 1
+    ~ str_contains $what "rock"
+        : set &roomword 1
+    ~ str_contains $what "sand"
+        : set &roomword 1
+    ~ str_contains $what "water"
+        : set &roomword 1
+    ~ str_contains $what "peak"
+        : set &roomword 1
+    ~ str_contains $what "memorial"
+        : set &roomword 1
+    ~ str_contains $what "ruin"
+        : set &roomword 1
+    ~ str_contains $what "city"
+        : set &roomword 1
+    ~ str_contains $what "fog"
+        : set &roomword 1
+    ? = 1 &roomword
+        : look
+    ~
+        You do not see $what here.
+
+! jump
+    You jump on the spot. The gulls are not impressed.
+
+! hello
+    You greet everyone nearby. Add a name to greet one person: hi tomas.
+
+! go
+! walk
+    Just type a direction: north, south, east, west (or n, s, e, w).
+
+! take
+    Take what? Try: take bread.
+! take <text$what>
+    ? = "all" $what
+        You can only take one thing at a time. Look around, then type: take <thing>.
+    ~
+        You do not see $what here.
+! drop
+    Drop what? Try: drop bread. Or: drop all.
+! drop <word$what>
+    ? = "all" $what
+        & had 0
+        %item player_inventory
+            : set &had 1
+            : player_drop $item
+        ? = 1 &had
+            You drop everything you are carrying.
+        ~
+            You are carrying nothing.
+    ~
+        You are not carrying that.
+
+! put <object$what>
+    ? player_has $what
+        : player_drop $what
+        You put it down.
+    ~
+        You are not carrying that.
+! put <object$what> in <object$target>
+! put <object$what> on <object$target>
+! put <object$what> in <word$where>
+! put <object$what> on <word$where>
+    You cannot put that there. Try: drop it.
+
+! listen
+    You listen. Wind, water, and distant birds.
+! smell
+    Salt, weed, and old wood.
+! search
+    Search what? Try: search rocks, or search wreck.
+! dig
+    Dig where? Try: dig sand.
+! swim
+    Swim where? Try: swim water.
+! climb
+    Climb what? Try: climb tree.
+! open
+    Open what? Try: open chest.
+! close
+    Close what? Try: close door.
+! read
+    Read what? Try: read board.
+! eat
+    Eat what? Try: eat bread.
+! drink
+    Drink what? Try: drink rum.
+! use
+    Use what? Try: use lantern.
+! unlock
+    Unlock what? Try: unlock door.
+! lock
+    Lock what? Try: lock door.
+! tie
+    Tie what? Try: tie rope to tree.
+! untie
+    Untie what? Try: untie boat.
+! push
+    Push what? Try: push boat.
+! pull
+    Pull what? Try: pull rope.
+! light
+    Light what? Try: light lantern.
+! fill
+    Fill what? Try: fill lantern.
+! wash
+    Wash what? Try: wash face.
+! break
+    Break what? The sea is stronger than you.
+! fix
+    Fix what? Try: fix sail.
+! touch
+    Touch what? Try: touch boat.
+
+! sail
+    Sail where? From a dock, type: sail turtle (or sail hazel, brine, widow, parrot, bone, ember, batavia).
+! buy
+    Buy what? Type: buy bread, buy lantern, or buy boat at the docks.
+! sell
+    Sell what? Type: sell pearl, sell shell, or sell coin.
+! ask
+    Ask who? Type: ask mara about batavia.
+! talk
+    Talk to who? Type: talk to mara, or hi mara.
+! give
+    Give what? Type: give bread to ada.
+
+! hint
+    ? = 1 $$game_done
+        You are Captain of Batavia. The vault is open and the sea is yours.
+        Still to do: Mara's bell (search the wreck at Bone Island), Finn's pipe
+        (search the cliffs east of Port Hazel docks), the widow's locket
+        (search the dresser in Batavia's ghost houses), shells for Elder Saba,
+        and Jon's log pages for Mara.
+    ~ = 0 $$own_boat
+        ? >= $$gold 30
+            Buy the Little Gull from Tomas here at the docks: buy boat.
+            Your own boat makes every sail free.
+        ~
+            You need 30 gold for the Little Gull. Earn gold with jobs (type job),
+            by fishing at a dock (fish), or by selling shells and pearls to Pia.
+    ~ = 0 $$chart_complete
+        ? = 0 $$ada_done
+            Chart piece 1: buy lamp oil at Pia's market (5 gold), sail to
+            Widow's Rock, then give oil to Ada at the lighthouse.
+        ~ = 0 $$joss_done
+            Chart piece 2: buy rum at Port Hazel (4 gold), sail to Brinehook,
+            then give rum to Joss at the dock.
+        ~ = 0 $$monkey_done
+            Chart piece 3: buy a banana (2 gold), sail to Parrot Island, type
+            north twice to reach the shrine, then give banana to the Monkey King.
+        ~
+            You have all three pieces. The last gift should complete the chart.
+    ~ = 0 $$guard_done
+        ? not player_has @lantern
+            Before you sail to Batavia, buy a lantern from Pia (8 gold).
+            Fog without light will turn you back.
+        ~
+            Sail to Batavia: sail batavia. In the square, search the statue,
+            give the captain's hat to Reed, then type north.
+    ~ = 0 $$vault_open
+        Type north from the square into the vault and open the chest.
+        Reed's brass key is in your pack.
+    ~
+        You are Captain of Batavia. The sea is yours. Explore, trade and help.
+
+! inventory
+    : player_inventory_print
+
+! status
+    Day $days .. . Gold: $gold .. . Heart: $heart .. . Score: $score
+    ? = 1 $$own_boat
+        Your boat: the Little Gull. Sail costs no gold.
+    ~
+        You have no boat yet. Tomas sells a boat at the Port Hazel docks (30 gold).
+
+! chart
+    Islands you have seen: Port Hazel (home).
+    ? = 1 $$seen_turtle
+        Turtle Cay.
+    ? = 1 $$seen_brine
+        Brinehook.
+    ? = 1 $$seen_widow
+        Widow's Rock.
+    ? = 1 $$seen_parrot
+        Parrot Island.
+    ? = 1 $$seen_bone
+        Bone Island.
+    ? = 1 $$seen_batavia
+        Batavia!
+    ? = 1 $$chart_complete
+        Your chart of Batavia is full!
+    ~
+        Batavia needs a full chart, your own boat, and a lantern.
+
+! wait
+! rest
+    : set $$days + 1 $$days
+    You rest and wait.
+    Day $days .. .
+
+! sing
+    You sing an old sea song:
+    "Roll on, roll on, over the sea. Roll on, roll on, home to me."
+
+! use <word$what>
+    You use the $what .. . Nothing happens.
+
+! give <word$what>
+    You cannot give that to anyone here. Try: give <thing> to <person>.
+
+! tie <word$what>
+    You cannot tie that.
+
+! untie <word$what>
+    Nothing is tied.
+
+! unlock <word$what>
+    It has no lock.
+
+! lock <word$what>
+    It has no lock.
+
+! trade <word$what>
+    No one here wants to trade for that.
+
+! talk <word$what>
+    It does not answer.
+
+! hello <word$what>
+    Nothing answers your greeting.
+
+! climb <word$what>
+    You cannot climb that.
+
+! sit <word$what>
+    You cannot sit there.
+
+! sleep <word$what>
+    You cannot rest there.
+
+! swim <word$what>
+    You cannot swim there.
+
+! dig <word$what>
+    The ground is too hard here.
+
+! push <word$what>
+! pull <word$what>
+! drag <word$what>
+    It does not move.
+
+! light <word$what>
+    It will not light.
+
+! ring <word$what>
+    It makes no sound.
+
+! play <word$what>
+    Nothing happens.
+
+! knock <word$what>
+    You knock. Silence answers.
+
+! kick <word$what>
+    You kick it. Your foot hurts.
+
+! wave <word$what>
+    You wave. Nothing waves back.
+
+! fill <word$what>
+    You cannot fill that.
+
+! pour <word$what>
+    There is nothing to pour.
+
+! wash <word$what>
+    You wash it. It looks no different.
+
+! break <word$what>
+    It is stronger than it looks.
+
+! fix <word$what>
+    You cannot fix that.
+
+! touch <word$what>
+! smell <word$what>
+! listen <word$what>
+    You learn nothing new.
+
+! job
+    Tomas's job board says:
+    ? = 0 $$job_stage
+        Job now: Buy bread at Pia in Port Hazel market (3 gold). Sail to Widow's Rock. Give bread to Ada at the lighthouse. Pays 12 gold.
+    ~ = 1 $$job_stage
+        Job now: Buy rum at Port Hazel. Sail to Bone Island. Give rum to Crabbe in his cave. Pays 10 gold.
+    ~
+        Job now: Buy a banana. Sail to Parrot Island. Give banana to Polly the parrot in the jungle. Pays 8 gold.
+
+! sail <word$dest>
+    & atdock 0
+    & roll 0
+    : set &roll random 1 3
+    ? or = #_main $_room str_contains $_room "dock"
+        : set &atdock 1
+    ? = 0 &atdock
+        ? = 1 $$own_boat
+            You have the Little Gull, but you must be at a dock to sail. Head for a dock first.
+        ~
+            You need a boat. Go to a dock first. Docks are at Port Hazel (south of the market) and on every island.
+    ~
+        ? str_contains $dest "batavia"
+            ? = 0 $$chart_complete
+                You need a full chart first. Find the 3 chart pieces.
+            ~
+                ? = 0 $$own_boat
+                    The way to Batavia is too far for a ferry. Buy your own boat from Tomas at Port Hazel docks (30 gold).
+                ~
+                    ? player_has @lantern
+                        : set $$days + 1 $$days
+                        ? = 1 &roll
+                            Calm wind. A fast, smooth sail!
+                        ~ = 2 &roll
+                            Rough waves. Hold on tight!
+                        ~
+                            Storm! Big rain and big waves. But your lantern light cuts the fog. You made it!
+                        : goto #batavia_docks
+                    ~
+                        Dark storm fog hides Batavia. You need a lantern. Pia sells lanterns at Port Hazel market (8 gold).
+        ~ str_contains $dest "turtle"
+            ? = 1 $$own_boat
+                : set $$days + 1 $$days
+                Your boat sails free to Turtle Cay.
+                : goto #turtle_dock
+            ~
+                ? >= $$gold 4
+                    : set $$gold - $$gold 4
+                    : set $$days + 1 $$days
+                    You pay the ferry 4 gold.
+                    : sail_weather
+                    : goto #turtle_dock
+                ~
+                    The ferry to Turtle Cay costs 4 gold. You need more gold.
+        ~ str_contains $dest "brine"
+            ? = 1 $$own_boat
+                : set $$days + 1 $$days
+                Your boat sails free to Brinehook.
+                : goto #brine_dock
+            ~
+                ? >= $$gold 6
+                    : set $$gold - $$gold 6
+                    : set $$days + 1 $$days
+                    You pay the ferry 6 gold.
+                    : sail_weather
+                    : goto #brine_dock
+                ~
+                    The ferry to Brinehook costs 6 gold. You need more gold.
+        ~ str_contains $dest "widow"
+            ? = 1 $$own_boat
+                : set $$days + 1 $$days
+                Your boat sails free to Widow's Rock.
+                : goto #widow_dock
+            ~
+                ? >= $$gold 8
+                    : set $$gold - $$gold 8
+                    : set $$days + 1 $$days
+                    You pay the ferry 8 gold.
+                    : sail_weather
+                    : goto #widow_dock
+                ~
+                    The ferry to Widow's Rock costs 8 gold. You need more gold.
+        ~ str_contains $dest "parrot"
+            ? = 1 $$own_boat
+                : set $$days + 1 $$days
+                Your boat sails free to Parrot Island.
+                : goto #parrot_dock
+            ~
+                ? >= $$gold 8
+                    : set $$gold - $$gold 8
+                    : set $$days + 1 $$days
+                    You pay the ferry 8 gold.
+                    : sail_weather
+                    : goto #parrot_dock
+                ~
+                    The ferry to Parrot Island costs 8 gold. You need more gold.
+        ~ str_contains $dest "bone"
+            ? = 1 $$own_boat
+                : set $$days + 1 $$days
+                Your boat sails free to Bone Island.
+                : goto #bone_dock
+            ~
+                ? >= $$gold 9
+                    : set $$gold - $$gold 9
+                    : set $$days + 1 $$days
+                    You pay the ferry 9 gold.
+                    : sail_weather
+                    : goto #bone_dock
+                ~
+                    The ferry to Bone Island costs 9 gold. You need more gold.
+        ~ str_contains $dest "ember"
+            ? = 1 $$own_boat
+                : set $$days + 1 $$days
+                Your boat sails free to Ember Cay.
+                : goto #ember_dock
+            ~
+                ? >= $$gold 12
+                    : set $$gold - $$gold 12
+                    : set $$days + 1 $$days
+                    You pay the ferry 12 gold. The ferryman warns you: hot rocks!
+                    : sail_weather
+                    : goto #ember_dock
+                ~
+                    The ferry to Ember Cay costs 12 gold. You need more gold.
+        ~ str_contains $dest "hazel"
+            ? = 1 $$own_boat
+                : set $$days + 1 $$days
+                Your boat sails free to Port Hazel.
+                : goto #_main
+            ~
+                ? >= $$gold 4
+                    : set $$gold - $$gold 4
+                    : set $$days + 1 $$days
+                    You pay the ferry 4 gold.
+                    : sail_weather
+                    : goto #_main
+                ~
+                    The ferry to Port Hazel costs 4 gold. You need more gold.
+        ~
+            I do not know that place. Type help to see all places. Boats sail from docks: sail hazel, sail turtle, sail brine, sail widow, sail parrot, sail bone, sail batavia.
+
+! buy <text$item>
+    & inport 0
+    & inbrine 0
+    ? or = #port_market $_room = #port_tavern $_room
+        : set &inport 1
+    ? = #brine_market $_room
+        : set &inbrine 1
+    ? str_contains $item "bread"
+        ? = 1 &inport
+            ? >= $$gold 3
+                : set $$gold - $$gold 3
+                : player_take @bread
+                Pia gives you warm bread. (-3 gold)
+            ~
+                Bread costs 3 gold. You need more gold.
+        ~
+            Pia sells bread at Port Hazel market.
+    ~ str_contains $item "rum"
+        ? = 1 &inport
+            ? >= $$gold 4
+                : set $$gold - $$gold 4
+                : player_take @rum
+                You buy a bottle of rum. (-4 gold)
+            ~
+                Rum costs 4 gold. You need more gold.
+        ~
+            Rum is sold at Port Hazel market and tavern.
+    ~ str_contains $item "rope"
+        ? = 1 &inport
+            ? player_has @rope
+                You already have a rope.
+            ~
+                ? >= $$gold 4
+                    : set $$gold - $$gold 4
+                    : player_take @rope
+                    You buy a strong rope. (-4 gold)
+                ~
+                    A rope costs 4 gold. You need more gold.
+        ~
+            Pia sells rope at Port Hazel market.
+    ~ str_contains $item "oil"
+        ? = 1 &inport
+            ? player_has @oil
+                You already have lamp oil.
+            ~
+                ? >= $$gold 5
+                    : set $$gold - $$gold 5
+                    : player_take @oil
+                    You buy a bottle of lamp oil. (-5 gold)
+                ~
+                    Lamp oil costs 5 gold. You need more gold.
+        ~
+            Pia sells lamp oil at Port Hazel market. Ada at Widow's Rock needs it.
+    ~ str_contains $item "lantern"
+        ? = 1 &inport
+            ? player_has @lantern
+                You already have a lantern.
+            ~
+                ? >= $$gold 8
+                    : set $$gold - $$gold 8
+                    : player_take @lantern
+                    You buy a good lantern. (-8 gold)
+                ~
+                    A lantern costs 8 gold. You need more gold.
+        ~
+            Pia sells lanterns at Port Hazel market.
+    ~ str_contains $item "banana"
+        ? >= $$gold 2
+            ? = 1 &inport
+                : set $$gold - $$gold 2
+                : player_take @banana
+                You buy a yellow banana. (-2 gold)
+            ~
+                Pia sells bananas at Port Hazel market.
+        ~
+            A banana costs 2 gold. You need more gold.
+    ~ str_contains $item "shovel"
+        ? = 1 &inport
+            ? player_has @shovel
+                You already have a shovel.
+            ~
+                ? >= $$gold 9
+                    : set $$gold - $$gold 9
+                    : player_take @shovel
+                    You buy a strong shovel. (-9 gold)
+                ~
+                    A shovel costs 9 gold. You need more gold.
+        ~
+            Pia sells shovels at Port Hazel market.
+    ~ str_contains $item "cutlass"
+        ? = 1 &inbrine
+            ? player_has @cutlass
+                You already have a cutlass.
+            ~
+                ? >= $$gold 14
+                    : set $$gold - $$gold 14
+                    : player_take @cutlass
+                    Vex gives you a sharp cutlass. (-14 gold)
+                ~
+                    The cutlass costs 14 gold. You need more gold.
+        ~
+            Vex sells cutlasses at Brinehook market.
+    ~ str_contains $item "lockpick"
+        ? = 1 &inbrine
+            ? player_has @lockpick
+                You already have a lockpick.
+            ~
+                ? >= $$gold 7
+                    : set $$gold - $$gold 7
+                    : player_take @lockpick
+                    You buy a thin lockpick. (-7 gold)
+                ~
+                    A lockpick costs 7 gold. You need more gold.
+        ~
+            Vex sells lockpicks at Brinehook market.
+    ~ str_contains $item "seed"
+        ? = #port_garden $_room
+            ? >= $$gold 1
+                : set $$gold - $$gold 1
+                : player_take @seeds
+                Bram gives you garden seeds. (-1 gold)
+            ~
+                Seeds cost 1 gold.
+        ~
+            Bram sells seeds in his garden east of Port Hazel market.
+    ~ str_contains $item "boat"
+        ? = #_main $_room
+            ? = 1 $$own_boat
+                You already have the Little Gull.
+            ~
+                ? >= $$gold 30
+                    : set $$gold - $$gold 30
+                    : set $$own_boat 1
+                    : player_take @little_gull
+                    : set $$score + 20 $$score
+                    Tomas gives you the Little Gull. Your own boat! Now sail is free. (-30 gold)
+                    Next: go north to Pia's market for a lantern, oil, rum and a banana. Type hint any time.
+                ~
+                    The Little Gull costs 30 gold. Do jobs and sell shells, pearls and coins to earn gold.
+        ~
+            Tomas sells a boat at Port Hazel docks. The docks are south of the market.
+    ~
+        Nobody here sells that. Pia is at Port Hazel market. Vex is at Brinehook market. Tomas sells a boat at Port Hazel docks.
+
+! sell <text$item>
+    ? str_contains $item "pearl"
+        ? player_has @pearl
+            ? = #port_market $_room
+                : player_use @pearl
+                : set $$gold + 20 $$gold
+                : set $$score + 10 $$score
+                Pia buys your pearl. (+20 gold)
+            ~
+                Pia buys pearls at Port Hazel market.
+        ~
+            You have no pearl to sell.
+    ~ str_contains $item "shell"
+        ? player_has @seashell
+            ? = #port_market $_room
+                : player_use @seashell
+                : set $$gold + 3 $$gold
+                Pia buys your seashell. (+3 gold)
+            ~
+                Pia buys seashells at Port Hazel market.
+        ~
+            You have no seashell to sell.
+    ~ str_contains $item "coin"
+        ? player_has @old_coin
+            ? = #brine_dock $_room
+                : player_use @old_coin
+                : set $$gold + 15 $$gold
+                Joss buys your old coin. He pays well. (+15 gold)
+            ~
+                ? = #port_market $_room
+                    : player_use @old_coin
+                    : set $$gold + 10 $$gold
+                    Pia buys your old coin. (+10 gold)
+                ~
+                    Sell old coins to Joss at Brinehook dock (best price) or Pia at Port Hazel market.
+        ~
+            You have no old coin to sell.
+    ~ str_contains $item "jewel"
+        ? player_has @jewels
+            ? = #brine_dock $_room
+                : player_use @jewels
+                : set $$gold + 25 $$gold
+                : set $$score + 10 $$score
+                Joss buys your jewels. (+25 gold)
+            ~
+                Joss buys jewels. He waits at Brinehook dock.
+        ~
+            You have no jewels to sell.
+    ~ str_contains $item "flute"
+        ? player_has @bone_flute
+            ? = #port_market $_room
+                : player_use @bone_flute
+                : set $$gold + 8 $$gold
+                Pia buys your bone flute. (+8 gold)
+            ~
+                Pia buys bone flutes at Port Hazel market.
+        ~
+            You have no bone flute to sell.
+    ~ str_contains $item "fish"
+        ? player_has @fish
+            ? = #port_market $_room
+                : player_use @fish
+                : set $$gold + 5 $$gold
+                Pia buys your fresh fish. (+5 gold)
+            ~
+                Pia buys fish at Port Hazel market.
+        ~
+            You have no fish to sell. Fish at a dock with: fish
+    ~ str_contains $item "pepper"
+        ? player_has @pepper
+            ? = #port_market $_room
+                : player_use @pepper
+                : set $$gold + 6 $$gold
+                Pia buys your hot garden pepper. (+6 gold)
+            ~
+                Pia buys peppers at Port Hazel market.
+        ~
+            You have no pepper to sell.
+    ~ str_contains $item "feather"
+        ? player_has @golden_feather
+            ? = #port_market $_room
+                : player_use @golden_feather
+                : set $$gold + 15 $$gold
+                : set $$score + 10 $$score
+                Pia gasps at the golden feather. (+15 gold)
+            ~
+                Pia buys the golden feather at Port Hazel market.
+        ~
+            You have no golden feather to sell.
+    ~ str_contains $item "orchid"
+        ? player_has @ghost_orchid
+            ? = #port_market $_room
+                : player_use @ghost_orchid
+                : set $$gold + 12 $$gold
+                Pia buys the pale ghost orchid. (+12 gold)
+            ~
+                Pia buys ghost orchids at Port Hazel market.
+        ~
+            You have no ghost orchid to sell.
+    ~ str_contains $item "obsidian"
+        ? player_has @obsidian
+            ? = #brine_dock $_room
+                : player_use @obsidian
+                : set $$gold + 18 $$gold
+                : set $$score + 10 $$score
+                Joss buys your black obsidian shard. (+18 gold)
+            ~
+                Joss buys obsidian at Brinehook dock.
+        ~
+            You have no obsidian to sell.
+    ~ str_contains $item "gem"
+        ? player_has @ember_gem
+            ? = #brine_dock $_room
+                : player_use @ember_gem
+                : set $$gold + 22 $$gold
+                : set $$score + 10 $$score
+                Joss buys your ember gem. It glows warm. (+22 gold)
+            ~
+                Joss buys ember gems at Brinehook dock.
+        ~
+            You have no ember gem to sell.
+    ~ str_contains $item "idol"
+        ? player_has @gold_idol
+            ? = #brine_dock $_room
+                : player_use @gold_idol
+                : set $$gold + 20 $$gold
+                : set $$score + 10 $$score
+                Joss buys your gold idol. (+20 gold)
+            ~
+                Joss buys gold idols at Brinehook dock.
+        ~
+            You have no gold idol to sell.
+    ~
+        I buy pearls, seashells, old coins, jewels, bone flutes, fish, peppers, feathers, orchids, obsidian, gems and idols. Try sell pearl, for example.
+
+! eat <text$what>
+! drink <text$what>
+    ? str_contains $what "water"
+        You cup the water and drink. Cold, clean, and full of sea light.
+    ~ str_contains $what "bread"
+        ? player_has @bread
+            : player_use @bread
+            You eat the warm bread. Good!
+        ~
+            You have no bread.
+    ~ str_contains $what "banana"
+        ? player_has @banana
+            : player_use @banana
+            You eat the banana. Sweet!
+        ~
+            You have no banana.
+    ~ str_contains $what "rum"
+        ? player_has @rum
+            : player_use @rum
+            You drink the rum. Warm and strong!
+        ~
+            You have no rum.
+    ~
+        You can eat bread and bananas. You can drink rum.
+
+! look under <word$what>
+! search under <word$what>
+    You look under the $what .. . You find dust, a few crumbs, and nothing else.
+
+! use cutlass
+    You swing the cutlass at the air. It whistles. The gulls are impressed.
+
+! save
+    : save "slot1"
+    Game saved.
+
+! load
+    : load "slot1"
+    Game loaded.
+
+! reset
+    : reset
+
+! quit
+    Goodbye! The sea will miss you.
+    : quit

@@ -1,0 +1,54 @@
+' Batavia - Ember Cay Ash Beach
+
+=== Ember Cay Ash Beach ===
+Grey ash. Black stones. The crater path climbs north.
+Warm springs steam south.
+Something glints in the ash.
+
+! south
+    : goto #ember_springs
+
+! north
+    : goto #ember_crater
+
+! east
+! west
+    Ash slopes. South is the springs. North is the crater.
+
+! climb crater
+    : goto #ember_crater
+
+@ ash_pile, ash ash_heap < scenery
+@ ash, ash_pile heap
+@ beach, ash_pile
+    $ obs_taken 0
+    $ shell_taken 0
+    Warm grey ash in soft heaps.
+    ! examine
+    ! inspect
+        Ash, black glass, shells. The mountain shares.
+    ! search
+        ? = 0 $obs_taken
+            : set $obs_taken 1
+            : player_take @obsidian
+            You search the ash... a black obsidian shard!
+            Joss at Brinehook pays 18 gold for obsidian.
+        ~
+            ? = 0 $shell_taken
+                : set $shell_taken 1
+                : player_take @seashell
+                Deeper in the ash... a seashell, warm from the mountain!
+                Elder Saba collects shells.
+            ~
+                Just warm ash now.
+
+@ obsidian, shard black_shard glass_stone < item
+    A black obsidian shard, sharp as a knife.
+    ! examine
+    ! inspect
+        Black glass stone from the volcano. Joss pays 18 gold.
+@ black_sand < scenery
+    Warm black sand.
+    ! examine
+    ! inspect
+        Warm underfoot... hot in places. Watch your feet.

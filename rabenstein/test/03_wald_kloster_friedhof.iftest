@@ -1,0 +1,218 @@
+' 03 - Finsterwald (Mondkraut, Rabenschrein), Klosterruine
+' (Sarkophag, Silberkreuz, Bruder Anselm) und Friedhof
+' (Grabkerze, Medaillon, Familiengruft).
+
+TEST mondkraut_pfluecken_und_doppelt
+    : goto #finsterwald
+    INPUT nimm mondkraut
+    OUTPUT pflückst du das leuchtende Mondkraut
+    EXPECT player_has @mondkraut
+    INPUT nimm mondkraut
+    OUTPUT trägst das Mondkraut bereits bei dir
+
+TEST mondkraut_mit_schwert_an_der_eiche_loesen
+    : goto #finsterwald
+    : player_take @schwert
+    INPUT benutze schwert mit eiche
+    OUTPUT löst du das leuchtende Mondkraut
+    EXPECT player_has @mondkraut
+    INPUT benutze schwert mit eiche
+    OUTPUT wächst kein weiteres Mondkraut mehr
+
+TEST eiche_durchsuchen_und_schrein_lesen
+    : goto #finsterwald
+    INPUT durchsuche eiche
+    OUTPUT silbriges Glimmen
+    OUTPUT wächst ein Büschel echtes, leuchtendes Mondkraut
+    INPUT lies schrein
+    OUTPUT IN UMBRA ALARUM TUARUM
+    OUTPUT Namen Roms
+    EXPECT $$wissen_krypta
+
+TEST schrein_corvus_ruft_hier_kein_tor
+    : goto #finsterwald
+    INPUT sprich corvus mit schrein
+    OUTPUT hier im Wald öffnet sich noch kein Tor
+    INPUT bete schrein
+    OUTPUT Ahnen von Rabenstein schützend ihre Hand
+
+TEST sarkophag_mit_brecheisen_oeffnen
+    : goto #klosterruine
+    : player_take @brecheisen
+    INPUT benutze brecheisen mit sarkophag
+    OUTPUT gleitet die schwere Steinplatte zur Seite
+    EXPECT $$sarkophag_offen
+    INPUT benutze brecheisen mit sarkophag
+    OUTPUT Sarkophag ist bereits geöffnet
+
+TEST sarkophag_mit_saeure_oeffnen
+    : goto #klosterruine
+    : player_take @saeure
+    INPUT benutze saeure mit sarkophag
+    OUTPUT löst die Säure die jahrhundertealte Verkrustung
+    EXPECT $$sarkophag_offen
+
+TEST sarkophag_ohne_werkzeug_und_schwert_falle
+    : goto #klosterruine
+    INPUT benutze brecheisen mit sarkophag
+    OUTPUT viel zu schwer für deine bloßen Hände
+    EXPECT not $$sarkophag_offen
+    : player_take @schwert
+    INPUT benutze schwert mit sarkophag
+    OUTPUT würde sofort den Stahl abbrechen
+
+TEST silberkreuz_und_runenstein_aus_sarkophag
+    : goto #klosterruine
+    INPUT nimm silberkreuz
+    OUTPUT Sarkophag ist noch verschlossen
+    : set $$sarkophag_offen true
+    INPUT nimm silberkreuz
+    OUTPUT nimmst du das alte Silberkreuz
+    INPUT nimm runenstein
+    OUTPUT schwarzen Runenstein aus dem Sarkophag
+    EXPECT player_has @silberkreuz
+    EXPECT player_has @runenstein
+    INPUT nimm runenstein
+    OUTPUT bereits eingesteckt
+
+TEST runenstein_vor_oeffnung_nicht_nehmbar
+    : goto #klosterruine
+    INPUT nimm runenstein
+    OUTPUT musst zuerst den Sarkophag öffnen
+    EXPECT not player_has @runenstein
+
+TEST anselm_sprechen_info_und_menue
+    : goto #klosterruine
+    INPUT sprich anselm
+    OUTPUT Gelobt sei der Herr, junger Lukas
+    OUTPUT Prüfung der Weisheit ablegen
+    OUTPUT Nach dem Gegengift für den Baron fragen
+    OUTPUT Das Gespräch beenden
+
+TEST anselm_menueoption_kreuzsegnen_nur_mit_kreuz
+    : goto #klosterruine
+    : player_take @silberkreuz
+    INPUT sprich anselm
+    OUTPUT Das Silberkreuz segnen lassen
+
+TEST corvus_direkt_bei_anselm
+    : goto #klosterruine
+    INPUT sprich corvus
+    OUTPUT CORVUS, der Rabe
+    EXPECT $$anselm_raetsel
+    EXPECT $$wissen_corvus
+    EXPECT $$wissen_krypta
+    INPUT sprich corvus
+    OUTPUT öffnet dir droben hinter dem Wandteppich den Weg in die Tiefe
+
+TEST anselm_pruefung_im_menue_richtig
+    : goto #klosterruine
+    INPUT sprich anselm
+    OUTPUT Prüfung der Weisheit ablegen
+    INPUT 1
+    OUTPUT schwarze Vogel ziert
+    INPUT 2
+    OUTPUT Weise gesprochen
+    EXPECT $$anselm_raetsel
+    EXPECT $$wissen_corvus
+    EXPECT $$wissen_krypta
+
+TEST anselm_pruefung_im_menue_falsch
+    : goto #klosterruine
+    INPUT sprich anselm
+    INPUT 1
+    INPUT 1
+    OUTPUT Nein, mein Sohn
+    EXPECT not $$anselm_raetsel
+
+TEST silberkreuz_segnen_bei_anselm_via_gib
+    : goto #klosterruine
+    : player_take @silberkreuz
+    INPUT gib silberkreuz anselm
+    OUTPUT weiht dein Silberkreuz feierlich am Altar
+    EXPECT $$kreuz_gesegnet
+    INPUT gib silberkreuz anselm
+    OUTPUT bereits geweiht
+
+TEST silberkreuz_segnen_ohne_kreuz_und_am_altar
+    : goto #klosterruine
+    INPUT gib silberkreuz anselm
+    OUTPUT noch kein Silberkreuz bei dir
+    EXPECT not $$kreuz_gesegnet
+    INPUT bete altar
+    OUTPUT schöpfst neuen Mut
+    : player_take @silberkreuz
+    INPUT benutze silberkreuz mit altar
+    OUTPUT Kreuz ist nun geweiht
+    EXPECT $$kreuz_gesegnet
+
+TEST anselm_zeige_medaillon_und_papiere
+    : goto #klosterruine
+    INPUT zeige medaillon anselm
+    OUTPUT Albrechts Tochter ruht gleich östlich auf dem Friedhof
+    INPUT zeige brief anselm
+    OUTPUT Zeugnis seiner Schuld
+
+TEST grabkerze_mit_feuerstein_entzuenden
+    : goto #friedhof
+    : player_take @feuerstein
+    INPUT benutze feuerstein mit grabkerze
+    OUTPUT schlägst Funken mit dem Feuerstein
+    EXPECT $$grab_kerze_an
+    INPUT benutze feuerstein mit grabkerze
+    OUTPUT brennt bereits ruhig in ihrer Laterne
+
+TEST grabkerze_mit_brennender_fackel_und_ohne_flamme
+    : goto #friedhof
+    : player_take @fackel
+    INPUT benutze fackel mit grabkerze
+    OUTPUT Pechfackel brennt selbst noch nicht
+    EXPECT not $$grab_kerze_an
+    : set $$fackel_brennt true
+    INPUT benutze fackel mit grabkerze
+    OUTPUT neigst deine brennende Pechfackel kurz an den Docht
+    EXPECT $$grab_kerze_an
+
+TEST grabkerze_ohne_feuerzeug_und_mit_feueroel
+    : goto #friedhof
+    INPUT benutze feuerstein mit grabkerze
+    OUTPUT fehlt eine Flamme oder ein Feuerstein
+    EXPECT not $$grab_kerze_an
+    : player_take @feuereoel
+    INPUT benutze feuereoel mit grabkerze
+    OUTPUT winziger glühender Tropfen deines Feueröls
+    EXPECT $$grab_kerze_an
+
+TEST grabkerze_loeschen_ist_schaendlich
+    : goto #friedhof
+    : set $$grab_kerze_an true
+    INPUT loesche grabkerze
+    OUTPUT schändliche Tat auf einem Grab
+    EXPECT $$grab_kerze_an
+
+TEST medaillon_am_grab_finden
+    : goto #friedhof
+    INPUT durchsuche grab
+    OUTPUT angelaufenes Silbermedaillon
+    INPUT nimm medaillon
+    OUTPUT löst du das Silbermedaillon aus dem Efeu
+    EXPECT $$medaillon_gefunden
+    EXPECT player_has @medaillon
+    INPUT nimm medaillon
+    OUTPUT trägst das Medaillon bereits bei dir
+
+TEST medaillon_nach_albrecht_hilfe_nicht_mehr_da
+    : goto #friedhof
+    : set $$albrecht_geholfen true
+    INPUT nimm medaillon
+    OUTPUT längst seinem rechtmäßigen Besitzer übergeben
+
+TEST gruft_lesen_und_aufbrechen_verweigern
+    : goto #friedhof
+    INPUT lies gruft
+    OUTPUT Gold der Treue
+    OUTPUT Stein des Abtes
+    EXPECT $$gruft_gelesen
+    EXPECT $$wissen_geheimfach
+    INPUT brich gruft
+    OUTPUT nur Mahnung und Erinnerung

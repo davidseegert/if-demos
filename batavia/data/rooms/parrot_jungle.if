@@ -1,0 +1,119 @@
+' Batavia - Parrot Island Jungle
+
+=== Parrot Island Jungle ===
+Big leaves. Loud frogs. Sweet fruit smells.
+Polly the parrot sits on a branch.
+A mango tree bends with fruit, high up.
+The dock is south. A stone shrine lies north. The village is east, deep dark jungle west.
+
+! south
+    : goto #parrot_dock
+
+! north
+    : goto #parrot_shrine
+
+! east
+    : goto #parrot_village
+
+! west
+    : goto #parrot_deep
+
+@ polly, parrot bird < person
+@ parrot, polly bird
+    Polly is a green parrot with a red tail. She knows many words.
+    ! examine
+    ! inspect
+        Polly repeats everything. She loves pretty words.
+    ! talk
+    ! ask
+    ! hello
+        Polly screams: "HELLO! HELLO! POLLY WANTS A CRACKER!"
+    ! ask banana
+        Polly hops. "Banana! Yellow! Monkey food! Shrines! King!"
+    ! ask polly
+        "Polly! Polly! Pretty Polly!"
+    ! ask mango
+        "Mango! Sweet! High tree! Rope! Rope!"
+    ! ask monkey
+        "Monkey King! Banana! Trade! Shiny piece!"
+    ! ask king
+        "King! Banana! North! Shrine! Trade piece!"
+    ! ask shrine
+        "Shrine north! Monkey King! Stone throne! Banana!"
+    ! ask batavia
+        Polly whispers, mimicking a sailor: "Batavia... gold... fog... BWAAK!"
+    ! ask treasure
+        "Treasure! Shiny! Shiny piece! King has it!"
+    ! ask chart
+    ! ask map
+        "Piece! Shiny paper! King! Banana first!"
+    ! ask captain
+        "Captain! Sailor! Gold hat! Ghost captain!"
+    ! give banana
+    ! give banana to polly
+    ! give polly banana
+        ? player_has @banana
+            ? = 2 $$job_stage
+                : set $$job_stage 0
+                : player_use @banana
+                : set $$gold + 8 $$gold
+                : set $$score + 5 $$score
+                Polly eats your banana in three bites. "YUM! YUM! TOMAS JOB DONE!" (+8 gold)
+            ~
+                : player_use @banana
+                Polly eats your banana in three bites. "YUM! YUM!"
+        ~
+            Polly wants a banana. She screams for one.
+
+@ mango_tree, tree mango fruit_tree < plant
+@ tree, mango fruit_tree mango_tree
+    $ picked 0
+    A tall tree full of sweet mangoes.
+    ! examine
+    ! inspect
+        Mangoes hang high. You need a rope to climb safely.
+    ! climb
+    ! use rope
+    ! tie rope
+    ! tie
+        ? = 1 $picked
+            The tree has no low mangoes left.
+        ~ player_has @rope
+            : set $picked 1
+            : player_take @mango
+            You tie the rope and climb... a sweet mango! You take it.
+        ~
+            Too high! You need a rope. Pia sells rope at Port Hazel market (buy rope).
+
+@ mango, sweet fruit < item
+    A sweet orange mango.
+    ! take
+        ? = 1 #parrot_jungle@mango_tree$picked
+            ? not player_has @mango
+                : player_take @mango
+                You take the mango.
+            ~
+                You already have a mango.
+        ~
+            Too high! Tie a rope to the tree first. Type: use rope on tree.
+    ! drop
+        ? player_has @mango
+            : player_drop @mango
+            You drop the mango.
+        ~
+            You have no mango.
+    ! examine
+    ! inspect
+        A sweet mango. Pia loves mangoes. Give it to Pia.
+    ! eat
+        ? player_has @mango
+            : player_use @mango
+            You eat the mango. Sweet juice runs down your chin.
+        ~
+            You have no mango.
+
+@ leaves < plant
+    Big green jungle leaves drip water.
+    ! examine
+    ! inspect
+        Leaves hide frogs, bugs, and shy birds.

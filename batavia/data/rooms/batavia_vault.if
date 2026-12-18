@@ -1,0 +1,79 @@
+' Batavia - The Vault
+
+=== The Batavia Vault ===
+Your lantern shows piles of pirate gold...
+? = 0 $$vault_open
+    and a great chest with a brass lock.
+~
+    and the great chest, open and empty.
+The square is south.
+
+? player_has @lantern
+    Lantern light makes the gold dance.
+
+! south
+    : goto #batavia_square
+
+! take gold
+! take treasure
+    The gold is part of the vault's old magic. Take the captain's crown as your trophy.
+
+! north
+! east
+! west
+    Vault walls. South is the square.
+
+@ chest, great_chest treasure_chest vault_chest < container
+    A great chest full of pirate gold, locked with brass.
+    ! examine
+    ! inspect
+        Pirate gold beyond imagining. A brass lock waits for a brass key.
+    ! open
+    ! unlock
+        ? = 1 $$vault_open
+            The chest stands open and empty now. You took the gold.
+        ~ player_has @brass_key
+            : set $$vault_open 1
+            : set $$game_done 1
+            : player_take @gold_crown
+            : set $$score + 100 $$score
+            Click! The brass key turns. The chest opens on pirate gold!
+            ..
+            You found Batavia. You found its vault. You are Captain of Batavia now!
+            The gold fills your boat... and your heart fills with song.
+            ? >= $$heart 4
+                People all over the sea will sing of your kind heart and brave sail.
+            ~
+                You smile at the gold. A captain's smile.
+            ..
+            Score: $score .. . You can keep sailing and helping people. The sea is yours.
+        ~
+            Locked. You need a brass key. Captain Reed has one... after his hat.
+
+@ gold_crown, crown trophy < item
+@ crown, gold trophy
+    A gold crown from the vault chest. A captain's trophy.
+    ! take
+        ? = 1 $$vault_open
+            ? not player_has @gold_crown
+                : player_take @gold_crown
+                You take the gold crown.
+            ~
+                You already wear the crown.
+        ~
+            The crown rests in the locked chest. Open it first.
+    ! drop
+        ? player_has @gold_crown
+            : player_drop @gold_crown
+            You set the crown down. It shines accusingly.
+        ~
+            You have no crown.
+    ! examine
+    ! inspect
+        A heavy gold crown. Proof that you found Batavia.
+
+@ gold_piles < scenery
+    Piles of coins, cups, and jewels.
+    ! examine
+    ! inspect
+        Old pirate gold. Take your share from the chest. Then sail home rich.

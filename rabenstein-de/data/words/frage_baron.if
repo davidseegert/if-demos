@@ -1,0 +1,58 @@
+^ frage_baron
+    ' Baron Konrad im Rittersaal. Solange er schläft, kann er nicht antworten.
+
+    ? not $baron_geheilt
+        Baron Konrad liegt im Schwarzen Schlaf und kann dir nicht antworten.
+        : return
+    ? = &thema "baron"
+        Baron Konrad lächelt erschöpft: »Ich bin Konrad, Herr von Rabenstein. Malachar war mein Ratgeber — bis er mich mit Schattenlilie vergiftete und das Rabensiegel begehrte.«
+    ~ = &thema "malachar"
+        »Er diente mir mit klugen Worten, doch sein Herz dürstete nach Macht. Ich habe zu spät erkannt, dass sein Rat Gift war. Du hast mich gerettet, Lukas.«
+    ~ = &thema "berthold"
+        »Meister Berthold ist ein treuer Hofalchemist. Ich hoffe, er hat überlebt. Du bist sein Lehrling, nicht wahr? Dann steht dir seine Kunst zur Seite.«
+    ~ = &thema "kastellan"
+        »Wolfram ist mein treuer Kastellan und Waffenmeister. Malachar hat ihn eingekerkert, weil er ihm den Weg zur Krypta verwehrte. Befreie ihn, wenn du kannst.«
+    ~ = &thema "albrecht"
+        »Albrecht war einst mein Wachmeister; ein redlicher Mann. Malachar schob ihm Verrat in die Schuhe und jagte ihn davon. Es schmerzt mich, dass ich ihm nicht helfen konnte.«
+    ~ = &thema "clara"
+        »Clara war Albrechts Tochter. Ich erinnere mich an ihr Lachen auf dem Burghof. Ihr früher Tod war ein Schlag für uns alle, besonders für ihren Vater.«
+    ~ = &thema "torwache"
+        »Halvar ist ein junger Wachsoldat am Tor. Kein Verräter, nur ein schwacher Tropf, den Malachar mit Befehlen gebunden hat. Ein warmer Schluck macht ihn vielleicht weich.«
+    ~ = &thema "schmied"
+        »Wieland schmiedete die Klingen meiner Garde. Ein ehrlicher Meister, dem ich vertraue, seit ich denken kann.«
+    ~ = &thema "wirt"
+        »Gregor führt meine Schenke im Dorf. Er hört viel und weiß viel; ein Schlauer, aber kein schlechter Mann.«
+    ~ = &thema "mara"
+        »Mara ist die Müllerin. Ihr Vater versorgte die Burg mit Mehl, und sie führt die Mühle mit derselben Kraft weiter. Eine tapfere Frau.«
+    ~ = &thema "anselm"
+        »Bruder Anselm ist ein frommer Gelehrter. Er hütet die Chroniken von St. Severin und kennt die Geschichte meines Hauses.«
+    ~ = &thema "martha"
+        »Martha dient in meiner Küche; sie ist eine treue Seele. Was sie in jener Nacht sah, wird vor Gericht zählen. Beschütze sie vor Malachars Zorn.«
+    ~ = &thema "fremder"
+        »Der vermummte Bote war Malachars Werkzeug. Er schleuste den Giftwein in meine Gemächer. Sein Siegel täuschte meine Diener.«
+    ~ = &thema "geruecht"
+        »Ich lag im Schlaf, doch ich träumte von Flüstern auf den Gängen. Der ganze Hof munkelte von Malachars Ritual in der Krypta. Nun weiß ich, dass es kein Traum war.«
+    ~ = &thema "rabensiegel"
+        »Das Rabensiegel ist das Erbe meines Hauses. Es darf niemals in Malachars Hände fallen, Lukas.«
+    ~ = &thema "krypta"
+        »Hinter dem Wandteppich verbirgt sich die Rabenstatue. Mein Wappenring, der Runenstein des Abtes oder das Wort CORVUS öffnen den Weg in die Ahnenkrypta.«
+    ~ = &thema "gegengift"
+        »Dein Gegengift hat mich ins Leben zurückgeholt, Lukas. Ich weiß, du hast es aus Mondkraut und einem reinen Trägerstoff gebraut. Ich stehe tief in deiner Schuld.«
+    ~ = &thema "mondkraut"
+        »Mondkraut aus dem Finsterwald? Ja, ich erinnere mich, dass Berthold davon sprach. Es ist die einzige Pflanze, die der Schattenlilie trotzt.«
+    ~ = &thema "schattenlilie"
+        »Malachar hat mir Schattenlilie in den Wein gemischt. Ich erinnere mich nur an einen bitteren Geschmack, dann wurde alles schwarz. Nie wieder werde ich einen Kelch ungeprüft leeren.«
+    ~ = &thema "wein"
+        »Ein guter Tropfen Wein ist ein Segen. Aber seit Malachars Gift prüfe ich jeden Kelch zweimal — und lasse ihn lieber von jemandem kosten, dem ich traue.«
+    ~ = &thema "passierschein"
+        »Malachar hat meine Siegel missbraucht, um seine Leute durch die Tore zu schleusen. Ein Passierschein in seiner Hand ist ein Werkzeug des Verrats.«
+    ~ = &thema "runenstein"
+        »Der schwarze Runenstein aus dem Klostersarkophag passt in die Rabenstatue und öffnet den Geheimweg, ebenso wie mein Wappenring.«
+    ~ = &thema "bibliothek"
+        »In meiner Bibliothek verbirgt sich die Chronik der Schwarzen Schwingen. Malachar ließ dort eine gefälschte Nachfolgeurkunde verstecken — ein weiterer Beweis seines Verrats.«
+    ~ = &thema "beweis"
+        »Mit dem Giftkelch, der gefälschten Urkunde und der Söldner-Depesche hast du genug in der Hand, um Malachar vor dem ganzen Tal zu entlarven. Ich werde für dich aussagen.«
+    ~ = &thema "burg"
+        »Burg Rabenstein ist mein Erbe und meine Pflicht. Ich werde sie von Malachars Schatten befreien — mit deiner Hilfe, Lukas.«
+    ~
+        Baron Konrad schüttelt müde den Kopf: »Darüber weiß ich nichts, Lukas.«

@@ -1,0 +1,339 @@
+' 01 - Startzustand, Meta-Befehle (HILFE/STATUS/TAGEBUCH/KARTE/TIPP),
+' Speicherstand, Spielzug-Zaehler mit Glockenphasen (afterInput),
+' globale Rueckfall-Befehle und bekannte Einschraenkungen.
+' Konvention: Arrange-Zeilen (:) loesen KEINEN Spielzug aus,
+' jedes INPUT schon (afterInput erhoeht $zug).
+
+TEST intro_haupttext_vor_erster_eingabe
+    OUTPUT Spätherbst im Jahre des Herrn 1348
+    OUTPUT Glockenschlag 1 hallt dunkel durch das Tal
+    OUTPUT Du bist Lukas, einst Lehrling des verjagten Hofalchemisten Meister Berthold
+    EXPECT = "#dorfplatz" $_room
+    EXPECT = 0 $$zug
+
+TEST startzustand
+    EXPECT = "#dorfplatz" $_room
+    EXPECT = 5 $$silber
+    EXPECT = 0 $$zug
+    EXPECT not $$brunnen_oben
+    EXPECT not $$tor_offen
+    EXPECT not $$gitter_offen
+    EXPECT not $$seil_befestigt
+    EXPECT not $$baron_geheilt
+    EXPECT not $$geheimweg_offen
+    EXPECT not $$bannkreis_gebrochen
+    EXPECT not $$malachar_besiegt
+    EXPECT not player_has @rostschluessel
+    EXPECT not player_has @fackel
+
+TEST start_raum_und_orte
+    INPUT umschauen
+    OUTPUT Dorfplatz von Rabental
+    OUTPUT steht ein alter steinerner Ziehbrunnen
+    OUTPUT Albrecht in seinen Lumpen
+
+TEST hilfe_und_bare_untersuche_ist_umschauen
+    INPUT hilfe
+    OUTPUT Befehlsübersicht
+    OUTPUT Bewegung
+    OUTPUT Personen
+    INPUT untersuche
+    OUTPUT Dorfplatz von Rabental
+
+TEST status_am_start
+    INPUT status
+    OUTPUT Status des Chronisten
+    OUTPUT Silbertaler im Beutel: 5
+    OUTPUT Gesammelte Beweise:
+    OUTPUT Baron Konrad: Liegt noch im Schwarzen Schlaf
+    OUTPUT Kastellan Wolfram: Noch in Gefangenschaft
+
+TEST status_mit_fortschritt
+    : player_take @fackel
+    : set $$beweis_kelch true
+    : set $$beweis_depesche true
+    : set $$baron_geheilt true
+    : set $$kastellan_befreit true
+    : set $$wissen_berthold true
+    INPUT status
+    OUTPUT 2 von 3
+    OUTPUT Pechfackel: Noch unentzündet
+    OUTPUT Baron Konrad: Geheilt und bei Bewusstsein
+    OUTPUT Kastellan Wolfram: Aus dem Verlies befreit
+    OUTPUT Meister Berthold: Vermutlich im hinteren Kerkertrakt gefangen
+
+TEST status_fackel_brennt_und_berthold_frei
+    : player_take @fackel
+    : set $$fackel_brennt true
+    : set $$berthold_befreit true
+    INPUT status
+    OUTPUT Pechfackel: Brennt hell
+    OUTPUT Meister Berthold: Aus dem geheimen Verlies befreit
+
+TEST tagebuch_leer_und_mit_eintrag
+    INPUT tagebuch
+    OUTPUT Tagebuch des Lukas
+    OUTPUT Noch stehen keine gesicherten Erkenntnisse
+    : set $$wissen_brunnen true
+    : set $$beweis_kelch true
+    INPUT tagebuch
+    OUTPUT etwas Schweres in den Dorfbrunnen geworfen
+    OUTPUT Beweis (1/3)
+
+TEST karte_basis_und_erweiterungen
+    INPUT karte
+    OUTPUT Karte von Rabental
+    OUTPUT [Burgküche] -- [Rittersaal] -- [Bibliothek]
+    OUTPUT [Wehrgang]
+    OUTPUT [Burgpforte]
+    OUTPUT [Kräuterhütte]
+    OUTPUT Aktueller Standort: Der Dorfplatz von Rabental
+    : set $$wand_offen true
+    : set $$geheimweg_offen true
+    INPUT karte
+    OUTPUT [Krypta]
+    OUTPUT (unten/N)
+    OUTPUT [Berthold] -- [Kerker] -- [Burghof] -- [Alchemielabor]
+
+TEST tipp_phase1_stufen
+    INPUT tipp
+    OUTPUT Gedankengang (Stufe 1 von 3)
+    OUTPUT jede Wache hat einen Preis
+    INPUT tipp
+    OUTPUT Gedankengang (Stufe 2 von 3)
+    OUTPUT drei Wege über oder unter die Mauer
+    INPUT tipp
+    OUTPUT Gedankengang (Stufe 3 von 3)
+    INPUT tipp
+    OUTPUT Gedankengang (Stufe 3 von 3)
+    EXPECT = 3 $$hinweis_stufe
+    EXPECT = 1 $$hinweis_phase
+
+TEST tipp_phasenwechsel_setzt_stufe_zurueck
+    : set $$tor_offen true
+    INPUT tipp
+    OUTPUT Stufe 1 von 3
+    OUTPUT Ostturm liegt das Labor
+    INPUT tipp
+    OUTPUT Stufe 2 von 3
+    : set $$gegengift_gebraut true
+    INPUT tipp
+    OUTPUT Stufe 1 von 3
+    OUTPUT rettende Arznei bereits bei dir
+    EXPECT = 3 $$hinweis_phase
+
+TEST tipp_phase_bannkreis
+    : set $$bannkreis_gebrochen true
+    INPUT tipp
+    OUTPUT Schutzbann ist zerrissen
+
+TEST unbekannter_befehl_und_leere_eingabe
+    INPUT xyzzyplover
+    OUTPUT Diesen Gedanken kannst du hier nicht ausführen
+    EXPECT = 1 $$zug
+    INPUT
+    EXPECT = 2 $$zug
+
+TEST spielzug_zaehler_und_glockenphase1
+    INPUT warte
+    EXPECT = 1 $$zug
+    : set $$tor_offen true
+    INPUT warte
+    OUTPUT zehnten Stunde
+    EXPECT = 1 $$glocke_phase
+
+TEST glockenphase2_und3
+    : set $$tor_offen true
+    : set $$glocke_phase 1
+    : set $$baron_geheilt true
+    INPUT warte
+    OUTPUT elften Stunde
+    EXPECT = 2 $$glocke_phase
+    : set $$geheimweg_offen true
+    INPUT warte
+    OUTPUT Mitternacht ist fast erreicht
+    EXPECT = 3 $$glocke_phase
+
+TEST globale_rueckfall_verben
+    : goto #finsterwald
+    INPUT nimm apfel
+    OUTPUT Das kannst du hier nicht mitnehmen
+    INPUT lege apfel
+    OUTPUT behältst deine Sachen lieber sicher
+    INPUT oeffne apfel
+    OUTPUT Hier lässt sich nichts Derartiges öffnen
+    INPUT schliesse apfel
+    OUTPUT Hier gibt es nichts Derartiges zum Schließen
+    INPUT benutze apfel
+    OUTPUT nichts Sinnvolles damit anzufangen
+    INPUT gib apfel
+    OUTPUT So etwas besitzt du nicht
+    INPUT zeige apfel
+    OUTPUT Hier reagiert niemand besonders darauf
+    INPUT sprich apfel
+    OUTPUT kein Gespräch führen
+
+TEST globale_rueckfall_verben_2
+    : goto #finsterwald
+    INPUT brich apfel
+    OUTPUT nichts Derartiges aufzubrechen
+    INPUT druecke apfel
+    OUTPUT nichts Derartiges drücken
+    INPUT ziehe apfel
+    OUTPUT woran du ziehen könntest
+    INPUT drehe apfel
+    OUTPUT lässt sich nichts Derartiges drehen
+    INPUT klopfe apfel
+    OUTPUT nichts Passendes, woran du klopfen könntest
+    INPUT wirf apfel
+    OUTPUT nicht einfach fortwerfen
+    INPUT entzuende apfel
+    OUTPUT nichts Passendes zum Entzünden
+    INPUT loesche apfel
+    OUTPUT Hier brennt nichts Derartiges zum Löschen
+
+TEST globale_rueckfall_verben_3
+    : goto #finsterwald
+    INPUT klettere apfel
+    OUTPUT nicht emporklettern
+    INPUT iss apfel
+    OUTPUT nichts zum Essen
+    INPUT trinke apfel
+    OUTPUT lässt sich nichts trinken
+    INPUT kaufe apfel
+    OUTPUT nicht zum Verkauf
+    INPUT kaempfe apfel
+    OUTPUT keinen passenden Gegner
+    INPUT befreie apfel
+    OUTPUT niemand auf diese Weise zu befreien
+    INPUT heile apfel
+    OUTPUT Hier gibt es niemanden, der deine Heilkunst auf diese Weise braucht
+    INPUT entlarve apfel
+    OUTPUT weder der rechte Ort noch der rechte Augenblick
+    INPUT laeute apfel
+    OUTPUT nichts, was du läuten könntest
+    INPUT schoepfe apfel
+    OUTPUT nichts Passendes zum Schöpfen
+    INPUT faelsche apfel
+    OUTPUT nichts zum Fälschen oder Siegeln
+
+TEST globale_rueckfall_wahrnehmung
+    : goto #finsterwald
+    INPUT untersuche apfel
+    OUTPUT So etwas siehst du hier nirgends
+    INPUT lies apfel
+    OUTPUT nichts Dergleichen zu lesen
+    INPUT rieche apfel
+    OUTPUT Daran kannst du hier nichts Besonderes riechen
+    INPUT lausche apfel
+    OUTPUT Von dort dringt hier kein Laut zu dir
+    INPUT taste apfel
+    OUTPUT lässt sich hier nicht ertasten
+    INPUT durchsuche apfel
+    OUTPUT nichts zu durchsuchen
+
+TEST globale_flavor_befehle
+    INPUT lausche
+    OUTPUT hältst kurz den Atem an
+    INPUT rieche
+    OUTPUT Kalte Herbstluft
+    INPUT bete
+    OUTPUT stilles Gebet um Mut
+    INPUT rufe
+    OUTPUT Deine Stimme hallt kurz
+    INPUT rufe hallo
+    OUTPUT rufst laut
+    INPUT rufe hilfe
+    OUTPUT rufst laut
+    INPUT heile
+    OUTPUT Hier ist niemand, den du auf diese Weise heilen oder wecken könntest
+
+TEST entzuende_fackel_global_ohne_fackel
+    INPUT entzuende fackel
+    OUTPUT gar keine Fackel bei dir
+
+TEST speichern_und_laden_mit_name
+    : set $$silber 99
+    INPUT speichern 7
+    OUTPUT Spielstand wurde gespeichert
+    : set $$silber 1
+    INPUT laden 7
+    OUTPUT Spielstand wurde geladen
+    EXPECT = 99 $$silber
+
+TEST speichern_ohne_name_und_laden_ohne_name
+    INPUT speichern
+    OUTPUT Spielstand wurde gespeichert
+    INPUT laden
+    OUTPUT gib den Namen eines Speicherstandes an
+
+' INVENTAR/NEUSTART sind als normale Spielbefehle in
+' data/commands.if definiert (! inventar : player_inventory_print,
+' ! neustart : reset) - wie SPEICHERN/LADEN in commands/save.if.
+' Die gleichnamigen Engine-Eingabebefehle (_inventory/_reset)
+' sind dev-only und existieren in keinem Compiler-Backend;
+' die Wort-Implementierungen dagegen in allen. Siehe README.
+TEST inventar_leer_und_voll
+    INPUT inventar
+    OUTPUT Dein Gepäck ist leer
+    : player_take @rostschluessel
+    INPUT i
+    OUTPUT Du trägst bei dir:
+    OUTPUT rostiger Eisenschlüssel
+
+TEST neustart_setzt_spiel_zurueck
+    : set $$silber 42
+    : goto #schenke
+    INPUT neustart
+    EXPECT = 5 $$silber
+    EXPECT = "#dorfplatz" $_room
+
+' ALIAS-KOLLISION "schenke" (BEHOBEN, s. README):
+' "schenke" stand als Verb-Synonym in der gib-Gruppe und
+' kanonisierte damit zu "gib" - der Raumbefehl ! schenke am
+' Dorfplatz matchte dadurch jedes "gib <beliebig>" (Alias-
+' Gleichheit in matchCommand, Raumbefehle vor globalen).
+' "schenke" wurde aus der gib-Gruppe entfernt (schenk/schenken
+' bleiben Verb-Synonyme); als Ortsname matcht es exakt.
+TEST gib_ohne_objekt_am_dorfplatz_kein_teleport
+    INPUT gib apfel
+    OUTPUT So etwas besitzt du nicht
+    EXPECT = "#dorfplatz" $_room
+
+TEST gib_besitz_pruefung
+    ' Nicht existent / vorhanden, aber nicht im Besitz:
+    INPUT gib apfel
+    OUTPUT So etwas besitzt du nicht
+    INPUT gib rostschluessel
+    OUTPUT So etwas besitzt du nicht
+    ' Im Besitz, aber kein Empfaenger in der Naehe:
+    : player_take @rostschluessel
+    INPUT gib rostschluessel
+    OUTPUT wüsstest nicht, wem du das hier überreichen solltest
+    EXPECT player_has @rostschluessel
+    INPUT gib silber
+    OUTPUT Hier nimmt niemand so etwas entgegen
+    EXPECT = 5 $$silber
+
+TEST schenke_als_ort_funktioniert_weiter
+    INPUT schenke
+    EXPECT = "#schenke" $_room
+    INPUT dorfplatz
+    EXPECT = "#dorfplatz" $_room
+
+' ALIAS-KOLLISION "silber" (BEHOBEN durch Global-Scoring,
+' s. README Nr. 3): "wirf silber" matcht global wirf<word$ziel>
+' (2 Namen) UND status (1 Name, silber kanonisiert zu status);
+' das hoehere Score gewinnt jetzt statt der Dateireihenfolge.
+' "silber" allein oeffnet weiterhin STATUS.
+TEST wirf_silber_scoring_schlaegt_status
+    INPUT wirf silber
+    OUTPUT Das möchtest du hier nicht einfach fortwerfen
+    EXPECT = 5 $$silber
+    EXPECT not $$brunnen_oben
+    INPUT silber
+    OUTPUT Status des Chronisten
+
+TEST quit_ausgabe
+    INPUT quit
+    OUTPUT Auf Wiedersehen, Chronist

@@ -1,0 +1,142 @@
+$ _name "The Old Village Graveyard"
+[[B]]$_name [[/B]]
+[[IMAGE images/friedhof.jpg]]
+Crooked wooden crosses and weathered gravestones lean beneath weeping willows in the mist.
+On the slope stands the stone family tomb of the House of Rabenstein, watched over by stone gargoyles.
+In a quiet corner near the graveyard wall lies a small grave overgrown with ivy.
+? $grave_candle_lit
+    On the plain stone, a consecrated grave candle now flickers with warm light.
+~
+    On the small gravestone stands an unlit wax candle.
+\n
+Exits: To the WEST, a narrow path leads back to the Abbey Ruins of St. Severin.
+
+! west
+! back
+! abbey ruins
+! abbey
+! ruins
+    : goto #abbey_ruins
+
+! take foliage
+! take ivy
+! take tendrils
+! take leaves
+! take metal
+! take silver
+! pull ivy
+! pull foliage
+! pull tendrils
+! pull leaves
+! push ivy
+! push foliage
+! push tendrils
+! search ivy
+! search foliage
+! search tendrils
+! search leaves
+    ? $albrecht_helped
+        You push the damp ivy aside, yet beneath lie only roots and cold stone.
+    ~ player_has @locket
+        You push the ivy aside, finding only damp earth and roots.
+    ~
+        You part the damp ivy with your fingers. Among the roots, a small tarnished silver locket comes to light!
+
+@ tomb < tpl_container , stone family_tomb mausoleum
+    A massive burial vault of dark basalt with a weathered inscription above the locked grate.
+    ! examine
+    ! read
+        : set $tomb_read true
+        : set $know_secret_compartment true
+        You wipe the moss from the stone plaque and decipher the ancient words:
+        »Once Count Raban founded this fortress beneath the wings of the black bird. Three signs guard the ancestors: the gold of loyalty, the stone of the abbot, and the name of the bird in the tongue of Rome. Whoso wishes to learn more of the founding, let him seek the Chronicle of the Black Wings in the heart of the castle.«
+    ! open
+    ! break
+        The iron bars of the old family tomb have been leaded shut for generations — here lies not the Raven Seal, only warning and memory.
+    ! listen
+        Deep, grave-like silence rests behind the heavy grate.
+
+@ grave < tpl_item , small overgrown gravestone family_grave clara
+    A plain gravestone with nearly faded lettering: »Clara, daughter of Albrecht — fallen asleep in the Lord.«
+    ! examine
+        Ivy twines thickly around the base of the stone. Atop the stone stands a thick, cold grave candle.
+        ? $grave_candle_lit
+            The warm glow of the grave candle flickers across the dark leaves.
+        ? $albrecht_helped
+            Among the ivy tendrils only damp forest soil is visible.
+        ~ player_has @locket
+            Where the locket lay, now only damp ivy winds around the stone.
+        ~
+            Beneath the dark leaves glints something silver.
+    ! search
+        You push the damp ivy aside.
+        ? not player_has @locket
+            ? not $albrecht_helped
+                Among the roots lies a small, tarnished silver locket!
+            ~
+                Among the roots only damp forest soil remains.
+        ~
+            Nothing else lies hidden here.
+    ! pray
+        You speak a quiet prayer for the departed Clara.
+    ! take
+        ? $albrecht_helped
+            Nothing else lies hidden here.
+        ~ not player_has @locket
+            : player_take @locket
+            : set $locket_found true
+            Among the ivy tendrils at the base of the gravestone you feel a small silver locket and pocket it carefully!
+        ~
+            You have already taken the locket.
+
+@ grave_candle < tpl_lightsource , unlit wax_candle candle
+@ candle
+    $ _name "Grave Candle"
+    A thick, weatherproof grave candle in a small lantern atop Clara's gravestone.
+    ! examine
+        ? $grave_candle_lit
+            The little flame dances calmly behind the glass and drives away a piece of the gloom.
+        ~
+            The wick is dry — with a flint or a lit torch the candle could be lit.
+    ! light
+    ! light torch
+    ! light flint
+    ! light fire_oil
+    ! use torch
+    ! use flint
+    ! use fire_oil
+        ? $grave_candle_lit
+            The grave candle is already burning calmly in its lantern.
+        ~ player_has @flint
+            : set $grave_candle_lit true
+            You strike sparks with the flint and light the wick. A warm, golden light illuminates Clara's gravestone!
+        ~ player_has @fire_oil
+            : set $grave_candle_lit true
+            A tiny glowing drop of your fire oil is enough — at once the wick awakens with a warm golden glow over Clara's grave!
+        ~ player_has @torch
+            ? $torch_lit
+                : set $grave_candle_lit true
+                You tilt your lit pitch torch briefly to the wick. At once the grave candle awakens and casts a gentle glow over the grave!
+            ~
+                Your pitch torch is not lit itself yet — you first need fire or a flint.
+        ~
+            You lack a flame or a flint to light the grave candle.
+    ! extinguish
+        That would be a shameful deed upon a grave.
+
+@ locket < tpl_item , small silver_locket pendant
+    $ _name "Locket"
+    ? not $albrecht_helped
+        ? not player_has @locket
+            A fine, tarnished silver locket engraved with little raven wings, hidden beneath the ivy of Clara's grave.
+    ! examine
+        Inside the little locket sits a pale lock of hair and a barely legible »A. & C.«. This must belong to old Albrecht from the village square!
+    ! take
+        ? $albrecht_helped
+            You long ago returned the locket to its rightful owner.
+        ~ not player_has @locket
+            : player_take @locket
+            : set $locket_found true
+            Carefully you free the silver locket from the ivy and pocket it safely.
+        ~
+            You are already carrying the locket.

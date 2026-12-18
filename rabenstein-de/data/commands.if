@@ -1,0 +1,981 @@
+! quit
+    Auf Wiedersehen, Chronist!
+    : quit
+
+! inventar
+    : player_inventory_print
+
+! neustart
+    : reset
+
+! status
+    : zeig_status
+
+! tagebuch
+    : zeig_tagebuch
+
+! karte
+    : zeig_karte
+
+! tipp
+    : zeig_hinweis
+
+! hilfe
+    [[B]]Befehlsübersicht[[/B]]
+    Bewegung: NORDEN (N), SÜDEN (S), OSTEN (O), WESTEN (W), OBEN, UNTEN, ZURÜCK — oder direkt den Ortsnamen nennen (z.B. GEH IN SCHENKE)
+    Wahrnehmung: UMSCHAUEN (L), UNTERSUCHE / SCHAU / GUCKE <Objekt>, LIES <Text>, RIECHE <Objekt>, LAUSCHE / HÖRE <Objekt>, TASTE <Objekt>, DURCHSUCHE <Objekt>
+    Handlungen: NIMM / PFLÜCKE <Objekt>, LEGE <Objekt>, ÖFFNE / SCHLIESSE <Objekt>, DRÜCKE / ZIEHE / DREHE / KLOPFE <Objekt>, BRICH <Objekt>, BENUTZE <Objekt> MIT <Objekt>, ENTZÜNDE / LÖSCHE <Objekt>, KLETTERE, SCHMIEDE, BRAUE, LÄUTE, SCHÖPFE, FÄLSCHE, HEILE
+    Personen: SPRICH / REDE MIT <Person>, FRAGE <Person>, GIB <Objekt> AN <Person>, FRAGE <Person> NACH <Person/Thema> (z.B. FRAGE WIRT NACH ALBRECHT), ZEIGE <Objekt> AN <Person>, KAUFE <Ware>, BEFREIE <Person>, ENTLARVE
+    Orientierung: TAGEBUCH (Notizen), KARTE, TIPP (gestufte Hinweise), STATUS, INVENTAR (I), SPEICHERN, LADEN, NEUSTART, QUIT (BEENDEN)
+
+! entzuende fackel
+    ? not player_has @fackel
+        Du trägst gar keine Fackel bei dir.
+        : return
+    ? $fackel_brennt
+        Deine Pechfackel brennt bereits lichterloh.
+        : return
+    ? player_has @feuerstein
+        : set $fackel_brennt true
+        Du schlägst Funken mit deinem Feuerstein über dem Zunder und entzündest deine Pechfackel!
+        : return
+    Dir fehlt hier Feuer oder ein Feuerstein, um die Pechfackel zu entzünden.
+
+! lausche
+    Du hältst kurz den Atem an und lauschst in die nächtliche Stille. Ferner Wind streicht über das Dachwerk, irgendwo tropft Regenwasser.
+
+! rieche
+    Kalte Herbstluft, feuchter Stein und ein Hauch von Holzrauch liegen in der Luft.
+
+! warte
+    : print pick 3 "Du verweilst einen Augenblick und sammelst deine Gedanken. Die Nacht über Rabental schreitet unaufhaltsam voran." "Kühler Nachtwind streicht durch das Gemäuer, während aus dem Tal fernes Eulenrufen dringt." "Du hältst kurz inne und lauschst der schweren Stille dieser Schicksalsnacht."
+    ..
+
+! bete
+    Du schließt kurz die Augen und flüsterst ein stilles Gebet um Mut und einen klaren Verstand.
+
+! rufe <text$ruf>
+    Du rufst laut: $ruf — doch niemand antwortet darauf.
+
+! rufe
+    Deine Stimme hallt kurz durch die Umgebung, doch niemand antwortet darauf.
+
+! heile
+    Hier ist niemand, den du auf diese Weise heilen oder wecken könntest.
+
+! untersuche <word$ziel>
+    ? = $_room "#alchemielabor"
+        ? = $ziel "turmzimmer"
+            Das runde Turmzimmer.
+        ~ = $ziel "turmgemach"
+            Das runde Turmzimmer.
+        ~ = $ziel "turm"
+            Das runde Turmzimmer.
+        ~ = $ziel "gemach"
+            Das runde Turmzimmer.
+        ~ = $ziel "turmzimmers"
+            Das runde Turmzimmer.
+        ~ = $ziel "glaskolben"
+            Ein gläserner Kolben auf dem Arbeitstisch.
+        ~ = $ziel "moerser"
+            Ein steinerner Mörser.
+        ~ = $ziel "kraeuterbuendel"
+            Ein Bündel getrockneter Kräuter.
+        ~ = $ziel "kräuterbündel"
+            Ein Bündel getrockneter Kräuter.
+        ~ = $ziel "buendel"
+            Ein Bündel getrockneter Kräuter.
+        ~ = $ziel "bündel"
+            Ein Bündel getrockneter Kräuter.
+        ~ = $ziel "kraeuter"
+            Getrocknete Kräuter.
+        ~ = $ziel "kräuter"
+            Getrocknete Kräuter.
+        ~ = $ziel "wand"
+            Die Wand des Turmzimmers.
+        ~ = $ziel "boden"
+            Der Boden des Turmzimmers.
+        ~ = $ziel "deckel"
+            Der Deckel der Eisentruhe.
+        ~ = $ziel "wendeltreppe"
+            Die Wendeltreppe führt hinab.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#alchemisten_zelle"
+        ? = $ziel "kerkerwand"
+            Die durchbrochene Wand.
+        ~ = $ziel "wand"
+            Die durchbrochene Wand.
+        ~ = $ziel "loch"
+            Das enge Loch in der Kerkerwand.
+        ~ = $ziel "durchbruch"
+            Das enge Loch in der Kerkerwand.
+        ~ = $ziel "mauerbruch"
+            Das enge Loch in der Kerkerwand.
+        ~ = $ziel "kerkerzelle"
+            Die enge Kerkerzelle.
+        ~ = $ziel "zelle"
+            Die enge Kerkerzelle.
+        ~ = $ziel "quadern"
+            Die kalten Quadern der Kerkerzelle.
+        ~ = $ziel "quader"
+            Die kalten Quadern der Kerkerzelle.
+        ~ = $ziel "steine"
+            Die kalten Quadern der Kerkerzelle.
+        ~ = $ziel "gelenke"
+            Die wunden Gelenke Meister Bertholds.
+        ~ = $ziel "rocktasche"
+            Die Rocktasche Meister Bertholds.
+        ~ = $ziel "flaeschchen"
+            Ein kleines Fläschchen.
+        ~ = $ziel "fläschchen"
+            Ein kleines Fläschchen.
+        ~ = $ziel "bertholds"
+            Meister Berthold.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#bibliothek"
+        ? = $ziel "burgbibliothek"
+            Die Burgbibliothek.
+        ~ = $ziel "bibliothek"
+            Die Burgbibliothek.
+        ~ = $ziel "eichenregale"
+            Hohe Eichenregale voller Folianten.
+        ~ = $ziel "eichenregal"
+            Hohe Eichenregale voller Folianten.
+        ~ = $ziel "regale"
+            Hohe Eichenregale voller Folianten.
+        ~ = $ziel "regal"
+            Hohe Eichenregale voller Folianten.
+        ~ = $ziel "pergamentrollen"
+            Alte Pergamentrollen.
+        ~ = $ziel "rollen"
+            Alte Pergamentrollen.
+        ~ = $ziel "pergament"
+            Alte Pergamentrollen.
+        ~ = $ziel "folianten"
+            Schweinslederne Folianten.
+        ~ = $ziel "foliant"
+            Schweinslederne Folianten.
+        ~ = $ziel "papier"
+            Altes Papier.
+        ~ = $ziel "bienenwachs"
+            Bienenwachs.
+        ~ = $ziel "wachs"
+            Bienenwachs.
+        ~ = $ziel "raum"
+            Die stille Burgbibliothek.
+        ~ = $ziel "wand"
+            Die Rückwand mit dem hohen Bücherregal.
+        ~ = $ziel "rueckwand"
+            Die Rückwand mit dem hohen Bücherregal.
+        ~ = $ziel "rückwand"
+            Die Rückwand mit dem hohen Bücherregal.
+        ~ = $ziel "durchgang"
+            Der Durchgang führt hinaus.
+        ~ = $ziel "wandfach"
+            Ein verborgenes Wandfach.
+        ~ = $ziel "geheimfach"
+            Ein verborgenes Wandfach.
+        ~ = $ziel "fach"
+            Ein verborgenes Wandfach.
+        ~ = $ziel "buecher"
+            Die Bücher im Regal.
+        ~ = $ziel "bücher"
+            Die Bücher im Regal.
+        ~ = $ziel "buechern"
+            Die Bücher im Regal.
+        ~ = $ziel "büchern"
+            Die Bücher im Regal.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#burghof"
+        ? = $ziel "burghof"
+            Der weite, gepflasterte Innenhof.
+        ~ = $ziel "innenhof"
+            Der weite, gepflasterte Innenhof.
+        ~ = $ziel "hof"
+            Der weite, gepflasterte Innenhof.
+        ~ = $ziel "innenhofs"
+            Der weite, gepflasterte Innenhof.
+        ~ = $ziel "boden"
+            Der gepflasterte Boden des Innenhofs.
+        ~ = $ziel "pflaster"
+            Der gepflasterte Boden des Innenhofs.
+        ~ = $ziel "steinpflaster"
+            Der gepflasterte Boden des Innenhofs.
+        ~ = $ziel "wehrgaenge"
+            Hohe Wehrgänge.
+        ~ = $ziel "wehrgänge"
+            Hohe Wehrgänge.
+        ~ = $ziel "wehrgang"
+            Hohe Wehrgänge.
+        ~ = $ziel "bergfried"
+            Der mächtige Bergfried.
+        ~ = $ziel "nachthimmel"
+            Der dunkle Nachthimmel.
+        ~ = $ziel "himmel"
+            Der dunkle Nachthimmel.
+        ~ = $ziel "aufgang"
+            Der Aufgang zum Wehrgang.
+        ~ = $ziel "wandhalterung"
+            Eine eiserne Wandhalterung.
+        ~ = $ziel "halterung"
+            Eine eiserne Wandhalterung.
+        ~ = $ziel "portal"
+            Das Portal zum Rittersaal.
+        ~ = $ziel "rittersaal"
+            Der Rittersaal liegt im Norden.
+        ~ = $ziel "wendeltreppe"
+            Die Wendeltreppe führt hinauf.
+        ~ = $ziel "stufen"
+            Feuchte Stufen führen hinab.
+        ~ = $ziel "burgpforte"
+            Die äußere Burgpforte liegt im Süden.
+        ~ = $ziel "brunnen"
+            Ein steinerner Brunnen mit Quellwasser.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#burgkueche"
+        ? = $ziel "burgkueche"
+            Die gewölbte Burgküche.
+        ~ = $ziel "burgküche"
+            Die gewölbte Burgküche.
+        ~ = $ziel "kuechenhaus"
+            Die gewölbte Burgküche.
+        ~ = $ziel "kueche"
+            Die gewölbte Burgküche.
+        ~ = $ziel "küche"
+            Die gewölbte Burgküche.
+        ~ = $ziel "hitze"
+            Wohlige Hitze erfüllt die Küche.
+        ~ = $ziel "geruch"
+            Der Geruch nach gebratenem Lauch und Brot.
+        ~ = $ziel "duft"
+            Der Geruch nach gebratenem Lauch und Brot.
+        ~ = $ziel "lauch"
+            Gebratener Lauch.
+        ~ = $ziel "anrichtetisch"
+            Auf dem Anrichtetisch stehen Kelch und Brot.
+        ~ = $ziel "seitenwand"
+            Die Seitenwand mit der Speisekammer.
+        ~ = $ziel "wand"
+            Die Seitenwand mit der Speisekammer.
+        ~ = $ziel "gewoelbe"
+            Das Küchengewölbe.
+        ~ = $ziel "gewölbe"
+            Das Küchengewölbe.
+        ~ = $ziel "tuer"
+            Die Bogentür führt hinaus.
+        ~ = $ziel "bogentuer"
+            Die Bogentür führt hinaus.
+        ~ = $ziel "bogentür"
+            Die Bogentür führt hinaus.
+        ~ = $ziel "tür"
+            Die Bogentür führt hinaus.
+        ~ = $ziel "kamin"
+            Die Flammen brennen hoch und heiß.
+        ~ = $ziel "flammen"
+            Lodernde Flammen.
+        ~ = $ziel "feuer"
+            Glühende Glut.
+        ~ = $ziel "glut"
+            Glühende Glut.
+        ~ = $ziel "suppe"
+            Dampfende Suppe.
+        ~ = $ziel "augen"
+            Marthas Augen blicken nervös zur Tür.
+        ~ = $ziel "marthas"
+            Martha.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#burgpforte"
+        ? = $ziel "burgpforte"
+            Das äußere Burgtor.
+        ~ = $ziel "burgtor"
+            Das äußere Burgtor.
+        ~ = $ziel "wehrmauern"
+            Die düsteren Wehrmauern.
+        ~ = $ziel "wehrmauer"
+            Die düsteren Wehrmauern.
+        ~ = $ziel "torbogen"
+            Der schwere Torbogen.
+        ~ = $ziel "festungsmauer"
+            Die Festungsmauer neben dem Tor.
+        ~ = $ziel "durchgang"
+            Der Durchgang durch das Haupttor.
+        ~ = $ziel "hellebarde"
+            Die Hellebarde der Torwache.
+        ~ = $ziel "nachtkaelte"
+            Die feuchte Nachtkälte.
+        ~ = $ziel "nachtkälte"
+            Die feuchte Nachtkälte.
+        ~ = $ziel "seil"
+            Ein langes Seil mit Enterhaken.
+        ~ = $ziel "enterhakenseil"
+            Ein langes Seil mit Enterhaken.
+        ~ = $ziel "enterhaken"
+            Ein langes Seil mit Enterhaken.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#dorfplatz"
+        ? = $ziel "dorfplatz"
+            Der verlassene Dorfplatz.
+        ~ = $ziel "platz"
+            Der verlassene Dorfplatz.
+        ~ = $ziel "dorfplatzes"
+            Der verlassene Dorfplatz.
+        ~ = $ziel "regentropfen"
+            Kalte Regentropfen.
+        ~ = $ziel "tropfen"
+            Kalte Regentropfen.
+        ~ = $ziel "kopfsteinpflaster"
+            Das Kopfsteinpflaster des Dorfplatzes.
+        ~ = $ziel "pflaster"
+            Das Kopfsteinpflaster des Dorfplatzes.
+        ~ = $ziel "vordach"
+            Das Vordach am Rand des Dorfplatzes.
+        ~ = $ziel "lumpen"
+            Die Lumpen des alten Albrecht.
+        ~ = $ziel "weg"
+            Ein steiler Weg führt hinauf.
+        ~ = $ziel "burgtor"
+            Das Burgtor liegt im Norden.
+        ~ = $ziel "schenke"
+            Die Schenke liegt im Westen.
+        ~ = $ziel "schmiede"
+            Die Dorfschmiede liegt im Osten.
+        ~ = $ziel "dorfschmiede"
+            Die Dorfschmiede liegt im Osten.
+        ~ = $ziel "feuer"
+            In der Dorfschmiede glüht ein Feuer.
+        ~ = $ziel "finsterwald"
+            Der Finsterwald liegt im Süden.
+        ~ = $ziel "wald"
+            Der Finsterwald liegt im Süden.
+        ~ = $ziel "brunneneimer"
+            Der hochgezogene Eimer am Brunnen.
+        ~ = $ziel "rand"
+            Der Rand des Dorfplatzes.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#finsterwald"
+        ? = $ziel "finsterwald"
+            Der düstere Finsterwald.
+        ~ = $ziel "wald"
+            Der düstere Finsterwald.
+        ~ = $ziel "tannen"
+            Knorrige Tannen.
+        ~ = $ziel "eichen"
+            Uralte Eichen.
+        ~ = $ziel "nachthimmel"
+            Der schwarze Nachthimmel.
+        ~ = $ziel "himmel"
+            Der schwarze Nachthimmel.
+        ~ = $ziel "bodennebel"
+            Dichter Bodennebel.
+        ~ = $ziel "nebel"
+            Dichter Bodennebel.
+        ~ = $ziel "finger"
+            Knorrige Äste ragen wie schwarze Finger empor.
+        ~ = $ziel "aeste"
+            Knorrige Äste ragen wie schwarze Finger empor.
+        ~ = $ziel "äste"
+            Knorrige Äste ragen wie schwarze Finger empor.
+        ~ = $ziel "wegesrand"
+            Ein schmaler Pfad.
+        ~ = $ziel "weg"
+            Ein schmaler Pfad.
+        ~ = $ziel "pfad"
+            Ein schmaler Pfad.
+        ~ = $ziel "wurzeln"
+            Feuchte Wurzeln der Eiche.
+        ~ = $ziel "wurzel"
+            Feuchte Wurzeln der Eiche.
+        ~ = $ziel "baeume"
+            Uralte Bäume.
+        ~ = $ziel "bäume"
+            Uralte Bäume.
+        ~ = $ziel "boegen"
+            Verfallene Bögen.
+        ~ = $ziel "bögen"
+            Verfallene Bögen.
+        ~ = $ziel "klosterruine"
+            Die Klosterruine liegt im Osten.
+        ~ = $ziel "ruine"
+            Die Klosterruine liegt im Osten.
+        ~ = $ziel "kloster"
+            Die Klosterruine liegt im Osten.
+        ~ = $ziel "wasser"
+            Irgendwo rauscht Wasser.
+        ~ = $ziel "muehle"
+            Die alte Mühle liegt im Westen.
+        ~ = $ziel "mühle"
+            Die alte Mühle liegt im Westen.
+        ~ = $ziel "kraeuterhuette"
+            Die Kräuterhütte liegt im Süden.
+        ~ = $ziel "kräuterhütte"
+            Die Kräuterhütte liegt im Süden.
+        ~ = $ziel "huette"
+            Die Kräuterhütte liegt im Süden.
+        ~ = $ziel "hütte"
+            Die Kräuterhütte liegt im Süden.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#friedhof"
+        ? = $ziel "friedhof"
+            Der alte Dorffriedhof.
+        ~ = $ziel "dorffriedhof"
+            Der alte Dorffriedhof.
+        ~ = $ziel "holzkreuze"
+            Schiefe Holzkreuze.
+        ~ = $ziel "kreuze"
+            Schiefe Holzkreuze.
+        ~ = $ziel "grabsteine"
+            Verwitterte Grabsteine.
+        ~ = $ziel "trauerweiden"
+            Trauerweiden im Nebel.
+        ~ = $ziel "trauerweide"
+            Trauerweiden im Nebel.
+        ~ = $ziel "weiden"
+            Trauerweiden im Nebel.
+        ~ = $ziel "weide"
+            Trauerweiden im Nebel.
+        ~ = $ziel "nebel"
+            Dichter Nebel.
+        ~ = $ziel "hang"
+            Ein stiller Hang.
+        ~ = $ziel "wasserspeier"
+            Steinerne Wasserspeier.
+        ~ = $ziel "wasserspeiern"
+            Steinerne Wasserspeier.
+        ~ = $ziel "ecke"
+            Eine stille Ecke.
+        ~ = $ziel "friedhofsmauer"
+            Die Friedhofsmauer.
+        ~ = $ziel "mauer"
+            Die Friedhofsmauer.
+        ~ = $ziel "efeu"
+            Dichtes Efeu. Feuchte Ranken schlingen sich um den Grabstein.
+        ~ = $ziel "laub"
+            ? $albrecht_geholfen
+                Zwischen den feuchten Blättern ist nur moosiger Stein zu erkennen.
+            ~ player_has @medaillon
+                Das Efeu raschelt leise im Nachtwind; die Ranken haben sich wieder über die Stelle am Sockel gelegt.
+            ~
+                Zwischen den feuchten Efeublättern schimmert ein kalter Silberglanz.
+        ~ = $ziel "blätter"
+            ? $albrecht_geholfen
+                Zwischen den feuchten Blättern ist nur moosiger Stein zu erkennen.
+            ~ player_has @medaillon
+                Das Efeu raschelt leise im Nachtwind; die Ranken haben sich wieder über die Stelle am Sockel gelegt.
+            ~
+                Zwischen den feuchten Efeublättern schimmert ein kalter Silberglanz.
+        ~ = $ziel "blaetter"
+            ? $albrecht_geholfen
+                Zwischen den feuchten Blättern ist nur moosiger Stein zu erkennen.
+            ~ player_has @medaillon
+                Das Efeu raschelt leise im Nachtwind; die Ranken haben sich wieder über die Stelle am Sockel gelegt.
+            ~
+                Zwischen den feuchten Efeublättern schimmert ein kalter Silberglanz.
+        ~ = $ziel "ranke"
+            Dichtes Efeu. Feuchte Ranken schlingen sich um den Grabstein.
+        ~ = $ziel "ranken"
+            Dichtes Efeu. Feuchte Ranken schlingen sich um den Grabstein.
+        ~ = $ziel "metall"
+            ? $albrecht_geholfen
+                Nur feuchtes Laub und kalter Stein.
+            ~ player_has @medaillon
+                Wo das Metall schimmerte, ist nun nichts mehr zu sehen.
+            ~
+                Zwischen den Blättern blitzt ein kleines, angelaufenes Silbermedaillon auf. Die zähen Efeuranken halten es noch fest.
+        ~ = $ziel "silber"
+            ? $albrecht_geholfen
+                Nur feuchtes Laub und kalter Stein.
+            ~ player_has @medaillon
+                Wo das Metall schimmerte, ist nun nichts mehr zu sehen.
+            ~
+                Zwischen den Blättern blitzt ein kleines, angelaufenes Silbermedaillon auf. Die zähen Efeuranken halten es noch fest.
+        ~ = $ziel "glanz"
+            ? $albrecht_geholfen
+                Nur feuchtes Laub und kalter Stein.
+            ~ player_has @medaillon
+                Wo das Metall schimmerte, ist nun nichts mehr zu sehen.
+            ~
+                Zwischen den Blättern blitzt ein kleines, angelaufenes Silbermedaillon auf. Die zähen Efeuranken halten es noch fest.
+        ~ = $ziel "sockel"
+            Der verwitterte Sockel des Grabsteins, halb unter Efeu begraben.
+        ~ = $ziel "boden"
+            Feuchte Friedhofserde zwischen den Gräbern.
+        ~ = $ziel "stein"
+            Ein schlichter Stein.
+        ~ = $ziel "licht"
+            Warmes Licht.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#kerker"
+        ? = $ziel "kerker"
+            Das feuchte Burgverlies.
+        ~ = $ziel "burgverlies"
+            Das feuchte Burgverlies.
+        ~ = $ziel "verlies"
+            Das feuchte Burgverlies.
+        ~ = $ziel "kerkergewoelbe"
+            Das modrige Kerkergewölbe.
+        ~ = $ziel "kerkergewölbe"
+            Das modrige Kerkergewölbe.
+        ~ = $ziel "gewoelbe"
+            Das modrige Kerkergewölbe.
+        ~ = $ziel "gewölbe"
+            Das modrige Kerkergewölbe.
+        ~ = $ziel "nacht"
+            Stockfinstere Nacht.
+        ~ = $ziel "dunkelheit"
+            Stockfinstere Nacht.
+        ~ = $ziel "wasser"
+            Tropfendes Wasser.
+        ~ = $ziel "tropfen"
+            Ein leises Tropfen von Wasser.
+        ~ = $ziel "ketten"
+            Schwere Ketten.
+        ~ = $ziel "hand"
+            Deine Hand.
+        ~ = $ziel "augen"
+            Deine Augen.
+        ~ = $ziel "nische"
+            Eine offene Nische.
+        ~ = $ziel "knochenfinger"
+            Die Knochenfinger des Skeletts.
+        ~ = $ziel "knochenfingern"
+            Die Knochenfinger des Skeletts.
+        ~ = $ziel "finger"
+            Die Knochenfinger des Skeletts.
+        ~ = $ziel "moertel"
+            Bröckelnder Mörtel.
+        ~ = $ziel "mörtel"
+            Bröckelnder Mörtel.
+        ~ = $ziel "steine"
+            Feuchte Steine.
+        ~ = $ziel "durchbruch"
+            Der Durchbruch in der Westwand.
+        ~ = $ziel "mauerbruch"
+            Der Durchbruch in der Westwand.
+        ~ = $ziel "stufen"
+            Die Stufen führen hinauf.
+        ~ = $ziel "treppenabsatz"
+            Der feuchte Treppenabsatz.
+        ~ = $ziel "fackel"
+            Eine Pechfackel.
+        ~ = $ziel "skeletts"
+            Ein altes Skelett.
+        ~ = $ziel "zelle"
+            ? $wand_offen
+                Durch den Mauerbruch erkennst du eine enge, modrige Geheimzelle.
+            ~
+                Eine geheime Zelle ist noch nirgends zu erkennen — nur die verdächtig bröckelige Westwand.
+        ~ = $ziel "geheime_zelle"
+            ? $wand_offen
+                Durch den Mauerbruch erkennst du eine enge, modrige Geheimzelle.
+            ~
+                Eine geheime Zelle ist noch nirgends zu erkennen — nur die verdächtig bröckelige Westwand.
+        ~ = $ziel "hintere_zelle"
+            ? $wand_offen
+                Durch den Mauerbruch erkennst du eine enge, modrige Geheimzelle.
+            ~
+                Eine geheime Zelle ist noch nirgends zu erkennen — nur die verdächtig bröckelige Westwand.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#klosterruine"
+        ? = $ziel "klosterruine"
+            Die alte Abtei St. Severin.
+        ~ = $ziel "abtei"
+            Die alte Abtei St. Severin.
+        ~ = $ziel "kloster"
+            Die alte Abtei St. Severin.
+        ~ = $ziel "ruine"
+            Die alte Abtei St. Severin.
+        ~ = $ziel "severin"
+            Abt Severin.
+        ~ = $ziel "mondlicht"
+            Fahles Mondlicht.
+        ~ = $ziel "licht"
+            Fahles Mondlicht.
+        ~ = $ziel "nordwand"
+            Die Nordwand.
+        ~ = $ziel "wand"
+            Die Nordwand.
+        ~ = $ziel "steinplatte"
+            Die Steinplatte des Sarkophags.
+        ~ = $ziel "deckel"
+            Die Steinplatte des Sarkophags.
+        ~ = $ziel "sarkophags"
+            Die Steinplatte des Sarkophags.
+        ~ = $ziel "dorffriedhof"
+            Der alte Dorffriedhof liegt im Osten.
+        ~ = $ziel "friedhof"
+            Der alte Dorffriedhof liegt im Osten.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#kraeuterhuette"
+        ? = $ziel "kraeuterhuette"
+            Die alte Kräuterhütte.
+        ~ = $ziel "kräuterhuette"
+            Die alte Kräuterhütte.
+        ~ = $ziel "holzhütte"
+            Die alte Kräuterhütte.
+        ~ = $ziel "huette"
+            Die alte Kräuterhütte.
+        ~ = $ziel "hütte"
+            Die alte Kräuterhütte.
+        ~ = $ziel "fenster"
+            Ein eingeschlagenes Fenster.
+        ~ = $ziel "tisch"
+            Ein wackliger Tisch.
+        ~ = $ziel "wandbrett"
+            Ein Wandbrett.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#krypta"
+        ? = $ziel "krypta"
+            Die unterirdische Ahnenkrypta.
+        ~ = $ziel "ahnenkrypta"
+            Die unterirdische Ahnenkrypta.
+        ~ = $ziel "fackeln"
+            Blutrote Fackeln.
+        ~ = $ziel "gewoelbe"
+            Das uralte Gewölbe.
+        ~ = $ziel "gewölbe"
+            Das uralte Gewölbe.
+        ~ = $ziel "altar"
+            Der dunkle Blutaltar.
+        ~ = $ziel "blutbannkreis"
+            Der Blut-Bannkreis.
+        ~ = $ziel "blut-bannkreis"
+            Der Blut-Bannkreis.
+        ~ = $ziel "boden"
+            Der Boden der Krypta.
+        ~ = $ziel "robe"
+            Malachars scharlachrote Robe.
+        ~ = $ziel "malachars"
+            Großinquisitor Malachar.
+        ~ = $ziel "haende"
+            Malachars erhobene Hände.
+        ~ = $ziel "hände"
+            Malachars erhobene Hände.
+        ~ = $ziel "treppe"
+            Die Treppe führt hinauf.
+        ~ = $ziel "runen"
+            Glimmende Runen.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#muehle"
+        ? = $ziel "muehle"
+            Die alte Wassermühle.
+        ~ = $ziel "mühle"
+            Die alte Wassermühle.
+        ~ = $ziel "wassermuehle"
+            Die alte Wassermühle.
+        ~ = $ziel "wassermühle"
+            Die alte Wassermühle.
+        ~ = $ziel "schlucht"
+            Eine schäumende Schlucht.
+        ~ = $ziel "hang"
+            Ein steiler Hang.
+        ~ = $ziel "bolzen"
+            Verrostete Eisenbolzen.
+        ~ = $ziel "eisenbolzen"
+            Verrostete Eisenbolzen.
+        ~ = $ziel "ast"
+            Ein verkeilter Ast.
+        ~ = $ziel "welle"
+            Die eiserne Welle.
+        ~ = $ziel "vordach"
+            Das Vordach der Mühle.
+        ~ = $ziel "arme"
+            Maras verschränkte Arme.
+        ~ = $ziel "maras"
+            Mara.
+        ~ = $ziel "balken"
+            Ein Balken neben der Tür.
+        ~ = $ziel "tuer"
+            Die Tür der Mühle.
+        ~ = $ziel "tür"
+            Die Tür der Mühle.
+        ~ = $ziel "steg"
+            Der schmale Steg.
+        ~ = $ziel "wasser"
+            Das Wasser des Mühlbachs.
+        ~ = $ziel "mühlbachs"
+            Das Wasser.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#rittersaal"
+        ? = $ziel "rittersaal"
+            Der große Rittersaal.
+        ~ = $ziel "saal"
+            Der große Rittersaal.
+        ~ = $ziel "halle"
+            Der große Rittersaal.
+        ~ = $ziel "spitzbogenfenster"
+            Hohe Spitzbogenfenster.
+        ~ = $ziel "fenster"
+            Hohe Spitzbogenfenster.
+        ~ = $ziel "kriegsbanner"
+            Alte Kriegsbanner.
+        ~ = $ziel "banner"
+            Alte Kriegsbanner.
+        ~ = $ziel "samtvorhaenge"
+            Samtvorhänge.
+        ~ = $ziel "samtvorhänge"
+            Samtvorhänge.
+        ~ = $ziel "vorhaenge"
+            Samtvorhänge.
+        ~ = $ziel "vorhänge"
+            Samtvorhänge.
+        ~ = $ziel "vorhang"
+            Samtvorhänge.
+        ~ = $ziel "alkoven"
+            Ein abgetrennter Alkoven.
+        ~ = $ziel "himmelbett"
+            Das Himmelbett.
+        ~ = $ziel "lager"
+            Das Lager.
+        ~ = $ziel "gesicht"
+            Ein aschfahles Gesicht.
+        ~ = $ziel "nordwand"
+            Die Nordwand mit dem Wandteppich.
+        ~ = $ziel "wand"
+            Die Nordwand mit dem Wandteppich.
+        ~ = $ziel "steintreppe"
+            Die geheime Steintreppe führt hinab.
+        ~ = $ziel "treppe"
+            Die geheime Steintreppe führt hinab.
+        ~ = $ziel "portal"
+            Das Portal führt hinaus.
+        ~ = $ziel "tuer"
+            Die hohe Tür führt hinaus.
+        ~ = $ziel "tür"
+            Die hohe Tür führt hinaus.
+        ~ = $ziel "brot"
+            Es duftet nach frischem Brot.
+        ~ = $ziel "krypta"
+            Die Ahnenkrypta liegt unter dem Saal.
+        ~ = $ziel "ahnenkrypta"
+            Die Ahnenkrypta liegt unter dem Saal.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#schenke"
+        ? = $ziel "schenke"
+            Die Schenke.
+        ~ = $ziel "pfeifenrauch"
+            Dichter Pfeifenrauch.
+        ~ = $ziel "rauch"
+            Dichter Pfeifenrauch.
+        ~ = $ziel "speck"
+            Gebratener Speck.
+        ~ = $ziel "eichentresen"
+            Der schwere Eichentresen.
+        ~ = $ziel "kruege"
+            Schwere Krüge.
+        ~ = $ziel "krüge"
+            Schwere Krüge.
+        ~ = $ziel "ecke"
+            Eine dunkle Ecke.
+        ~ = $ziel "guerteltasche"
+            Die Gürteltasche.
+        ~ = $ziel "gürteltasche"
+            Die Gürteltasche.
+        ~ = $ziel "tuer"
+            Die Tür führt hinaus.
+        ~ = $ziel "tür"
+            Die Tür führt hinaus.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#schmiede"
+        ? = $ziel "schmiede"
+            Die alte Dorfschmiede.
+        ~ = $ziel "dorfschmiede"
+            Die alte Dorfschmiede.
+        ~ = $ziel "funken"
+            Funken stieben unter dem Vordach.
+        ~ = $ziel "vordach"
+            Das Vordach der Schmiede.
+        ~ = $ziel "esse"
+            Die glühende Esse.
+        ~ = $ziel "schmiedeesse"
+            Die glühende Esse.
+        ~ = $ziel "rotlicht"
+            Flackerndes Rotlicht.
+        ~ = $ziel "arme"
+            Verschränkte Arme.
+        ~ = $ziel "steinwand"
+            Die Steinwand.
+        ~ = $ziel "wand"
+            Die Steinwand.
+        ~ = $ziel "werkbank"
+            Die Werkbank steht an der Wand.
+        ~ = $ziel "waffentonne"
+            Eine alte Tonne.
+        ~ = $ziel "tonne"
+            Eine alte Tonne.
+        ~
+            So etwas siehst du hier nirgends.
+    ~ = $_room "#wehrgang"
+        ? = $ziel "burg"
+            Die Burg Rabenstein.
+        ~ = $ziel "glockenturm"
+            Der Glockenturm.
+        ~ = $ziel "fackeln"
+            Fackeln im Burghof.
+        ~ = $ziel "wachen"
+            Loyale Wachen.
+        ~ = $ziel "wind"
+            Eisiger Wind.
+        ~ = $ziel "gesicht"
+            Der Wind peitscht dir ins Gesicht.
+        ~ = $ziel "lichter"
+            Die Lichter in der Tiefe.
+        ~ = $ziel "rabental"
+            Das Tal von Rabental.
+        ~ = $ziel "tal"
+            Das Tal von Rabental.
+        ~ = $ziel "tiefe"
+            Die Tiefe unter der Burg.
+        ~ = $ziel "wipfel"
+            Die schwarzen Wipfel.
+        ~ = $ziel "finsterwald"
+            Der Finsterwald.
+        ~ = $ziel "glockenstuhl"
+            Der hölzerne Glockenstuhl.
+        ~ = $ziel "feste"
+            Die Feste Rabenstein.
+        ~ = $ziel "nordbruestung"
+            Die Nordbrüstung.
+        ~ = $ziel "nordbrüstung"
+            Die Nordbrüstung.
+        ~ = $ziel "bruestung"
+            Die Nordbrüstung.
+        ~ = $ziel "brüstung"
+            Die Nordbrüstung.
+        ~ = $ziel "gurren"
+            Leises Gurren.
+        ~ = $ziel "tauben"
+            Schläfrige Tauben.
+        ~ = $ziel "seil"
+            Das verankerte Enterhakenseil.
+        ~ = $ziel "enterhakenseil"
+            Das verankerte Enterhakenseil.
+        ~ = $ziel "enterhaken"
+            Das verankerte Enterhakenseil.
+        ~ = $ziel "wehrtreppe"
+            Die steinerne Wehrtreppe.
+        ~ = $ziel "treppe"
+            Die steinerne Wehrtreppe.
+        ~ = $ziel "burgpforte"
+            Die äußere Burgpforte liegt unten.
+        ~
+            So etwas siehst du hier nirgends.
+    ~
+        So etwas siehst du hier nirgends.
+
+! lies <word$ziel>
+    Hier gibt es nichts Dergleichen zu lesen.
+
+! rieche <word$ziel>
+    Daran kannst du hier nichts Besonderes riechen.
+
+! lausche <word$ziel>
+    Von dort dringt hier kein Laut zu dir.
+
+! taste <word$ziel>
+    So etwas lässt sich hier nicht ertasten.
+
+! durchsuche <word$ziel>
+    Darin oder darunter gibt es hier nichts zu durchsuchen.
+
+! nimm <word$ziel>
+    Das kannst du hier nicht mitnehmen.
+
+! lege <word$ziel>
+    Du behältst deine Sachen lieber sicher bei dir.
+
+! oeffne <word$ziel>
+    Hier lässt sich nichts Derartiges öffnen.
+
+! schliesse <word$ziel>
+    Hier gibt es nichts Derartiges zum Schließen.
+
+! benutze <word$ziel>
+    Du weißt hier nichts Sinnvolles damit anzufangen.
+
+! gib <word$ziel>
+    ? or_all = "silber" $ziel = "beutel" $ziel = "geld" $ziel = "muenzen" $ziel = "münzen" $ziel = "taler" $ziel
+        Hier nimmt niemand so etwas entgegen.
+    ~
+        So etwas besitzt du nicht.
+
+! zeige <word$ziel>
+    Hier reagiert niemand besonders darauf.
+
+! sprich <word$ziel>
+    Damit lässt sich hier kein Gespräch führen.
+
+! brich <word$ziel>
+    Hier gibt es nichts Derartiges aufzubrechen.
+
+! druecke <word$ziel>
+    Hier lässt sich nichts Derartiges drücken oder verschieben.
+
+! ziehe <word$ziel>
+    Hier gibt es nichts Derartiges, woran du ziehen könntest.
+
+! drehe <word$ziel>
+    Hier lässt sich nichts Derartiges drehen.
+
+! klopfe <word$ziel>
+    Es gibt hier nichts Passendes, woran du klopfen könntest.
+
+! wirf <word$ziel>
+    Das möchtest du hier nicht einfach fortwerfen.
+
+! entzuende <word$ziel>
+    Hier gibt es nichts Passendes zum Entzünden.
+
+! loesche <word$ziel>
+    Hier brennt nichts Derartiges zum Löschen.
+
+! klettere <word$ziel>
+    Daran kannst du hier nicht emporklettern.
+
+! iss <word$ziel>
+    Das ist nichts zum Essen.
+
+! trinke <word$ziel>
+    Daraus lässt sich nichts trinken.
+
+! kaufe <word$ziel>
+    Das steht hier nicht zum Verkauf.
+
+! kaempfe
+    Wen willst du angreifen? Sieh dich um — oder nenne dein Ziel.
+
+! kaempfe <word$ziel>
+    Hier gibt es keinen passenden Gegner für einen Kampf.
+
+! befreie <word$ziel>
+    Hier ist niemand auf diese Weise zu befreien.
+
+! heile <word$ziel>
+    Hier gibt es niemanden, der deine Heilkunst auf diese Weise braucht.
+
+! entlarve <word$ziel>
+    Dafür ist hier weder der rechte Ort noch der rechte Augenblick.
+
+! laeute <word$ziel>
+    Hier hängt nichts, was du läuten könntest.
+
+! schoepfe <word$ziel>
+    Hier gibt es nichts Passendes zum Schöpfen.
+
+! faelsche <word$ziel>
+    Hier gibt es nichts zum Fälschen oder Siegeln.

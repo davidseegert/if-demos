@@ -1,0 +1,55 @@
+^ ask_castellan
+    ' Castellan Wolfram in the dungeon.
+
+    ? = &topic "castellan"
+        ? $castellan_freed
+            Castellan Wolfram rubs his wrists: »Thanks to you I am free again, Lukas. As Castellan of Rabenstein I serve the rightful Baron — and I will not let Malachar get away with this.«
+        ~
+            Wolfram rattles the cell door: »I am the Castellan of this castle. Malachar locked me in here because I refused him access to the crypt.«
+    ~ = &topic "baron"
+        »Baron Konrad is the rightful lord of Rabenstein; I served him faithfully. Malachar's poison cast him into the Black Sleep. You must save him.«
+    ~ = &topic "malachar"
+        »He came as Grand Inquisitor, yet his eyes belong to black magic. He demanded my signet ring and the way into the crypt; I refused him.«
+    ~ = &topic "berthold"
+        : set $know_berthold true
+        »Master Berthold is a faithful servant of the Baron. I heard him knocking through the western wall at night. He must be imprisoned over there in a secret cell!«
+    ~ = &topic "albrecht"
+        »Albrecht was the best guard captain the castle ever had. Malachar drove him away in disgrace, and he still mourns his daughter Clara to this day.«
+    ~ = &topic "clara"
+        »Clara was Albrecht's only daughter. She rests in the village graveyard. Her loss broke the old captain far more than losing his post.«
+    ~ = &topic "gate_guard"
+        »Halvar is a young soldier with a good heart, though he lets himself be softened by cold and wine. I ought to have trained him more strictly, yet he is no bad man.«
+    ~ = &topic "smith"
+        »Wieland is our smith. His blades are honorable and sharp; Malachar had him watched with suspicion because he is loyal to the Baron.«
+    ~ = &topic "innkeeper"
+        »Gregor knows every rumor in the valley. Sometimes I learn more at his counter than in the whole Great Hall. A clever man, even if he chatters too much.«
+    ~ = &topic "mara"
+        »Mara is the old miller's daughter. She runs the mill with a strong hand and supplies the flour for the castle. A brave woman.«
+    ~ = &topic "anselm"
+        »Brother Anselm is a scholar and a good priest. He knows the old chronicles of St. Severin and guards the lore of the crypt.«
+    ~ = &topic "martha"
+        »Martha is the kitchen maid. She is shy, yet clever. Whatever she saw that night surely frightened her — speak gently with her.«
+    ~ = &topic "stranger"
+        »The hooded messenger with the seal? He came to court on Malachar's orders; I distrusted him from the start. A tool of his master.«
+    ~ = &topic "rumor"
+        »Among the servants it was said Malachar plans a ritual in the ancestral crypt at midnight; the blood altar there was desecrated long ago. The clock strikes relentlessly.«
+    ~ = &topic "wine"
+        »Gregor's spiced wine is good for cold nights. Yet I sit here in the dungeon and haven't seen a drop for days — not even water.«
+    ~ = &topic "pass"
+        »Malachar abuses his seals to keep loyal servants of the Baron away. A pass in his hand is no right, but thievery.«
+    ~ = &topic "runestone"
+        »The black runestone from the abbey sarcophagus fits into the raven statue just like my signet ring. Both open the way into the crypt.«
+    ~ = &topic "crypt"
+        »The ancestral crypt lies beneath the Great Hall. The raven statue behind the tapestry opens the way; my signet ring, the runestone, or the word CORVUS can release the mechanism.«
+    ~ = &topic "raven_seal"
+        »The Raven Seal is the heritage of the House of Rabenstein. Malachar must not seize it — otherwise the valley is lost.«
+    ~ = &topic "antidote"
+        »The antidote for the Baron must come from the alchemy lab. Master Berthold would be the only one who could brew it safely — if he still lives.«
+    ~ = &topic "dungeon"
+        »The dungeon is damp and pitch-black. My cell is here, and behind the crumbly west wall there is said to be another secret cell. Without light you will find nothing there.«
+    ~ = &topic "proof"
+        »Malachar will not fall by mere words. If you gather chalice, charter, and mercenary dispatch against him, even the guard can no longer look away.«
+    ~ = &topic "castle"
+        »The castle was once a firm pillar of justice. Today its corridors are full of fear and mistrust. Yet loyal men still remain — they are only waiting for a sign.«
+    ~
+        Wolfram shakes his head: »I know nothing certain about that, Lukas.«

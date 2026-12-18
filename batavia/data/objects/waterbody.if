@@ -1,0 +1,24 @@
+' Base template for sea water, harbour water, ponds and pools.
+@ waterbody < scenery
+    $ desc "Cold, clear water."
+
+    ! examine
+    ! inspect
+        Cold water moves and shines in the light.
+    ! drink
+        You scoop up a handful. Salt! Not for drinking.
+    ! taste
+        You touch your tongue to it. Salt and cold.
+    ! swim
+        You could swim here, but the water is deep and cold.
+    ! touch
+    ! feel
+        Cold and wet. Weed slides under your fingers.
+    ! search
+        You search the shallows. Only water, weed and small stones.
+    ! fill
+        You have nothing to fill.
+    ! wash
+        The water is cold, but it washes the salt from your hands.
+    ! pour
+        You cannot pour the sea.

@@ -1,0 +1,68 @@
+' Batavia - Ember Cay Dock
+
+=== Ember Cay Dock ===
+Black rock dock. Warm wind smells of ash and salt.
+Hett soaks her feet and waves you in.
+Hot springs lie north. Boats leave from here.
+
+^ _enter
+    ? = 0 $$seen_ember
+        : set $$seen_ember 1
+        : set $$score + 10 $$score
+        You have seen Ember Cay. (+10 score)
+
+! north
+    : goto #ember_springs
+
+! east
+! west
+! south
+    Hot sea that way. Use a boat. Type sail hazel to go home.
+
+! fish
+! catch
+    ? < $$last_fish $$days
+        : set $$last_fish $$days
+        & roll 0
+        : set &roll random 1 3
+        You cast your line off the black dock...
+        ? = 1 &roll
+            : player_take @fish
+            A fine fish! Pia buys fish for 5 gold at Port Hazel market.
+        ~ = 2 &roll
+            You catch a warm stone. It hisses in the water.
+        ~
+            Nothing bites. The water is too warm here.
+    ~
+        You fished today already. Sail or wait, then fish again.
+
+@ hett, soaker woman bather < person
+    Hett is round, rosy, and very relaxed.
+    ! examine
+    ! inspect
+        Hett lives in the warm springs. She recommends them to everyone.
+    ! talk
+    ! ask
+    ! hello
+        Hett splashes her feet. "Warm water! Hot rocks! Best island. Soak a while."
+    ! ask springs
+        "North. Steam, warm pools. Swim! Type swim there."
+    ! ask ash
+        "Ash beach north of the springs hides shells and black stones. Search ash."
+    ! ask obsidian
+        "Black glass stone. Joss at Brinehook pays 18 gold. Search the ash beach."
+    ! ask gem
+        "The crater rim glows. Ember gems hide there. Joss pays 22 gold."
+    ! ask batavia
+        Hett floats on her back. "Fog east of here hides a gold city, they say. Too far to swim."
+    ! ask heat
+        "Heat comes from the sleeping mountain. It warms our water. Kind mountain."
+    ! ask home
+        "Home is warm water and black sand. I never leave. Visitors swim, then leave happy."
+
+@ sign, wooden_sign notice < scenery
+    A heat-warped sign creaks.
+    ! examine
+    ! inspect
+    ! read
+        Ember Cay. Springs north. Mind hot rocks. Boats: sail hazel home, 12 gold ferry, free with your own boat.

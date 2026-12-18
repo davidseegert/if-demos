@@ -1,0 +1,82 @@
+$ _name "Nebelpfad im Finsterwald"
+[[B]]$_name [[/B]]
+[[IMAGE images/finsterwald.jpg]]
+Knorrige Tannen und uralte Eichen ragen wie schwarze Finger in den Nachthimmel. Dichter Bodennebel schluckt jedes Geräusch.
+Am Wegesrand steht eine gewaltige hohle Eiche, daneben ein verwitterter steinerner Rabenschrein.
+? not player_has @mondkraut
+    Zwischen den Wurzeln der alten Eiche schimmert bläulich eine seltene Pflanze: das Mondkraut!
+\n
+Wege: Im NORDEN führt der Pfad zurück zum Dorfplatz. Im OSTEN schimmern zwischen den Bäumen die Bögen einer verfallenen Klosterruine. Im WESTEN rauscht das Wasser nahe einer alten Mühle. Im SÜDEN verliert sich ein schmaler Pfad zu einer einsamen Kräuterhütte.
+
+! norden
+! dorfplatz
+! dorf
+    : goto #dorfplatz
+
+! osten
+! klosterruine
+! kloster
+! ruine
+    : goto #klosterruine
+
+! westen
+! muehle
+    : goto #muehle
+
+! sueden
+! kraeuterhuette
+! huette
+    : goto #kraeuterhuette
+
+@ eiche < tpl_behaelter , uralte hohle baum baumstamm astloch
+    Eine jahrhundertealte Eiche mit einem klaffenden Spalt im Wurzelwerk.
+    ! untersuche
+    ! durchsuche
+        Zwischen den feuchten, bemoosten Wurzeln herrscht ein seltsames silbriges Glimmen.
+        ? not player_has @mondkraut
+            Dort wächst ein Büschel echtes, leuchtendes Mondkraut!
+        ~
+            Du hast das Mondkraut zwischen den Wurzeln bereits gepflückt.
+    ! lausche
+        Nur das Rauschen des Nachtwinds in den hohen Ästen und ein fernes Käuzchen sind zu hören.
+    ! rieche
+        Kühl und erdig riecht es nach nassem Eichenlaub und Nachtfrost.
+    ! klettere
+        Die bemooste Rinde ist spiegelglatt vom Regen, und oben in den Kronen führt kein Weg weiter.
+    ! nimm
+    ! benutze schwert
+        ? not player_has @mondkraut
+            : player_take @mondkraut
+            Behutsam löst du das leuchtende Mondkraut aus den feuchten Eichenwurzeln und verwahrst es sicher in deiner Tasche!
+        ~
+            Zwischen den Wurzeln wächst kein weiteres Mondkraut mehr.
+
+@ mondkraut < tpl_trank , blaues leuchtendes kraut heilpflanze pflanze blume bluete
+    $ _name "Mondkraut"
+    ? not player_has @mondkraut
+        Eine nachtblühende Heilpflanze mit silbrig schimmernden Blättern.
+    ! untersuche
+        Echtes Mondkraut (Lunaria argentea). Laut den Lehren deines alten Meisters bildet sein Destillat die Grundlage gegen das Gift der Schattenlilie — allerdings verflüchtigt es sich beim Kochen rasch ohne einen passenden Trägerstoff.
+    ! rieche
+        Ein kühler, würzig-süßer Duft nach Minze und feuchter Waldluft steigt auf.
+    ! nimm
+        ? not player_has @mondkraut
+            : player_take @mondkraut
+            Behutsam pflückst du das leuchtende Mondkraut mitsamt seinen Wurzeln und verwahrst es sicher in deiner Tasche.
+        ~
+            Du trägst das Mondkraut bereits bei dir.
+
+@ schrein < tpl_dokument , verwitterter steinerner rabenschrein steinmal
+    Ein uralter Wegschrein aus Granit, gekrönt von einem steinernen Raben.
+    ! untersuche
+    ! lies
+        In den Sockel des Schreins sind lateinische Worte gemeißelt:
+        »IN UMBRA ALARUM TUARUM — Unter dem Schatten deiner Flügel. Wer den schwarzen Vogel beim wahren Namen Roms anruft, dem öffnen sich die Hallen der Ahnen.«
+        : set $wissen_krypta true
+    ! bete
+        Du hältst einen Moment inne. Ein kühler Windstoß streicht durch das Geäst, als hielten die Ahnen von Rabenstein schützend ihre Hand über dich.
+    ! sprich corvus
+        Deine Stimme hallt leise vom Granit zurück — hier im Wald öffnet sich noch kein Tor, doch hoch droben im Herzen der Burg dürfte dasselbe Wort Wunder wirken.
+    ! benutze silberkreuz
+    ! benutze runenstein
+        Ein kühler Lufthauch streift den uralten Wegschrein, doch sein eigentlicher Gegenpart wartet tief unter dem Rittersaal.

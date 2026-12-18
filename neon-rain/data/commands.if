@@ -1,0 +1,81 @@
+' --- Player Commands ---
+
+! help
+! commands
+    Commands:
+    |  LOOK / L                    Redescribe the current room
+    |  EXAMINE <thing>             Study an object or person
+    |  TAKE <thing>                Pick something up
+    |  USE <item> ON <target>      Apply an item to a target
+    |  TALK TO <person>            Speak with someone
+    |  GO <direction>              Move to an adjacent room
+    |  INVENTORY / I               Check what you are carrying
+    |  HINT / THINK                Get a nudge toward your next step
+    |  SAVE [name] / LOAD <name>   Save or restore progress
+    ..
+    If you're stuck, try HINT.
+
+! inventory
+! inv
+! i
+    : player_inventory_print
+
+! hint
+! clue
+! logic
+! think
+    ? player_has @datapad
+        ? = 1 $$datapad_decrypted
+            The datapad is clear. I've got the evidence of the
+            .. murder. Now I just need to get it to the city 
+            .. relay in the Transit Hub and blast it to 
+            .. every screen in Sector 4.
+        ~
+            ? = 1 $$terminal_prepped
+                My terminal is live. I just need to hook up 
+                .. the datapad and let the rig chew through 
+                .. the encryption.
+            ~
+                I've got the datapad, but it's locked tight.
+                .. I need a decryption rig. My office terminal
+                .. could do it, but it's missing a link—I need 
+                .. a server cable or a wireless dongle to 
+                .. jump-start the connection.
+    ~
+        ? player_has @crowbar
+            I've got the crowbar. Heavy enough to pry open 
+            .. Chrome's data-port back at Ryu's, or maybe
+            .. the maintenance box in the alley if I need 
+            .. some real hardware.
+        ~
+            ? = 1 $$dataport_opened
+                I still need to get the datapad in Chrome's
+                .. chest back at Ryu's.
+            ~
+                Chrome is dead, and the killers left something 
+                .. inside him. I need a tool to get that data-port
+                .. open. The alleyway out back is a good place 
+                .. to look for heavy scrap.
+
+    ? = 0 $$flask_given
+        ? player_has @flask
+            I've got that vintage Earth whiskey. Bex over 
+            .. at the Afterglow Club has a taste for the 
+            .. real stuff—she might trade the Transit Hub 
+            .. passcodes for it.
+
+    ? = 0 $$door_open
+        ? = 1 $$flask_given
+            I have the Hub passcode from Bex. The mag-door
+            .. is east of the Neon Market—I can type it into
+            .. the keypad.
+        ~
+            ? player_has @cracker
+                I've got the datacracker. I can use it on the
+                .. mag-door east of the Neon Market to bypass
+                .. the keypad.
+            ~
+                The mag-door east of the Neon Market needs a
+                .. passcode or a bypass. The maintenance box in
+                .. the alley might hold useful hardware, or Bex
+                .. at the Afterglow Club might trade the code.

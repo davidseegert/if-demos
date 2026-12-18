@@ -1,0 +1,41 @@
+' Batavia - Ada's Cottage (west of Widow's Rock dock)
+
+=== Ada's Cottage ===
+A stone cottage. Kettle, books, and a bed made tight.
+A painted ship hangs on the wall.
+The dock is east. The lighthouse path is east, then north.
+
+! east
+    : goto #widow_dock
+
+! north
+! west
+! south
+    Cottage walls. East is the door.
+
+@ kettle, tea_kettle pot < scenery
+    A kettle sings on the stove.
+    ! examine
+    ! inspect
+        Ada makes tea for storm nights.
+    ! drink
+        You pour a cup of hot tea. Warm hands, warm heart.
+
+@ painting, ship_painting picture petrel_picture < scenery
+    A painting of the Petrel in full sail.
+    ! examine
+    ! inspect
+    ! read
+        Jon's ship, painted by Ada. Below it, small words: "For light in the fog. A."
+
+@ books, book_stack novels < scenery
+    A stack of sea books.
+    ! examine
+    ! inspect
+        Storm tales. Ada reads them on dry nights.
+
+@ chair < furniture
+    A rocking chair by the stove.
+    ! examine
+    ! inspect
+        The chair rocks slowly, though no wind blows inside.

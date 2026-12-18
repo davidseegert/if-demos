@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        // Opening the source server page directly from file:// cannot run the HTTP API.
+        // Redirect to the packaged WASM build, which works offline from disk.
+        if (location.protocol !== 'http:' && location.protocol !== 'https:' && location.pathname.indexOf('/wasm-dist/') === -1) {
+            location.replace('../../wasm-dist/index.html');
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="if-id" content="graphic-novel">
+    <title>Tokyo 2000 - Graphic Novel</title>
+    <script>window.IF_GAME_ID = 'graphic-novel';</script>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --aqua-top: rgba(94, 196, 240, 0.88);
+            --aqua-mid: rgba(43, 142, 196, 0.90);
+            --aqua-bot: rgba(16, 92, 140, 0.94);
+            --border-glow: #e0f6ff;
+            --font-ui: "Hiragino Maru Gothic ProN", "Yu Gothic Rounded", "Quicksand", system-ui, -apple-system, sans-serif;
+            --font-script: "Snell Roundhand", "Brush Script MT", "Apple Chancery", "Caveat", cursive, sans-serif;
+            --font-pill: "Comic Sans MS", "Arial Rounded MT Bold", "Comfortaa", sans-serif;
+        }
+
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+            font-family: var(--font-ui);
+        }
+
+        /* 100% Fullscreen Stage: No outer frame/borders/boxes */
+        #vn-stage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* Fullscreen Image Layers */
+        .layer-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        #bg-prev {
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        #bg-curr {
+            z-index: 2;
+            opacity: 1;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        #char-sprite {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 90vh;
+            max-width: 90vw;
+            object-fit: contain;
+            z-index: 5;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Subtle idle breathing for anime sprite */
+        @keyframes spriteIdle {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-6px); }
+        }
+
+        .idle-anim {
+            animation: spriteIdle 3.6s ease-in-out infinite;
+        }
+
+        /* Ambient Sakura Petals / Sparkles Canvas */
+        #fx-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 8;
+            pointer-events: none;
+        }
+
+        /* Quick scene transition flash */
+        #flash-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            opacity: 0;
+            z-index: 12;
+            pointer-events: none;
+            transition: opacity 0.25s ease-out;
+        }
+
+        /* Top HUD day indicator (matches handwriting in reference image) */
+        #hud-day {
+            position: absolute;
+            top: 24px;
+            right: 48px;
+            z-index: 20;
+            font-family: var(--font-script);
+            font-size: 54px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 
+                2px 2px 0px rgba(0, 0, 0, 0.85),
+                -1px -1px 0px rgba(0, 0, 0, 0.6),
+                0 0 20px rgba(255, 255, 255, 0.7);
+            letter-spacing: 1px;
+            pointer-events: none;
+            transform: rotate(-2deg);
+        }
+
+        /* Fullscreen Multiple Choice Overlay */
+        #choices-overlay {
+            position: absolute;
+            bottom: 275px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 82%;
+            max-width: 980px;
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: auto;
+        }
+
+        #choices-overlay.hidden {
+            display: none !important;
+        }
+
+        .choice-btn {
+            position: relative;
+            background: linear-gradient(180deg, #ffffff 0%, #ddf0ff 45%, #aee1ff 100%);
+            color: #0b3158;
+            border: 2.5px solid #5caeec;
+            border-radius: 32px;
+            padding: 14px 28px;
+            font-family: var(--font-pill);
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            box-shadow: 
+                0 8px 24px rgba(0, 0, 0, 0.45),
+                inset 0 2px 2px rgba(255, 255, 255, 0.95),
+                inset 0 -2px 4px rgba(67, 161, 230, 0.3);
+            transition: all 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+            outline: none;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            animation: choiceSlideIn 0.22s ease-out backwards;
+        }
+
+        .choice-btn::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%; width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.4s ease;
+        }
+
+        .choice-btn:hover::after {
+            left: 140%;
+        }
+
+        .choice-btn::before {
+            content: "▶";
+            font-size: 14px;
+            color: #1d78c9;
+            margin-right: 16px;
+            transition: transform 0.15s ease;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-2px) scale(1.015);
+            background: linear-gradient(180deg, #ffffff 0%, #bde4ff 45%, #7ec6ff 100%);
+            border-color: #2b7fcb;
+            box-shadow: 
+                0 10px 28px rgba(43, 127, 203, 0.55),
+                inset 0 2px 2px #fff;
+            color: #052140;
+        }
+
+        .choice-btn:hover::before {
+            transform: translateX(4px) scale(1.2);
+            color: #0b5aa5;
+        }
+
+        .choice-btn:active {
+            transform: translateY(1px) scale(0.99);
+        }
+
+        @keyframes choiceSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Y2K Aqua Glass Dialogue Box Matching Reference Image */
+        #dialogue-window {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1240px;
+            height: 220px;
+            z-index: 25;
+            background: linear-gradient(180deg, var(--aqua-top) 0%, var(--aqua-mid) 42%, var(--aqua-bot) 100%);
+            border: 3px solid var(--border-glow);
+            border-radius: 22px;
+            box-shadow: 
+                0 16px 45px rgba(0, 0, 0, 0.7),
+                inset 0 2px 6px rgba(255, 255, 255, 0.85),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 24px 34px 16px 34px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Top-left Speaker Badge in Stylized Font */
+        #speaker-badge {
+            position: absolute;
+            top: -30px;
+            left: 24px;
+            font-family: var(--font-script);
+            font-size: 38px;
+            font-weight: 700;
+            color: #d7f4ff;
+            text-shadow: 
+                2px 2px 4px rgba(0, 38, 64, 0.95),
+                0 0 14px rgba(103, 222, 255, 0.9);
+            letter-spacing: 1px;
+            transform: rotate(-1.5deg);
+        }
+
+        #dialogue-text {
+            color: #ffffff;
+            font-size: 17.5px;
+            line-height: 1.65;
+            font-weight: 700;
+            text-shadow: 
+                1px 1px 2px rgba(0, 0, 0, 0.85),
+                0 0 10px rgba(3, 41, 74, 0.7);
+            overflow-y: auto;
+            max-height: 140px;
+            padding-right: 12px;
+            white-space: pre-wrap;
+            letter-spacing: 0.3px;
+        }
+
+        #dialogue-text::-webkit-scrollbar {
+            width: 6px;
+        }
+        #dialogue-text::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+        }
+
+        /* Bottom pill button: Restart */
+        #hud-controls {
+            align-self: flex-end;
+            display: flex;
+            gap: 14px;
+            margin-top: 4px;
+        }
+
+        .pill-btn {
+            background: linear-gradient(180deg, #51a6d4 0%, #2a7da8 48%, #14597d 100%);
+            border: 2px solid #bce9fd;
+            border-radius: 20px;
+            color: #ffffff;
+            padding: 5px 28px;
+            font-family: var(--font-pill);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 
+                0 3px 8px rgba(0, 0, 0, 0.4),
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.7);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+            transition: all 0.14s ease;
+            outline: none;
+        }
+
+        .pill-btn:hover {
+            background: linear-gradient(180deg, #6ec3ee 0%, #3a97c7 48%, #1f709d 100%);
+            transform: translateY(-1px) scale(1.04);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.5), inset 0 2px 2px #fff;
+        }
+
+        .pill-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <div id="vn-stage">
+        <!-- Fullscreen Background PNG Layers -->
+        <img id="bg-prev" class="layer-img" src="images/bg_park.jxl" alt="Background Prev" />
+        <img id="bg-curr" class="layer-img" src="images/bg_park.jxl" alt="Background Current" />
+
+        <!-- Fullscreen Anime Character PNG Sprite with Alpha Transparency -->
+        <img id="char-sprite" class="idle-anim" src="images/rei_surprise.jxl" alt="Character Sprite" />
+
+        <!-- Ambient Sakura / Sparkle Particle Canvas -->
+        <canvas id="fx-canvas"></canvas>
+
+        <!-- Scene Transition Flash -->
+        <div id="flash-overlay"></div>
+
+        <!-- Cursive Day Indicator HUD (Top Right) -->
+        <div id="hud-day">Monday</div>
+
+        <!-- Interactive Choice Options Layer (Buttons) -->
+        <div id="choices-overlay" class="hidden"></div>
+
+        <!-- Y2K Aqua Glass Dialogue Window -->
+        <div id="dialogue-window">
+            <div id="speaker-badge">Girl</div>
+            <div id="dialogue-text">Connecting to game engine...</div>
+            <div id="hud-controls">
+                <button type="button" class="pill-btn" id="btn-restart">Restart</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+[[IMAGE ryus_noodle_bar.jxl 0 0]]
+
+Flickering neon lights cast long shadows across the 
+.. greasy floor. The air is thick with the smell of 
+.. synthetic spice and the sound of rain hammering 
+.. on the fire escape outside. 
+..
+Sprawled in a deep booth is the chassis of Chrome. 
+..
+The only exit is a back door leading north into the 
+.. alley.
+
+' --- Navigation ---
+
+! north
+! n
+! back
+! back door
+! door
+    : goto #back_alley
+
+' --- Room Commands ---
+
+@ chrome
+    The chassis of Chrome, a high-end data-courier droid.
+    ! x
+    ! examine
+        Chrome is sprawled across the table like a 
+        .. discarded toy. His plisteel skin is cold, 
+        .. and his ocular sensors are dim. 
+        ..
+        There's a specialized data-port on his chest, 
+        .. but it's been manual-locked. The scratches 
+        .. around the seam suggest someone tried to 
+        .. rip it open in a hurry. You'll need something 
+        .. with serious leverage to get inside. 
+
+    ! talk
+        He isn't talking anymore. Dead assets tell 
+        .. no tales.
+
+    ! touch
+        The metal is freezing. The internal battery 
+        .. has been drained.
+
+    ! pry
+    ! wrench
+    ! force
+    ! open
+    ! cut
+    ! use crowbar
+    ! use laser
+        ? = 0 $$dataport_opened
+            ? player_has @crowbar
+                You wedge the crowbar into the data-port 
+                .. seam and wrench it sideways. The metal 
+                .. gives with a brutal crunch, revealing 
+                .. a hidden datapad inside.
+                : set $$dataport_opened 1
+            ~
+                ? player_has @laser
+                    You ignite the surgical laser and slice 
+                    .. through the jammed locking mechanism. 
+                    .. The panel slides away, revealing a 
+                    .. hidden datapad inside.
+                    : set $$dataport_opened 1
+                ~
+                    The port is jammed shut by a mechanical 
+                    .. lock. Your fingers won't be enough. You 
+                    .. need a heavy tool to pry it open—or 
+                    .. something sharp enough to cut the lock.
+        ~
+            The data-port is already mangled and open.
+
+    ! search
+    ! look in chrome
+        ? = 1 $$dataport_opened
+            ? not player_has @datapad
+                A datapad is sitting in the open port.
+            ~
+                Nothing left inside but shredded circuitry.
+        ~
+            The data-port on his chest is locked tight.
+
+? = 1 $$dataport_opened
+    ? not player_has @datapad
+        A datapad is sitting in the open port.
+
+@ datapad, pad evidence
+    ! take
+        ? = 1 $$dataport_opened
+            ? not player_has @datapad
+                : player_take @datapad
+                You extract the datapad from Chrome's chassis.
+                .. Added to inventory.
+            ~
+                You already have the datapad.
+        ~
+            You don't see any datapad here.
+    ! x
+    ! examine
+        ? = 1 $$dataport_opened
+            ? = 0 $$datapad_decrypted
+                Chrome's personal datapad. The screen is locked behind
+                .. layers of military-grade encryption. Your office terminal 
+                .. is the only thing powerful enough to crack this, but it'll 
+                .. need a connection link first.
+            ~
+                The decrypted datapad holds footage of corporate 
+                .. enforcers murdering Chrome. It's ready to broadcast.
+        ~
+            You don't see any datapad here.
+    ! touch
+        ? = 1 $$dataport_opened
+            The screen is warm to the touch.
+        ~
+            You don't see any datapad here.
+
+' --- Scenery ---
+
+@ booth, seat table
+    A deep, synth-leather booth. It's stained with 
+    .. years of spilled noodles and cheap beer.
+    ! x
+    ! examine
+        The leather is cracked and peeling. It's 
+        .. where Chrome spent his final moments.
+
+@ lights, neon neon_lights shadows
+    Flickering pink and blue neon from the street.
+    ! x
+    ! examine
+        The light is harsh and makes everything look 
+        .. sick. It casts long, twitching shadows.
+
+@ rain, weather storm
+    Black rain lashing against the windows.
+    ! x
+    ! examine
+        It's industrial runoff from the higher 
+        .. levels. Acidic enough to ruin a good coat.
+
+@ counter, bar
+    Ryu's greasy serving counter.
+    ! x
+    ! examine
+        Scratched plasteel covered in old grease 
+        .. and synthetic spice. Ryu isn't here—
+        .. he knows better than to be around a body.

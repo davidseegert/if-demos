@@ -1,0 +1,64 @@
+' Batavia - Brinehook Hut (locked, lockpick)
+
+=== Inside the Hut ===
+Dust, bottles, and old maps. Quiet as a grave.
+A wooden chest sits in the corner.
+The market is west.
+
+! west
+    : goto #brine_market
+
+! north
+! east
+! south
+    Hut walls. West is the only door.
+
+@ chest, wooden_chest box < container
+@ crate, chest box
+    $ opened 0
+    A dusty wooden chest with a brass band.
+    ! examine
+    ! inspect
+        An old chest. It may hold treasure.
+    ! open
+        ? = 1 $opened
+            The chest is already open.
+        ~
+            : set $opened 1
+            : player_take @jewels
+            You open the chest... jewels! Bright stones in a velvet purse.
+            Joss at the dock buys jewels. Type sell jewel there.
+
+@ jewels, jewel stones gems purse < item
+    Bright jewels in a velvet purse.
+    ! take
+        ? = 1 #brine_hut@chest$opened
+            ? not player_has @jewels
+                : player_take @jewels
+                You take the jewels.
+            ~
+                You already have the jewels.
+        ~
+            The jewels are in the closed chest. Open the chest first.
+    ! drop
+        ? player_has @jewels
+            : player_drop @jewels
+            You drop the jewels.
+        ~
+            You have no jewels.
+    ! examine
+    ! inspect
+        Sparkling jewels. Joss pays 25 gold for them at Brinehook dock.
+
+@ maps < scenery
+    Old sea maps curl on the wall.
+    ! examine
+    ! inspect
+    ! read
+        Maps of fog and rocks. No city. Old routes and old lies.
+
+@ bottles < scenery
+    Dusty bottles line a shelf.
+    ! examine
+    ! inspect
+        Empty bottles. Someone drank well here.

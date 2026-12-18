@@ -1,0 +1,113 @@
+[[IMAGE cyber_clinic.jxl 0 0]]
+
+A sterile shop for cyber-ware. Neon lights flicker over
+.. glass cases of chrome parts.
+..
+A bloody surgical chair sits in the center.
+? not player_has @cable
+    A severed cable hangs from the chair.
+? not player_has @laser
+    A surgical laser sits on a nearby tray.
+..
+The exit is south to the Market.
+
+' --- Navigation ---
+
+! south
+    : goto #neon_market
+
+' --- Objects ---
+
+@ chair
+    A heavy surgical chair with bloodstains.
+    ? not player_has @cable
+        A neural-link cable is hanging from it.
+
+    ! examine
+    ! x
+        It looks like it's seen a lot of fast, illegal
+        .. upgrades.
+
+    ! sit
+        You sit on the cold metal. It's not comfortable.
+
+    ! touch
+        The leather is cracked and cold.
+
+    ! kick
+        The chair is bolted to the deck. It rings when you
+        .. kick it.
+
+? not player_has @cable
+    A neural-link cable is hanging from it.
+
+@ cable, link wire neural-link-cable
+    ! take
+        ? not player_has @cable
+            : player_take @cable
+            You take the cable. Added to inventory.
+        ~
+            You already have the cable.
+    ! x
+    ! examine
+        A severed neural-link cable. The connector end is 
+        .. still clean. You could link your office terminal 
+        .. to a high-speed data jack with this.
+    ! touch
+        It's cold and oily.
+
+? not player_has @laser
+    A surgical laser sits on a nearby tray.
+
+@ laser, surgical_laser scalpel
+    ! take
+        ? not player_has @laser
+            : player_take @laser
+            You take the laser. Added to inventory.
+        ~
+            You already have the laser.
+    ! x
+    ! examine
+        A precision surgical laser. It can cut 
+        .. through plasteel and metal.
+    ! touch
+        It's small and fits in your palm.
+
+' --- Scenery ---
+
+@ cases
+    Glass display cases for cybernetic parts.
+    ! x
+    ! examine
+        Rows of chrome eyes, arms, and neural chips.
+
+@ lights
+    Harsh fluorescent tubes. One of them is buzzing.
+    ! x
+    ! examine
+        They make the blood on the floor look even darker.
+
+@ tray
+    A stainless steel tool tray.
+    ! x
+    ! examine
+        It's covered in surgical instruments—and old blood.
+        ? not player_has @laser
+            A surgical laser sits on the far edge.
+
+@ parts
+@ implants
+@ cybernetics
+    A collection of used cybernetic parts in the cases.
+    ! x
+    ! examine
+        Some of them look like they were ripped out of 
+        .. their previous owners.
+
+@ metal
+@ surgical_metal
+    The room is filled with cold, polished steel.
+    ! x
+    ! examine
+        It's sterile, but the smell of copper and ozone 
+        .. lingers in the air.

@@ -1,0 +1,27 @@
+======================================================
+S H A D O W   O F   E L D E R M E R E
+A Classic Medieval CLI Interactive Fiction Demo
+======================================================
+\n
+The year of our Lord 1382. High upon the jagged crags of
+Blackstone Ridge stands Eldermere Keep.
+\n
+Falsely branded a traitor by the usurper Lord Vane, you were
+stripped of your title and thrown into the sunken dungeons
+deep beneath the fortress.
+\n
+A thunderstorm rages above. Rain seeps through stone cracks.
+Distant thunder rattles the iron bars of your cell.
+\n
+Your objective:
+1. Break out of the dungeon cell.
+2. Search and scavenge tools, food, light, and relics.
+3. Solve the mystery of the forgotten sanctuary.
+4. Escape to the castle courtyard above!
+\n
+Type HELP for a command list, or HINT for quest hints.
+Type LOOK to take in your surroundings.
+======================================================
+\n
+: goto #dungeon_cell
+

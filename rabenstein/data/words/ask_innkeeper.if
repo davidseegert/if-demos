@@ -1,0 +1,57 @@
+^ ask_innkeeper
+    ' Innkeeper Gregor in the tavern: knows every rumor and many villagers.
+
+    ? = &topic "innkeeper"
+        Gregor winks conspiratorially: »I am Gregor, landlord of the Black Raven. My counter has stood here for thirty years, and scarce a secret in the valley stays hidden from my mugs for long.«
+    ~ = &topic "albrecht"
+        »Old Albrecht? A man of honor. Used to guard the castle like the apple of his eye; today he hears more out there than I do behind my counter. Give him a good drop or a piece of bread sometime.«
+    ~ = &topic "stranger"
+        : set $know_spy true
+        Gregor lowers his voice: »The hooded fellow over in the corner is one of Malachar's messengers. He guards his pass like a treasure. If a little commotion breaks out in the taproom, he is sure to look away for a moment.«
+    ~ = &topic "gate_guard"
+        : set $know_wine true
+        »Halvar at the castle gate? He's freezing like a wet dog. For a jug of my hot spiced wine he'll surely look the other way. Costs three silver thalers — a bargain for an open gate.«
+    ~ = &topic "smith"
+        »Wieland is an old friend. He doesn't drink much, but when he comes by, he talks of better times when his blades were still forged for the Baron. Honest fellow.«
+    ~ = &topic "mara"
+        »Mara is the miller out by the gorge. Tough as leather, that girl. Her flour makes the best bread in the valley, and she once delivered me a wagon of flour when times were still peaceful.«
+    ~ = &topic "anselm"
+        »Brother Anselm? A devout man who loves his ruins. Now and then he comes down for a cup of clear water. He once blessed a small cask for me, and it tasted wonderful.«
+    ~ = &topic "castellan"
+        »Castellan Wolfram used to come down sometimes to drink with the guards. A straight-shooting fellow who would walk through fire for the Baron. That's likely why Malachar locked him up.«
+    ~ = &topic "berthold"
+        »Master Berthold, the court alchemist? A peculiar saint, always smelled of herbs and sulfur. He was a rare guest here, though Lukas, you're his apprentice, aren't you?«
+    ~ = &topic "baron"
+        »Baron Konrad was a good lord. Never forbade us our feasts and always paid on time. That he's laid low so suddenly stinks to high heaven — or rather, it tastes of poison.«
+    ~ = &topic "martha"
+        »Martha from the castle kitchen? A shy little maid. She sometimes brings me news when she runs errands down here. They say she was there during the poisoning — as a witness, I mean.«
+    ~ = &topic "malachar"
+        »Grand Inquisitor Malachar is the worst guest I've ever had. Pays in cold silver, never laughs, and has his men sniffing around the whole valley. Since he arrived, my ale has gone sour.«
+    ~ = &topic "rumor"
+        : set $know_wine true
+        : set $know_spy true
+        Gregor leans over the counter: »Folk are whispering all sorts of things! Halvar at the gate has a weakness for wine, the hooded man in the corner is Malachar's messenger with a pass, and black casks went up to the castle kitchen. And tonight Malachar is supposedly after the Raven Seal in the crypt.«
+    ~ = &topic "wine"
+        »My spiced wine is the finest in the whole valley! Three silver thalers a jug. Cinnamon, cloves, honey, and heavy red wine — the scent alone melts a freezing gate guard.«
+    ~ = &topic "pass"
+        »That pass in the hooded man's pouch bears Malachar's seal. It would get you right past Halvar. But the messenger watches it closely — a distraction would be needed: a bump against the table, a shower of sparks at the hearth, or a friendly sip from your jug.«
+    ~ = &topic "raven_seal"
+        »Folk only speak of the Raven Seal in whispers. It's said to be the ancient heirloom of the counts. Malachar clearly has his sights set on it tonight.«
+    ~ = &topic "crypt"
+        »The crypt lies beneath the Great Hall, they say. I've never been down there — I prefer to stay by my wine where it's warm.«
+    ~ = &topic "antidote"
+        »You don't brew an antidote in my kitchen, you brew it in the castle's alembic. I'd rather sell you wine; at least that does no harm — well, mostly.«
+    ~ = &topic "moonherb"
+        »Moonherb? Grows in the Darkwood, so the old herb-woman used to say. I only pick mushrooms for my soup, and I leave the poisonous ones well alone.«
+    ~ = &topic "shadowlily"
+        »Shadowlily? Sounds like a sinister plant. If that landed in my wine, I wouldn't trust a single jug anymore — poor Baron Konrad.«
+    ~ = &topic "proof"
+        »A few papers and a poisoned chalice? Aye, that could bring Malachar down before the whole valley. Just watch out that the messenger in the corner doesn't spot your prize!«
+    ~ = &topic "castle"
+        »The castle has become a grim place since Malachar moved in. Used to be a good customer for my casks; today I'd rather steer clear of it.«
+    ~ = &topic "kitchen"
+        »The castle kitchen? Martha is the maid there. If you want to know what happened to the Baron's wine that evening, ask her — but quietly, she's frightened.«
+    ~ = &topic "dungeon"
+        »The dungeon is damp and dark; I heard Castellan Wolfram is languishing down there. Without a light you couldn't even find your own nose.«
+    ~
+        Gregor shrugs: »I know nothing of that, Lukas. Around here you mostly get wine and rumors — and sometimes one is as strong as the other.«

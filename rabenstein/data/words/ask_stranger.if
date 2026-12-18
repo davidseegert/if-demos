@@ -1,0 +1,51 @@
+^ ask_stranger
+    ' The hooded messenger of the Inquisition in the tavern.
+
+    ? = &topic "stranger"
+        The hooded man pulls his cowl lower: »I am a messenger of His Grace Malachar. Who I am is none of your concern, peasant lout.«
+    ~ = &topic "malachar"
+        »Grand Inquisitor Malachar is my master. Tonight he will claim the Raven Seal, and no one in this miserable valley will stop him.«
+    ~ = &topic "baron"
+        »Baron Konrad? A sleeping fool in his canopy bed. Soon no one will ask after him anymore — save the worms, when Malachar commands it.«
+    ~ = &topic "castellan"
+        »Old Wolfram sits behind iron bars. He should not have stood in my master's way. Now he can rot down there.«
+    ~ = &topic "berthold"
+        »The court alchemist was a stubborn simpleton. He refused to brew the proper medicine and now stews in the dungeon. A fool who will not use his craft.«
+    ~ = &topic "gate_guard"
+        »Halvar at the gate trembles from cold and fear. For a jug of wine or a seal he lets anyone through. Resistance is not his strong suit.«
+    ~ = &topic "innkeeper"
+        »Gregor blabbers too much and listens even better. Still, his wine is drinkable — and his chatter distracts the peasants from more important matters.«
+    ~ = &topic "martha"
+        »That trembling kitchen maid saw me when I spiced the Baron's wine. She had best hold her tongue if she values her life.«
+    ~ = &topic "albrecht"
+        »The blind beggar on the village square? An old fool who lost his say long ago. His ears may be sharp, his power is not.«
+    ~ = &topic "smith"
+        »The smith forges blades for a dying Baron. Soon he will work for the Inquisition — or his forge will go cold.«
+    ~ = &topic "mara"
+        »The miller woman by the gorge? I have more important errands than worrying about a rusted millwheel. She should pray my master does not notice her.«
+    ~ = &topic "anselm"
+        »A superstitious monk in an old ruin. His prayers cannot withstand steel, and certainly not my master.«
+    ~ = &topic "rumor"
+        »I care nothing for peasant gossip. Rumors are for folk with nothing to do. I have orders.«
+    ~ = &topic "wine"
+        »The wine here is too thin for my taste. Yet it keeps the peasants quiet and makes them sleepy — that is all it needs to do.«
+    ~ = &topic "pass"
+        The messenger lays a protective hand on his belt pouch: »This is the sealed pass of the Grand Inquisitor. Without this paper, no one gets through the castle gate. Hands off!«
+    ~ = &topic "crypt"
+        »The blood altar in the crypt already awaits my master. Midnight is near — you will not stop the tolling of the bell.«
+    ~ = &topic "raven_seal"
+        »The Raven Seal will soon belong to Grand Inquisitor Malachar. A filthy apprentice like you will not even lay eyes on it.«
+    ~ = &topic "antidote"
+        »Do you truly think a pitiful antidote could thwart my master's plan? The shadowlily works faster than you can brew.«
+    ~ = &topic "moonherb"
+        »Moonherb? I have no time for gathering herbs. Soon everything will be over anyway.«
+    ~ = &topic "shadowlily"
+        »A fine poison, is it not? A few drops in the Baron's chalice, and he sleeps like a stone. My master knows his way around such potions.«
+    ~ = &topic "kitchen"
+        »The castle kitchen was easy enough to reach for a messenger with the right seal. The silver chalice there is a nice memento of my visit.«
+    ~ = &topic "castle"
+        »Castle Rabenstein will belong to my master within a few hours. Gates and walls open before the seal of the Inquisition.«
+    ~ = &topic "proof"
+        »What do you hope to prove? A dead Baron, a silent girl, and a few scraps of paper? Malachar laughs at your accusation.«
+    ~
+        The hooded man glares at you darkly: »What do I care for your peasant chatter? Begone before I lose my patience.«

@@ -1,0 +1,43 @@
+' Batavia - Lost City Docks
+
+=== Batavia Docks ===
+Ruined stone docks. Old ships sleep in black water.
+Gold statues stand broken in the fog.
+Your lantern light cuts a path north to the city square.
+Boats leave from here. You are in Batavia!
+
+^ _enter
+    ? = 0 $$seen_batavia
+        : set $$seen_batavia 1
+        : set $$score + 20 $$score
+        You have reached Batavia, the lost pirate city! (+20 score)
+
+! north
+    : goto #batavia_square
+
+! east
+! west
+! south
+    Black water that way. North is the city.
+
+@ statues, gold_statues < scenery
+    Broken gold statues of old captains.
+    ! examine
+    ! inspect
+        Captains who never came home. Their gold eyes watch the fog.
+    ! search
+        Just cold gold and seaweed.
+
+@ ships < scenery
+    Old pirate ships rotted at the docks.
+    ! examine
+    ! inspect
+        Ships that found Batavia... and never left.
+
+@ full_chart, chart full map < item
+@ chart, full map
+    Your full chart of Batavia. Three pieces made one.
+    ! examine
+    ! inspect
+    ! read
+        Fog, black rocks... and a gold star. Batavia. You are here.

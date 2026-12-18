@@ -1,0 +1,15 @@
+^ _after_input
+    : set $turn + 1 $turn
+
+    ? and = 0 $bell_phase or_all $gate_open $grate_open $rope_attached
+        : set $bell_phase 1
+        \n
+        [In the distance, the tower clock tolls dully for the tenth hour. Malachar's ritual draws nearer.]
+    ~ and = 1 $bell_phase $baron_healed
+        : set $bell_phase 2
+        \n
+        [A cold gust of wind sweeps across the battlements — a single deep bell stroke announces the eleventh hour.]
+    ~ and = 2 $bell_phase $secret_passage_open
+        : set $bell_phase 3
+        \n
+        [Heavy chimes echo up from deep within the vaults: midnight is almost upon you!]

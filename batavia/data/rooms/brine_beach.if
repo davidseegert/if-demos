@@ -1,0 +1,35 @@
+' Batavia - Brinehook Beach (south of dock)
+
+=== Brinehook Beach ===
+A hidden cove. An old smuggler boat rots in the sand.
+Dark water. Quiet. The dock is north.
+
+! north
+    : goto #brine_dock
+
+! east
+! west
+! south
+    Black rocks and water. North is the dock.
+
+@ old_boat, boat smuggler_boat wreck_boat < vessel
+@ boat, old_boat smuggler wreck_boat
+    $ shell_taken 0
+    An old smuggler boat, green with weed.
+    ! examine
+    ! inspect
+        A fast boat, once. Smuggled rum, silk, and secrets.
+    ! search
+        ? = 0 $shell_taken
+            : set $shell_taken 1
+            : player_take @seashell
+            You search the old boat... a seashell wedged in the ribs!
+            Elder Saba collects shells. Pia buys them too.
+        ~
+            Just weed and old rope now.
+
+@ bottles < scenery
+    Broken bottles in the black sand.
+    ! examine
+    ! inspect
+        Smuggler parties ended here a hundred times.

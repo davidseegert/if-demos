@@ -1,0 +1,13 @@
+[[SCENE cafe Monday Rei smile]]
+[Rei] "Ahh, the air conditioning here feels heavenly! And look at that green melon soda!"
+\n
+The cozy cafe features warm dark wood paneling, velvet booth seats, and jazz piano gently murmuring from vintage speakers. Two tall glasses arrive with bright emerald melon soda, scoops of creamy vanilla ice cream, and bright red maraschino cherries on top.
+\n
+[Rei] "Cheers to the best Tokyo summer day, Ren!"
+
+> How do you want to wrap up this unforgettable day?
+  1 "Cheers to us! Let's take the long scenic route through the sunset park."
+    : goto #park_sunset
+  2 "Finish our drinks and play the day again from the beginning."
+    : goto #_main
+

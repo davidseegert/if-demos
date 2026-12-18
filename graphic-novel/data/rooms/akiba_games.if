@@ -1,0 +1,13 @@
+[[SCENE akiba Monday Rei smile]]
+[Rei] "Found one! A mint condition copy of that vintage space shooter with the foil hologram box!"
+\n
+She proudly waves the boxed game in the air.
+\n
+[Rei] "We are so hooking up the console at your place this weekend! Now my feet are officially tired—take me somewhere cozy to sit!"
+
+> Your reaction:
+  1 "Destination decided: The retro Kissaten cafe!"
+    : goto #kissaten_cafe
+  2 "Let's sit by the park fountain and watch the twilight settle."
+    : goto #park_sunset
+

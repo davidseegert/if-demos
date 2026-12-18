@@ -1,0 +1,51 @@
+^ ask_mara
+    ' Miller Mara at the old watermill.
+
+    ? = &topic "mara"
+        Mara brushes flour from her apron: »I am the miller here. Since my father died, I have kept the mill running on my own — even though the wheel is rusted fast right now.«
+    ~ = &topic "albrecht"
+        »Blind Albrecht from the village square? When I was a child, I sometimes brought him flour when he kept watch at the castle. A kind man. His Clara was a good soul.«
+    ~ = &topic "clara"
+        »Clara and I often played by the stream. She loved the millers' songs and laughed like a lark. Her death broke Albrecht's heart.«
+    ~ = &topic "innkeeper"
+        »Gregor buys flour from me and tells every rumor while weighing it out. A shrewd fellow, though he helps where he can — mostly, at least.«
+    ~ = &topic "smith"
+        »Wieland forged the iron bolts of my mill. He is gruff and grumpy, but his iron keeps its promise.«
+    ~ = &topic "gate_guard"
+        »Halvar at the castle gate? The young guard sometimes buys flour for the kitchen when he isn't freezing. A decent lad, though no fighter.«
+    ~ = &topic "castellan"
+        »Castellan Wolfram was a fair steward. He made sure the mill was paid on time and no one diverted our water. I hope he is still alive.«
+    ~ = &topic "berthold"
+        »The court alchemist once bought herbs from me that grew by the stream. A wise man with kind eyes. You are his apprentice? Then be proud of him.«
+    ~ = &topic "baron"
+        »Baron Konrad left us in peace to work. Under him the valley fared better than under Malachar's henchmen. I hope he wakes from his sleep.«
+    ~ = &topic "martha"
+        »Martha from the castle kitchen orders the finest flour here for her bread. A shy girl, yet capable. She once told me about a sinister messenger.«
+    ~ = &topic "anselm"
+        »Brother Anselm rarely leaves his ruins. My father always said his prayers had blessed the millstone. A good man.«
+    ~ = &topic "malachar"
+        »Since Malachar ruled the castle, hooded folk with black casks have crept past my mill at night. My flour grows dearer and my wheel rusts because I barely sleep.«
+    ~ = &topic "stranger"
+        »One of those hooded men from the tavern? I only saw shadows with casks, yet they bore Malachar's seal. If you question him, be careful; he has cold eyes.«
+    ~ = &topic "rumor"
+        »They say Malachar's people are hauling poison and mercenaries into the valley, and that the Baron is not sleeping, but poisoned. You can smell the truth all the way to the mill.«
+    ~ = &topic "wine"
+        »Gregor's spiced wine is too sweet for me. After a long day at the wheel, I prefer clear stream water — it is more honest.«
+    ~ = &topic "pass"
+        »What do I care for seals and papers? My wheel needs oil and a strong arm, not a permit. Still, if you have a pass, you might get past Halvar.«
+    ~ = &topic "mill"
+        »My millwheel is jammed: rusted bolts and a wedged branch hold it fast. If you get it turning again, I will give you my father's grappling rope and two silver thalers.«
+    ~ = &topic "antidote"
+        »I know nothing of antidotes. Yet moonherb grows in the Darkwood, right behind my mill. Perhaps Berthold could brew something from it.«
+    ~ = &topic "moonherb"
+        »Moonherb grows by the hollow oak in the Darkwood, not a hundred paces from here. They say it glows bluish in the night.«
+    ~ = &topic "shadowlily"
+        »Shadowlily? I saw the black casks being hauled up to the castle kitchen. If that was the Baron's wine, then Malachar poisoned him.«
+    ~ = &topic "crypt"
+        »The crypt lies beneath the castle. The old folk say the ancestors of Rabenstein sleep down there — and that Malachar means to disturb their rest.«
+    ~ = &topic "raven_seal"
+        »The Raven Seal is said to be an old piece of gold bearing a raven. Malachar wants to take it, they say. I wish the raven would peck his eyes out.«
+    ~ = &topic "castle"
+        »The castle up there used to be a good customer for our flour. Today Malachar sends only henchmen and dark casks past.«
+    ~
+        Mara shakes her head: »I cannot tell you anything about that, Lukas. I have my hands full with the millwheel.«

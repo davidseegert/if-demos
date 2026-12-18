@@ -1,0 +1,252 @@
+$ _name "Das feuchte Burgverlies"
+[[B]]$_name [[/B]]
+[[IMAGE images/kerker.jpg]]
+? not $fackel_brennt
+    Hier unten im Kerkergewölbe herrscht nahezu stockfinstere Nacht! Du hörst nur das Tropfen von Wasser und das leise Rasseln von Ketten. Ohne eine brennende Fackel kannst du hier kaum die Hand vor Augen erkennen!
+~
+    Der flackernde Schein deiner Pechfackel erhellt das modrige Kerkergewölbe.
+    In einer offenen Nische kauert ein altes Skelett an der Wand.
+    ? not player_has @dietrich
+        Zwischen den Knochenfingern des Skeletts steckt ein schmaler eiserner Dietrich!
+    Dahinter versperrt eine schwere eiserne Zellentür das Verlies, in dem der treue Kastellan Wolfram gefangen gehalten wird.
+    ? $zelle_offen
+        Die Zellentür steht offen!
+    An der westlichen Rückwand fällt bröckelnder Mörtel zwischen feuchten Steinen auf.
+    ? $wand_offen
+        In der Westwand klafft nun ein Durchbruch in ein geheimes hinteres Verlies!
+\n
+Wege: Im OSTEN führen die Stufen wieder hinauf in den Burghof.
+? $wand_offen
+    Im WESTEN führt der Mauerbruch in die geheime Kerkerzelle.
+
+! osten
+! zurueck
+! burghof
+! hof
+    : goto #burghof
+
+! westen
+! alchemisten_zelle
+! zelle
+! durchbruch
+    ? $wand_offen
+        Du zwängst dich durch das aufgestemmte Loch in der Westwand.
+        : goto #alchemisten_zelle
+    ~
+        Die feuchte Westwand versperrt dort noch jeden Weg.
+
+@ skelett < tpl_behaelter , altes knochen gerippe
+    ? $fackel_brennt
+        Die sterblichen Überreste eines längst vergessenen Meisterdiebs.
+    ! untersuche
+    ! durchsuche
+        ? not $fackel_brennt
+            Es ist viel zu dunkel! Ohne brennende Fackel erkennst du in der Nische nichts.
+        ~
+            Der Unglückliche wollte sich wohl einst selbst befreien.
+            ? not player_has @dietrich
+                In seinen knöchernen Fingern klemmt noch immer ein feiner Sperrhaken — ein Dietrich!
+            ~
+                Du hast den Dietrich bereits an dich genommen.
+
+@ dietrich < tpl_gegenstand , schmaler eiserner haken schlosshaken sperrhaken
+    $ _name "Dietrich"
+    ? $fackel_brennt
+        ? not player_has @dietrich
+            Ein fein geschmiedeter Sperrhaken zum Öffnen von Schlössern.
+    ! untersuche
+        Ein handliches Einbruchswerkzeug aus gehärtetem Draht. Damit lassen sich Truhen, Zellentüren und alte Fesseln knacken.
+    ! nimm
+        ? not $fackel_brennt
+            In der Dunkelheit kannst du nichts finden. Bring zuerst Licht hier herunter!
+        ~ not player_has @dietrich
+            : player_take @dietrich
+            Du ziehst den eisernen Dietrich vorsichtig aus den Knochenfingern des Skeletts.
+        ~
+            Du hast den Dietrich bereits eingesteckt.
+
+@ zellentuer < tpl_tuer , schwere eiserne kerkertuer eisengitter tuer schloss
+    Eine massive Gittertür aus kreuzweise vernietetem Bandeisen.
+    ! untersuche
+        ? not $fackel_brennt
+            Du ertastest im Dunkeln nur kaltes Eisen. Du brauchst Licht!
+        ~ $zelle_offen
+            Das Schloss ist überwunden und die Zellentür steht weit offen.
+        ~
+            Ein wuchtiges Eisenschloss hält die Tür verriegelt. Mit einem Dietrich, einem alten Wachschlüssel, fressender Säure oder kräftigem Hebelwerkzeug sollte sich hier etwas ausrichten lassen.
+    ! oeffne
+    ! benutze dietrich
+    ! oeffne dietrich
+    ! benutze wachschluessel
+    ! oeffne wachschluessel
+        ? not $fackel_brennt
+            Im Stockdunkeln siehst du das Schlüsselloch nicht! Entzünde erst eine Fackel.
+        ~ $zelle_offen
+            Die Zellentür ist bereits offen.
+        ~ player_has @wachschluessel
+            : set $zelle_offen true
+            Albrechts alter Wachmeisterschlüssel gleitet sauber in das verrostete Schloss. Ein schweres Klacken, und die Zellentür schwingt auf!
+        ~ player_has @dietrich
+            Im Fackelschein führst du den Dietrich tief in das Kerkerschloss ein. Nach kurzem Tasten schnappt der schwere Riegel zurück — die Zellentür schwingt quietschend auf!
+            : set $zelle_offen true
+        ~
+            Du brauchst ein Werkzeug wie einen Dietrich, einen Wachschlüssel, Ätzsäure oder ein Brecheisen, um die Zellentür zu öffnen.
+    ! benutze saeure
+    ! oeffne saeure
+        ? not $fackel_brennt
+            Du brauchst Licht, um die Säure sicher anzuwenden!
+        ~ $zelle_offen
+            Die Zellentür steht bereits offen.
+        ~ player_has @saeure
+            Du träufelst einige Tropfen der rauchenden Vitriol-Ätzsäure in das eiserne Kerkerschloss. Zischend frisst sich die Säure durch die Riegelbolzen, bis die Zellentür aufspringt!
+            : set $zelle_offen true
+        ~
+            Du hast keine Ätzsäure bei dir.
+    ! brich
+    ! benutze brecheisen
+    ! oeffne brecheisen
+    ! brich brecheisen
+        ? not $fackel_brennt
+            Ohne Licht siehst du nicht, wo du den Hebel ansetzen musst!
+        ~ $zelle_offen
+            Die Zellentür ist schon offen.
+        ~ player_has @brecheisen
+            Mit gewaltiger Hebelkraft stemmst du das Brecheisen zwischen Türangel und den feuchten Sandstein, bis der Riegel aus der Mauer bricht und die Zellentür aufschwingt!
+            : set $zelle_offen true
+        ~
+            Du hast kein Brecheisen bei dir.
+
+@ kerkerwand < tpl_tuer , feuchte bruchstelle mauerwerk wand
+@ rueckwand
+@ rückwand
+@ westwand
+@ mauer
+@ steine
+@ steinen
+@ moertel
+@ mörtel
+@ kalkmoertel
+@ kalkmörtel
+@ fugen
+@ quader
+@ quadern
+@ mauerfugen
+    Die dunkel-feuchte Westwand hinter dem Treppenabsatz.
+    ! untersuche
+        ? not $fackel_brennt
+            Im Dunkeln fühlst du nur feuchten, kalten Stein.
+        ~ $wand_offen
+            Du hast das lockere Mauerwerk aufgestemmt; dahinter liegt ein schmaler Durchgang nach Westen!
+        ~
+            : set $wand_untersucht true
+            Im Fackelschein fällt dir auf, dass der Kalkmörtel zwischen vier Quadern erstaunlich frisch und bröckelig ist — als habe man hier erst kürzlich jemanden hastig eingemauert!
+    ! lausche
+    ! klopfe
+        : set $wand_untersucht true
+        : set $wissen_berthold true
+        Du klopfst dreimal gegen die feuchten Steine und legst das Ohr daran. Ein hohler Klang hallt zurück — und gleich darauf ein schwaches, vorsichtiges Gegenklopfen von der anderen Seite! Dort ist noch jemand eingesperrt!
+    ! oeffne
+    ! oeffne brecheisen
+    ! brich
+    ! brich brecheisen
+    ! kaempfe
+    ! benutze brecheisen
+        ? not $fackel_brennt
+            Ohne Licht erkennst du die brüchigen Fugen nicht.
+        ~ $wand_offen
+            Die Wand ist längst durchbrochen.
+        ~ player_has @brecheisen
+            : set $wand_offen true
+            : set $wissen_berthold true
+            Du treibst die Spitze deines Brecheisens in den frischen Kalkmörtel und hebelst einen schweren Quader nach dem anderen heraus! Staub wirbelt auf, und hinter der Öffnung wird eine dunkle Zelle sichtbar!
+        ~
+            Mit bloßen Händen bekommst du die Steinquadern nicht heraus — ein kräftiges Brecheisen oder ätzende Säure wäre nötig.
+    ! benutze saeure
+    ! oeffne saeure
+    ! brich saeure
+        ? not $fackel_brennt
+            Du brauchst erst Licht.
+        ~ $wand_offen
+            Der Durchgang ist bereits offen.
+        ~ player_has @saeure
+            : set $wand_offen true
+            : set $wissen_berthold true
+            Ein Schuss der fressenden Vitriol-Ätzsäure löst den weichen Kalkmörtel zischend auf, sodass du die losen Steine beiseiteräumen kannst. Der Weg nach WESTEN ist frei!
+        ~
+            Du hast keine Ätzsäure bei dir.
+
+@ kastellan < tpl_person , alter treuer wolfram gefangener
+    Der ergraute Verwalter und Waffenmeister von Burg Rabenstein.
+    ! untersuche
+        ? not $fackel_brennt
+            Du hörst seine Stimme aus dem Dunkeln: »Lukas? Bring Licht hier herunter, Junge!«
+        ~ not $zelle_offen
+            Kastellan Wolfram blickt dir durch die Eisenstäbe hoffnungsvoll entgegen.
+        ~
+            Kastellan Wolfram reibt sich erleichtert die Handgelenke. Er ist frei!
+    ! sprich
+        ? not $fackel_brennt
+            »Ich bin hier hinter dem Gitter, Lukas! Aber ohne Fackellicht wirst du das Schloss nicht öffnen können!«
+        ~ not $zelle_offen
+            »Dem Himmel sei Dank, Lukas! Malachar hat mich hier eingesperrt, als ich ihm den Zugang zur Krypta verweigerte. Schau beim Skelett in der Nische nach — der arme Tropf hatte einst einen Dietrich bei sich!«
+            ? not $wand_offen
+                »Und nachts hörte ich manchmal leises Klopfen hinter der Westwand... vielleicht lebt der Hofalchemist ja noch!«
+                : set $wissen_berthold true
+        ~ not $kastellan_befreit
+            : set $kastellan_befreit true
+            : set $wissen_krypta true
+            : player_take @wappenring
+            Kastellan Wolfram umarmt dich dankbar:
+            »Du hast mir das Leben gerettet, Lukas! Nimm diesen goldenen Wappenring des Barons. Hinter dem großen Wandteppich im Rittersaal verbirgt sich eine steinerne Rabenstatue. Wenn du den Wappenring in die Vertiefung am Sockel drückst, öffnet sich die geheime Treppe hinab in die Ahnenkrypta! Ich werde inzwischen heimlich die treuen Gardisten sammeln!«
+        ~
+            »Eile in den Rittersaal, Lukas! Heile den Baron, falls du das Gegengift hast, und öffne hinter dem Wandteppich den Weg in die Krypta!«
+    ! befreie
+    ! oeffne
+        ? not $fackel_brennt
+            Im Stockdunkeln kannst du das Zellenschloss nicht ertasten! Bringe erst eine brennende Fackel.
+        ~ not $zelle_offen
+            ? player_has @wachschluessel
+                : set $zelle_offen true
+                : set $kastellan_befreit true
+                : set $wissen_krypta true
+                : player_take @wappenring
+                Mit Albrechts altem Wachmeisterschlüssel schließt du rasch die Zellentür auf! Kastellan Wolfram umarmt dich dankbar, überreicht dir den goldenen Wappenring des Barons und eilt los, die treuen Gardisten zu sammeln!
+            ~ player_has @dietrich
+                : set $zelle_offen true
+                : set $kastellan_befreit true
+                : set $wissen_krypta true
+                : player_take @wappenring
+                Mit deinem Dietrich knackst du geschickt das Kerkerschloss! Kastellan Wolfram umarmt dich dankbar, steckt dir den goldenen Wappenring des Barons zu und sammelt heimlich die Burggarde!
+            ~ player_has @brecheisen
+                : set $zelle_offen true
+                : set $kastellan_befreit true
+                : set $wissen_krypta true
+                : player_take @wappenring
+                Mit dem Brecheisen sprengst du den Riegel der Zellentür aus dem Sandstein! Kastellan Wolfram umarmt dich dankbar, übergibt dir den goldenen Wappenring und sammelt die treuen Gardisten!
+            ~ player_has @saeure
+                : set $zelle_offen true
+                : set $kastellan_befreit true
+                : set $wissen_krypta true
+                : player_take @wappenring
+                Ein paar Tropfen Vitriol-Ätzsäure fressen den Schlossriegel durch! Kastellan Wolfram tritt frei heraus, überreicht dir den goldenen Wappenring des Barons und sammelt die Garde!
+            ~
+                Die eiserne Zellentür trennt euch noch — du brauchst erst ein Werkzeug wie einen Dietrich, Schlüssel, Brecheisen oder Säure.
+        ~ not $kastellan_befreit
+            : set $kastellan_befreit true
+            : set $wissen_krypta true
+            : player_take @wappenring
+            Du stützt den Kastellan beim Heraustreten aus der Zelle. Dankbar steckt er dir den goldenen Wappenring des Barons zu und eilt los, die treuen Gardisten zu sammeln!
+        ~
+            Kastellan Wolfram ist längst frei.
+    ! zeige urkunde
+    ! zeige depesche
+    ! zeige kelch
+    ! zeige brief
+        Wolfram ballt die Faust: »Das schlägt dem Fass den Boden aus! Bewahre jeden einzelnen dieser Beweise auf — damit werden wir Malachar vor der gesamten Burg entlarven!«
+
+@ wappenring < tpl_gegenstand , goldener schwerer siegelring ring
+    $ _name "Wappenring"
+    ? player_has @wappenring
+        Der massive goldene Wappenring des Hauses Rabenstein, den dir Kastellan Wolfram überreicht hat.
+    ! untersuche
+        In die goldene Siegelplatte ist das Wappen des krallenbewehrten Raben geschnitten. Er passt exakt in die Vertiefung der Rabenstatue hinter dem Wandteppich im Rittersaal.

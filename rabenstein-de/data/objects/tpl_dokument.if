@@ -1,0 +1,18 @@
+' Basis-Vorlage für Briefe, Bücher, Urkunden und Inschriften
+@ tpl_dokument < tpl_gegenstand
+    ! untersuche
+        Saubere Tinte auf schwerem Pergament oder altem Papier — lies es am besten genau durch.
+    ! lies
+        Du überfliegst die Zeilen noch einmal aufmerksam, um kein Detail zu übersehen.
+    ! rieche
+        Es riecht nach trockenem Pergament, Ruß-Tinte und altem Bienenwachs.
+    ! taste
+        Das Material knistert leicht zwischen deinen Fingern; ein Siegel oder Wasserzeichen hebt sich ab.
+    ! oeffne
+        Es ist bereits aufgefaltet und lesbar.
+    ! schliesse
+        Du faltest es kurz ordentlich zusammen und behältst es griffbereit.
+    ! entzuende
+        Auf keinen Fall! Ein verbranntes Schriftstück könnte dir einen unersetzlichen Beweis rauben.
+    ! faelsche
+        Ohne das passende offizielle Siegel kannst du daran nichts glaubwürdig verändern.

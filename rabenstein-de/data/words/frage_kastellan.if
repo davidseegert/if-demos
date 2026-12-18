@@ -1,0 +1,57 @@
+^ frage_kastellan
+    ' Kastellan Wolfram im Kerker.
+
+    ? = &thema "kastellan"
+        ? $kastellan_befreit
+            Kastellan Wolfram reibt sich die Handgelenke: »Dank dir bin ich wieder frei, Lukas. Als Kastellan von Rabenstein diene ich dem rechtmäßigen Baron — und ich werde Malachar nicht davonkommen lassen.«
+        ~
+            Wolfram rasselt an der Zellentür: »Ich bin der Kastellan dieser Burg. Malachar hat mich hier eingesperrt, weil ich ihm den Zugang zur Krypta verweigerte.«
+    ~ = &thema "baron"
+        »Baron Konrad ist der rechtmäßige Herr von Rabenstein; ich diente ihm treu. Malachars Gift hat ihn in den Schwarzen Schlaf geworfen. Du musst ihn retten.«
+    ~ = &thema "malachar"
+        »Er kam als Großinquisitor, doch seine Augen gehören der schwarzen Magie. Er wollte meinen Wappenring und den Weg in die Krypta; ich verweigerte sie ihm.«
+    ~ = &thema "berthold"
+        : set $wissen_berthold true
+        »Meister Berthold ist ein treuer Diener des Barons. Ich hörte ihn nachts durch die westliche Wand klopfen. Er muss dort drüben in einer geheimen Zelle eingesperrt sein!«
+    ~ = &thema "albrecht"
+        »Albrecht war der beste Wachmeister, den die Burg hatte. Malachar jagte ihn mit Schimpf und Schande davon, und um seine Tochter Clara trauert er noch heute.«
+    ~ = &thema "clara"
+        »Clara war Albrechts einzige Tochter. Sie ruht auf dem Dorffriedhof. Ihr Verlust hat den alten Wachmeister mehr gebrochen als der Verlust seiner Stellung.«
+    ~ = &thema "torwache"
+        »Halvar ist ein junger Soldat mit gutem Herzen, aber er lässt sich von Kälte und Wein erweichen. Ich hätte ihn strenger schulen sollen, doch er ist kein schlechter Mensch.«
+    ~ = &thema "schmied"
+        »Wieland ist unser Schmied. Seine Klingen sind ehrenhaft und scharf; Malachar ließ ihn misstrauisch beobachten, weil er dem Baron treu ist.«
+    ~ = &thema "wirt"
+        »Gregor kennt jedes Gerücht im Tal. Manchmal erfahre ich an seinem Tresen mehr als im ganzen Rittersaal. Ein kluger Mann, wenn er auch zu viel plaudert.«
+    ~ = &thema "mara"
+        »Mara ist die Tochter des alten Müllers. Sie führt die Mühle mit starker Hand und liefert das Mehl für die Burg. Eine tapfere Frau.«
+    ~ = &thema "anselm"
+        »Bruder Anselm ist ein Gelehrter und ein guter Priester. Er kennt die alten Chroniken von St. Severin und hütet das Wissen um die Krypta.«
+    ~ = &thema "martha"
+        »Martha ist das Küchenmädchen. Sie ist scheu, aber klug. Was sie in jener Nacht sah, hat sie sicher erschreckt — sprich behutsam mit ihr.«
+    ~ = &thema "fremder"
+        »Der vermummte Bote mit dem Siegel? Er kam im Auftrag Malachars an den Hof; ich traute ihm von Anfang an nicht. Ein Werkzeug seines Herrn.«
+    ~ = &thema "geruecht"
+        »Unter der Dienerschaft hieß es, Malachar plane zur Mitternacht ein Ritual in der Ahnenkrypta; der Blutaltar dort sei längst entweiht. Die Uhr schlägt unerbittlich.«
+    ~ = &thema "wein"
+        »Gregors Gewürzwein ist gut für kalte Nächte. Aber ich sitze hier im Verlies und habe seit Tagen keinen Tropfen gesehen — nicht einmal Wasser.«
+    ~ = &thema "passierschein"
+        »Malachar missbraucht seine Siegel, um treue Diener des Barons fernzuhalten. Ein Passierschein in seiner Hand ist kein Recht, sondern Diebeswerk.«
+    ~ = &thema "wappenring"
+        »Mein goldener Wappenring passt in die Vertiefung der Rabenstatue hinter dem Wandteppich im Rittersaal. Er öffnet den Geheimgang in die Krypta.«
+    ~ = &thema "krypta"
+        »Die Ahnenkrypta liegt unter dem Rittersaal. Die Rabenstatue hinter dem Wandteppich öffnet den Weg; mein Wappenring, der Runenstein oder das Wort CORVUS können den Mechanismus lösen.«
+    ~ = &thema "runenstein"
+        »Der schwarze Runenstein aus dem Klostersarkophag passt in die Rabenstatue wie mein Wappenring. Beide öffnen den Weg in die Krypta.«
+    ~ = &thema "rabensiegel"
+        »Das Rabensiegel ist das Erbe derer von Rabenstein. Malachar darf es nicht an sich reißen — sonst ist das Tal verloren.«
+    ~ = &thema "gegengift"
+        »Das Gegengift für den Baron muss aus dem Alchemielabor kommen. Meister Berthold wäre der Einzige, der es sicher brauen könnte — wenn er noch lebt.«
+    ~ = &thema "kerker"
+        »Der Kerker ist feucht und stockdunkel. Meine Zelle liegt hier, und hinter der bröckeligen Westwand soll noch eine geheime Zelle sein. Ohne Licht findest du dort nichts.«
+    ~ = &thema "beweis"
+        »Malachar wird nicht durch bloße Worte fallen. Wenn du Kelch, Urkunde und Söldner-Depesche gegen ihn sammelst, kann selbst die Garde nicht mehr wegsehen.«
+    ~ = &thema "burg"
+        »Die Burg war einst eine feste Stütze des Rechts. Heute sind ihre Gänge voller Angst und Misstrauen. Aber es gibt noch Getreue — sie warten nur auf ein Zeichen.«
+    ~
+        Wolfram schüttelt den Kopf: »Darüber weiß ich nichts Gewisses, Lukas.«

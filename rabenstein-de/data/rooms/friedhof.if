@@ -1,0 +1,144 @@
+$ _name "Der alte Dorffriedhof"
+[[B]]$_name [[/B]]
+[[IMAGE images/friedhof.jpg]]
+Schiefe Holzkreuze und verwitterte Grabsteine neigen sich unter Trauerweiden im Nebel.
+Am Hang steht die steinerne Familiengruft derer von Rabenstein, überwacht von steinernen Wasserspeiern.
+In einer stillen Ecke nahe der Friedhofsmauer liegt ein kleines, von Efeu überwuchertes Grab.
+? $grab_kerze_an
+    Auf dem schlichten Stein flackert nun eine geweihte Grabkerze mit warmem Licht.
+~
+    Auf dem kleinen Grabstein steht eine erloschene Wachskerze.
+\n
+Wege: Im WESTEN führt ein schmaler Pfad zurück zur Klosterruine St. Severin.
+
+! westen
+! zurueck
+! klosterruine
+! kloster
+! ruine
+    : goto #klosterruine
+
+! nimm laub
+! nimm efeu
+! nimm ranken
+! nimm blätter
+! nimm blaetter
+! nimm metall
+! nimm silber
+! ziehe efeu
+! ziehe laub
+! ziehe ranken
+! ziehe blätter
+! ziehe blaetter
+! druecke efeu
+! druecke laub
+! druecke ranken
+! durchsuche efeu
+! durchsuche laub
+! durchsuche ranken
+! durchsuche blätter
+! durchsuche blaetter
+    ? $albrecht_geholfen
+        Du schiebst das feuchte Efeu beiseite, doch darunter liegen nur Wurzeln und kalter Stein.
+    ~ player_has @medaillon
+        Du schiebst das Efeu beiseite, findest aber nur feuchte Erde und Wurzeln.
+    ~
+        Du schiebst das feuchte Efeu mit den Fingern auseinander. Zwischen den Wurzeln kommt ein kleines, angelaufenes Silbermedaillon zum Vorschein!
+
+@ gruft < tpl_behaelter , steinerne familiengruft mausoleum
+    Ein wuchtiger Grabbau aus dunklem Basalt mit einer verwitterten Inschrift über dem verschlossenen Gitter.
+    ! untersuche
+    ! lies
+        : set $gruft_gelesen true
+        : set $wissen_geheimfach true
+        Du wischst das Moos von der Steinplatte und entzifferst die alten Worte:
+        »Einst gründete Graf Raban diese Feste unter den Schwingen des schwarzen Vogels. Drei Zeichen bewahren die Ahnen: Das Gold der Treue, der Stein des Abtes und der Name des Vogels in der Sprache Roms. Wer mehr über die Gründung wissen will, suche die Chronik der Schwarzen Schwingen im Herzen der Burg.«
+    ! oeffne
+    ! brich
+        Die Eisengitter der alten Familiengruft sind seit Generationen fest vergossen — hier liegt nicht das Rabensiegel, sondern nur Mahnung und Erinnerung.
+    ! lausche
+        Tiefe Grabesstille ruht hinter dem schweren Gitter.
+
+@ grab < tpl_gegenstand , kleines ueberwuchertes grabstein familiengrab clara
+    Ein schlichter Grabstein mit fast verblasster Schrift: »Clara, Tochter des Albrecht — im Herrn entschlafen.«
+    ! untersuche
+        Efeu rankt sich dicht um den Sockel des Steins. Oben auf dem Stein steht eine dicke, kalte Grabkerze.
+        ? $grab_kerze_an
+            Der warme Schein der Grabkerze flackert über die dunklen Blätter.
+        ? $albrecht_geholfen
+            Zwischen den Efeuranken ist nur feuchter Waldboden zu sehen.
+        ~ player_has @medaillon
+            Wo das Medaillon lag, schlingt sich nun nur noch feuchtes Efeu um den Stein.
+        ~
+            Unter den dunklen Blättern blitzt etwas Silbernes auf.
+    ! durchsuche
+        Du schiebst das feuchte Efeu zur Seite.
+        ? not player_has @medaillon
+            ? not $albrecht_geholfen
+                Zwischen den Wurzeln liegt ein kleines, angelaufenes Silbermedaillon!
+            ~
+                Zwischen den Wurzeln bleibt nur feuchter Waldboden zurück.
+        ~
+            Hier liegt nichts Weiteres verborgen.
+    ! bete
+        Du sprichst ein stilles Gebet für die verstorbene Clara.
+    ! nimm
+        ? $albrecht_geholfen
+            Hier liegt nichts Weiteres verborgen.
+        ~ not player_has @medaillon
+            : player_take @medaillon
+            : set $medaillon_gefunden true
+            Zwischen den Efeuranken am Sockel des Grabsteins ertastest du ein kleines Silbermedaillon und steckst es behutsam ein!
+        ~
+            Das Medaillon hast du bereits an dich genommen.
+
+@ grabkerze < tpl_lichtquelle , erloschene wachskerze kerze
+    $ _name "Grabkerze"
+    Eine dicke, wetterfeste Grabkerze in einer kleinen Laterne auf Claras Grabstein.
+    ! untersuche
+        ? $grab_kerze_an
+            Das kleine Flämmchen tanzt ruhig hinter dem Glas und vertreibt ein Stück der Düsternis.
+        ~
+            Der Docht ist trocken — mit einem Feuerstein oder einer brennenden Fackel ließe sich die Kerze entzünden.
+    ! entzuende
+    ! entzuende fackel
+    ! entzuende feuerstein
+    ! entzuende feuereoel
+    ! benutze fackel
+    ! benutze feuerstein
+    ! benutze feuereoel
+        ? $grab_kerze_an
+            Die Grabkerze brennt bereits ruhig in ihrer Laterne.
+        ~ player_has @feuerstein
+            : set $grab_kerze_an true
+            Du schlägst Funken mit dem Feuerstein und entzündest den Docht. Ein warmes, goldenes Licht erhellt Claras Grabstein!
+        ~ player_has @feuereoel
+            : set $grab_kerze_an true
+            Ein winziger glühender Tropfen deines Feueröls reicht — schon erwacht der Docht mit einem warmen goldenen Schein über Claras Grab!
+        ~ player_has @fackel
+            ? $fackel_brennt
+                : set $grab_kerze_an true
+                Du neigst deine brennende Pechfackel kurz an den Docht. Sofort erwacht die Grabkerze und wirft milden Schein über das Grab!
+            ~
+                Deine Pechfackel brennt selbst noch nicht — du brauchst erst Feuer oder einen Feuerstein.
+        ~
+            Dir fehlt eine Flamme oder ein Feuerstein, um die Grabkerze anzuzünden.
+    ! loesche
+        Das wäre eine schändliche Tat auf einem Grab.
+
+@ medaillon < tpl_gegenstand , kleines silbermedaillon anhaenger
+    $ _name "Medaillon"
+    ? not $albrecht_geholfen
+        ? not player_has @medaillon
+            Ein feines, angelaufenes Silbermedaillon mit eingravierten kleinen Rabenschwingen, verborgen unter dem Efeu von Claras Grab.
+    ! untersuche
+        Im Inneren des kleinen Medaillons steckt eine blasse Haarlocke und ein kaum lesbares »A. & C.«. Das muss dem alten Albrecht vom Dorfplatz gehören!
+    ! nimm
+        ? $albrecht_geholfen
+            Du hast das Medaillon längst seinem rechtmäßigen Besitzer übergeben.
+        ~ not player_has @medaillon
+            : player_take @medaillon
+            : set $medaillon_gefunden true
+            Behutsam löst du das Silbermedaillon aus dem Efeu und steckst es sicher ein.
+        ~
+            Du trägst das Medaillon bereits bei dir.

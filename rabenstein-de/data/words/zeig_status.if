@@ -1,0 +1,40 @@
+^ zeig_status
+    ' Statusanzeige für den Chronisten
+    & beweise 0
+    ; set &beweise 0
+    ? $beweis_kelch
+        ; set &beweise + 1 &beweise
+    ? $beweis_urkunde
+        ; set &beweise + 1 &beweise
+    ? $beweis_depesche
+        ; set &beweise + 1 &beweise
+
+    [[B]]Status des Chronisten[[/B]]
+    Silbertaler im Beutel: $silber
+    Verstrichene Spielzüge: $zug
+    Gesammelte Beweise:    &beweise von 3
+    ? player_has @fackel
+        ? $fackel_brennt
+            Pechfackel: Brennt hell.
+        ~
+            Pechfackel: Noch unentzündet.
+    ? $baron_geheilt
+        Baron Konrad: Geheilt und bei Bewusstsein.
+    ~
+        Baron Konrad: Liegt noch im Schwarzen Schlaf.
+    ? $kastellan_befreit
+        Kastellan Wolfram: Aus dem Verlies befreit.
+    ~
+        Kastellan Wolfram: Noch in Gefangenschaft.
+    ? $berthold_befreit
+        Meister Berthold: Aus dem geheimen Verlies befreit.
+    ~ $wissen_berthold
+        Meister Berthold: Vermutlich im hinteren Kerkertrakt gefangen.
+    ? $muehlrad_frei
+        Alte Wassermühle: Mühlrad wieder gangbar gemacht.
+    ? $albrecht_geholfen
+        Albrecht: Seelenfrieden auf dem Dorffriedhof geschenkt.
+    ? $depesche_gefaelscht
+        Söldner-Depesche: Mit falschem Rückzugsbefehl abgefangen.
+    ? $sturmglocke_gelaeutet
+        Sturmglocke: Talbewohner und Getreue gewarnt.

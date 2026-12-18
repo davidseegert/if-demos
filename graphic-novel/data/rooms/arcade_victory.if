@@ -1,0 +1,15 @@
+[[SCENE arcade Monday Rei smile]]
+[Rei] "PERFECT FULL COMBO!! Oh my gosh, Ren, did you see the crowd cheering?!"
+\n
+Rei catches her breath, wiping a bead of sweat from her forehead with a glittering wristband. Her eyes sparkle with pure thrill under the strobe lights.
+\n
+[Rei] "We totally earned that Purikura session now! Follow me before the booths get crowded!"
+
+> Next move:
+  1 "Sprint to the Purikura photo booth corner!"
+    : goto #purikura_booth
+  2 "Cool down first with melon sodas at the kissaten."
+    : goto #kissaten_cafe
+  3 "Take the train to Akihabara to browse vintage tech."
+    : goto #akihabara_radio
+

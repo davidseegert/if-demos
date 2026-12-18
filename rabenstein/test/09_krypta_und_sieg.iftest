@@ -1,0 +1,250 @@
+' 09 - Ahnenkrypta: Blut-Bannkreis auf sieben Wegen brechen,
+' Malachar auf fuenf Arten besiegen, Rabensiegel-Schutz und
+' die fuenf Sieg-Epiloge im Siegraum.
+
+TEST krypta_betreten_und_rabensiegel_geschuetzt
+    : goto #krypta
+    INPUT umschauen
+    OUTPUT Blut-Bannkreis
+    OUTPUT Großinquisitor Malachar
+    INPUT nimm rabensiegel
+    OUTPUT Erst musst du an mir vorbei, Narr
+    INPUT untersuche bannkreis
+    OUTPUT prallt eine gewöhnliche Waffe daran ab
+    INPUT untersuche malachar
+    OUTPUT sicher hinter seinem pulsierenden Blut-Bannkreis
+
+TEST bannkreis_mit_geweihtem_silberkreuz_brechen
+    : goto #krypta
+    : player_take @silberkreuz
+    INPUT benutze silberkreuz mit bannkreis
+    OUTPUT flackert bloß schwach gegen den dunklen Bann
+    EXPECT not $$bannkreis_gebrochen
+    : set $$kreuz_gesegnet true
+    INPUT benutze silberkreuz mit bannkreis
+    OUTPUT erlöschen die roten Runen
+    EXPECT $$bannkreis_gebrochen
+
+TEST bannkreis_mit_saeure_und_feueroel_brechen
+    : goto #krypta
+    : player_take @saeure
+    INPUT wirf saeure auf bannkreis
+    OUTPUT brennt sich die Säure durch das Zeichen
+    EXPECT $$bannkreis_gebrochen
+    EXPECT player_has @saeure
+
+TEST bannkreis_mit_feueroel_brechen
+    : goto #krypta
+    : player_take @feuereoel
+    INPUT benutze feuereoel mit bannkreis
+    OUTPUT zerreißt die dunklen Runen in Stücke
+    EXPECT $$bannkreis_gebrochen
+
+TEST bannkreis_mit_runenstein_brechen_verbraucht_stein
+    : goto #krypta
+    : player_take @runenstein
+    INPUT wirf runenstein auf bannkreis
+    OUTPUT zerbricht samt dem Bannkreis
+    EXPECT $$bannkreis_gebrochen
+    EXPECT not player_has @runenstein
+
+TEST bannkreis_mit_veredeltem_schwert_durchschneiden
+    : goto #krypta
+    : player_take @schwert
+    INPUT kaempfe bannkreis
+    OUTPUT schleudert deinen gewöhnlichen Stahl
+    EXPECT not $$bannkreis_gebrochen
+    : set $$waffe_veredelt true
+    INPUT kaempfe bannkreis
+    OUTPUT durchschneidet deine mit Bertholds Feueröl veredelte Klinge den pulsierenden Blutkreis
+    EXPECT $$bannkreis_gebrochen
+
+TEST bannkreis_via_rufe_baron_und_kastellan
+    : goto #krypta
+    INPUT rufe
+    OUTPUT wartet oben weder der geheilte Baron noch eine vereinte Garde
+    EXPECT not $$bannkreis_gebrochen
+    : set $$baron_geheilt true
+    INPUT rufe
+    OUTPUT ohne den befreiten Kastellan
+    : set $$kastellan_befreit true
+    INPUT rufe
+    OUTPUT sein Schutzbann erlischt
+    EXPECT $$bannkreis_gebrochen
+
+TEST bannkreis_nur_mit_drei_beweisen_waffnet_entlarvung
+    : goto #krypta
+    : set $$beweis_kelch true
+    INPUT entlarve malachar
+    OUTPUT erst 1 von 3
+    EXPECT not $$bannkreis_gebrochen
+    EXPECT not $$malachar_besiegt
+    : set $$beweis_urkunde true
+    : set $$beweis_depesche true
+    INPUT entlarve malachar
+    OUTPUT gefälschte Nachfolgeurkunde und die Söldner-Depesche
+    EXPECT $$bannkreis_gebrochen
+
+TEST sieg1_schwertkampf_gegen_malachar
+    : goto #krypta
+    : set $$bannkreis_gebrochen true
+    : player_take @schwert
+    INPUT kaempfe malachar
+    OUTPUT stumpf und rostig
+    EXPECT not $$malachar_besiegt
+    : set $$schwert_geschmiedet true
+    INPUT kaempfe malachar
+    OUTPUT neu geschmiedeten Ritterschwert
+    EXPECT $$malachar_besiegt
+    EXPECT = 1 $$sieg_art
+    EXPECT = "#sieg" $_room
+
+TEST sieg1_veredelte_klinge_textvariante
+    : goto #krypta
+    : set $$bannkreis_gebrochen true
+    : set $$schwert_geschmiedet true
+    : set $$waffe_veredelt true
+    : player_take @schwert
+    INPUT benutze schwert mit malachar
+    OUTPUT feuerölgetränktes Ritterschwert
+    EXPECT = 1 $$sieg_art
+
+TEST sieg2_silberkreuz_gegen_malachar
+    : goto #krypta
+    : set $$bannkreis_gebrochen true
+    : player_take @silberkreuz
+    INPUT benutze silberkreuz mit malachar
+    OUTPUT muss zuerst auf dem geweihten Klosteraltar gesegnet werden
+    : set $$kreuz_gesegnet true
+    INPUT benutze silberkreuz mit malachar
+    OUTPUT heiliges Leuchten durchbricht den Fluch
+    EXPECT = 2 $$sieg_art
+    EXPECT $$malachar_besiegt
+
+TEST sieg3_blutaltar_mit_saeure_zerstoeren
+    : goto #krypta
+    : player_take @saeure
+    INPUT benutze saeure mit blutaltar
+    OUTPUT schützende Bannkreis schirmt den Altar noch ab
+    : set $$bannkreis_gebrochen true
+    INPUT benutze saeure mit blutaltar
+    OUTPUT birst der schwarze Stein entzwei
+    EXPECT $$altar_zerstoert
+    EXPECT = 3 $$sieg_art
+    EXPECT not player_has @saeure
+
+TEST sieg3_blutaltar_mit_feueroel_und_kreuz
+    : goto #krypta
+    : set $$bannkreis_gebrochen true
+    : player_take @feuereoel
+    INPUT wirf feuereoel auf blutaltar
+    OUTPUT Altar birst
+    EXPECT = 3 $$sieg_art
+
+TEST sieg4_festnahme_durch_baron_und_garde
+    : goto #krypta
+    : set $$bannkreis_gebrochen true
+    : set $$baron_geheilt true
+    : set $$kastellan_befreit true
+    INPUT rufe malachar
+    OUTPUT lässt seinen Stab fallen und ergibt sich
+    EXPECT = 4 $$sieg_art
+    EXPECT $$malachar_besiegt
+
+TEST sieg5_entlarvung_mit_drei_beweisen
+    : goto #krypta
+    : set $$bannkreis_gebrochen true
+    : set $$beweis_kelch true
+    : set $$beweis_urkunde true
+    : set $$beweis_depesche true
+    INPUT entlarve malachar
+    OUTPUT Gebrochen und entlarvt
+    EXPECT = 5 $$sieg_art
+    EXPECT $$malachar_besiegt
+
+TEST malachar_sprechen_menue_phase1_und_2
+    : goto #krypta
+    : player_take @silberkreuz
+    INPUT sprich malachar
+    OUTPUT Mein Blutbann schützt mich
+    OUTPUT geweihte Silberkreuz gegen den Bannkreis erheben
+    INPUT 2
+    : set $$bannkreis_gebrochen true
+    : player_take @schwert
+    : set $$schwert_geschmiedet true
+    : set $$beweis_kelch true
+    : set $$beweis_urkunde true
+    : set $$beweis_depesche true
+    INPUT sprich malachar
+    OUTPUT entscheidenden Schlag
+    OUTPUT Mit dem geschmiedeten Ritterschwert angreifen
+    OUTPUT Malachar mit allen drei Beweisen öffentlich des Hochverrats überführen
+
+TEST malachar_menue_schwertangriff
+    : goto #krypta
+    : set $$bannkreis_gebrochen true
+    : player_take @schwert
+    : set $$schwert_geschmiedet true
+    INPUT sprich malachar
+    OUTPUT entscheidenden Schlag
+    INPUT 1
+    OUTPUT geschmiedetes Ritterschwert
+    EXPECT $$malachar_besiegt
+    EXPECT = 1 $$sieg_art
+
+TEST sieg_epilog_schwert_und_barons_ernennung
+    : goto #sieg
+    : set $$sieg_art 1
+    : set $$schwert_geschmiedet true
+    : set $$baron_geheilt true
+    INPUT umschauen
+    OUTPUT Mit Meister Wielands geschmiedetem Ritterschwert hast du Großinquisitor Malachar im Zweikampf bezwungen
+    OUTPUT ernennt dich feierlich zum Ersten Hofmedicus
+
+TEST sieg_epilog_kreuz
+    : goto #sieg
+    : set $$sieg_art 2
+    INPUT umschauen
+    OUTPUT heilige Macht des geweihten Silberkreuzes
+
+TEST sieg_epilog_ewiger_schaden
+    : goto #sieg
+    : set $$sieg_art 3
+    INPUT umschauen
+    OUTPUT alchemistischen Kunst hast du den dunklen Blutaltar gesprengt
+
+TEST sieg_epilog_garde_und_nebenfiguren
+    : goto #sieg
+    : set $$sieg_art 4
+    : set $$kastellan_befreit true
+    : set $$berthold_befreit true
+    : set $$depesche_gefaelscht true
+    : set $$sturmglocke_gelaeutet true
+    : set $$muehlrad_frei true
+    INPUT umschauen
+    OUTPUT vereinte Burggarde den Verräter
+    OUTPUT Kastellan Wolfram lässt den geschlagenen Malachar
+    OUTPUT Meister Berthold kehrt stolz in sein Alchemielabor zurück
+    OUTPUT kampflos vom Rabenpass ab
+    OUTPUT die Bürger von Rabental
+
+TEST sieg_epilog_beweise_und_albrecht_frieden
+    : goto #sieg
+    : set $$sieg_art 5
+    : set $$beweis_kelch true
+    : set $$beweis_urkunde true
+    : set $$beweis_depesche true
+    : set $$albrecht_geholfen true
+    : set $$silber 11
+    INPUT umschauen
+    OUTPUT lückenlosen Beweiskette
+    OUTPUT alte blinde Albrecht findet endlich seinen Frieden
+    OUTPUT Übrige Silbertaler:
+    OUTPUT Gesammelte Beweise:
+    OUTPUT 3 von 3
+
+TEST sieg_ohne_baronsheilung_anderer_schluss
+    : goto #sieg
+    : set $$sieg_art 2
+    INPUT umschauen
+    OUTPUT Mit dem geborgenen Rabensiegel kehrst du nach oben zurück

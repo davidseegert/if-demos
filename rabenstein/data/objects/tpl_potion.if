@@ -1,0 +1,16 @@
+' Base template for potions, ingredients, food, and vials
+@ tpl_potion < tpl_item
+    ! examine
+        A carefully stored substance — check its scent and effect before using it hastily.
+    ! smell
+        A distinct, characteristic scent rises to your nose.
+    ! touch
+        The vessel or bundle feels securely sealed and intact.
+    ! open
+        You prefer to keep it sealed until you know exactly where to apply it.
+    ! eat
+        As a trained physician's apprentice, you never swallow anything carelessly!
+    ! drink
+        You should not recklessly drink this valuable or dangerous substance yourself.
+    ! brew
+        Nothing can be brewed in your bare hand — for that you need the alchemy alembic.

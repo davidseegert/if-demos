@@ -1,0 +1,55 @@
+! i
+! inv
+! inventory
+! items
+! bag
+! pockets
+    : player_inventory_print
+
+! look
+! l
+    : look
+
+! save
+    : save
+
+! load
+    : load "slot1"
+
+! help
+    . === SHADOW OF ELDERMERE - COMMAND GUIDE ===
+    . Movement: NORTH (N), SOUTH (S), EAST (E), WEST (W), UP (U), DOWN (D)
+    . Looking: LOOK (L), EXAMINE <object> (X <object>), SEARCH <object>
+    . Inventory: INVENTORY (I), TAKE <item>, DROP <item>, USE <item>
+    . Actions: OPEN, CLOSE, UNLOCK, PUSH, PULL, TOUCH, SMELL, LISTEN, KICK
+    . Consumables: EAT <food>, DRINK <liquid>, LIGHT <object>
+    . NPCs: TALK TO <person>, GIVE <item> TO <person>, BRIBE <person>
+    . Hint System: Type HINT if you ever need guidance on what to do next.
+    . System: SAVE, LOAD, QUIT
+
+! hint
+! clue
+    ? = 0 $$dungeon_door_unlocked
+        ? player_has @iron_key
+            . You have the heavy iron key! Try UNLOCK DOOR or USE KEY WITH DOOR.
+        ~
+            ? player_has @rusty_spoon
+                . You found a rusty spoon in the straw mattress. Try USE SPOON WITH WALL to pry the loose stone!
+            ~
+                . You are trapped in the cell. The cell door is locked with heavy iron.
+                . Have you searched the straw mattress or examined the loose stones in the wall?
+    ~
+        ? = 0 $$lantern_lit
+            ? player_has @flint
+                . The armory and crypt ahead are pitch black. Try LIGHT LANTERN or USE FLINT.
+            ~
+                . It is dark further ahead. You will need a way to strike a flame for your brass lantern.
+                . Look into the soldier boots in the hallway!
+        ~
+            ? = 0 $$altar_gem_placed
+                ? player_has @ruby_gem
+                    . The stone altar in the sanctuary has an empty circular socket. Try USE RUBY ON ALTAR or PUT RUBY IN ALTAR.
+                ~
+                    . A gargoyle fountain in the crypt whispers of hidden treasure. An offering of blood from your bone dagger will awaken it!
+            ~
+                . The exit gate to the castle courtyard is open! Head NORTH to claim your freedom!

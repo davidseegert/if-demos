@@ -1,0 +1,54 @@
+' Batavia - Parrot Island Waterfall (north of village / east of shrine)
+
+=== Parrot Island Waterfall ===
+White water crashes into a green pool.
+Flowers bloom on the rocks. The shrine is west.
+The village is south.
+
+! south
+    : goto #parrot_village
+
+! west
+    : goto #parrot_shrine
+
+! north
+! east
+    Cliff and falling water. South is the village. West is the shrine.
+
+! swim
+    You swim in the cool pool. Frogs race you.
+
+@ pool, waterfall_pool water < waterbody
+    $ shell_taken 0
+    $ flowers_picked 0
+    A cool green pool under the falls.
+    ! examine
+    ! inspect
+        Clear water. White shells under the surface, and flowers on the rocks.
+    ! search
+        ? = 0 $shell_taken
+            : set $shell_taken 1
+            : player_take @seashell
+            You search the pool shallows... a seashell under the water!
+        ~
+            ? = 0 $flowers_picked
+                : set $flowers_picked 1
+                : player_take @flowers
+                You search the rocks... sweet pool flowers! Ada lays flowers on the memorial stone at Widow's Rock.
+            ~
+                Just cool water and frogs now.
+    ! swim
+        You splash in the pool. Cool and clean.
+    ! drink
+        You drink from the pool. Cold, sweet, and full of falling-water music.
+
+@ flowers, pool_flowers bouquet < item
+    Sweet white pool flowers.
+    ! examine
+    ! inspect
+        Sweet white flowers. Ada at Widow's Rock lays flowers on the memorial stone for lost sailors.
+@ falls < scenery
+    The waterfall roars down white.
+    ! examine
+    ! inspect
+        Mist, rain, and rainbows when the sun smiles.

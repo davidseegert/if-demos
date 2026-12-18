@@ -1,0 +1,42 @@
+# macOS metadata and AppleDouble resource forks
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# Editor and shell leftovers
+*.swp
+*~
+*.bak
+*.backup
+.idea/
+
+# Runtime state and logs (saves, local logs, generated files)
+save/
+log/
+*.log
+
+# Engine binaries and dev tools copied or built into demo folders
+/if
+/if-*
+/*/if
+/*/if-*
+/rabenstein/rabenstein
+/rabenstein/rabenstein-*
+/rabenstein-de/rabenstein
+/rabenstein-de/rabenstein-*
+/*/rabenstein-c
+/*/shadow-c
+
+# Generated browser/compiled builds
+dist/
+wasm-dist/
+*.z5
+*.z8
+*.ulx
+*.blob
+/rabenstein/game.c
+/rabenstein/game.js
+/rabenstein-de/game.c
+/rabenstein-de/game.js

@@ -1,0 +1,15 @@
+[[SCENE park Monday Rei smile]]
+[Rei] "Hey! They totally say thank you with their happy head-bobs, Ren!"
+\n
+She puffs her cheeks slightly, clutching her mini school bag with its dangling Tamagotchi and flip phone charms.
+\n
+[Rei] "Besides, look at that fountain. It's too nice an afternoon to just sit in cram school prep."
+
+> Where should we head next?
+  1 "Let's take the Inokashira line to Shibuya 109 and check the CD stores."
+    : goto #shibuya_crossing
+  2 "How about Akihabara Electric Town for new mini-disc tech?"
+    : goto #akihabara_radio
+  3 "Let's grab melon soda at that retro kissaten around the corner first."
+    : goto #kissaten_cafe
+

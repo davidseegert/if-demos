@@ -1,0 +1,160 @@
+======================================================
+C A S T L E   G U A R D R O O M
+======================================================
+This vaulted chamber smells of roasted meats, pipe tobacco, and stale mead.
+A stout oak trestle table sits in the middle of the room, littered with empty clay flagons, greasy bones, and playing dice.
+Slumped back on a heavy bench is Roderick, the dungeon turnkey, snoring loudly with his mouth wide open.
+On the far wall, an iron-bound weapon rack stands half-emptied.
+\n
+Exits: To the WEST is the stone hallway. To the NORTH, an iron portcullis leads out to the Castle Courtyard.
+\n
+? = 0 $$guard_bribed
+    The gate to the courtyard is down. The iron winch is locked with a heavy padlock right next to Roderick's bench.
+~
+    The iron portcullis has been raised, offering a clear escape route north into the stormy courtyard!
+
+! west
+! w
+    : goto #guard_hall
+
+! north
+! n
+    ? = 1 $$guard_bribed
+        : goto #courtyard
+    ~
+        The iron portcullis gate blocks the northern archway. It is operated by the winch beside the sleeping turnkey.
+
+@ roderick
+@ turnkey
+@ guard
+@ jailer
+@ sentry
+    A thickset guard in a grease-stained leather gambeson with a bristling red beard.
+    ! x
+    ! examine
+        Roderick is dead to the world, reeking of honeyed mead. A large brass key hangs temptingly from his belt ring.
+    ! talk
+    ! speak
+    ! greet
+    ! wake
+    ! shout
+        You speak loudly near his ear. Roderick snorts, grumbles in his sleep: »...hic... more ale, tavern wench... not another drop of water...«, then rolls over and snores even louder.
+    ! search
+    ! rob
+    ! pickpocket
+    ! steal
+    ! take key
+    ! grab key
+        ? not player_has @courtyard_key
+            ? = 0 $$guard_bribed
+                You hold your breath and gingerly reach toward his belt. Your fingers grasp the heavy brass ring. Roderick twitches and scratches his beard! With a careful twist, you slip the BRASS COURTYARD KEY off his leather loop!
+                : player_take @courtyard_key
+            ~
+                Roderick has already been relieved of his key.
+        ~
+            You have already swiped Roderick's key.
+    ! kick
+    ! hit
+    ! attack
+        You could strike him, but if he shouts or screams in pain, half a dozen garrison men-at-arms will storm down the steps in full plate armor. Better to use stealth.
+    ! give bread
+    ! give stale_bread
+        ? player_has @bread
+            You place the hard bread in front of him. He mutters »Pah... dry hardtack... give me roast capon...« without waking.
+        ~
+            You don't have any bread to give.
+    ! give coin
+    ! give gold
+        ? player_has @gold_coin
+            : set $$guard_bribed 1
+            : player_drop @gold_coin
+            You slip the gleaming gold sovereign into his leather pouch. Even half-conscious, the unmistakable chink of solid gold makes him sigh contentedly: »Blessings on ye, noble lord... the gate winch... take the crank...«
+            The path to freedom is clear!
+        ~
+            You have no gold coins on you.
+
+@ table
+@ trestle
+@ flagons
+@ dice
+@ bones
+    A heavy oak table scarred with sword gouges and grease stains.
+    ! x
+    ! examine
+        Amidst chicken bones and overturned pewter mugs sits a small leather dice cup and a bone-carved dagger stuck tip-first into the oak planking.
+    ! search
+        ? not player_has @bone_dagger
+            There is a wicked bone-carved dagger jammed into the wood, and a leather pouch of salt.
+        ~
+            Just empty mugs and stale crumbs left on the wood.
+    ! take dagger
+    ! grab dagger
+        ? not player_has @bone_dagger
+            : player_take @bone_dagger
+            You grip the horn hilt and pull hard. *THWIP!* The bone dagger slides free from the oak. You sheath it at your hip.
+        ~
+            You already have the bone dagger.
+
+@ bone_dagger
+@ dagger
+@ knife
+@ blade
+@ weapon
+    ? player_has @bone_dagger
+        ! x
+        ! examine
+            A finely balanced hunting dagger carved from elk antler with a steel-edged inner core. Its edge is razor sharp.
+        ! drop
+            : player_drop @bone_dagger
+            You set the dagger down on the table.
+        ! take
+            : player_take @bone_dagger
+            You pick the bone dagger back up.
+        ! cut
+            You test the blade against your thumb. It cuts through coarse fiber cleanly.
+
+@ courtyard_key
+@ brass_key
+@ gate_key
+    ? player_has @courtyard_key
+        ! x
+        ! examine
+            A heavy, notched brass skeleton key stamped with the castle sigil of a soaring raven. It clearly fits the courtyard portcullis winch.
+        ! drop
+            : player_drop @courtyard_key
+            You drop the brass key onto the floor.
+        ! take
+            : player_take @courtyard_key
+            You retrieve the brass key.
+
+@ gate
+@ portcullis
+@ iron_gate
+@ winch
+    The northern archway is barred by a heavy portcullis made of oak beams sheathed in spiked iron plates.
+    ! x
+    ! examine
+        The counterweight chains lead to an iron winch box fixed to the wall.
+        ? = 1 $$guard_bribed
+            The winch ratchet is released, and the portcullis hangs suspended high above the threshold.
+        ~
+            The winch handle is locked with an iron chain and a heavy brass padlock.
+    ! unlock
+    ! use key
+    ! use brass_key
+    ! use courtyard_key
+    ! open
+    ! turn
+    ! open gate
+    ! turn winch
+        ? player_has @courtyard_key
+            ? = 0 $$guard_bribed
+                : set $$guard_bribed 1
+                You slide the brass key into the winch padlock. It clicks open! You crank the iron wheel with both arms. *CLANK! RUMBLE!* The heavy spiked portcullis slowly ascends into the stone ceiling, opening the way NORTH to the Castle Courtyard!
+            ~
+                The portcullis is already raised wide open.
+        ~
+            The winch is locked with a heavy brass lock. You need the turnkey's key.
+    ! climb
+        The iron cross-bars have sharp anti-climbing spikes welded along every spar. Climbing over it is impossible.
+

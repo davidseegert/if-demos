@@ -1,0 +1,94 @@
+^ show_hint
+    ' Three-tier, progress-dependent hint system
+    & phase 1
+
+    ; set &phase 1
+    ? or_all $gate_open $grate_open $rope_attached
+        ; set &phase 2
+    ? $antidote_brewed
+        ; set &phase 3
+    ? $baron_healed
+        ; set &phase 4
+    ? $secret_passage_open
+        ; set &phase 5
+    ? $circle_broken
+        ; set &phase 6
+    ? $malachar_defeated
+        ; set &phase 7
+
+    ? != &phase $hint_phase
+        ; set $hint_phase &phase
+        ; set $hint_level 0
+
+    ; set $hint_level min 3 + 1 $hint_level
+
+    [[B]]Train of Thought (Level $hint_level of 3)[[/B]]
+    ? = 1 &phase
+        ? = 1 $hint_level
+            The castle gate to the north is sealed, yet every fortress has weak spots — and every guard has a price. Ask around in the village square, the tavern, and the smithy, and ask people about one another — each knows something different.
+        ~ = 2 $hint_level
+            There are three ways over or under the wall: the sealed pass or hot spiced wine for Halvar from the tavern, the rusted drain grate with oil and a crowbar from the smithy, or a long grappling rope from the old watermill west of the Darkwood.
+        ~
+            Choose your way into the castle:
+            1) In the tavern (west of the village square) you can distract the messenger (nudge the table or bribe the innkeeper) and take the pass — or buy spiced wine for 3 silver thalers for gate guard Halvar.
+            2) In the smithy (east of the village square) lie an oil can and a crowbar for the drain grate to the right of the castle gate.
+            3) At the mill (south -> west from the Darkwood) you receive a grappling rope for the castle wall after freeing the millwheel.
+
+    ? = 2 &phase
+        ? = 1 $hint_level
+            In the east tower lies the court alchemist's laboratory, yet Baron Konrad's poisoning with shadowlily requires both the right herb and a pure carrier substance so the essence does not evaporate.
+        ~ = 2 $hint_level
+            Read the recipe book in the alchemy lab and look around south of the Darkwood in the old herb hut. Moonherb alone is not enough for the alembic — you need either silverroot tincture or fresh spring water in a flask from the castle well.
+        ~
+            How to brew the antidote:
+            1) Fetch glowing moonherb from the hollow oak in the Darkwood.
+            2) Get either the silverroot tincture from the herb hut (Darkwood -> south) OR the empty crystal flask there and fill it with spring water at the well in the courtyard.
+            3) Go east from the courtyard into the alchemy lab and distill both at the alchemy alembic.
+
+    ? = 3 &phase
+        ? = 1 $hint_level
+            You already carry the saving remedy with you. Baron Konrad still lies in the chambers beyond the northern portal.
+        ~ = 2 $hint_level
+            Go north from the courtyard into the Great Hall and administer the antidote to Baron Konrad on his sickbed.
+        ~
+            Go into the courtyard and continue north into the Great Hall. Give or use the antidote on Baron Konrad there.
+
+    ? = 4 &phase
+        ? = 1 $hint_level
+            Malachar is hiding deep beneath the castle. Old buildings often conceal their passages behind splendor and heraldic emblems.
+        ~ = 2 $hint_level
+            Examine the large tapestry on the north wall of the Great Hall. The mechanism behind it responds to an heirloom of the castellan from the dungeon, to a black stone from the abbey ruins, or to the right Latin word.
+        ~
+            Push aside the tapestry in the Great Hall and open the raven statue in one of three ways:
+            1) Free Castellan Wolfram in the dungeon (with a lit torch from the courtyard and the lockpick from the skeleton or a tool) and place his signet ring into the statue.
+            2) Open the sarcophagus in the abbey ruins with the crowbar and use the black runestone.
+            3) Solve Brother Anselm's riddle in the abbey ruins and speak the password CORVUS before the statue.
+
+    ? = 5 &phase
+        ? = 1 $hint_level
+            Down in the crypt, a glowing blood warding circle shields the Grand Inquisitor. An unprepared attack bounces off this dark power.
+        ~ = 2 $hint_level
+            You must first break Malachar's warding circle: with consecrated silver from the abbey ruins, alchemical acid, Master Berthold's fire oil from the back dungeon wing, the united guard (Baron + Castellan), or three solid proofs from kitchen, library, and battlements.
+        ~
+            Break the warding circle in the crypt in one of the following ways:
+            - Bless the silver cross from the abbey sarcophagus with Brother Anselm and hold it against the warding circle.
+            - Open the iron chest in the alchemy lab (with the rusty key from the village well, lockpick, or guard key) and brew vitriol acid from sulfur + poison vial.
+            - Free Master Berthold behind the crumbly dungeon wall and use his fire oil (or your sword tempered with it).
+            - Summon the healed Baron and freed Castellan Wolfram — or gather chalice (castle kitchen), charter (library secret compartment), and dispatch (battlements) to expose him.
+
+    ? = 6 &phase
+        ? = 1 $hint_level
+            The warding circle is shattered! Malachar now stands defenseless before the blood altar.
+        ~ = 2 $hint_level
+            Strike your decisive blow against Malachar or the blood altar — with a forged blade, consecrated silver cross, acid, fire oil, the castle guard, or your three proofs.
+        ~
+            Use your strongest weapon directly against Malachar (or speak to him to choose your deed): forged knight's sword from the smithy, consecrated silver cross, vitriol acid, the united castle guard, or exposing him with your three proofs.
+
+    ? = 7 &phase
+        The adventure is already victoriously completed!
+
+    ? and = $_room "#mill" not $millwheel_free
+        \n
+        Location hint (Mill): The rust on the shaft must first be loosened with lubricating oil. Afterward, the wedged branch can be removed with a sturdy lever or a forged blade — Mara rewards you with the grappling rope.
+
+    Type HINT again for more detailed thoughts, if needed.

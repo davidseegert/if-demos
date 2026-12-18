@@ -1,0 +1,164 @@
+' 08 - Burgkueche (Beweis 1/3), Bibliothek (Geheimfach,
+' Beweis 2/3, Siegelstempel) und Wehrgang (Beweis 3/3,
+' Sturmglocke, Depeschenfaelschung).
+
+TEST martha_sprechen_und_speisekammer_hinweis
+    : goto #burgkueche
+    INPUT sprich martha
+    OUTPUT goss etwas Bläuliches in den Wein
+    OUTPUT Schaut auch in die Speisekammer
+    EXPECT $$martha_gesprochen
+    EXPECT $$wissen_mondkraut
+
+TEST kelch_ist_beweis_eins_drittel
+    : goto #burgkueche
+    INPUT nimm kelch
+    OUTPUT handfesten Beweis (1/3)
+    EXPECT $$beweis_kelch
+    EXPECT $$gift_erkannt
+    EXPECT player_has @kelch
+    INPUT trinke kelch
+    OUTPUT in den Schwarzen Schlaf stürzen
+
+TEST kelch_untersuchen_und_riechen_erkennt_gift
+    : goto #burgkueche
+    INPUT untersuche kelch
+    OUTPUT Sud der Schattenlilie
+    EXPECT $$gift_erkannt
+    INPUT rieche kelch
+    OUTPUT scharfer, bitter-mandeliger Duft
+
+TEST martha_zeigt_sich_erleichtert_beim_kelch
+    : goto #burgkueche
+    : player_take @kelch
+    INPUT zeige kelch martha
+    OUTPUT genau das ist der Kelch des Barons
+
+TEST brot_nehmen_essen_und_behalten
+    : goto #burgkueche
+    INPUT nimm brot
+    OUTPUT wickelst den Laib Bauernbrot in ein Tuch
+    EXPECT $$brot_genommen
+    INPUT iss brot
+    OUTPUT bewahrst du für jemanden in Not auf
+    EXPECT player_has @brot
+
+TEST speisekammer_oeffnen_findet_notiz
+    : goto #burgkueche
+    INPUT oeffne speisekammer
+    OUTPUT kein Zeuge darf die Treppe überleben
+    EXPECT $$speisekammer_offen
+    INPUT durchsuche speisekammer
+    OUTPUT keine weiteren Geheimnisse
+    INPUT schliesse speisekammer
+    OUTPUT drückst die hölzerne Tür der Speisekammer wieder leise ins Schloss
+
+TEST fackel_am_herdfeuer_entzuenden
+    : goto #burgkueche
+    : player_take @fackel
+    INPUT benutze fackel mit herdfeuer
+    OUTPUT streckst deine Pechfackel ins prasselnde Herdfeuer
+    EXPECT $$fackel_brennt
+
+TEST lesepult_verraet_geheimfach
+    : goto #bibliothek
+    INPUT lies lesepult
+    OUTPUT Chronik der Schwarzen Schwingen ruht fest im großen Bücherregal
+    EXPECT $$wissen_geheimfach
+    EXPECT $$wissen_krypta
+
+TEST buecherregal_menue_wird_angezeigt
+    : goto #bibliothek
+    INPUT nimm chronik
+    OUTPUT Welchen Folianten möchtest du aus dem Regal ziehen
+    OUTPUT Traktat über die Pest
+    OUTPUT Steuerrolle von 1345
+    OUTPUT Chronik der Schwarzen Schwingen
+    OUTPUT Keines der Bücher anrühren
+
+TEST urkunde_und_siegel_im_geheimfach
+    : goto #bibliothek
+    INPUT nimm chronik
+    OUTPUT Welchen Folianten möchtest du aus dem Regal ziehen?
+    INPUT 3
+    OUTPUT Geheimfach frei
+    EXPECT $$geheimfach_offen
+    EXPECT $$chronik_gelesen
+    INPUT lies urkunde
+    OUTPUT überschreibt
+    INPUT nimm urkunde
+    OUTPUT sicherst sie als Beweis (2/3)
+    EXPECT $$beweis_urkunde
+    INPUT nimm wachssiegel
+    OUTPUT Siegelstempel der Inquisition an dich
+    EXPECT $$siegelstempel_genommen
+    EXPECT player_has @wachssiegel
+
+TEST buecherregal_falscher_foliant_oeffnet_nichts
+    : goto #bibliothek
+    INPUT nimm chronik
+    INPUT 1
+    OUTPUT nur Staub und leere Pappe
+    EXPECT not $$geheimfach_offen
+
+TEST urkunde_vor_dem_oeffnen_versteckt
+    : goto #bibliothek
+    INPUT nimm urkunde
+    EXPECT not player_has @urkunde
+    EXPECT not $$beweis_urkunde
+    INPUT durchsuche buecherregal
+    OUTPUT hohles Fach
+
+TEST sturmglocke_laute_einmal_und_nicht_zweimal
+    : goto #wehrgang
+    INPUT laeute sturmglocke
+    OUTPUT DONG! DONG! DONG!
+    EXPECT $$sturmglocke_gelaeutet
+    INPUT laeute sturmglocke
+    OUTPUT bereits wachsam
+
+TEST taubenschlag_depesche_ist_beweis_drei_drittel
+    : goto #wehrgang
+    INPUT nimm taubenschlag
+    OUTPUT Eildepesche
+    EXPECT $$depesche_gefunden
+    EXPECT $$beweis_depesche
+    EXPECT $$wissen_soeldner
+    EXPECT player_has @depesche
+    INPUT lies depesche
+    OUTPUT Hauptmann Hagen im Rabenpass
+    OUTPUT dreißig Söldnern
+
+TEST depesche_ohne_siegel_nicht_faelschbar
+    : goto #wehrgang
+    : player_take @depesche
+    : set $$depesche_gefunden true
+    INPUT faelsche depesche
+    OUTPUT offizielle Wachssiegel der Inquisition
+    EXPECT not $$depesche_gefaelscht
+
+TEST depesche_mit_siegelstempel_faelschen
+    : goto #wehrgang
+    : player_take @depesche
+    : set $$depesche_gefunden true
+    : player_take @wachssiegel
+    INPUT benutze wachssiegel mit depesche
+    OUTPUT Gegenbefehl zum sofortigen Abzug
+    EXPECT $$depesche_gefaelscht
+    INPUT faelsche depesche
+    OUTPUT bereits mit einem gefälschten Gegenbefehl versehen
+
+TEST taubenschlag_nach_abflug_leer
+    : goto #wehrgang
+    : set $$depesche_gefunden true
+    : set $$depesche_gefaelscht true
+    INPUT nimm taubenschlag
+    OUTPUT bereits mit deinem gefälschten Gegenbefehl in die Nacht davongeflogen
+
+TEST zinnen_seil_vom_wehrgang_befestigen
+    : goto #wehrgang
+    : player_take @seil
+    INPUT benutze seil mit zinnen
+    OUTPUT knüpfst das Seil fest um eine der Steinzinnen
+    EXPECT $$seil_befestigt
+    EXPECT not player_has @seil

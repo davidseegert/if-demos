@@ -1,0 +1,105 @@
+======================================================
+F O R G O T T E N   S A N C T U A R Y
+======================================================
+You stand inside a lost chapel carved directly from the living bedrock of Blackstone Ridge.
+Fluted stone pillars rise toward a rib-vaulted ceiling lost in shadows.
+Faded frescoes depicting celestial battles flake from the walls.
+\n
+In the center of the apse stands an ancient monolithic Sun Altar of white marble.
+Upon the front face of the altar is a circular socket ringed with engraved solar rays.
+Above the altar, a hidden shaft in the high rock ceiling allows a single ray of stormy moonlight to pierce the gloom.
+\n
+Behind the altar, a secret spiral staircase carved into the natural rock leads directly UP toward the Castle Courtyard!
+\n
+? = 0 $$altar_gem_placed
+    The spiral staircase at the back of the chapel is blocked by a massive, counterbalanced slab of granite!
+~
+    The monolithic granite slab has ground aside, revealing the open spiral staircase leading UP into the fresh night air!
+
+! east
+! e
+    : goto #crypt
+
+! up
+! u
+! stairs
+! climb
+    ? = 1 $$altar_gem_placed
+        : goto #courtyard
+    ~
+        A massive granite slab blocks the staircase. The slab's mechanical counterweights are connected to the central Sun Altar.
+
+! north
+! n
+! south
+! s
+! west
+! w
+    The solid bedrock cavern walls enclose the sanctuary on all other sides.
+
+@ altar
+@ sun_altar
+@ stone_altar
+@ marble_altar
+@ socket
+    A massive altar of snow-white marble veined with streaks of gold.
+    ! x
+    ! examine
+        The altar is cold and silent. In its center is a circular indentation, perfectly sized to receive a large round gemstone.
+        ? = 1 $$altar_gem_placed
+            The Blood Ruby is firmly seated in the socket, glowing with intense, pulsating crimson light!
+        ~
+            The socket sits empty, waiting for its lost focus stone.
+    ! touch
+        The marble feels surprisingly smooth, polished by centuries of devotion.
+    ! use ruby
+    ! use ruby_gem
+    ! place ruby
+    ! put ruby
+    ! put ruby in altar
+    ! insert ruby
+    ! use ruby on altar
+    ! use ruby_gem on altar
+        ? player_has @ruby_gem
+            ? = 0 $$altar_gem_placed
+                : set $$altar_gem_placed 1
+                : player_drop @ruby_gem
+                You press the multifaceted Blood Ruby into the circular socket of the Sun Altar.
+                \n
+                *CLICK!*
+                \n
+                It snaps into place with mathematical precision! Suddenly, the beam of moonlight striking the gem fractures into a brilliant cascade of blinding crimson and golden light!
+                Deep grinding gears rumble inside the bedrock. The massive granite barrier at the rear of the sanctuary slowly slides into the floor with a mighty groan, revealing the open staircase leading UP into the Courtyard!
+            ~
+                The ruby is already in place.
+        ~
+            You do not have the ruby gem to place into the altar socket.
+    ! take ruby
+    ! remove ruby
+        ? = 1 $$altar_gem_placed
+            Intricate silver prongs have clamped down around the jewel's edges, locking it permanently into the ritual mechanism. It cannot be dislodged now.
+        ~
+            There is no ruby in the altar.
+
+@ pillars
+@ columns
+@ fluted_pillars
+    Tall columns carved with entwined ivy and gargoyle motifs supporting the soaring vaulted ceiling.
+    ! x
+    ! examine
+        The masonry is exquisite, dating back to the earliest founding of the castle four centuries ago.
+    ! touch
+        Rough stone where the centuries have eroded the detailing.
+
+@ frescoes
+@ paintings
+@ walls
+@ murals
+    Ancient religious murals depicting warriors battling winged fiends.
+    ! x
+    ! examine
+        The gold leaf has peeled, but the noble expressions of the knights still burn through the soot of ages.
+    ! scrape
+    ! touch
+        Dry plaster flakes drift onto your fingertips like fragrant snow.
+

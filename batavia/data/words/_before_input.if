@@ -1,0 +1,2 @@
+^ _before_input
+    ' No per-turn status line. Use status (or score) on demand.

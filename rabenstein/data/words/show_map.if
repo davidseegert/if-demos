@@ -1,0 +1,24 @@
+^ show_map
+    ' Dynamic overview map of Rabental and Castle Rabenstein
+    [[B]]Map of Rabental[[/B]]
+    ? $secret_passage_open
+        |                      [Crypt]
+        |                         | (down/N)
+    |[Castle Kitchen] -- [Great Hall] -- [Library]
+    |                         |
+    ? $wall_open
+        |     [Berthold] -- [Dungeon] -- [Courtyard] -- [Alchemy Lab]
+    ~
+        |                   [Dungeon] -- [Courtyard] -- [Alchemy Lab]
+        |                                     |   \ (up)
+        |                                     |    [Battlements]
+        |                                     | (Gate / Grate / Rope)
+        |                               [Castle Gate]
+        |                                     |
+    |[Tavern] ------ [Village Square] ---- [Smithy]
+    |                                     |
+    |[Mill] ---------- [Darkwood] ---- [Abbey Ruins] -- [Graveyard]
+    |                      |
+    |                  [Herb Hut]
+
+    Current location: $_room_name

@@ -1,0 +1,739 @@
+' 12 - Alle Kulissen-Begutachtungen (globaler Untersuche-Dispatcher)
+
+TEST kulisse_alchemielabor
+    : goto #alchemielabor
+    INPUT untersuche turmzimmer
+    OUTPUT Das runde Turmzimmer.
+    INPUT untersuche turmgemach
+    OUTPUT Das runde Turmzimmer.
+    INPUT untersuche turm
+    OUTPUT Das runde Turmzimmer.
+    INPUT untersuche gemach
+    OUTPUT Das runde Turmzimmer.
+    INPUT untersuche turmzimmers
+    OUTPUT Das runde Turmzimmer.
+    INPUT untersuche glaskolben
+    OUTPUT Ein gläserner Kolben auf dem Arbeitstisch.
+    INPUT untersuche moerser
+    OUTPUT Ein steinerner Mörser.
+    INPUT untersuche kraeuterbuendel
+    OUTPUT Ein Bündel getrockneter Kräuter.
+    INPUT untersuche kräuterbündel
+    OUTPUT Ein Bündel getrockneter Kräuter.
+    INPUT untersuche buendel
+    OUTPUT Ein Bündel getrockneter Kräuter.
+    INPUT untersuche bündel
+    OUTPUT Ein Bündel getrockneter Kräuter.
+    INPUT untersuche kraeuter
+    OUTPUT Getrocknete Kräuter.
+    INPUT untersuche kräuter
+    OUTPUT Getrocknete Kräuter.
+    INPUT untersuche wand
+    OUTPUT Die Wand des Turmzimmers.
+    INPUT untersuche boden
+    OUTPUT Der Boden des Turmzimmers.
+    INPUT untersuche deckel
+    OUTPUT Der Deckel der Eisentruhe.
+    INPUT untersuche wendeltreppe
+    OUTPUT Die Wendeltreppe führt hinab.
+
+TEST kulisse_alchemisten_zelle
+    : goto #alchemisten_zelle
+    INPUT untersuche kerkerwand
+    OUTPUT Die durchbrochene Wand.
+    INPUT untersuche wand
+    OUTPUT Die durchbrochene Wand.
+    INPUT untersuche loch
+    OUTPUT Das enge Loch in der Kerkerwand.
+    INPUT untersuche durchbruch
+    OUTPUT Das enge Loch in der Kerkerwand.
+    INPUT untersuche mauerbruch
+    OUTPUT Das enge Loch in der Kerkerwand.
+    INPUT untersuche kerkerzelle
+    OUTPUT Die enge Kerkerzelle.
+    INPUT untersuche quadern
+    OUTPUT Die kalten Quadern der Kerkerzelle.
+    INPUT untersuche quader
+    OUTPUT Die kalten Quadern der Kerkerzelle.
+    INPUT untersuche steine
+    OUTPUT Die kalten Quadern der Kerkerzelle.
+    INPUT untersuche gelenke
+    OUTPUT Die wunden Gelenke Meister Bertholds.
+    INPUT untersuche rocktasche
+    OUTPUT Die Rocktasche Meister Bertholds.
+    INPUT untersuche flaeschchen
+    OUTPUT Ein kleines Fläschchen.
+    INPUT untersuche fläschchen
+    OUTPUT Ein kleines Fläschchen.
+    INPUT untersuche bertholds
+    OUTPUT Meister Berthold.
+
+TEST kulisse_bibliothek
+    : goto #bibliothek
+    INPUT untersuche burgbibliothek
+    OUTPUT Die Burgbibliothek.
+    INPUT untersuche bibliothek
+    OUTPUT Die Burgbibliothek.
+    INPUT untersuche eichenregale
+    OUTPUT Hohe Eichenregale voller Folianten.
+    INPUT untersuche eichenregal
+    OUTPUT Hohe Eichenregale voller Folianten.
+    INPUT untersuche regale
+    OUTPUT Hohe Eichenregale voller Folianten.
+    INPUT untersuche regal
+    OUTPUT Hohe Eichenregale voller Folianten.
+    INPUT untersuche pergamentrollen
+    OUTPUT Alte Pergamentrollen.
+    INPUT untersuche rollen
+    OUTPUT Alte Pergamentrollen.
+    INPUT untersuche pergament
+    OUTPUT Alte Pergamentrollen.
+    INPUT untersuche folianten
+    OUTPUT Schweinslederne Folianten.
+    INPUT untersuche foliant
+    OUTPUT Schweinslederne Folianten.
+    INPUT untersuche papier
+    OUTPUT Altes Papier.
+    INPUT untersuche bienenwachs
+    OUTPUT Bienenwachs.
+    INPUT untersuche wachs
+    OUTPUT Bienenwachs.
+    INPUT untersuche raum
+    OUTPUT Die stille Burgbibliothek.
+    INPUT untersuche wand
+    OUTPUT Die Rückwand mit dem hohen Bücherregal.
+    INPUT untersuche rueckwand
+    OUTPUT Die Rückwand mit dem hohen Bücherregal.
+    INPUT untersuche rückwand
+    OUTPUT Die Rückwand mit dem hohen Bücherregal.
+    INPUT untersuche durchgang
+    OUTPUT Der Durchgang führt hinaus.
+    INPUT untersuche wandfach
+    OUTPUT Ein verborgenes Wandfach.
+    INPUT untersuche geheimfach
+    OUTPUT Ein verborgenes Wandfach.
+    INPUT untersuche fach
+    OUTPUT Ein verborgenes Wandfach.
+    INPUT untersuche buechern
+    OUTPUT Die Bücher im Regal.
+    INPUT untersuche büchern
+    OUTPUT Die Bücher im Regal.
+
+TEST kulisse_burghof
+    : goto #burghof
+    INPUT untersuche burghof
+    OUTPUT Der weite, gepflasterte Innenhof.
+    INPUT untersuche innenhof
+    OUTPUT Der weite, gepflasterte Innenhof.
+    INPUT untersuche hof
+    OUTPUT Der weite, gepflasterte Innenhof.
+    INPUT untersuche innenhofs
+    OUTPUT Der weite, gepflasterte Innenhof.
+    INPUT untersuche boden
+    OUTPUT Der gepflasterte Boden des Innenhofs.
+    INPUT untersuche pflaster
+    OUTPUT Der gepflasterte Boden des Innenhofs.
+    INPUT untersuche steinpflaster
+    OUTPUT Der gepflasterte Boden des Innenhofs.
+    INPUT untersuche wehrgaenge
+    OUTPUT Hohe Wehrgänge.
+    INPUT untersuche wehrgänge
+    OUTPUT Hohe Wehrgänge.
+    INPUT untersuche wehrgang
+    OUTPUT Hohe Wehrgänge.
+    INPUT untersuche bergfried
+    OUTPUT Der mächtige Bergfried.
+    INPUT untersuche nachthimmel
+    OUTPUT Der dunkle Nachthimmel.
+    INPUT untersuche himmel
+    OUTPUT Der dunkle Nachthimmel.
+    INPUT untersuche aufgang
+    OUTPUT Der Aufgang zum Wehrgang.
+    INPUT untersuche wandhalterung
+    OUTPUT Eine eiserne Wandhalterung.
+    INPUT untersuche halterung
+    OUTPUT Eine eiserne Wandhalterung.
+    INPUT untersuche portal
+    OUTPUT Das Portal zum Rittersaal.
+    INPUT untersuche rittersaal
+    OUTPUT Der Rittersaal liegt im Norden.
+    INPUT untersuche wendeltreppe
+    OUTPUT Die Wendeltreppe führt hinauf.
+    INPUT untersuche stufen
+    OUTPUT Feuchte Stufen führen hinab.
+    INPUT untersuche burgpforte
+    OUTPUT Die äußere Burgpforte liegt im Süden.
+    INPUT untersuche brunnen
+    OUTPUT Ein steinerner Brunnen mit Quellwasser.
+
+TEST kulisse_burgkueche
+    : goto #burgkueche
+    INPUT untersuche burgkueche
+    OUTPUT Die gewölbte Burgküche.
+    INPUT untersuche burgküche
+    OUTPUT Die gewölbte Burgküche.
+    INPUT untersuche kuechenhaus
+    OUTPUT Die gewölbte Burgküche.
+    INPUT untersuche kueche
+    OUTPUT Die gewölbte Burgküche.
+    INPUT untersuche küche
+    OUTPUT Die gewölbte Burgküche.
+    INPUT untersuche hitze
+    OUTPUT Wohlige Hitze erfüllt die Küche.
+    INPUT untersuche geruch
+    OUTPUT Der Geruch nach gebratenem Lauch und Brot.
+    INPUT untersuche duft
+    OUTPUT Der Geruch nach gebratenem Lauch und Brot.
+    INPUT untersuche lauch
+    OUTPUT Gebratener Lauch.
+    INPUT untersuche anrichtetisch
+    OUTPUT Auf dem Anrichtetisch stehen Kelch und Brot.
+    INPUT untersuche seitenwand
+    OUTPUT Die Seitenwand mit der Speisekammer.
+    INPUT untersuche wand
+    OUTPUT Die Seitenwand mit der Speisekammer.
+    INPUT untersuche gewoelbe
+    OUTPUT Das Küchengewölbe.
+    INPUT untersuche gewölbe
+    OUTPUT Das Küchengewölbe.
+    INPUT untersuche tuer
+    OUTPUT Die Bogentür führt hinaus.
+    INPUT untersuche bogentuer
+    OUTPUT Die Bogentür führt hinaus.
+    INPUT untersuche bogentür
+    OUTPUT Die Bogentür führt hinaus.
+    INPUT untersuche tür
+    OUTPUT Die Bogentür führt hinaus.
+    INPUT untersuche kamin
+    OUTPUT Die Flammen brennen hoch und heiß.
+    INPUT untersuche flammen
+    OUTPUT Lodernde Flammen.
+    INPUT untersuche feuer
+    OUTPUT Glühende Glut.
+    INPUT untersuche glut
+    OUTPUT Glühende Glut.
+    INPUT untersuche suppe
+    OUTPUT Dampfende Suppe.
+    INPUT untersuche augen
+    OUTPUT Marthas Augen blicken nervös zur Tür.
+    INPUT untersuche marthas
+    OUTPUT Martha.
+
+TEST kulisse_burgpforte
+    : goto #burgpforte
+    INPUT untersuche burgpforte
+    OUTPUT Das äußere Burgtor.
+    INPUT untersuche wehrmauern
+    OUTPUT Die düsteren Wehrmauern.
+    INPUT untersuche wehrmauer
+    OUTPUT Die düsteren Wehrmauern.
+    INPUT untersuche torbogen
+    OUTPUT Der schwere Torbogen.
+    INPUT untersuche festungsmauer
+    OUTPUT Die Festungsmauer neben dem Tor.
+    INPUT untersuche durchgang
+    OUTPUT Der Durchgang durch das Haupttor.
+    INPUT untersuche hellebarde
+    OUTPUT Die Hellebarde der Torwache.
+    INPUT untersuche nachtkaelte
+    OUTPUT Die feuchte Nachtkälte.
+    INPUT untersuche nachtkälte
+    OUTPUT Die feuchte Nachtkälte.
+    INPUT untersuche seil
+    OUTPUT Ein langes Seil mit Enterhaken.
+    INPUT untersuche enterhakenseil
+    OUTPUT Ein langes Seil mit Enterhaken.
+    INPUT untersuche enterhaken
+    OUTPUT Ein langes Seil mit Enterhaken.
+
+TEST kulisse_dorfplatz
+    : goto #dorfplatz
+    INPUT untersuche dorfplatz
+    OUTPUT Der verlassene Dorfplatz.
+    INPUT untersuche platz
+    OUTPUT Der verlassene Dorfplatz.
+    INPUT untersuche dorfplatzes
+    OUTPUT Der verlassene Dorfplatz.
+    INPUT untersuche regentropfen
+    OUTPUT Kalte Regentropfen.
+    INPUT untersuche tropfen
+    OUTPUT Kalte Regentropfen.
+    INPUT untersuche kopfsteinpflaster
+    OUTPUT Das Kopfsteinpflaster des Dorfplatzes.
+    INPUT untersuche pflaster
+    OUTPUT Das Kopfsteinpflaster des Dorfplatzes.
+    INPUT untersuche vordach
+    OUTPUT Das Vordach am Rand des Dorfplatzes.
+    INPUT untersuche lumpen
+    OUTPUT Die Lumpen des alten Albrecht.
+    INPUT untersuche weg
+    OUTPUT Ein steiler Weg führt hinauf.
+    INPUT untersuche schenke
+    OUTPUT Die Schenke liegt im Westen.
+    INPUT untersuche schmiede
+    OUTPUT Die Dorfschmiede liegt im Osten.
+    INPUT untersuche dorfschmiede
+    OUTPUT Die Dorfschmiede liegt im Osten.
+    INPUT untersuche feuer
+    OUTPUT In der Dorfschmiede glüht ein Feuer.
+    INPUT untersuche finsterwald
+    OUTPUT Der Finsterwald liegt im Süden.
+    INPUT untersuche wald
+    OUTPUT Der Finsterwald liegt im Süden.
+    INPUT untersuche brunneneimer
+    OUTPUT Der hochgezogene Eimer am Brunnen.
+    INPUT untersuche rand
+    OUTPUT Der Rand des Dorfplatzes.
+
+TEST kulisse_finsterwald
+    : goto #finsterwald
+    INPUT untersuche finsterwald
+    OUTPUT Der düstere Finsterwald.
+    INPUT untersuche wald
+    OUTPUT Der düstere Finsterwald.
+    INPUT untersuche tannen
+    OUTPUT Knorrige Tannen.
+    INPUT untersuche eichen
+    OUTPUT Uralte Eichen.
+    INPUT untersuche nachthimmel
+    OUTPUT Der schwarze Nachthimmel.
+    INPUT untersuche himmel
+    OUTPUT Der schwarze Nachthimmel.
+    INPUT untersuche bodennebel
+    OUTPUT Dichter Bodennebel.
+    INPUT untersuche nebel
+    OUTPUT Dichter Bodennebel.
+    INPUT untersuche finger
+    OUTPUT Knorrige Äste ragen wie schwarze Finger empor.
+    INPUT untersuche aeste
+    OUTPUT Knorrige Äste ragen wie schwarze Finger empor.
+    INPUT untersuche äste
+    OUTPUT Knorrige Äste ragen wie schwarze Finger empor.
+    INPUT untersuche wegesrand
+    OUTPUT Ein schmaler Pfad.
+    INPUT untersuche weg
+    OUTPUT Ein schmaler Pfad.
+    INPUT untersuche pfad
+    OUTPUT Ein schmaler Pfad.
+    INPUT untersuche wurzeln
+    OUTPUT Feuchte Wurzeln der Eiche.
+    INPUT untersuche wurzel
+    OUTPUT Feuchte Wurzeln der Eiche.
+    INPUT untersuche baeume
+    OUTPUT Uralte Bäume.
+    INPUT untersuche bäume
+    OUTPUT Uralte Bäume.
+    INPUT untersuche boegen
+    OUTPUT Verfallene Bögen.
+    INPUT untersuche bögen
+    OUTPUT Verfallene Bögen.
+    INPUT untersuche klosterruine
+    OUTPUT Die Klosterruine liegt im Osten.
+    INPUT untersuche ruine
+    OUTPUT Die Klosterruine liegt im Osten.
+    INPUT untersuche kloster
+    OUTPUT Die Klosterruine liegt im Osten.
+    INPUT untersuche wasser
+    OUTPUT Irgendwo rauscht Wasser.
+    INPUT untersuche muehle
+    OUTPUT Die alte Mühle liegt im Westen.
+    INPUT untersuche mühle
+    OUTPUT Die alte Mühle liegt im Westen.
+    INPUT untersuche kraeuterhuette
+    OUTPUT Die Kräuterhütte liegt im Süden.
+    INPUT untersuche kräuterhütte
+    OUTPUT Die Kräuterhütte liegt im Süden.
+    INPUT untersuche huette
+    OUTPUT Die Kräuterhütte liegt im Süden.
+    INPUT untersuche hütte
+    OUTPUT Die Kräuterhütte liegt im Süden.
+
+TEST kulisse_friedhof
+    : goto #friedhof
+    INPUT untersuche friedhof
+    OUTPUT Der alte Dorffriedhof.
+    INPUT untersuche dorffriedhof
+    OUTPUT Der alte Dorffriedhof.
+    INPUT untersuche holzkreuze
+    OUTPUT Schiefe Holzkreuze.
+    INPUT untersuche kreuze
+    OUTPUT Schiefe Holzkreuze.
+    INPUT untersuche grabsteine
+    OUTPUT Verwitterte Grabsteine.
+    INPUT untersuche trauerweiden
+    OUTPUT Trauerweiden im Nebel.
+    INPUT untersuche weiden
+    OUTPUT Trauerweiden im Nebel.
+    INPUT untersuche nebel
+    OUTPUT Dichter Nebel.
+    INPUT untersuche hang
+    OUTPUT Ein stiller Hang.
+    INPUT untersuche wasserspeier
+    OUTPUT Steinerne Wasserspeier.
+    INPUT untersuche wasserspeiern
+    OUTPUT Steinerne Wasserspeier.
+    INPUT untersuche ecke
+    OUTPUT Eine stille Ecke.
+    INPUT untersuche friedhofsmauer
+    OUTPUT Die Friedhofsmauer.
+    INPUT untersuche mauer
+    OUTPUT Die Friedhofsmauer.
+    INPUT untersuche efeu
+    OUTPUT Dichtes Efeu.
+    INPUT untersuche stein
+    OUTPUT Ein schlichter Stein.
+    INPUT untersuche licht
+    OUTPUT Warmes Licht.
+
+TEST kulisse_kerker
+    : goto #kerker
+    : set $$fackel_brennt true
+    INPUT untersuche kerker
+    OUTPUT Das feuchte Burgverlies.
+    INPUT untersuche burgverlies
+    OUTPUT Das feuchte Burgverlies.
+    INPUT untersuche verlies
+    OUTPUT Das feuchte Burgverlies.
+    INPUT untersuche kerkergewoelbe
+    OUTPUT Das modrige Kerkergewölbe.
+    INPUT untersuche kerkergewölbe
+    OUTPUT Das modrige Kerkergewölbe.
+    INPUT untersuche gewoelbe
+    OUTPUT Das modrige Kerkergewölbe.
+    INPUT untersuche gewölbe
+    OUTPUT Das modrige Kerkergewölbe.
+    INPUT untersuche nacht
+    OUTPUT Stockfinstere Nacht.
+    INPUT untersuche dunkelheit
+    OUTPUT Stockfinstere Nacht.
+    INPUT untersuche wasser
+    OUTPUT Tropfendes Wasser.
+    INPUT untersuche tropfen
+    OUTPUT Ein leises Tropfen von Wasser.
+    INPUT untersuche ketten
+    OUTPUT Schwere Ketten.
+    INPUT untersuche hand
+    OUTPUT Deine Hand.
+    INPUT untersuche augen
+    OUTPUT Deine Augen.
+    INPUT untersuche nische
+    OUTPUT Eine offene Nische.
+    INPUT untersuche knochenfinger
+    OUTPUT Die Knochenfinger des Skeletts.
+    INPUT untersuche knochenfingern
+    OUTPUT Die Knochenfinger des Skeletts.
+    INPUT untersuche finger
+    OUTPUT Die Knochenfinger des Skeletts.
+    INPUT untersuche moertel
+    OUTPUT Kalkmörtel
+    INPUT untersuche mörtel
+    OUTPUT Kalkmörtel
+    INPUT untersuche steine
+    OUTPUT Kalkmörtel
+    INPUT untersuche durchbruch
+    OUTPUT Der Durchbruch in der Westwand.
+    INPUT untersuche mauerbruch
+    OUTPUT Der Durchbruch in der Westwand.
+    INPUT untersuche stufen
+    OUTPUT Die Stufen führen hinauf.
+    INPUT untersuche treppenabsatz
+    OUTPUT Der feuchte Treppenabsatz.
+    INPUT untersuche fackel
+    OUTPUT Eine Pechfackel.
+    INPUT untersuche skeletts
+    OUTPUT Ein altes Skelett.
+
+TEST kulisse_klosterruine
+    : goto #klosterruine
+    INPUT untersuche klosterruine
+    OUTPUT Die alte Abtei St. Severin.
+    INPUT untersuche abtei
+    OUTPUT Die alte Abtei St. Severin.
+    INPUT untersuche kloster
+    OUTPUT Die alte Abtei St. Severin.
+    INPUT untersuche ruine
+    OUTPUT Die alte Abtei St. Severin.
+    INPUT untersuche severin
+    OUTPUT Abt Severin.
+    INPUT untersuche mondlicht
+    OUTPUT Fahles Mondlicht.
+    INPUT untersuche licht
+    OUTPUT Fahles Mondlicht.
+    INPUT untersuche nordwand
+    OUTPUT Die Nordwand.
+    INPUT untersuche wand
+    OUTPUT Die Nordwand.
+    INPUT untersuche steinplatte
+    OUTPUT Die Steinplatte des Sarkophags.
+    INPUT untersuche deckel
+    OUTPUT Die Steinplatte des Sarkophags.
+    INPUT untersuche sarkophags
+    OUTPUT Die Steinplatte des Sarkophags.
+    INPUT untersuche dorffriedhof
+    OUTPUT Der alte Dorffriedhof liegt im Osten.
+    INPUT untersuche friedhof
+    OUTPUT Der alte Dorffriedhof liegt im Osten.
+
+TEST kulisse_kraeuterhuette
+    : goto #kraeuterhuette
+    INPUT untersuche kraeuterhuette
+    OUTPUT Die alte Kräuterhütte.
+    INPUT untersuche kräuterhuette
+    OUTPUT Die alte Kräuterhütte.
+    INPUT untersuche holzhütte
+    OUTPUT Die alte Kräuterhütte.
+    INPUT untersuche huette
+    OUTPUT Die alte Kräuterhütte.
+    INPUT untersuche hütte
+    OUTPUT Die alte Kräuterhütte.
+    INPUT untersuche fenster
+    OUTPUT Ein eingeschlagenes Fenster.
+    INPUT untersuche tisch
+    OUTPUT Ein wackliger Tisch.
+    INPUT untersuche wandbrett
+    OUTPUT Ein Wandbrett.
+
+TEST kulisse_krypta
+    : goto #krypta
+    INPUT untersuche krypta
+    OUTPUT Die unterirdische Ahnenkrypta.
+    INPUT untersuche ahnenkrypta
+    OUTPUT Die unterirdische Ahnenkrypta.
+    INPUT untersuche fackeln
+    OUTPUT Blutrote Fackeln.
+    INPUT untersuche gewoelbe
+    OUTPUT Das uralte Gewölbe.
+    INPUT untersuche gewölbe
+    OUTPUT Das uralte Gewölbe.
+    INPUT untersuche altar
+    OUTPUT Der dunkle Blutaltar.
+    INPUT untersuche blutbannkreis
+    OUTPUT Der Blut-Bannkreis.
+    INPUT untersuche blut-bannkreis
+    OUTPUT Der Blut-Bannkreis.
+    INPUT untersuche boden
+    OUTPUT Der Boden der Krypta.
+    INPUT untersuche robe
+    OUTPUT Malachars scharlachrote Robe.
+    INPUT untersuche malachars
+    OUTPUT Großinquisitor Malachar.
+    INPUT untersuche haende
+    OUTPUT Malachars erhobene Hände.
+    INPUT untersuche hände
+    OUTPUT Malachars erhobene Hände.
+    INPUT untersuche treppe
+    OUTPUT Die Treppe führt hinauf.
+    INPUT untersuche runen
+    OUTPUT Glimmende Runen.
+
+TEST kulisse_muehle
+    : goto #muehle
+    INPUT untersuche muehle
+    OUTPUT Die alte Wassermühle.
+    INPUT untersuche mühle
+    OUTPUT Die alte Wassermühle.
+    INPUT untersuche wassermuehle
+    OUTPUT Die alte Wassermühle.
+    INPUT untersuche wassermühle
+    OUTPUT Die alte Wassermühle.
+    INPUT untersuche schlucht
+    OUTPUT Eine schäumende Schlucht.
+    INPUT untersuche hang
+    OUTPUT Ein steiler Hang.
+    INPUT untersuche bolzen
+    OUTPUT Verrostete Eisenbolzen.
+    INPUT untersuche eisenbolzen
+    OUTPUT Verrostete Eisenbolzen.
+    INPUT untersuche ast
+    OUTPUT Ein verkeilter Ast.
+    INPUT untersuche welle
+    OUTPUT Die eiserne Welle.
+    INPUT untersuche vordach
+    OUTPUT Das Vordach der Mühle.
+    INPUT untersuche arme
+    OUTPUT Maras verschränkte Arme.
+    INPUT untersuche maras
+    OUTPUT Mara.
+    INPUT untersuche balken
+    OUTPUT Ein Balken neben der Tür.
+    INPUT untersuche tuer
+    OUTPUT Die Tür der Mühle.
+    INPUT untersuche tür
+    OUTPUT Die Tür der Mühle.
+    INPUT untersuche steg
+    OUTPUT Der schmale Steg.
+    INPUT untersuche wasser
+    OUTPUT Das Wasser des Mühlbachs.
+    INPUT untersuche mühlbachs
+    OUTPUT Das Wasser.
+
+TEST kulisse_rittersaal
+    : goto #rittersaal
+    INPUT untersuche rittersaal
+    OUTPUT Der große Rittersaal.
+    INPUT untersuche saal
+    OUTPUT Der große Rittersaal.
+    INPUT untersuche halle
+    OUTPUT Der große Rittersaal.
+    INPUT untersuche spitzbogenfenster
+    OUTPUT Hohe Spitzbogenfenster.
+    INPUT untersuche fenster
+    OUTPUT Hohe Spitzbogenfenster.
+    INPUT untersuche kriegsbanner
+    OUTPUT Alte Kriegsbanner.
+    INPUT untersuche banner
+    OUTPUT Alte Kriegsbanner.
+    INPUT untersuche samtvorhaenge
+    OUTPUT Samtvorhänge.
+    INPUT untersuche samtvorhänge
+    OUTPUT Samtvorhänge.
+    INPUT untersuche vorhaenge
+    OUTPUT Samtvorhänge.
+    INPUT untersuche vorhänge
+    OUTPUT Samtvorhänge.
+    INPUT untersuche vorhang
+    OUTPUT Samtvorhänge.
+    INPUT untersuche alkoven
+    OUTPUT Ein abgetrennter Alkoven.
+    INPUT untersuche himmelbett
+    OUTPUT Das Himmelbett.
+    INPUT untersuche lager
+    OUTPUT Das Lager.
+    INPUT untersuche gesicht
+    OUTPUT Ein aschfahles Gesicht.
+    INPUT untersuche nordwand
+    OUTPUT Die Nordwand mit dem Wandteppich.
+    INPUT untersuche wand
+    OUTPUT Die Nordwand mit dem Wandteppich.
+    INPUT untersuche steintreppe
+    OUTPUT Die geheime Steintreppe führt hinab.
+    INPUT untersuche treppe
+    OUTPUT Die geheime Steintreppe führt hinab.
+    INPUT untersuche portal
+    OUTPUT Das Portal führt hinaus.
+    INPUT untersuche tuer
+    OUTPUT Die hohe Tür führt hinaus.
+    INPUT untersuche tür
+    OUTPUT Die hohe Tür führt hinaus.
+    INPUT untersuche brot
+    OUTPUT Es duftet nach frischem Brot.
+    INPUT untersuche krypta
+    OUTPUT Die Ahnenkrypta liegt unter dem Saal.
+    INPUT untersuche ahnenkrypta
+    OUTPUT Die Ahnenkrypta liegt unter dem Saal.
+
+TEST kulisse_schenke
+    : goto #schenke
+    INPUT untersuche schenke
+    OUTPUT Die Schenke.
+    INPUT untersuche pfeifenrauch
+    OUTPUT Dichter Pfeifenrauch.
+    INPUT untersuche rauch
+    OUTPUT Dichter Pfeifenrauch.
+    INPUT untersuche speck
+    OUTPUT Gebratener Speck.
+    INPUT untersuche eichentresen
+    OUTPUT Der schwere Eichentresen.
+    INPUT untersuche kruege
+    OUTPUT Schwere Krüge.
+    INPUT untersuche krüge
+    OUTPUT Schwere Krüge.
+    INPUT untersuche ecke
+    OUTPUT Eine dunkle Ecke.
+    INPUT untersuche guerteltasche
+    OUTPUT Die Gürteltasche.
+    INPUT untersuche gürteltasche
+    OUTPUT Die Gürteltasche.
+    INPUT untersuche tuer
+    OUTPUT Die Tür führt hinaus.
+    INPUT untersuche tür
+    OUTPUT Die Tür führt hinaus.
+
+TEST kulisse_schmiede
+    : goto #schmiede
+    INPUT untersuche schmiede
+    OUTPUT Die alte Dorfschmiede.
+    INPUT untersuche dorfschmiede
+    OUTPUT Die alte Dorfschmiede.
+    INPUT untersuche funken
+    OUTPUT Funken stieben unter dem Vordach.
+    INPUT untersuche vordach
+    OUTPUT Das Vordach der Schmiede.
+    INPUT untersuche esse
+    OUTPUT Die glühende Esse.
+    INPUT untersuche rotlicht
+    OUTPUT Flackerndes Rotlicht.
+    INPUT untersuche arme
+    OUTPUT Verschränkte Arme.
+    INPUT untersuche steinwand
+    OUTPUT Die Steinwand.
+    INPUT untersuche wand
+    OUTPUT Die Steinwand.
+    INPUT untersuche werkbank
+    OUTPUT Die Werkbank steht an der Wand.
+    INPUT untersuche waffentonne
+    OUTPUT Eine alte Tonne.
+    INPUT untersuche tonne
+    OUTPUT Eine alte Tonne.
+
+TEST kulisse_wehrgang
+    : goto #wehrgang
+    INPUT untersuche burg
+    OUTPUT Die Burg Rabenstein.
+    INPUT untersuche glockenturm
+    OUTPUT Der Glockenturm.
+    INPUT untersuche fackeln
+    OUTPUT Fackeln im Burghof.
+    INPUT untersuche wachen
+    OUTPUT Loyale Wachen.
+    INPUT untersuche wind
+    OUTPUT Eisiger Wind.
+    INPUT untersuche gesicht
+    OUTPUT Der Wind peitscht dir ins Gesicht.
+    INPUT untersuche lichter
+    OUTPUT Die Lichter in der Tiefe.
+    INPUT untersuche rabental
+    OUTPUT Das Tal von Rabental.
+    INPUT untersuche tal
+    OUTPUT Das Tal von Rabental.
+    INPUT untersuche tiefe
+    OUTPUT Die Tiefe unter der Burg.
+    INPUT untersuche wipfel
+    OUTPUT Die schwarzen Wipfel.
+    INPUT untersuche finsterwald
+    OUTPUT Der Finsterwald.
+    INPUT untersuche glockenstuhl
+    OUTPUT Der hölzerne Glockenstuhl.
+    INPUT untersuche feste
+    OUTPUT Die Feste Rabenstein.
+    INPUT untersuche nordbruestung
+    OUTPUT Die Nordbrüstung.
+    INPUT untersuche nordbrüstung
+    OUTPUT Die Nordbrüstung.
+    INPUT untersuche bruestung
+    OUTPUT Die Nordbrüstung.
+    INPUT untersuche brüstung
+    OUTPUT Die Nordbrüstung.
+    INPUT untersuche gurren
+    OUTPUT Leises Gurren.
+    INPUT untersuche tauben
+    OUTPUT Schläfrige Tauben.
+    INPUT untersuche seil
+    OUTPUT Das verankerte Enterhakenseil.
+    INPUT untersuche enterhakenseil
+    OUTPUT Das verankerte Enterhakenseil.
+    INPUT untersuche enterhaken
+    OUTPUT Das verankerte Enterhakenseil.
+    INPUT untersuche wehrtreppe
+    OUTPUT Die steinerne Wehrtreppe.
+    INPUT untersuche treppe
+    OUTPUT Die steinerne Wehrtreppe.
+    INPUT untersuche burgpforte
+    OUTPUT Die äußere Burgpforte liegt unten.
+
+TEST kulisse_kerker_zelle_offen
+    : goto #kerker
+    : set $$fackel_brennt true
+    : set $$wand_offen true
+    INPUT untersuche zelle
+    OUTPUT Geheimzelle

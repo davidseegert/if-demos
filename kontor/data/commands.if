@@ -1,0 +1,504 @@
+! help
+! commands
+    KONTOR — A Baltic Merchant's Ledger
+    ..
+    market / prices          — inspect the local market prices
+    buy <qty> <good>         — buy goods (e.g. buy 10 grain)
+    sell <qty> <good>        — sell goods from your hold
+    ledger / cargo           — inspect hold, cargo capacity and cash
+    status                   — day, cash, goal and current port
+    sail <port>              — sail to aldenmark, ravensholm, vinterholm or veldemark
+    wait / rest              — spend a day in port
+    contract / contracts     — read the current guild contract offer
+    accept                   — sign the offered guild contract
+    deliver                  — deliver an active contract at the right port
+    rumor / gossip           — listen for market whispers
+    look / port              — describe the current port
+    hint                     — get a merchant's nudge
+    retire                   — claim your guild seat once you have 1500 marks
+    save / load / reset / quit
+    ..
+    Goods: grain, salt, herring, timber, wool, amber
+    Ports: aldenmark, ravensholm, vinterholm, veldemark
+
+! look
+! port
+! harbour
+! harbor
+! where
+    : show_port
+
+! market
+! prices
+! price
+    ? = 1 $$ended
+        The season is over. Type RETIRE to tally your ledger.
+        : return
+    : show_market
+    [[EVENT]] market
+
+! ledger
+! cargo
+! hold
+! inventory
+    Cash: $cash marks
+    Hold: $load of $capacity
+    Day $day of $max_days
+    ? = 0 $$load
+        Your hold is empty.
+    ~
+        ? > $$cargo_grain 0
+            grain: $cargo_grain
+        ? > $$cargo_salt 0
+            salt: $cargo_salt
+        ? > $$cargo_herring 0
+            herring: $cargo_herring
+        ? > $$cargo_timber 0
+            timber: $cargo_timber
+        ? > $$cargo_wool 0
+            wool: $cargo_wool
+        ? > $$cargo_amber 0
+            amber: $cargo_amber
+
+! status
+! report
+    === Merchant's Status ===
+    Day $day of $max_days  |  Port: $city  |  Weather: $weather
+    Cash: $cash marks  |  Goal: $goal marks
+    Hold: $load of $capacity
+    ? = 1 $$won
+        You hold a seat on the Hanseatic council.
+    ~ = 1 $$ended
+        The season is closed. Type RETIRE to tally your ledger.
+    ~
+        Keep trading until you hold $goal marks, then type RETIRE.
+
+! buy <number$qty> <word$good>
+    ? = 1 $$ended
+        The season is over. Type RETIRE to tally your ledger.
+        : return
+    ? < $qty 1
+        Quantity must be at least 1.
+        : return
+    : set &price 0
+    ? = $good "grain"
+        ? = $$city "aldenmark"
+            : set &price $$p_aldenmark_grain
+        ~ = $$city "ravensholm"
+            : set &price $$p_ravensholm_grain
+        ~ = $$city "vinterholm"
+            : set &price $$p_vinterholm_grain
+        ~ = $$city "veldemark"
+            : set &price $$p_veldemark_grain
+    ~ = $good "salt"
+        ? = $$city "aldenmark"
+            : set &price $$p_aldenmark_salt
+        ~ = $$city "ravensholm"
+            : set &price $$p_ravensholm_salt
+        ~ = $$city "vinterholm"
+            : set &price $$p_vinterholm_salt
+        ~ = $$city "veldemark"
+            : set &price $$p_veldemark_salt
+    ~ = $good "herring"
+        ? = $$city "aldenmark"
+            : set &price $$p_aldenmark_herring
+        ~ = $$city "ravensholm"
+            : set &price $$p_ravensholm_herring
+        ~ = $$city "vinterholm"
+            : set &price $$p_vinterholm_herring
+        ~ = $$city "veldemark"
+            : set &price $$p_veldemark_herring
+    ~ = $good "timber"
+        ? = $$city "aldenmark"
+            : set &price $$p_aldenmark_timber
+        ~ = $$city "ravensholm"
+            : set &price $$p_ravensholm_timber
+        ~ = $$city "vinterholm"
+            : set &price $$p_vinterholm_timber
+        ~ = $$city "veldemark"
+            : set &price $$p_veldemark_timber
+    ~ = $good "wool"
+        ? = $$city "aldenmark"
+            : set &price $$p_aldenmark_wool
+        ~ = $$city "ravensholm"
+            : set &price $$p_ravensholm_wool
+        ~ = $$city "vinterholm"
+            : set &price $$p_vinterholm_wool
+        ~ = $$city "veldemark"
+            : set &price $$p_veldemark_wool
+    ~ = $good "amber"
+        ? = $$city "aldenmark"
+            : set &price $$p_aldenmark_amber
+        ~ = $$city "ravensholm"
+            : set &price $$p_ravensholm_amber
+        ~ = $$city "vinterholm"
+            : set &price $$p_vinterholm_amber
+        ~ = $$city "veldemark"
+            : set &price $$p_veldemark_amber
+    ~
+        Unknown goods. Choose: grain, salt, herring, timber, wool, amber.
+        : return
+    ? < &price 1
+        : return
+    : set &newload + $$load $qty
+    ? > &newload $$capacity
+        The hold is too full. You carry $load of $capacity units; sell or deliver cargo first.
+        : return
+    : set &cost * &price $qty
+    ? > &cost $$cash
+        That cargo costs &cost marks, but you only have $cash marks.
+        : return
+    : set $$cash - $$cash &cost
+    : set $$load + $$load $qty
+    ? = $good "grain"
+        : set $$cargo_grain + $$cargo_grain $qty
+    ~ = $good "salt"
+        : set $$cargo_salt + $$cargo_salt $qty
+    ~ = $good "herring"
+        : set $$cargo_herring + $$cargo_herring $qty
+    ~ = $good "timber"
+        : set $$cargo_timber + $$cargo_timber $qty
+    ~ = $good "wool"
+        : set $$cargo_wool + $$cargo_wool $qty
+    ~ = $good "amber"
+        : set $$cargo_amber + $$cargo_amber $qty
+    [[EVENT]] trade buy $good $qty &cost
+    Bought $qty $good for &cost marks. You have $cash marks left in the chest.
+
+! buy
+    Buy what? Try: buy 10 grain, or type MARKET for prices.
+! buy <word$good>
+    How many? Try: buy 10 $good
+
+! sell <number$qty> <word$good>
+    ? = 1 $$ended
+        The season is over. Type RETIRE to tally your ledger.
+        : return
+    ? < $qty 1
+        Quantity must be at least 1.
+        : return
+    : set &price 0
+    : set &have 0
+    ? = $good "grain"
+        : set &have $$cargo_grain
+        ? = $$city "aldenmark"
+            : set &price $$p_aldenmark_grain
+        ~ = $$city "ravensholm"
+            : set &price $$p_ravensholm_grain
+        ~ = $$city "vinterholm"
+            : set &price $$p_vinterholm_grain
+        ~ = $$city "veldemark"
+            : set &price $$p_veldemark_grain
+    ~ = $good "salt"
+        : set &have $$cargo_salt
+        ? = $$city "aldenmark"
+            : set &price $$p_aldenmark_salt
+        ~ = $$city "ravensholm"
+            : set &price $$p_ravensholm_salt
+        ~ = $$city "vinterholm"
+            : set &price $$p_vinterholm_salt
+        ~ = $$city "veldemark"
+            : set &price $$p_veldemark_salt
+    ~ = $good "herring"
+        : set &have $$cargo_herring
+        ? = $$city "aldenmark"
+            : set &price $$p_aldenmark_herring
+        ~ = $$city "ravensholm"
+            : set &price $$p_ravensholm_herring
+        ~ = $$city "vinterholm"
+            : set &price $$p_vinterholm_herring
+        ~ = $$city "veldemark"
+            : set &price $$p_veldemark_herring
+    ~ = $good "timber"
+        : set &have $$cargo_timber
+        ? = $$city "aldenmark"
+            : set &price $$p_aldenmark_timber
+        ~ = $$city "ravensholm"
+            : set &price $$p_ravensholm_timber
+        ~ = $$city "vinterholm"
+            : set &price $$p_vinterholm_timber
+        ~ = $$city "veldemark"
+            : set &price $$p_veldemark_timber
+    ~ = $good "wool"
+        : set &have $$cargo_wool
+        ? = $$city "aldenmark"
+            : set &price $$p_aldenmark_wool
+        ~ = $$city "ravensholm"
+            : set &price $$p_ravensholm_wool
+        ~ = $$city "vinterholm"
+            : set &price $$p_vinterholm_wool
+        ~ = $$city "veldemark"
+            : set &price $$p_veldemark_wool
+    ~ = $good "amber"
+        : set &have $$cargo_amber
+        ? = $$city "aldenmark"
+            : set &price $$p_aldenmark_amber
+        ~ = $$city "ravensholm"
+            : set &price $$p_ravensholm_amber
+        ~ = $$city "vinterholm"
+            : set &price $$p_vinterholm_amber
+        ~ = $$city "veldemark"
+            : set &price $$p_veldemark_amber
+    ~
+        Unknown goods. Choose: grain, salt, herring, timber, wool, amber.
+        : return
+    ? < &price 1
+        : return
+    ? < &have $qty
+        You only hold &have $good in the hold.
+        : return
+    : set &cost * &price $qty
+    : set $$cash + $$cash &cost
+    : set $$load - $$load $qty
+    ? = $good "grain"
+        : set $$cargo_grain - $$cargo_grain $qty
+    ~ = $good "salt"
+        : set $$cargo_salt - $$cargo_salt $qty
+    ~ = $good "herring"
+        : set $$cargo_herring - $$cargo_herring $qty
+    ~ = $good "timber"
+        : set $$cargo_timber - $$cargo_timber $qty
+    ~ = $good "wool"
+        : set $$cargo_wool - $$cargo_wool $qty
+    ~ = $good "amber"
+        : set $$cargo_amber - $$cargo_amber $qty
+    [[EVENT]] trade sell $good $qty &cost
+    Sold $qty $good for &cost marks. You now hold $cash marks.
+
+! sell
+    Sell what? Try: sell 10 amber, or type LEDGER to inspect your hold.
+! sell <word$good>
+    How many? Try: sell 10 $good
+
+! sail <word$dest>
+! travel <word$dest>
+! sail to <word$dest>
+! travel to <word$dest>
+! go <word$dest>
+! go to <word$dest>
+    ? = 1 $$ended
+        The trading season has closed. Type RETIRE to tally your ledger.
+        : return
+    ? = $dest $$city
+        You are already in $city .. . Choose another port: aldenmark, ravensholm, vinterholm, veldemark.
+        : return
+    : set &known 0
+    ? = $dest "aldenmark"
+        : set &known 1
+    ~ = $dest "ravensholm"
+        : set &known 1
+    ~ = $dest "vinterholm"
+        : set &known 1
+    ~ = $dest "veldemark"
+        : set &known 1
+    ? = 0 &known
+        No such port. The chart shows: aldenmark, ravensholm, vinterholm, veldemark.
+        : return
+    : set &nights 2
+    ? = $$city "aldenmark"
+        ? = $dest "veldemark"
+            : set &nights 1
+    ? = $$city "veldemark"
+        ? = $dest "aldenmark"
+            : set &nights 1
+    ? = $$city "ravensholm"
+        ? = $dest "veldemark"
+            : set &nights 3
+    ? = $$city "veldemark"
+        ? = $dest "ravensholm"
+            : set &nights 3
+    : set &from $$city
+    : set $$city $dest
+    : day_tick
+    ? > &nights 1
+        : day_tick
+    ? > &nights 2
+        : day_tick
+    [[EVENT]] sail &from $dest &nights
+    The Silver Gull slips away from &from port.
+    After &nights day(s) at sea she reaches $dest .. .
+    ? = 1 $$ended
+        : return
+    : show_port
+
+! sail
+    Sail where? Ports: aldenmark, ravensholm, vinterholm, veldemark. Try: sail ravensholm.
+
+! wait
+! rest
+! pass
+    ? = 1 $$ended
+        The trading season has closed. Type RETIRE to tally your ledger.
+        : return
+    : day_tick
+    [[EVENT]] wait
+    You linger by the harbour and let the market shift. Day $day begins in $city .. .
+
+! rumor
+! rumors
+! gossip
+    : set &r random 1 5
+    ? = 1 &r
+        A wool factor mutters that Veldemark cloth halls are short on raw wool. Wool from the Lowlands sells well in Aldenmark.
+    ~ = 2 &r
+        Sailors coming in from Vinterholm say the herring catch is overflowing the barrels. Herring is cheap in Vinterholm.
+    ~ = 3 &r
+        A Ravensholm bargeman boasts that the timber yards are full to bursting. Timber fetches a good price in Veldemark.
+    ~ = 4 &r
+        An amber trader from Aldenmark says Lowland goldsmiths pay lavish prices for Baltic amber in Veldemark.
+    ~
+        The harbour talk turns to storms and rising prices. Trade wisely, and keep your hold light enough to move fast.
+    [[EVENT]] rumor
+
+! contract
+! contracts
+! job
+! jobs
+    === Hanseatic Guild Notices ===
+    ? = 1 $$contract_active
+        ACTIVE: Deliver $contract_qty $contract_good to $contract_city by day $contract_deadline (reward $contract_reward marks).
+        Type DELIVER while in $contract_city with the goods in your hold.
+    ~ = 0 $$contract_stage
+        Deliver 8 timber to Veldemark. Reward: 180 marks. (Type ACCEPT to sign.)
+    ~ = 1 $$contract_stage
+        Deliver 10 herring to Aldenmark. Reward: 160 marks. (Type ACCEPT to sign.)
+    ~ = 2 $$contract_stage
+        Deliver 6 amber to Veldemark. Reward: 220 marks. (Type ACCEPT to sign.)
+    ~
+        Deliver 12 grain to Vinterholm. Reward: 170 marks. (Type ACCEPT to sign.)
+
+! accept
+! sign
+    ? = 1 $$contract_active
+        You already have an active contract. Type CONTRACTS to review it.
+        : return
+    ? = 0 $$contract_stage
+        : set $$contract_good "timber"
+        : set $$contract_city "veldemark"
+        : set $$contract_qty 8
+        : set $$contract_reward 180
+        : set $$contract_deadline + $$day 8
+    ~ = 1 $$contract_stage
+        : set $$contract_good "herring"
+        : set $$contract_city "aldenmark"
+        : set $$contract_qty 10
+        : set $$contract_reward 160
+        : set $$contract_deadline + $$day 8
+    ~ = 2 $$contract_stage
+        : set $$contract_good "amber"
+        : set $$contract_city "veldemark"
+        : set $$contract_qty 6
+        : set $$contract_reward 220
+        : set $$contract_deadline + $$day 10
+    ~
+        : set $$contract_good "grain"
+        : set $$contract_city "vinterholm"
+        : set $$contract_qty 12
+        : set $$contract_reward 170
+        : set $$contract_deadline + $$day 8
+    : set $$contract_active 1
+    [[EVENT]] contract_accepted
+    The guild clerk seals the contract with red wax:
+    Deliver $contract_qty $contract_good to $contract_city by day $contract_deadline for $contract_reward marks.
+
+! deliver
+! complete
+! fulfil
+! fulfill
+    ? = 0 $$contract_active
+        You have no active guild contract. Type CONTRACTS to see the current notice.
+        : return
+    ? = 1 $$ended
+        The season is over. Type RETIRE to tally your ledger.
+        : return
+    ? = $$city $$contract_city
+        : set &ok 0
+        ? = $$contract_good "grain"
+            ? >= $$cargo_grain $$contract_qty
+                : set &ok 1
+        ~ = $$contract_good "salt"
+            ? >= $$cargo_salt $$contract_qty
+                : set &ok 1
+        ~ = $$contract_good "herring"
+            ? >= $$cargo_herring $$contract_qty
+                : set &ok 1
+        ~ = $$contract_good "timber"
+            ? >= $$cargo_timber $$contract_qty
+                : set &ok 1
+        ~ = $$contract_good "wool"
+            ? >= $$cargo_wool $$contract_qty
+                : set &ok 1
+        ~ = $$contract_good "amber"
+            ? >= $$cargo_amber $$contract_qty
+                : set &ok 1
+        ? = 0 &ok
+            You do not hold $contract_qty $contract_good to fulfil the contract.
+            : return
+        ? = $$contract_good "grain"
+            : set $$cargo_grain - $$cargo_grain $$contract_qty
+        ~ = $$contract_good "salt"
+            : set $$cargo_salt - $$cargo_salt $$contract_qty
+        ~ = $$contract_good "herring"
+            : set $$cargo_herring - $$cargo_herring $$contract_qty
+        ~ = $$contract_good "timber"
+            : set $$cargo_timber - $$cargo_timber $$contract_qty
+        ~ = $$contract_good "wool"
+            : set $$cargo_wool - $$cargo_wool $$contract_qty
+        ~ = $$contract_good "amber"
+            : set $$cargo_amber - $$cargo_amber $$contract_qty
+        : set $$load - $$load $$contract_qty
+        : set $$cash + $$cash $$contract_reward
+        : set $$contract_active 0
+        : set $$contract_stage + 1 $$contract_stage
+        ? >= $$contract_stage 4
+            : set $$contract_stage 0
+        [[EVENT]] contract_complete $contract_reward
+        The guild weighs the cargo, nods, and counts $contract_reward marks into your chest. Contract complete!
+    ~
+        This contract must be delivered in $contract_city port. You are currently in $city port.
+
+! retire
+! claim
+! finish
+    ? = 1 $$won
+        Your seat on the Hanseatic council is already secure. Type RESET for a new season.
+        : return
+    ? < $$cash $$goal
+        ? = 1 $$ended
+            [[EVENT]] season_end $cash
+            The season has ended. You finish with $cash marks; the guild seat required $goal marks.
+        ~
+            You hold $cash marks. You need $goal marks to claim a seat on the council.
+    ~
+        : set $$won 1
+        : set $$ended 1
+        [[EVENT]] win $cash $day
+        You place $cash marks before the Hanseatic council and close the ledger.
+        The seal is pressed; your name is entered in the book of freemen.
+        VICTORY! You have won your seat in the Kontor.
+
+! hint
+! advice
+    ? = 1 $$won
+        Your ledger is closed in triumph. Type RESET to begin a new season.
+    ~ = 1 $$ended
+        The season is over. Type RETIRE to tally your final ledger.
+    ~ >= $$cash $$goal
+        You have $goal marks or more! Type RETIRE to claim your guild seat.
+    ~ = 1 $$contract_active
+        Deliver $contract_qty $contract_good to $contract_city before day $contract_deadline or keep trading.
+    ~
+        Buy where a good is cheap and sell where it is dear. Try MARKET, compare across ports, and ACCEPT a guild contract for extra silver.
+
+! save
+    : save "slot1"
+    The ledger is saved.
+! load
+    : load "slot1"
+    The ledger is restored.
+! reset
+    : reset
+! quit
+! exit
+    The ink dries. Farewell, merchant.
+    : quit

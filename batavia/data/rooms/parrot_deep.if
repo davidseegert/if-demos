@@ -1,0 +1,54 @@
+' Batavia - Deep Jungle (west of jungle, dark)
+
+=== Deep Jungle ===
+Black leaves. No path. Bird calls echo wrong.
+The jungle clearing is east.
+? player_has @lantern
+    Your lantern pushes the dark back.
+~
+    It is too dark to see well. A lantern would help.
+
+! east
+    : goto #parrot_jungle
+
+! north
+! south
+! west
+    Dark jungle. East is the clearing.
+
+@ vines, deep_vines < plant
+@ jungle, leaves
+@ leaves, jungle
+    $ feather_taken 0
+    Thick shining vines.
+    ! examine
+    ! inspect
+        ? player_has @lantern
+            Lantern light shows gold among the vines!
+        ~
+            Dark vines. You need light to search them.
+    ! search
+        ? player_has @lantern
+            ? = 0 $feather_taken
+                : set $feather_taken 1
+                : player_take @golden_feather
+                You search the vines by lantern light... a golden feather!
+                Pia pays 15 gold for golden feathers.
+            ~
+                Just vines and dark now.
+        ~
+            Too dark. Bring a lantern. Pia sells lanterns (buy lantern).
+
+@ golden_feather, feather gold < item
+    A shining golden feather.
+    ! examine
+    ! inspect
+        A golden feather from a rare deep-jungle bird. Pia pays 15 gold.
+@ dark < scenery
+    The deep jungle dark.
+    ! examine
+    ! inspect
+        ? player_has @lantern
+            Your lantern shows leaves, eyes, and vines.
+        ~
+            Too dark to see. Lantern light would help.

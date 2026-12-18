@@ -1,0 +1,143 @@
+' Batavia - Brinehook Dock
+
+=== Brinehook Dock ===
+Dark wood, salt, and oil. Watchful eyes follow you.
+Joss the smuggler leans on a crate by the water.
+The market is north. Boats leave from here.
+
+^ _enter
+    ? = 0 $$seen_brine
+        : set $$seen_brine 1
+        : set $$score + 10 $$score
+        You have seen Brinehook. (+10 score)
+
+! north
+    : goto #brine_market
+
+! east
+! west
+    The sea is that way. Use a boat. Type sail hazel to go home.
+
+! south
+    : goto #brine_beach
+
+! fish
+! catch
+    ? < $$last_fish $$days
+        : set $$last_fish $$days
+        & roll 0
+        : set &roll random 1 3
+        You cast your line by the smuggler crates...
+        ? = 1 &roll
+            : player_take @fish
+            A fine fish! Pia buys fish for 5 gold at Port Hazel market.
+        ~ = 2 &roll
+            You catch a tin of oil. Joss shrugs. "Mine now."
+        ~
+            Nothing bites. Eyes watch from the crates.
+    ~
+        You fished today already. Sail or wait, then fish again.
+
+@ joss, smuggler man trader < person
+    Joss has a thin smile and quicker eyes. A torn chart piece peeks from his coat.
+    ! examine
+    ! inspect
+        Joss buys old coins and jewels. He sells secrets... for rum.
+    ! talk
+    ! ask
+    ! hello
+        ? = 0 $$joss_done
+            Joss eyes you. "New face. I have a chart piece. Pirate gold, maybe. I want good rum. Bring rum from Port Hazel. Then we talk."
+        ~
+            Joss grins. "Good rum, good trade. The chart piece is yours now. Fair sailing."
+    ! ask chart
+    ! ask map
+    ! ask piece
+        ? = 1 $$joss_done
+            "The piece is with you now. Find the other two."
+        ~
+            "My piece? Second piece of the Batavia chart. Rum first. Port Hazel rum. Then the piece is yours."
+    ! ask rum
+        "Rum. Strong rum. Buy rum at Port Hazel market or tavern. Bring it here. Give it to me."
+    ! ask coin
+        "Old coins? I buy them for 15 gold. Type sell coin here. Pia pays less."
+    ! ask jewels
+        "Jewels? I pay 25 gold. Type sell jewel here. A locked hut east of my market holds... things."
+    ! ask hut
+        "Vex sells a lockpick in the market. The hut door east of the market needs it."
+    ! ask lockpick
+        "Vex in the market sells lockpicks. 7 gold. Type buy lockpick there."
+    ! ask batavia
+        Joss lowers his voice. "Batavia. Gold city in fog. The chart piece I had... half the sea wants it. You have it now. Use it well."
+    ! ask treasure
+    ! ask gold
+        "Gold moves the sea. Coins, jewels, pearls. I buy. You earn."
+    ! ask vex
+        "Vex sells cutlasses and lockpicks. North, in the market."
+    ! ask mara
+        "Captain Mara? Honest woman. Too honest for this island. Her chart was a good idea."
+    ! ask pearl
+        "Pearl? Pia pays 20 gold. I pay less. Shells too. Go to Port Hazel."
+
+    ! give rum
+    ! give rum to joss
+    ! give joss rum
+    ! use rum with joss
+    ! trade rum
+        ? player_has @rum
+            ? = 0 $$joss_done
+                : set $$joss_done 1
+                : player_use @rum
+                : player_take @chart_piece_two
+                : set $$score + 20 $$score
+                Joss drinks deep. "Ahh! Good rum. Here. The chart piece. Fair trade."
+                ? player_has @chart_piece_one
+                    ? player_has @chart_piece_three
+                        : player_use @chart_piece_one
+                        : player_use @chart_piece_two
+                        : player_use @chart_piece_three
+                        : player_take @full_chart
+                        : set $$chart_complete 1
+                        : set $$score + 50 $$score
+                        The 3 pieces fit! You made a full chart of Batavia!
+            ~
+                Joss already has his rum.
+        ~
+            Joss waits for rum. "Buy rum at Port Hazel. Then give rum to joss."
+
+@ chart_piece_two, torn second piece paper < item
+@ piece, chart torn second
+    A torn chart piece. It shows fog, rocks, and a gold star.
+    ! take
+        ? = 1 $$joss_done
+            ? not player_has @chart_piece_two
+                : player_take @chart_piece_two
+                You take the torn chart piece.
+            ~
+                You already have the piece.
+        ~
+            Joss grabs your hand. "Rum first, friend. Then the piece."
+    ! drop
+        ? player_has @chart_piece_two
+            : player_drop @chart_piece_two
+            You drop the torn chart piece.
+        ~
+            You have no piece.
+    ! examine
+    ! inspect
+        Half of a sea chart. Fog, black rocks... and a gold star.
+
+@ crates < container
+    Stacked crates smell of oil and fish.
+    ! examine
+    ! inspect
+        Crates full of... let us say fish. Joss smiles.
+    ! search
+        Just crates. And eyes watching you.
+
+@ sign, wooden_sign notice < scenery
+    A dark sign creaks in the wind.
+    ! examine
+    ! inspect
+    ! read
+        Brinehook. Market north. No questions. Boats: sail hazel home.

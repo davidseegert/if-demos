@@ -1,0 +1,848 @@
+! quit
+    Farewell, Chronicler!
+    : quit
+
+! inventory
+    : player_inventory_print
+
+! restart
+    : reset
+
+! status
+    : show_status
+
+! journal
+    : show_journal
+
+! map
+    : show_map
+
+! hint
+    : show_hint
+
+! help
+    [[B]]Command Overview[[/B]]
+    Movement: NORTH (N), SOUTH (S), EAST (E), WEST (W), UP (U), DOWN (D), BACK — or name the place directly (e.g. GO TO TAVERN)
+    Perception: LOOK (L), EXAMINE (X) <object>, READ <text>, SMELL <object>, LISTEN <object>, TOUCH <object>, SEARCH <object>
+    Actions: TAKE / PICK <object>, DROP <object>, OPEN / CLOSE <object>, PUSH / PULL / TURN / KNOCK <object>, BREAK <object>, USE <object> WITH <object>, LIGHT / EXTINGUISH <object>, CLIMB, FORGE, BREW, RING, FILL, FORGE_DOC, HEAL
+    People: TALK / SPEAK WITH <person>, ASK <person>, GIVE <object> TO <person>, ASK <person> ABOUT <person/topic> (e.g. ASK INNKEEPER ABOUT ALBRECHT), SHOW <object> TO <person>, BUY <item>, FREE <person>, EXPOSE
+    Orientation: JOURNAL (notes), MAP, HINT (staged hints), STATUS, INVENTORY (I), SAVE, LOAD, RESTART, QUIT
+
+! light torch
+    ? not player_has @torch
+        You are not carrying a torch.
+        : return
+    ? $torch_lit
+        Your pitch torch is already burning brightly.
+        : return
+    ? player_has @flint
+        : set $torch_lit true
+        You strike sparks with your flint over the tinder and light your pitch torch!
+        : return
+    You lack fire or a flint here to light the pitch torch.
+
+! listen
+    You hold your breath for a moment and listen to the nocturnal stillness. Distant wind sweeps across the rooftops, and somewhere rainwater drips.
+
+! smell
+    Cold autumn air, damp stone, and a faint trace of woodsmoke hang in the air.
+
+! wait
+    : print pick 3 "You linger for a moment and gather your thoughts. The night over Rabental marches relentlessly on." "Cool night wind sweeps through the stonework while distant owl calls echo from the valley." "You pause briefly and listen to the heavy silence of this fateful night."
+    ..
+
+! pray
+    You close your eyes briefly and whisper a silent prayer for courage and a clear mind.
+
+! shout <text$call>
+    You call out loudly: $call — yet no one answers.
+
+! shout
+    Your voice echoes briefly through the surroundings, yet no one answers.
+
+! heal
+    There is no one here whom you could heal or awaken in this way.
+
+! examine <word$target>
+    ? = $_room "#alchemy_lab"
+        ? = $target "tower_room"
+            The round tower room.
+        ~ = $target "tower_chamber"
+            The round tower room.
+        ~ = $target "tower"
+            The round tower room.
+        ~ = $target "chamber"
+            The round tower room.
+        ~ = $target "glass_flask"
+            A glass flask on the workbench.
+        ~ = $target "mortar"
+            A stone mortar.
+        ~ = $target "herb_bundle"
+            A bundle of dried herbs.
+        ~ = $target "bundle"
+            A bundle of dried herbs.
+        ~ = $target "herbs"
+            Dried herbs.
+        ~ = $target "wall"
+            The wall of the tower room.
+        ~ = $target "floor"
+            The floor of the tower room.
+        ~ = $target "lid"
+            The lid of the iron chest.
+        ~ = $target "spiral_staircase"
+            The spiral staircase leads down.
+        ~ = $target "stairs"
+            The spiral staircase leads down.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#alchemist_cell"
+        ? = $target "dungeon_wall"
+            The breached wall.
+        ~ = $target "wall"
+            The breached wall.
+        ~ = $target "hole"
+            The narrow hole in the dungeon wall.
+        ~ = $target "breach"
+            The narrow hole in the dungeon wall.
+        ~ = $target "gap"
+            The narrow hole in the dungeon wall.
+        ~ = $target "dungeon_cell"
+            The cramped dungeon cell.
+        ~ = $target "cell"
+            The cramped dungeon cell.
+        ~ = $target "blocks"
+            The cold stone blocks of the dungeon cell.
+        ~ = $target "stones"
+            The cold stone blocks of the dungeon cell.
+        ~ = $target "wrists"
+            Master Berthold's sore wrists.
+        ~ = $target "joints"
+            Master Berthold's sore wrists.
+        ~ = $target "coat_pocket"
+            Master Berthold's coat pocket.
+        ~ = $target "pocket"
+            Master Berthold's coat pocket.
+        ~ = $target "vial"
+            A small vial.
+        ~ = $target "berthold's"
+            Master Berthold.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#library"
+        ? = $target "castle_library"
+            The castle library.
+        ~ = $target "library"
+            The castle library.
+        ~ = $target "oak_shelves"
+            Tall oak shelves packed with tomes.
+        ~ = $target "shelves"
+            Tall oak shelves packed with tomes.
+        ~ = $target "shelf"
+            Tall oak shelves packed with tomes.
+        ~ = $target "parchment_scrolls"
+            Old parchment scrolls.
+        ~ = $target "scrolls"
+            Old parchment scrolls.
+        ~ = $target "parchment"
+            Old parchment scrolls.
+        ~ = $target "tomes"
+            Pigskin-bound tomes.
+        ~ = $target "tome"
+            Pigskin-bound tomes.
+        ~ = $target "paper"
+            Old paper.
+        ~ = $target "beeswax"
+            Beeswax.
+        ~ = $target "wax"
+            Beeswax.
+        ~ = $target "room"
+            The quiet castle library.
+        ~ = $target "wall"
+            The back wall with the tall bookshelf.
+        ~ = $target "back_wall"
+            The back wall with the tall bookshelf.
+        ~ = $target "passage"
+            The passage leads outside.
+        ~ = $target "wall_compartment"
+            A hidden wall compartment.
+        ~ = $target "secret_compartment"
+            A hidden wall compartment.
+        ~ = $target "compartment"
+            A hidden wall compartment.
+        ~ = $target "books"
+            The books on the shelf.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#courtyard"
+        ? = $target "courtyard"
+            The wide, cobblestone inner courtyard.
+        ~ = $target "inner_courtyard"
+            The wide, cobblestone inner courtyard.
+        ~ = $target "yard"
+            The wide, cobblestone inner courtyard.
+        ~ = $target "ground"
+            The paved ground of the inner courtyard.
+        ~ = $target "cobblestones"
+            The paved ground of the inner courtyard.
+        ~ = $target "paving"
+            The paved ground of the inner courtyard.
+        ~ = $target "battlements"
+            High battlements.
+        ~ = $target "keep"
+            The mighty keep.
+        ~ = $target "night_sky"
+            The dark night sky.
+        ~ = $target "sky"
+            The dark night sky.
+        ~ = $target "stairway"
+            The stairway up to the battlements.
+        ~ = $target "wall_bracket"
+            An iron wall bracket.
+        ~ = $target "bracket"
+            An iron wall bracket.
+        ~ = $target "portal"
+            The portal to the Great Hall.
+        ~ = $target "great_hall"
+            The Great Hall lies to the north.
+        ~ = $target "spiral_staircase"
+            The spiral staircase leads up.
+        ~ = $target "steps"
+            Damp steps lead down.
+        ~ = $target "castle_gate"
+            The outer castle gate lies to the south.
+        ~ = $target "well"
+            A stone well with spring water.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#castle_kitchen"
+        ? = $target "castle_kitchen"
+            The vaulted castle kitchen.
+        ~ = $target "kitchen"
+            The vaulted castle kitchen.
+        ~ = $target "heat"
+            A pleasant warmth fills the kitchen.
+        ~ = $target "smell"
+            The scent of roasted leek and bread.
+        ~ = $target "scent"
+            The scent of roasted leek and bread.
+        ~ = $target "leek"
+            Roasted leek.
+        ~ = $target "prep_table"
+            On the prep table stand a chalice and bread.
+        ~ = $target "side_wall"
+            The side wall with the pantry.
+        ~ = $target "wall"
+            The side wall with the pantry.
+        ~ = $target "vault"
+            The kitchen vault.
+        ~ = $target "door"
+            The arched door leads outside.
+        ~ = $target "arched_door"
+            The arched door leads outside.
+        ~ = $target "hearth"
+            The flames burn high and hot.
+        ~ = $target "flames"
+            Blazing flames.
+        ~ = $target "fire"
+            Glowing embers.
+        ~ = $target "embers"
+            Glowing embers.
+        ~ = $target "soup"
+            Steaming soup.
+        ~ = $target "eyes"
+            Martha's eyes glance nervously toward the door.
+        ~ = $target "martha's"
+            Martha.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#castle_gate"
+        ? = $target "castle_gate"
+            The outer castle gate.
+        ~ = $target "gate"
+            The outer castle gate.
+        ~ = $target "ramparts"
+            The grim ramparts.
+        ~ = $target "rampart"
+            The grim ramparts.
+        ~ = $target "archway"
+            The heavy archway.
+        ~ = $target "fortress_wall"
+            The fortress wall beside the gate.
+        ~ = $target "passage"
+            The passage through the main gate.
+        ~ = $target "halberd"
+            The gate guard's halberd.
+        ~ = $target "night_chill"
+            The damp chill of the night.
+        ~ = $target "rope"
+            A long rope with a grappling hook.
+        ~ = $target "grappling_rope"
+            A long rope with a grappling hook.
+        ~ = $target "grappling_hook"
+            A long rope with a grappling hook.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#village_square"
+        ? = $target "village_square"
+            The deserted village square.
+        ~ = $target "square"
+            The deserted village square.
+        ~ = $target "raindrops"
+            Cold raindrops.
+        ~ = $target "drops"
+            Cold raindrops.
+        ~ = $target "cobblestones"
+            The cobblestones of the village square.
+        ~ = $target "paving"
+            The cobblestones of the village square.
+        ~ = $target "awning"
+            The awning at the edge of the village square.
+        ~ = $target "rags"
+            Old Albrecht's rags.
+        ~ = $target "path"
+            A steep path leads up.
+        ~ = $target "castle_gate"
+            The castle gate lies to the north.
+        ~ = $target "tavern"
+            The tavern lies to the west.
+        ~ = $target "smithy"
+            The village smithy lies to the east.
+        ~ = $target "fire"
+            A fire glows in the village smithy.
+        ~ = $target "darkwood"
+            The Darkwood lies to the south.
+        ~ = $target "forest"
+            The Darkwood lies to the south.
+        ~ = $target "well_bucket"
+            The hoisted bucket at the well.
+        ~ = $target "edge"
+            The edge of the village square.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#darkwood"
+        ? = $target "darkwood"
+            The gloomy Darkwood.
+        ~ = $target "forest"
+            The gloomy Darkwood.
+        ~ = $target "firs"
+            Gnarled firs.
+        ~ = $target "oaks"
+            Ancient oaks.
+        ~ = $target "night_sky"
+            The black night sky.
+        ~ = $target "sky"
+            The black night sky.
+        ~ = $target "ground_mist"
+            Thick ground mist.
+        ~ = $target "mist"
+            Thick ground mist.
+        ~ = $target "fingers"
+            Gnarled branches reach upward like black fingers.
+        ~ = $target "branches"
+            Gnarled branches reach upward like black fingers.
+        ~ = $target "path"
+            A narrow path.
+        ~ = $target "roots"
+            Damp roots of the oak.
+        ~ = $target "root"
+            Damp roots of the oak.
+        ~ = $target "trees"
+            Ancient trees.
+        ~ = $target "arches"
+            Ruined arches.
+        ~ = $target "abbey_ruins"
+            The abbey ruins lie to the east.
+        ~ = $target "ruins"
+            The abbey ruins lie to the east.
+        ~ = $target "abbey"
+            The abbey ruins lie to the east.
+        ~ = $target "water"
+            Somewhere water rushes.
+        ~ = $target "mill"
+            The old mill lies to the west.
+        ~ = $target "herb_hut"
+            The herb hut lies to the south.
+        ~ = $target "hut"
+            The herb hut lies to the south.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#graveyard"
+        ? = $target "graveyard"
+            The old village graveyard.
+        ~ = $target "crosses"
+            Crooked wooden crosses.
+        ~ = $target "gravestones"
+            Weathered gravestones.
+        ~ = $target "willows"
+            Weeping willows in the mist.
+        ~ = $target "willow"
+            Weeping willows in the mist.
+        ~ = $target "mist"
+            Thick mist.
+        ~ = $target "slope"
+            A quiet slope.
+        ~ = $target "gargoyles"
+            Stone gargoyles.
+        ~ = $target "corner"
+            A quiet corner.
+        ~ = $target "graveyard_wall"
+            The graveyard wall.
+        ~ = $target "wall"
+            The graveyard wall.
+        ~ = $target "ivy"
+            Thick ivy. Damp tendrils twine around the gravestone.
+        ~ = $target "leaves"
+            ? $albrecht_helped
+                Between the damp leaves, only mossy stone is visible.
+            ~ player_has @locket
+                The ivy rustles softly in the night wind; the tendrils have settled back over the spot at the base.
+            ~
+                Between the damp ivy leaves glimmers a cold silver sheen.
+        ~ = $target "foliage"
+            ? $albrecht_helped
+                Between the damp leaves, only mossy stone is visible.
+            ~ player_has @locket
+                The ivy rustles softly in the night wind; the tendrils have settled back over the spot at the base.
+            ~
+                Between the damp ivy leaves glimmers a cold silver sheen.
+        ~ = $target "tendril"
+            Thick ivy. Damp tendrils twine around the gravestone.
+        ~ = $target "tendrils"
+            Thick ivy. Damp tendrils twine around the gravestone.
+        ~ = $target "metal"
+            ? $albrecht_helped
+                Only damp leaves and cold stone.
+            ~ player_has @locket
+                Where the metal gleamed, nothing can be seen now.
+            ~
+                Among the leaves glints a small, tarnished silver locket. The tough ivy tendrils still hold it fast.
+        ~ = $target "silver"
+            ? $albrecht_helped
+                Only damp leaves and cold stone.
+            ~ player_has @locket
+                Where the metal gleamed, nothing can be seen now.
+            ~
+                Among the leaves glints a small, tarnished silver locket. The tough ivy tendrils still hold it fast.
+        ~ = $target "gleam"
+            ? $albrecht_helped
+                Only damp leaves and cold stone.
+            ~ player_has @locket
+                Where the metal gleamed, nothing can be seen now.
+            ~
+                Among the leaves glints a small, tarnished silver locket. The tough ivy tendrils still hold it fast.
+        ~ = $target "base"
+            The weathered base of the gravestone, half-buried beneath ivy.
+        ~ = $target "ground"
+            Damp graveyard earth between the graves.
+        ~ = $target "stone"
+            A plain stone.
+        ~ = $target "light"
+            Warm light.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#dungeon"
+        ? = $target "dungeon"
+            The damp castle dungeon.
+        ~ = $target "vault"
+            The musty dungeon vault.
+        ~ = $target "night"
+            Pitch-black night.
+        ~ = $target "darkness"
+            Pitch-black night.
+        ~ = $target "water"
+            Dripping water.
+        ~ = $target "drops"
+            A faint dripping of water.
+        ~ = $target "chains"
+            Heavy chains.
+        ~ = $target "hand"
+            Your hand.
+        ~ = $target "eyes"
+            Your eyes.
+        ~ = $target "niche"
+            An open niche.
+        ~ = $target "bony_fingers"
+            The skeleton's bony fingers.
+        ~ = $target "fingers"
+            The skeleton's bony fingers.
+        ~ = $target "mortar"
+            Crumbling mortar.
+        ~ = $target "stones"
+            Damp stones.
+        ~ = $target "breach"
+            The breach in the west wall.
+        ~ = $target "steps"
+            The steps lead up.
+        ~ = $target "landing"
+            The damp stair landing.
+        ~ = $target "torch"
+            A pitch torch.
+        ~ = $target "skeleton's"
+            An old skeleton.
+        ~ = $target "cell"
+            ? $wall_open
+                Through the breach in the wall, you can make out a cramped, musty secret cell.
+            ~
+                No secret cell is visible yet — only the suspiciously crumbly west wall.
+        ~ = $target "secret_cell"
+            ? $wall_open
+                Through the breach in the wall, you can make out a cramped, musty secret cell.
+            ~
+                No secret cell is visible yet — only the suspiciously crumbly west wall.
+        ~ = $target "back_cell"
+            ? $wall_open
+                Through the breach in the wall, you can make out a cramped, musty secret cell.
+            ~
+                No secret cell is visible yet — only the suspiciously crumbly west wall.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#abbey_ruins"
+        ? = $target "abbey_ruins"
+            The old Abbey of St. Severin.
+        ~ = $target "abbey"
+            The old Abbey of St. Severin.
+        ~ = $target "ruins"
+            The old Abbey of St. Severin.
+        ~ = $target "severin"
+            Abbot Severin.
+        ~ = $target "moonlight"
+            Pale moonlight.
+        ~ = $target "light"
+            Pale moonlight.
+        ~ = $target "north_wall"
+            The north wall.
+        ~ = $target "wall"
+            The north wall.
+        ~ = $target "stone_slab"
+            The stone slab of the sarcophagus.
+        ~ = $target "lid"
+            The stone slab of the sarcophagus.
+        ~ = $target "sarcophagus"
+            The stone slab of the sarcophagus.
+        ~ = $target "graveyard"
+            The old village graveyard lies to the east.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#herb_hut"
+        ? = $target "herb_hut"
+            The old herb hut.
+        ~ = $target "wooden_hut"
+            The old herb hut.
+        ~ = $target "hut"
+            The old herb hut.
+        ~ = $target "window"
+            A smashed window.
+        ~ = $target "table"
+            A rickety table.
+        ~ = $target "wall_shelf"
+            A wall shelf.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#crypt"
+        ? = $target "crypt"
+            The subterranean ancestral crypt.
+        ~ = $target "ancestral_crypt"
+            The subterranean ancestral crypt.
+        ~ = $target "torches"
+            Blood-red torches.
+        ~ = $target "vault"
+            The ancient vault.
+        ~ = $target "altar"
+            The dark blood altar.
+        ~ = $target "blood_circle"
+            The blood warding circle.
+        ~ = $target "floor"
+            The floor of the crypt.
+        ~ = $target "robe"
+            Malachar's scarlet robe.
+        ~ = $target "malachar's"
+            Grand Inquisitor Malachar.
+        ~ = $target "hands"
+            Malachar's raised hands.
+        ~ = $target "stairs"
+            The stairs lead up.
+        ~ = $target "runes"
+            Glowing runes.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#mill"
+        ? = $target "mill"
+            The old watermill.
+        ~ = $target "watermill"
+            The old watermill.
+        ~ = $target "gorge"
+            A foaming gorge.
+        ~ = $target "slope"
+            A steep slope.
+        ~ = $target "bolts"
+            Rusted iron bolts.
+        ~ = $target "iron_bolts"
+            Rusted iron bolts.
+        ~ = $target "branch"
+            A wedged branch.
+        ~ = $target "shaft"
+            The iron shaft.
+        ~ = $target "awning"
+            The awning of the mill.
+        ~ = $target "arms"
+            Mara's folded arms.
+        ~ = $target "mara's"
+            Mara.
+        ~ = $target "beam"
+            A beam beside the door.
+        ~ = $target "door"
+            The door of the mill.
+        ~ = $target "footbridge"
+            The narrow footbridge.
+        ~ = $target "water"
+            The water of the millstream.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#great_hall"
+        ? = $target "great_hall"
+            The Great Hall.
+        ~ = $target "hall"
+            The Great Hall.
+        ~ = $target "lancet_windows"
+            Tall lancet windows.
+        ~ = $target "windows"
+            Tall lancet windows.
+        ~ = $target "war_banners"
+            Old war banners.
+        ~ = $target "banners"
+            Old war banners.
+        ~ = $target "velvet_curtains"
+            Velvet curtains.
+        ~ = $target "curtains"
+            Velvet curtains.
+        ~ = $target "curtain"
+            Velvet curtains.
+        ~ = $target "alcove"
+            A curtained alcove.
+        ~ = $target "canopy_bed"
+            The canopy bed.
+        ~ = $target "bed"
+            The bed.
+        ~ = $target "face"
+            An ashen face.
+        ~ = $target "north_wall"
+            The north wall with the tapestry.
+        ~ = $target "wall"
+            The north wall with the tapestry.
+        ~ = $target "stone_stairs"
+            The secret stone stairs lead down.
+        ~ = $target "stairs"
+            The secret stone stairs lead down.
+        ~ = $target "portal"
+            The portal leads outside.
+        ~ = $target "door"
+            The tall door leads outside.
+        ~ = $target "bread"
+            The scent of fresh bread wafts through.
+        ~ = $target "crypt"
+            The ancestral crypt lies beneath the hall.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#tavern"
+        ? = $target "tavern"
+            The tavern.
+        ~ = $target "pipe_smoke"
+            Thick pipe smoke.
+        ~ = $target "smoke"
+            Thick pipe smoke.
+        ~ = $target "bacon"
+            Fried bacon.
+        ~ = $target "oak_counter"
+            The heavy oak counter.
+        ~ = $target "mugs"
+            Heavy mugs.
+        ~ = $target "corner"
+            A dark corner.
+        ~ = $target "belt_pouch"
+            The belt pouch.
+        ~ = $target "door"
+            The door leads outside.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#smithy"
+        ? = $target "smithy"
+            The old village smithy.
+        ~ = $target "sparks"
+            Sparks fly beneath the awning.
+        ~ = $target "iron"
+            Glowing iron.
+        ~ = $target "awning"
+            The awning of the smithy.
+        ~ = $target "forge"
+            The glowing forge.
+        ~ = $target "red_light"
+            Flickering red light.
+        ~ = $target "arms"
+            Folded arms.
+        ~ = $target "stone_wall"
+            The stone wall.
+        ~ = $target "wall"
+            The stone wall.
+        ~ = $target "workbench"
+            The workbench stands against the wall.
+        ~ = $target "weapon_barrel"
+            An old barrel.
+        ~ = $target "barrel"
+            An old barrel.
+        ~
+            You see no such thing anywhere here.
+    ~ = $_room "#battlements"
+        ? = $target "castle"
+            Castle Rabenstein.
+        ~ = $target "bell_tower"
+            The bell tower.
+        ~ = $target "torches"
+            Torches in the courtyard.
+        ~ = $target "guards"
+            Loyal guards.
+        ~ = $target "wind"
+            Icy wind.
+        ~ = $target "face"
+            The wind lashes your face.
+        ~ = $target "lights"
+            The lights in the valley below.
+        ~ = $target "rabental"
+            The valley of Rabental.
+        ~ = $target "valley"
+            The valley of Rabental.
+        ~ = $target "depths"
+            The depths below the castle.
+        ~ = $target "treetops"
+            The black treetops.
+        ~ = $target "darkwood"
+            The Darkwood.
+        ~ = $target "belfry"
+            The wooden belfry.
+        ~ = $target "fortress"
+            Fortress Rabenstein.
+        ~ = $target "north_parapet"
+            The north parapet.
+        ~ = $target "parapet"
+            The north parapet.
+        ~ = $target "cooing"
+            Soft cooing.
+        ~ = $target "pigeons"
+            Sleepy pigeons.
+        ~ = $target "rope"
+            The anchored grappling rope.
+        ~ = $target "grappling_rope"
+            The anchored grappling rope.
+        ~ = $target "grappling_hook"
+            The anchored grappling rope.
+        ~ = $target "wall_stairs"
+            The stone wall stairs.
+        ~ = $target "stairs"
+            The stone wall stairs.
+        ~ = $target "castle_gate"
+            The outer castle gate lies below.
+        ~
+            You see no such thing anywhere here.
+    ~
+        You see no such thing anywhere here.
+
+! read <word$target>
+    There is nothing like that to read here.
+
+! smell <word$target>
+    You cannot smell anything special on that here.
+
+! listen <word$target>
+    No sound reaches you from there.
+
+! touch <word$target>
+    You cannot feel any such thing here.
+
+! search <word$target>
+    There is nothing to search inside or beneath here.
+
+! take <word$target>
+    You cannot take that with you here.
+
+! drop <word$target>
+    You prefer to keep your belongings safely with you.
+
+! open <word$target>
+    Nothing like that can be opened here.
+
+! close <word$target>
+    There is nothing like that to close here.
+
+! use <word$target>
+    You do not know anything useful to do with that here.
+
+! give <word$target>
+    ? or_all = "silver" $target = "pouch" $target = "money" $target = "coins" $target = "thalers" $target
+        No one here will accept such a thing.
+    ~
+        You do not own any such thing.
+
+! show <word$target>
+    No one here reacts specially to that.
+
+! talk <word$target>
+    You cannot hold a conversation with that here.
+
+! break <word$target>
+    There is nothing like that to break open here.
+
+! push <word$target>
+    Nothing like that can be pushed or moved here.
+
+! pull <word$target>
+    There is nothing like that you could pull on here.
+
+! turn <word$target>
+    Nothing like that can be turned here.
+
+! knock <word$target>
+    There is nothing suitable here to knock on.
+
+! throw <word$target>
+    You do not wish to simply throw that away here.
+
+! light <word$target>
+    There is nothing suitable to light here.
+
+! extinguish <word$target>
+    Nothing like that is burning here to put out.
+
+! climb <word$target>
+    You cannot climb up that here.
+
+! eat <word$target>
+    That is nothing to eat.
+
+! drink <word$target>
+    Nothing can be drunk from that.
+
+! buy <word$target>
+    That is not for sale here.
+
+! fight
+    Whom do you want to attack? Look around — or name your target.
+
+! fight <word$target>
+    There is no suitable opponent for a fight here.
+
+! free <word$target>
+    There is no one here to free in that way.
+
+! heal <word$target>
+    There is no one here who needs your healing arts in that way.
+
+! expose <word$target>
+    This is neither the right place nor the right moment for that.
+
+! ring <word$target>
+    Nothing hangs here that you could ring.
+
+! fill <word$target>
+    There is nothing suitable to fill or scoop here.
+
+! forge_doc <word$target>
+    There is nothing here to forge or seal.

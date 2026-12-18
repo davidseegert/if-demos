@@ -1,0 +1,99 @@
+' Batavia - Turtle Cay Village
+
+=== Turtle Cay Village ===
+Low huts under palm roofs. Smoke, fish, and drums.
+Elder Saba sits by the great shell string.
+The beach is south. Turtle nests lie west.
+
+! south
+    : goto #turtle_beach
+
+! west
+    : goto #turtle_nests
+
+! north
+! east
+    Huts and fences. South is the beach. West is the nests.
+
+! sell shell
+! sell seashell
+    ? player_has @seashell
+        : player_use @seashell
+        : set $$shells_given + 1 $$shells_given
+        : set $$gold + 3 $$gold
+        Saba ties your shell to her string. (+3 gold)
+        ? = 5 $$shells_given
+            : set $$heart + 1 $$heart
+            : set $$gold + 20 $$gold
+            : set $$score + 20 $$score
+            Saba lifts the string high. "Five shores! The village thanks you, walker! Take this bonus purse. (+20 gold)"
+    ~
+        Saba waits for shells. "Every shore hides one. Search beaches, castles, boats, nests, falls and ash."
+
+@ saba, elder woman chief < person
+    Elder Saba is silver-haired, straight-backed, and sharp-eyed.
+    ! examine
+    ! inspect
+        Elder Saba leads the village. She collects shells to remember the sea.
+    ! talk
+    ! ask
+    ! hello
+        ? = 0 $$saba_met
+            : set $$saba_met 1
+            Saba holds up a shell string. "New walker. I collect seashells from every shore. Bring me shells. 3 gold each. Five shells... the village will thank you truly."
+        ~
+            Saba grins toothlessly. "Shells, walker. Every shore hides one. Pip's sandcastle. Brinehook beach. Bone cliffs. Parrot waterfall. Ember ash."
+    ! ask shell
+    ! ask seashell
+        "Seashells from every shore. Give shell to saba. 3 gold each. Five shells bring a village thank-you, 20 bonus gold."
+    ! ask village
+        "We keep turtles. Turtles keep us. Slow days, warm water, full nets."
+    ! ask turtle
+        "Tolo is oldest. Babies hatch west, at the nests. Count them for me sometime. Search nest."
+    ! ask babies
+        ? = 1 $$nests_done
+            ? = 0 $$baby_reported
+                : set $$baby_reported 1
+                : set $$heart + 1 $$heart
+                : set $$score + 10 $$score
+                Saba closes her eyes. "41 babies this season. The sea is kind. Thank you for counting, walker."
+            ~
+                "41 babies. A good season."
+        ~
+            "Baby turtles hatch at the nests west of here. Search nest and count them for me."
+    ! ask nest
+        "West. Search nest. Count the babies. Tell me."
+    ! ask batavia
+        "Batavia? Old story. Tolo remembers. Ask the turtle on the beach. He was young when ships went east."
+    ! ask pearl
+        "Pearls grow in our pond reeds. Nona or Finn will tell you. Pia pays 20 gold."
+    ! ask nona
+        "Nona keeps the beach. Good hands. She lost a ring once... she found it again, thanks to a walker like you."
+    ! give @seashell
+    ! give @seashell to
+    ! use @seashell with
+    ! trade @seashell
+        ? player_has @seashell
+            : player_use @seashell
+            : set $$shells_given + 1 $$shells_given
+            : set $$gold + 3 $$gold
+            Saba ties your shell to her string. (+3 gold)
+            ? = 5 $$shells_given
+                : set $$heart + 1 $$heart
+                : set $$gold + 20 $$gold
+                : set $$score + 20 $$score
+                Saba lifts the string high. "Five shores! The village thanks you, walker! Take this bonus purse. (+20 gold)"
+        ~
+            Saba waits for shells. "Every shore hides one. Search beaches, castles, boats, nests, falls and ash."
+
+@ huts < scenery
+    Low palm-roof huts with flower curtains.
+    ! examine
+    ! inspect
+        Homes smell of fish soup and flowers.
+
+@ shell_string, string necklace shells < scenery
+    A long string of seashells from many shores.
+    ! examine
+    ! inspect
+        Each shell is a shore, a year, a story. Saba adds one for every shell you bring.

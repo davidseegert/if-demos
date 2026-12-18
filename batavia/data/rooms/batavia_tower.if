@@ -1,0 +1,72 @@
+' Batavia - Tower Top (north of market)
+
+=== Batavia Tower ===
+The market ruins lie below. Fog sea on every side.
+Peak the ghost lookout leans on the rail.
+A captain's desk stands by the stair.
+
+! south
+    : goto #batavia_market
+
+! north
+! east
+! west
+    Tower rail. South is the stair down.
+
+@ peak, lookout ghost peak_lookout < person
+    Peak is a young ghost with a spyglass through his eye.
+    ! examine
+    ! inspect
+        Peak watched for ships a hundred years. He still watches.
+    ! talk
+    ! ask
+    ! hello
+        Peak salutes. "All quiet on the fog! ...You are the first ship in years, captain."
+    ! ask ships
+        "None, none, none. Then you. Best watch ever."
+    ! ask batavia
+        "From here I saw the fog take the sea. Streets below... we kept singing. Ghosts sing quieter."
+    ! ask log
+        "Jon's third log page? In that desk. He visited once, alive, asking directions east. Brave lad."
+    ! ask desk
+        "Search desk. Jon's page sleeps there."
+    ! ask reed
+        "Reed? Square below. Good captain. Lost his hat. Ghosts gossip."
+    ! ask fog
+        "Fog east, fog west. Your lantern cut a path. I waved. You did not wave back. Rude."
+
+@ desk, captain_desk tower_desk < container
+@ drawer, desk
+    $ page_taken 0
+    A storm-battered captain's desk.
+    ! examine
+    ! inspect
+        Logbooks, charts, and a stuck drawer.
+    ! search
+    ! search drawer
+        ? = 0 $page_taken
+            : set $page_taken 1
+            : player_take @log_page_three
+            You search the desk... Jon's third log page!
+            Give it to Mara in the tavern.
+        ~
+            Just old charts now.
+
+@ log_page_three, page torn_page log_three < item
+@ page, log_page_three log torn
+    Jon's third log page, smelling of fog and gold.
+    ! examine
+    ! inspect
+    ! read
+        "...The vault glitters below Reed's square. If Mara reads this: the bell was never lost. It sang me east. Day 21. Gold city..."
+    ! give
+    ! give to mara
+    ! give log page three to mara
+        : give_log_page
+
+@ rail < scenery
+    A gold rail around the tower top.
+    ! examine
+    ! inspect
+    ! look
+        Fog sea... and your own boat waiting below.

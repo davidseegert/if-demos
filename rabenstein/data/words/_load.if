@@ -1,0 +1,4 @@
+^ _load
+    ? not $secret_compartment_open
+        : object_hide @charter
+        : object_hide @wax_seal

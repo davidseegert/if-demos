@@ -1,0 +1,314 @@
+' 02 - Dorfplatz (Brunnen, Anschlagbrett, Albrecht) und
+' Schenke (Wein, Passierschein, Wuerfelspiel, Fackellicht).
+
+TEST brunnen_kurbeln_und_schluessel_nehmen
+    INPUT drehe brunnen
+    OUTPUT Eisenkurbel
+    EXPECT $$brunnen_oben
+    INPUT nimm schluessel
+    OUTPUT rostigen Eisenschlüssel aus dem Brunneneimer
+    EXPECT player_has @rostschluessel
+    EXPECT $$schluessel_genommen
+    INPUT nimm schluessel
+    OUTPUT bereits bei dir
+
+TEST brunnen_untersuchen_vorher_nachher
+    INPUT untersuche brunnen
+    OUTPUT Eisenkurbel am Rand sieht
+    INPUT drehe brunnen
+    INPUT untersuche brunnen
+    OUTPUT liegt darin ein rostiger Eisenschlüssel
+
+TEST schluessel_vor_dem_kurbeln_nicht_verfuegbar
+    INPUT nimm schluessel
+    OUTPUT Noch ist in Reichweite kein Schlüssel zu sehen
+    EXPECT not player_has @rostschluessel
+
+TEST brunnen_mit_oelkanne
+    : player_take @oelkanne
+    INPUT benutze oelkanne mit brunnen
+    OUTPUT lautlos und leicht gleitet der triefende Eimer nach oben
+    EXPECT $$brunnen_oben
+
+TEST brunnen_mit_seil
+    : player_take @seil
+    INPUT benutze seil mit brunnen
+    OUTPUT Enterhaken angelst du den alten Holzeimer
+    EXPECT $$brunnen_oben
+
+TEST brunnen_ohne_werkzeug_meldungen
+    INPUT benutze oelkanne mit brunnen
+    OUTPUT Du hast keine Ölkanne bei dir
+    INPUT benutze seil mit brunnen
+    OUTPUT Du hast kein Seil bei dir
+    EXPECT not $$brunnen_oben
+
+TEST brunnen_eimer_bereits_oben
+    INPUT drehe brunnen
+    INPUT drehe brunnen
+    OUTPUT Brunneneimer ist bereits ganz oben
+
+TEST brunnen_klettern_trinken_schoepfen
+    INPUT klettere brunnen
+    OUTPUT sichere Tod
+    INPUT trinke brunnen
+    OUTPUT Eimer hängt tief unten im Schacht
+    INPUT drehe brunnen
+    INPUT trinke brunnen
+    OUTPUT voller Laub und Schlick
+    : player_take @flasche
+    INPUT schoepfe brunnen
+    OUTPUT viel zu schlammig
+
+TEST brunnen_silber_werfen
+    ' Objekt muss mitgenannt werden, sonst gewinnt die
+    ' silber->status Alias-Kollision (s. Datei 01).
+    INPUT wirf silber in brunnen
+    OUTPUT Möge der kleine Wunschbrunnen dir für diese schwere Nacht Glück schenken
+    EXPECT = 4 $$silber
+    : set $$silber 0
+    INPUT wirf silber in brunnen
+    OUTPUT keinen einzigen Silbertaler mehr
+
+TEST anschlagbrett_lesen_und_nicht_abreissen
+    INPUT lies anschlagbrett
+    OUTPUT KUNDMACHUNG DES GROSSINQUISITORS MALACHAR
+    INPUT nimm anschlagbrett
+    OUTPUT nur zerfetzen
+
+TEST albrecht_sprechen_gibt_hinweise_und_auftrag
+    INPUT sprich albrecht
+    OUTPUT Bist du das, junger Lukas
+    OUTPUT Mondkraut aus dem Finsterwald
+    OUTPUT in den Dorfbrunnen warf
+    EXPECT $$wissen_mondkraut
+    EXPECT $$wissen_brunnen
+    EXPECT $$albrecht_auftrag
+
+TEST albrecht_sprechen_kerze_brennt_schon
+    : set $$grab_kerze_an true
+    INPUT sprich albrecht
+    OUTPUT ein Licht bei meiner Clara auf dem Friedhof
+
+TEST albrecht_gib_wein_behaelt_krug_und_verraet_gitter
+    : player_take @wein
+    INPUT gib wein albrecht
+    OUTPUT Behalt deinen kostbaren Krug
+    EXPECT player_has @wein
+    EXPECT $$wissen_gitter
+
+TEST albrecht_gib_silber_und_ohne_silber
+    INPUT gib silber albrecht
+    OUTPUT Habt tausend Dank
+    EXPECT = 4 $$silber
+    EXPECT $$wissen_gitter
+    : set $$silber 0
+    INPUT gib silber albrecht
+    OUTPUT keinen einzigen Silbertaler mehr im Beutel
+
+TEST albrecht_gib_brot_verbraucht_brot
+    : player_take @brot
+    INPUT gib brot albrecht
+    OUTPUT Gottes Lohn, Lukas
+    EXPECT not player_has @brot
+    EXPECT $$wissen_gitter
+    INPUT gib brot albrecht
+    OUTPUT Du hast kein Brot bei dir
+
+TEST albrecht_medaillon_lohnt_wachschluessel
+    : player_take @medaillon
+    INPUT zeige medaillon albrecht
+    OUTPUT Claras Medaillon
+    OUTPUT Wachmeisterschlüssel
+    EXPECT player_has @wachschluessel
+    EXPECT $$albrecht_geholfen
+    EXPECT $$wissen_geheimfach
+    EXPECT not player_has @medaillon
+    EXPECT = 5 $$silber
+
+TEST albrecht_medaillon_kerze_brennt_zusaetzlich_silber
+    : player_take @medaillon
+    : set $$grab_kerze_an true
+    INPUT zeige medaillon albrecht
+    OUTPUT jemand hat sogar ein Licht auf Claras Grab entzündet
+    EXPECT = 7 $$silber
+
+TEST albrecht_medaillon_doppelt_und_ohne_medaillon
+    : set $$albrecht_geholfen true
+    INPUT zeige medaillon albrecht
+    OUTPUT fest ans Herz
+    : set $$albrecht_geholfen false
+    INPUT zeige medaillon albrecht
+    OUTPUT Du hast kein Medaillon bei dir
+
+TEST albrecht_zeige_papiere
+    : player_take @brief
+    INPUT zeige brief albrecht
+    OUTPUT gierig nach dem Rabensiegel
+
+TEST wachschluessel_untersuchen
+    : player_take @wachschluessel
+    INPUT untersuche wachschluessel
+    OUTPUT Generalschlüssel für Truhen und Arrestzellen
+
+TEST schenke_wege_und_fremder_und_wirt_info
+    : goto #schenke
+    INPUT untersuche fremder
+    OUTPUT schwarzen Rabenring der Inquisition
+    INPUT sprich fremder
+    OUTPUT Scher dich fort, Bauernlümmel
+    INPUT untersuche wirt
+    OUTPUT Krug kostet drei Silbertaler
+
+TEST wein_kaufen_erfolg_und_silberabzug
+    : goto #schenke
+    INPUT kaufe wein
+    OUTPUT erhältst von Wirt Gregor einen duftenden Krug Gewürzwein
+    EXPECT = 2 $$silber
+    EXPECT $$wein_gekauft
+    EXPECT player_has @wein
+
+TEST wein_kaufen_ohne_geld
+    : goto #schenke
+    : set $$silber 2
+    INPUT kaufe wein
+    OUTPUT fehlen die nötigen 3 Silbertaler
+    EXPECT = 2 $$silber
+    EXPECT not player_has @wein
+
+TEST wein_kaufen_bereits_gekauft_und_bereits_im_gepaeck
+    : goto #schenke
+    : set $$wein_gekauft true
+    INPUT kaufe wein
+    OUTPUT letzten Krug des guten Gewürzweins bereits erworben
+    : player_take @wein
+    INPUT kaufe wein
+    OUTPUT bereits einen Krug Gewürzwein bei dir
+
+TEST wein_nicht_stehlen_und_nicht_trinken
+    : goto #schenke
+    INPUT nimm wein
+    OUTPUT ohne Bezahlung rückt Gregor den Krug nicht heraus
+    : player_take @wein
+    INPUT trinke wein
+    OUTPUT Bestechung für die Torwache
+
+TEST passierschein_blockiert_solange_bote_aufpasst
+    : goto #schenke
+    INPUT nimm passierschein
+    OUTPUT Finger weg, Dieb
+    EXPECT not player_has @passierschein
+    INPUT durchsuche fremder
+    OUTPUT legt die Hand an seinen Dolch
+
+TEST ablenkung_durch_wein_geschenk_an_boten
+    : goto #schenke
+    : player_take @wein
+    INPUT gib wein bote
+    OUTPUT gleitet sein Blick endlich von der Gürteltasche fort
+    EXPECT $$spion_abgelenkt
+    EXPECT player_has @wein
+    INPUT nimm passierschein
+    OUTPUT ziehst du den gesiegelten Passierschein aus der Tasche
+    EXPECT $$pass_genommen
+    EXPECT player_has @passierschein
+
+TEST ablenkung_durch_tisch_and_kamin
+    : goto #schenke
+    INPUT benutze tisch
+    OUTPUT stößt absichtlich kräftig gegen den Tisch
+    EXPECT $$spion_abgelenkt
+
+TEST ablenkung_durch_kamin_oelkanne
+    : goto #schenke
+    : player_take @oelkanne
+    INPUT benutze oelkanne mit kamin
+    OUTPUT Regen knisternder Funken
+    EXPECT $$spion_abgelenkt
+    INPUT nimm passierschein
+    EXPECT player_has @passierschein
+
+TEST passierschein_lesen_und_doppelt_nehmen
+    : goto #schenke
+    : set $$spion_abgelenkt true
+    INPUT nimm passierschein
+    INPUT lies passierschein
+    OUTPUT ungehinderter Einlass in die Burg Rabenstein
+    INPUT nimm passierschein
+    OUTPUT längst eingesteckt
+
+TEST wirt_sprechen_infos_und_menue_anzeige
+    : goto #schenke
+    INPUT sprich wirt
+    OUTPUT Halvar Wache
+    OUTPUT Bote Malachars mit einem Passierschein
+    OUTPUT Einen Krug Gewürzwein kaufen
+    OUTPUT Um Silbertaler würfeln
+    OUTPUT Den Wirt bitten, den Boten abzulenken
+    EXPECT $$wissen_wein
+    EXPECT $$wissen_spion
+
+TEST wirt_menue_wein_kaufen_nach_fehlversuch
+    : goto #schenke
+    INPUT sprich wirt
+    OUTPUT Was möchtest du bei Wirt Gregor tun?
+    INPUT 99
+    INPUT 1
+    OUTPUT zapft dir einen schweren Tonkrug
+    EXPECT player_has @wein
+    EXPECT = 2 $$silber
+    EXPECT $$wein_gekauft
+
+TEST wirt_menue_boten_ablenken_per_textantwort
+    : goto #schenke
+    INPUT sprich wirt
+    INPUT Den Wirt bitten, den Boten abzulenken (2 Silbertaler)
+    OUTPUT Tablett Zinnbecher
+    EXPECT $$spion_abgelenkt
+    EXPECT = 3 $$silber
+
+TEST wuerfel_entdecken_mit_tasten
+    : goto #schenke
+    INPUT taste wuerfel
+    OUTPUT beschwert ist
+    EXPECT $$wuerfel_entdeckt
+    INPUT taste wuerfel
+    OUTPUT bereits
+
+TEST wuerfelspiel_ergebnis_und_kosten
+    : goto #schenke
+    INPUT spiele wuerfel
+    ? >= $$silber 6
+        OUTPUT schmunzelnd einen Silbertaler
+        EXPECT = 1 $$wuerfel_siege
+        EXPECT $$wuerfel_gewonnen
+        EXPECT = 6 $$silber
+    ~
+        OUTPUT gewinnt Gregor einen Silbertaler
+        EXPECT = 4 $$silber
+        EXPECT not $$wuerfel_gewonnen
+
+TEST wuerfelspiel_ohne_silber_und_nach_drei_siegen
+    : goto #schenke
+    : set $$silber 0
+    INPUT spiele wirt
+    OUTPUT keinen einzigen Silbertaler
+    : set $$silber 5
+    : set $$wuerfel_siege 3
+    INPUT spiele wirt
+    OUTPUT würfle ich nicht noch einmal
+
+TEST fackel_an_schenke_kamin_entzuenden
+    : goto #schenke
+    : player_take @fackel
+    INPUT entzuende fackel
+    OUTPUT lodert sie auf
+    EXPECT $$fackel_brennt
+    INPUT entzuende fackel
+    OUTPUT brennt bereits
+
+TEST fackel_ohne_fackel_am_kamin
+    : goto #schenke
+    INPUT benutze fackel mit kamin
+    OUTPUT Du hast keine Fackel bei dir
+    EXPECT not $$fackel_brennt

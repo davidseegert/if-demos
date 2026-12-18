@@ -1,0 +1,402 @@
+$ _name "The Subterranean Ancestral Crypt"
+[[B]]$_name [[/B]]
+[[IMAGE images/krypta.jpg]]
+Blood-red torches bathe the ancient vault deep beneath the castle in an eerie light.
+In the center of the room rises the dark blood altar, upon which rests the ancient Raven Seal of the county.
+? not $circle_broken
+    Around the altar and Grand Inquisitor Malachar stretches a hissing, red-glowing blood warding circle that hurls back every unprotected attack!
+    Before it stands Grand Inquisitor Malachar in a scarlet robe, his hands raised for the final incantation!
+~
+    The warding circle on the floor is shattered! Malachar staggers back before the altar, hands raised defensively — now is the moment for the decisive blow!
+\n
+Exits: To the SOUTH (or UP), the stairs lead back into the Great Hall.
+
+^ _enter
+    ? not $circle_broken
+        »Too late, little apprentice!« echoes Malachar's cold voice through the crypt. »In a few moments the power of the Raven Seal belongs to me alone!«
+
+! south
+! up
+! back
+! great hall
+! hall
+    : goto #great_hall
+
+! shout baron
+! shout castellan
+! shout guards
+! shout
+    ? and $baron_healed or $castellan_freed $alarm_bell_rung
+        ? not $circle_broken
+            : set $circle_broken true
+            Heavy footsteps and torchlight flood down the stairs! At the sight of the healed Baron and your allies, Malachar's concentration snaps — his warding circle goes out! Call a second time or give the order for arrest!
+            : return
+        Baron Konrad charges forward at the head of his loyalists! Surrounded, the chalk-pale Grand Inquisitor drops his staff and surrenders!
+        : set $malachar_defeated true
+        : set $victory_type 4
+        : goto #victory
+    ~ and $castellan_freed $alarm_bell_rung
+        ? not $circle_broken
+            : set $circle_broken true
+            Castellan Wolfram storms down the crypt stairs with the townsfolk and castle guard awakened by your alarm bell! The warding circle shatters before the torchlight!
+            : return
+        Wolfram orders his halberds forward — Malachar sees no way out and surrenders!
+        : set $malachar_defeated true
+        : set $victory_type 4
+        : goto #victory
+    ~ $baron_healed
+        Baron Konrad hurries near with drawn blade, yet without the freed Castellan (or the signal of the alarm bell), the assembled guard is still missing!
+    ~ $castellan_freed
+        Castellan Wolfram alone dares not yet face Malachar's dark ward without the healed Baron or a signal to the whole valley!
+    ~
+        Your voice echoes lonely through the subterranean vault — neither the healed Baron nor a united guard awaits your call up above yet!
+
+@ warding_circle < tpl_item , ward blood_circle rune_circle
+@ circle
+    ? not $circle_broken
+        A pulsing circle of dark blood runes shielding the altar and Malachar like an invisible barrier.
+    ~
+        Charred ash and extinguished lines on the stone floor show where the warding circle once ran.
+    ! examine
+        ? not $circle_broken
+            So long as this circle glows, an ordinary weapon bounces off it. Only consecrated silver, corrosive acid, alchemical fire oil, the old runestone, the backing of Baron and guard, or an airtight chain of proof against his treason can break it!
+        ~
+            The warding circle is already destroyed.
+    ! use silver_cross
+    ! show silver_cross
+    ! pray
+        ? $circle_broken
+            The warding circle has long since been broken.
+        ~ player_has @silver_cross
+            ? $cross_blessed
+                : set $circle_broken true
+                You thrust the consecrated silver cross into the blood warding circle! Blinding sparks scatter apart, and with a deep groan the red runes go out! Malachar now stands unprotected before the altar!
+            ~
+                The unconsecrated silver cross only flickers weakly against the dark ward!
+        ~
+            You are not carrying a silver cross.
+    ! use acid
+    ! throw acid
+        ? $circle_broken
+            The warding circle is already torn apart.
+        ~ player_has @acid
+            : set $circle_broken true
+            You pour part of the fuming vitriol acid over the foremost blood rune! Hissing, the acid burns through the sigil, and the entire warding circle collapses flickering! (Enough acid still remains for the final blow!)
+        ~
+            You have no vitriol acid with you.
+    ! use fire_oil
+    ! throw fire_oil
+        ? $circle_broken
+            The warding circle has long since been broken.
+        ~ player_has @fire_oil
+            : set $circle_broken true
+            You pour a flaming surge of Berthold's fire oil onto the circle! Blinding white-gold fire sweeps across the stone and tears the dark runes to shreds — and a drop still glows inside the vial!
+        ~
+            You have no fire oil with you.
+    ! use runestone
+    ! throw runestone
+        ? $circle_broken
+            The warding circle has long since been broken.
+        ~ player_has @runestone
+            : player_use @runestone
+            : set $circle_broken true
+            You hurl the ancient black runestone straight into the heart of the blood circle! The stone drinks up the dark power with a dull boom and shatters along with the warding circle!
+        ~
+            You have no runestone with you.
+    ! expose
+    ! show proofs
+    ! show charter
+    ! show chalice
+    ! show dispatch
+        ? $circle_broken
+            The warding circle has already fallen — now convict Malachar himself!
+        ~
+            : set $tmp_proofs 0
+            ? $proof_chalice
+                : set $tmp_proofs + 1 $tmp_proofs
+            ? $proof_charter
+                : set $tmp_proofs + 1 $tmp_proofs
+            ? $proof_dispatch
+                : set $tmp_proofs + 1 $tmp_proofs
+            ? >= $tmp_proofs 3
+                : set $circle_broken true
+                You hold up all three proofs of his treason before Malachar — poisoned chalice, charter, and mercenary dispatch! In shock and fury the Grand Inquisitor loses control of the blood runes, and the warding circle goes out!
+            ~
+                The cold blood warding circle yields only to a complete chain of proof (you have only $tmp_proofs of 3 so far)!
+    ! use sword
+    ! fight
+        ? $circle_broken
+            The warding circle has already fallen — confront Malachar directly now!
+        ~ $weapon_tempered
+            : set $circle_broken true
+            With one sweeping arc, your blade tempered with Berthold's fire oil slices through the pulsing blood circle like dry parchment! Sparks fly; the ward is broken!
+        ~
+            The warding circle hurls your ordinary steel back with a hard shock! Break the protective spell first!
+
+@ malachar < tpl_person , sinister grand_inquisitor inquisitor traitor
+    The power-hungry Grand Inquisitor in a scarlet velvet robe.
+    ! examine
+        ? not $circle_broken
+            Malachar stands safely behind his pulsing blood warding circle. So long as the protective ward blazes, you must first break this barrier — or shatter his treason before all eyes and ears.
+        ~
+            The warding circle around him is torn apart! Malachar looks around in panic — now you can overcome him!
+    ! talk
+        ? not $circle_broken
+            Malachar laughs coldly behind the hissing runes: »My blood ward protects me from your pitiful attempts, worm!«
+            \n
+            > How will you break Malachar's warding circle first?
+                0 Raise the consecrated silver cross against the warding circle ? player_has @silver_cross
+                    ? $cross_blessed
+                        : set $circle_broken true
+                        Blinding silver light bursts from the relic and extinguishes the blood runes on the floor! Malachar gasps back in horror!
+                    ~
+                        The unconsecrated silver cross only flickers weakly before the runes!
+                0 Destroy the warding circle with vitriol acid or Berthold's fire oil ? or player_has @acid or player_has @fire_oil $weapon_tempered
+                    ? player_has @acid
+                        : set $circle_broken true
+                        A first splash of acid eats the foremost blood rune out of the stone, and the warding circle collapses!
+                    ~ player_has @fire_oil
+                        : set $circle_broken true
+                        A surge of fire oil burns the dark runes away in pure golden flame — the warding circle has fallen!
+                    ~
+                        : set $circle_broken true
+                        Your sword tempered with fire oil cuts the magical line with a single stroke!
+                0 Hurl the runestone into the warding circle ? player_has @runestone
+                    : player_use @runestone
+                    : set $circle_broken true
+                    The old obsidian stone drinks up the dark energy of the circle and shatters to pieces along with the warding circle!
+                0 Summon Baron Konrad and Castellan Wolfram with the guard ? and $baron_healed $castellan_freed
+                    : set $circle_broken true
+                    Heavy footsteps and torchlight flood down the stairs! At the sight of the rightful Baron and twelve loyal halberds, Malachar's concentration snaps — his warding circle goes out!
+                0 Expose Malachar with all three proofs before witnesses ? and_all $proof_chalice $proof_charter $proof_dispatch
+                    : set $circle_broken true
+                    In a loud voice you hurl the traitor's deeds into his face: the poisoned chalice from the kitchen, the forged charter from the library, and the mercenary dispatch! Even his own shadow guards in the background flinch back — in his fury, Malachar loses mastery over the warding circle!
+                0 Step back briefly
+                    You watch the twitching blood circle for another moment.
+        ~
+            Malachar glares at you desperately: »You will bitterly regret this, Lukas!«
+            \n
+            > How do you deal Malachar the decisive blow?
+                0 Attack with the forged knight's sword! ? and player_has @sword $sword_forged
+                    ? $weapon_tempered
+                        Your fire-oil-steeped knight's sword hisses through the crypt and shatters Malachar's ritual staff in a shower of sparks! The Grand Inquisitor crashes defeated to the floor!
+                    ~
+                        With a bold leap you spring forward! Your knight's sword reforged at Wieland's anvil cleaves Malachar's ritual staff with a single gleaming stroke!
+                    : set $malachar_defeated true
+                    : set $victory_type 1
+                    : goto #victory
+                0 Raise the consecrated silver cross of St. Severin! ? and player_has @silver_cross $cross_blessed
+                    You thrust aloft the silver cross consecrated by Brother Anselm! A blinding beam of pure light bursts forth, tears the shadows apart, and hurls Malachar to the floor!
+                    : set $malachar_defeated true
+                    : set $victory_type 2
+                    : goto #victory
+                0 Destroy the blood altar with vitriol acid or fire oil! ? or player_has @acid player_has @fire_oil
+                    ? player_has @acid
+                        You hurl the rest of the fuming vitriol acid squarely onto the runes of the blood altar! With a thunderous hiss the acid eats through the sacrificial stone, the ritual collapses, and Malachar is knocked off his feet!
+                        : player_use @acid
+                    ~
+                        You hurl the remaining alchemical fire oil across the dark altar! In blinding fire the sacrificial stone shatters and throws Malachar back unconscious!
+                        : player_use @fire_oil
+                    : set $altar_destroyed true
+                    : set $malachar_defeated true
+                    : set $victory_type 3
+                    : goto #victory
+                0 Have Baron Konrad and Castellan Wolfram arrest the traitor! ? and $baron_healed $castellan_freed
+                    Baron Konrad raises his hand in command: »Seize the traitor!« Twelve halberds surround the chalk-pale Grand Inquisitor, who drops his staff and surrenders!
+                    : set $malachar_defeated true
+                    : set $victory_type 4
+                    : goto #victory
+                0 Publicly convict Malachar of high treason with all three proofs! ? and_all $proof_chalice $proof_charter $proof_dispatch
+                    You lift chalice, forged charter, and mercenary dispatch high into the torchlight! Before this crushing truth, even his last henchmen shrink back from him — isolated and exposed, Malachar sinks defeated to his knees!
+                    : set $malachar_defeated true
+                    : set $victory_type 5
+                    : goto #victory
+                0 Wait a moment
+                    You hold your ground at the edge of the stairs.
+    ! fight
+    ! use sword
+        ? not $circle_broken
+            ? $weapon_tempered
+                : set $circle_broken true
+                Your fire-oil-steeped sword first slices through the flickering blood warding circle with a loud crack! Now Malachar stands unprotected before you — attack once more!
+            ~
+                So long as the glowing blood warding circle stands, it hurls your blade back in a shower of sparks! Break the ward first!
+        ~ player_has @sword
+            ? $sword_forged
+                ? $weapon_tempered
+                    Your fire-oil-steeped knight's sword hisses through the crypt and shatters Malachar's ritual staff in a shower of sparks! The Grand Inquisitor crashes defeated to the floor!
+                ~
+                    With a lightning-fast lunge you knock the iron ritual staff from Malachar's hand with your reforged knight's sword and force the traitor to his knees!
+                : set $malachar_defeated true
+                : set $victory_type 1
+                : goto #victory
+            ~
+                Your blade is still dull and rusty! Have it tempered on the anvil in the village smithy first, or use another means!
+        ~
+            You have no sword with you!
+    ! use silver_cross
+    ! show silver_cross
+    ! pray
+        ? player_has @silver_cross
+            ? $cross_blessed
+                ? not $circle_broken
+                    : set $circle_broken true
+                    The holy light of the silver cross first shatters the blood warding circle! Malachar staggers back unprotected — now raise the cross against him!
+                ~
+                    You hold the consecrated silver cross of St. Severin up against Malachar. A blinding, holy radiance pierces the curse and hurls the Grand Inquisitor overwhelmed to the floor!
+                    : set $malachar_defeated true
+                    : set $victory_type 2
+                    : goto #victory
+            ~
+                The silver cross must first be blessed on the consecrated abbey altar!
+        ~
+            You have no silver cross with you.
+    ! use acid
+    ! throw acid
+        ? player_has @acid
+            ? not $circle_broken
+                : set $circle_broken true
+                With a well-aimed drop of vitriol acid you first dissolve the protective warding circle on the floor! Now the blood altar stands open for the rest of the vial!
+            ~
+                You pour the rest of the fuming vitriol acid over the blood altar. The dark sacrificial stone bursts apart and the unleashed force hurls Malachar unconscious to the floor!
+                : player_use @acid
+                : set $altar_destroyed true
+                : set $malachar_defeated true
+                : set $victory_type 3
+                : goto #victory
+        ~
+            You have no acid with you.
+    ! use fire_oil
+    ! throw fire_oil
+        ? player_has @fire_oil
+            ? not $circle_broken
+                : set $circle_broken true
+                The blinding fire oil devours the blood warding circle in a single golden flame! Now the altar lies unprotected before you!
+            ~
+                You hurl the remaining fire oil onto the blood altar — the mighty blaze shatters the dark ritual and strikes Malachar to the ground!
+                : player_use @fire_oil
+                : set $altar_destroyed true
+                : set $malachar_defeated true
+                : set $victory_type 3
+                : goto #victory
+        ~
+            You have no fire oil with you.
+    ! use runestone
+    ! throw runestone
+        ? $circle_broken
+            The warding circle has long since been broken — the stone alone can no longer stop Malachar now.
+        ~ player_has @runestone
+            : player_use @runestone
+            : set $circle_broken true
+            You hurl the black runestone into the blood circle at Malachar's feet! The magic is absorbed and the warding circle bursts in two!
+        ~
+            You have no runestone with you.
+    ! shout
+        ? $baron_healed
+            ? $castellan_freed
+                ? not $circle_broken
+                    : set $circle_broken true
+                    Baron Konrad and Castellan Wolfram charge down the stairs with the castle guard! Before their battle cry, Malachar's warding circle snaps!
+                ~
+                    The united castle guard surrounds the traitor! Malachar drops his staff and surrenders!
+                    : set $malachar_defeated true
+                    : set $victory_type 4
+                    : goto #victory
+            ~ $alarm_bell_rung
+                ? not $circle_broken
+                    : set $circle_broken true
+                    Baron Konrad and the loyalists awakened by the alarm bell charge down! The warding circle goes out!
+                ~
+                    Baron Konrad and the armed villagers arrest the defeated Malachar!
+                    : set $malachar_defeated true
+                    : set $victory_type 4
+                    : goto #victory
+            ~
+                Baron Konrad alone still needs support from Castellan Wolfram or a loud signal to the valley!
+        ~
+            No one is waiting ready to fight at your call yet!
+    ! expose
+    ! show proofs
+    ! show charter
+    ! show chalice
+    ! show dispatch
+    ! show letter
+        : set $tmp_proofs 0
+        ? $proof_chalice
+            : set $tmp_proofs + 1 $tmp_proofs
+        ? $proof_charter
+            : set $tmp_proofs + 1 $tmp_proofs
+        ? $proof_dispatch
+            : set $tmp_proofs + 1 $tmp_proofs
+        ? >= $tmp_proofs 3
+            ? not $circle_broken
+                : set $circle_broken true
+                You hold up the poisoned chalice, the forged succession charter, and the mercenary dispatch before Malachar! His own followers freeze — in his fury the Inquisitor loses concentration and his warding circle collapses! Now finish him!
+            ~
+                Before the shattered altar you read aloud the three proofs of his treason: poison murder, charter forgery, and mercenary plot! Broken and exposed before all of Rabenstein, Malachar collapses defeated!
+                : set $malachar_defeated true
+                : set $victory_type 5
+                : goto #victory
+        ~
+            You have only $tmp_proofs of 3 proofs with you — with that alone Malachar still laughs off your accusation!
+
+@ blood_altar < tpl_item , dark stone ritual_altar sacrificial_altar
+@ altar
+    $ _name "Blood Altar"
+    A black sacrificial stone covered in glowing blood runes.
+    ! examine
+        ? not $circle_broken
+            The dark sacrificial stone is still shielded by the hissing blood warding circle.
+        ~
+            Through the grooves of the altar, dark energy still flows into the Raven Seal — with acid, fire oil, or consecrated silver the stone could be destroyed now!
+    ! break
+    ! use acid
+    ! throw acid
+        ? not $circle_broken
+            The protective warding circle still shields the altar — destroy the warding circle first!
+        ~ player_has @acid
+            You pour the rest of the vitriol acid squarely across the glowing runes of the blood altar. Hissing, the black stone bursts in two, the ritual collapses, and Malachar collapses defeated!
+            : player_use @acid
+            : set $altar_destroyed true
+            : set $malachar_defeated true
+            : set $victory_type 3
+            : goto #victory
+        ~
+            With bare hands you cannot destroy the stone. You would need alchemical acid!
+    ! use fire_oil
+    ! throw fire_oil
+        ? not $circle_broken
+            First you must break the warding circle around the altar!
+        ~ player_has @fire_oil
+            The remaining alchemical fire oil discharges in pure blaze upon the sacrificial stone — the altar bursts, and Malachar crashes unconscious to the floor!
+            : player_use @fire_oil
+            : set $altar_destroyed true
+            : set $malachar_defeated true
+            : set $victory_type 3
+            : goto #victory
+        ~
+            You have no fire oil with you.
+    ! use silver_cross
+    ! show silver_cross
+    ! pray
+        ? not $circle_broken
+            First you must break the surrounding warding circle with the cross!
+        ~ player_has @silver_cross
+            ? $cross_blessed
+                You touch the blood altar with the consecrated silver cross. A thunderclap shakes the crypt, the blood runes go out, and Malachar sinks defeated to the floor!
+                : set $malachar_defeated true
+                : set $victory_type 2
+                : goto #victory
+            ~
+                The silver cross is not yet consecrated!
+        ~
+            You have no silver cross with you.
+
+@ raven_seal < tpl_item , ancient gold crown_relic seal
+@ seal
+    $ _name "Raven Seal"
+    The ancient golden heirloom of the County of Rabenstein.
+    ! examine
+        A heavy medallion of gold and onyx shaped like a crowned raven. So long as Malachar stands before it, you must first overcome him or the blood altar!
+    ! take
+        Malachar strikes at your hand with his staff: »First you must get past me, fool!«

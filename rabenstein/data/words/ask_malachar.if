@@ -1,0 +1,51 @@
+^ ask_malachar
+    ' Grand Inquisitor Malachar in the ancestral crypt.
+
+    ? = &topic "malachar"
+        Malachar smiles coldly: »I am the Grand Inquisitor of this valley. The Church gave me power — and I shall take the Raven Seal that is rightfully mine.«
+    ~ = &topic "baron"
+        »Konrad is a weak fool who let my poison lull him to sleep. Soon no one will speak his name anymore.«
+    ~ = &topic "berthold"
+        »The court alchemist refused me his service. I had him cast in chains — his arts have become superfluous.«
+    ~ = &topic "castellan"
+        »Wolfram clung to old loyalty like a dog to its bone. Now he rots in the dungeon where he belongs.«
+    ~ = &topic "albrecht"
+        »The blind guard captain? I drove him from court because he saw too much — well, now he sees nothing at all. Fitting.«
+    ~ = &topic "gate_guard"
+        »Halvar is a cheap guard who can be bought with a jug of wine. Precisely the sort of tool I need.«
+    ~ = &topic "smith"
+        »Wieland forges loyal blades for a dying Baron. Soon his forge will burn for the Inquisition — or go cold.«
+    ~ = &topic "innkeeper"
+        »Gregor? A gossipy tavern-keeper who feeds his guests wine and rumors. I have no time for him.«
+    ~ = &topic "mara"
+        »The miller woman? An insignificant creature with a rusted wheel. She will bend like everyone else in the valley.«
+    ~ = &topic "anselm"
+        »An old monk in a ruin who believes in prayers. His silver cross is nothing more than a shiny piece of metal.«
+    ~ = &topic "martha"
+        »The kitchen maid saw what she ought not to have seen. If she is wise, she will keep silent forever.«
+    ~ = &topic "stranger"
+        »My messenger fulfills his duty; his pass opens every gate for me. What do I care for his fate?«
+    ~ = &topic "rumor"
+        »Rumors are the breath of the weak. I shape the truth myself — tonight with the Raven Seal.«
+    ~ = &topic "raven_seal"
+        »The Raven Seal is the key to ancient power. With it, Rabenstein becomes my realm.«
+    ~ = &topic "crypt"
+        »This crypt is the stage of my triumph. The blood altar will bind the seal to me.«
+    ~ = &topic "antidote"
+        »Moonherb and spring water? Do you truly believe your pitiful antidote could still stop my plan?«
+    ~ = &topic "moonherb"
+        »Moonherb is a plant for peasants and quacks. Against my shadowlily it accomplishes nothing.«
+    ~ = &topic "shadowlily"
+        »Shadowlily is my masterpiece. A mere breath of it, and even a Baron sleeps like a stone.«
+    ~ = &topic "wine"
+        »Wine is for fools and guards. I drink only what I poison myself.«
+    ~ = &topic "pass"
+        »My seal opens every gate. Even your friends unwittingly serve my plans.«
+    ~ = &topic "proof"
+        »Proof? Papers and an empty chalice? I am the Grand Inquisitor — my word alone suffices to have you burned as a heretic.«
+    ~ = &topic "fire_oil"
+        »Berthold's fire oil? The old fool never told me how he mixes it. Yet it will not save him.«
+    ~ = &topic "castle"
+        »Castle Rabenstein is merely the pedestal of my future realm. From here I shall rule the entire valley.«
+    ~
+        Malachar laughs scornfully: »Your questions bore me, worm.«

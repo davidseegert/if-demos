@@ -1,0 +1,19 @@
+' System Configuration - The Curse of Castle Rabenstein
+$ _id "rabenstein"
+$ _prompt "> "
+$ _message_unknown_command "You cannot carry out that thought here. Type HELP for commands or HINT for a nudge."
+$ _message_empty_input ""
+$ _message_inventory_empty "Your pack is empty."
+$ _message_inventory_header "You are carrying:"
+$ _message_contents_empty "Nothing else inside."
+$ _message_current_room "ROOM: $_room_name .. ."
+$ _message_mud_disabled "The command '&_command .. .' is disabled in multiplayer mode."
+$ _message_object_not_found "There is no such thing as » .. &_object .. « here."
+$ _message_cant_do_that "You cannot do that with » .. &_object .. « here."
+$ _message_missing_object "What would you like to » .. &_command .. «?"
+$ _message_ambiguous "Which do you mean: &_objects .. ?"
+$ _choice_control_codes false
+$ _pre_control_codes true
+$ _start_room "#_main"
+$ _language "EN"
+$ _debug false

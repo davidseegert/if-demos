@@ -1,0 +1,18 @@
+[[SCENE park sunset Rei smile]]
+[Rei] "Look at the sky, Ren... purple, amber, and gold reflecting on the fountain water."
+\n
+The park lamps flick on one by one in the dusk. The Tokyo city skyline begins its glittering nighttime shimmer against the horizon.
+\n
+Rei looks at you softly, the wind gently lifting her peach-colored bangs.
+\n
+[Rei] "Thank you for spending today with me. Promise me we'll make tomorrow just as special, okay?"
+\n
+|~ T O K Y O   2 0 0 0 :   M E M O R I E S   ~
+[END OF CHAPTER 1]
+
+> What would you like to do?
+  1 "Promise her with a high-five and restart our adventure."
+    : goto #_main
+  2 "Head back to the Shibuya arcade for one more round."
+    : goto #shibuya_crossing
+

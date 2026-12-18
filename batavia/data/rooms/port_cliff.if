@@ -1,0 +1,102 @@
+' Batavia - Port Hazel Cliffs
+
+=== Port Hazel Cliffs ===
+Wind, grass, and grey rocks over the sea.
+The docks lie west. A path down south leads to a small beach.
+White gulls nest on the rocks.
+? = 1 $$finn_quest
+    ? = 0 $$finn_done
+        A shiny thing glints in the rocks.
+..
+
+! west
+    : goto #_main
+
+! south
+    : goto #port_beach
+
+! north
+! east
+    The cliff edge drops to the sea. No way that way.
+
+@ rocks, cliff_rocks stones < scenery
+    $ shell_taken 0
+    Grey rocks overgrown with grass.
+    ! examine
+    ! inspect
+        Rocks, grass, and gulls. Something shiny may hide here.
+    ! search
+        ? = 1 $$finn_quest
+            ? = 0 $$finn_done
+                ? not player_has @brass_pipe
+                    : player_take @brass_pipe
+                    You search... and find Finn's brass pipe!
+                ~
+                    ? = 0 $shell_taken
+                        : set $shell_taken 1
+                        : player_take @seashell
+                        You already found the pipe. Deeper in the rocks: a pretty seashell!
+                    ~
+                        Just rocks and grass now.
+            ~
+                ? = 0 $shell_taken
+                    : set $shell_taken 1
+                    : player_take @seashell
+                    You search the rocks and find a pretty seashell.
+                ~
+                    Just rocks and grass now.
+        ~
+            ? = 0 $shell_taken
+                : set $shell_taken 1
+                : player_take @seashell
+                You search the rocks and find a pretty seashell.
+            ~
+                Just rocks, grass and gull feathers.
+    ! look_under
+        Search the rocks to find things.
+
+@ brass_pipe, pipe old < item
+@ pipe, brass old
+    Finn's old brass pipe. It has teeth marks.
+    ! take
+        ? = 1 $$finn_quest
+            ? not player_has @brass_pipe
+                : player_take @brass_pipe
+                You take Finn's brass pipe.
+            ~
+                You already have the pipe.
+        ~
+            You leave the pipe. Old Finn may want it. Talk to Finn in the tavern first.
+    ! drop
+        ? player_has @brass_pipe
+            : player_drop @brass_pipe
+            You drop the brass pipe.
+        ~
+            You have no pipe.
+    ! examine
+    ! inspect
+        A brass pipe with many teeth marks. Finn misses it.
+    ! smoke
+        ? player_has @brass_pipe
+            You puff the pipe. It tastes of old ships.
+        ~
+            You have no pipe.
+
+@ seashell, shell pretty < item
+@ shell, seashell pretty
+    A pretty pink seashell.
+    ! examine
+    ! inspect
+        A pretty pink seashell. Pia buys pretty shells for 3 gold. Elder Saba on Turtle Cay collects shells too.
+@ view < scenery
+    The whole sea spreads below.
+    ! examine
+    ! inspect
+    ! look
+        Boats, islands in the fog, and gulls. East... just water.
+
+@ gulls < animal
+    Gulls nest and cry on the rocks.
+    ! examine
+    ! inspect
+        Cliff gulls. Loud, white, and always hungry.

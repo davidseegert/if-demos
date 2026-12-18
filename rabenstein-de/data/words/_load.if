@@ -1,0 +1,4 @@
+^ _load
+    ? not $geheimfach_offen
+        : object_hide @urkunde
+        : object_hide @wachssiegel

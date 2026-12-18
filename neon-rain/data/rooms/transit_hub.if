@@ -1,0 +1,101 @@
+[[IMAGE transit_hub.jxl 0 0]]
+
+The Hub is sterile and white. It's a huge change from
+.. the neon streets. The air hums with power.
+..
+A massive broadcast console sits on the platform.
+..
+Enforcers are searching nearby. You have very little
+.. time.
+West: Market.
+
+' --- Navigation ---
+
+! west
+    : goto #neon_market
+
+' --- Room Commands ---
+
+' --- Broadcast Commands ---
+
+! use datapad
+! broadcast
+! broadcast truth
+! transmit
+! slot datapad
+! insert datapad
+! put datapad
+    ? = 1 $$datapad_decrypted
+        ? player_has @datapad
+            You slot the datapad into the relay port.
+            ..
+            The screen flickers. Corporate ads cut to black.
+            .. Then, your footage plays.
+            ..
+            Across the city, the truth is revealed.
+            .. The corruption. The murder.
+            ..
+            Your name is cleared. The city is in chaos.
+            ..
+            You're still a PI. You're still broke. But you're
+            .. not a murderer.
+            ..
+            : goto #victory
+        ~
+            You don't have the evidence.
+    ~
+        The datapad is still encrypted. You need a decryption
+        .. terminal.
+
+' --- Objects ---
+
+@ console, relay terminal broadcast_console screen
+    A city-wide communications relay.
+    ! x
+    ! examine
+        Every billboard and screen in the city can be
+        .. controlled from here.
+    ! touch
+        The console is vibrating from the data transfer.
+    ! kick
+    ! hit
+        Kicking the machine that's saving your life? No.
+    ! search
+        You check the data-input slot at eye level.
+
+' --- Scenery ---
+
+@ platform
+    A wide, sterile platform of white composite material.
+    ! x
+    ! examine
+        It's scrubbed clean. No grime here—at least not
+        .. on the surface.
+
+@ tracks
+    Monorail tracks suspended from the ceiling.
+    ! x
+    ! examine
+        They hum with electromagnetic energy.
+
+@ hub
+    The central transit station for the district.
+    ! x
+    ! examine
+        A massive, vaulted space that feels more like a 
+        .. cathedral than a subway station.
+
+@ monorail
+@ tracks
+    Monorail tracks suspended from the ceiling.
+    ! x
+    ! examine
+        They hum with electromagnetic energy.
+
+@ feeds
+@ propaganda
+    Screens cycling through corporate news.
+    ! x
+    ! examine
+        'Luma-Corp: Bringing Light to the Shadows.'
+        .. It's exhausting.

@@ -1,0 +1,14 @@
+' Base template for torches, candles, hearths, and fire sources
+@ tpl_lightsource < tpl_item
+    ! examine
+        Heat and flickering light shimmer from the source of fire.
+    ! smell
+        Warm smoke, resin, and glowing embers fill your nostrils.
+    ! listen
+        A quiet crackling and hissing accompanies the flame.
+    ! touch
+        Ouch! The heat warns you not to reach into the fire.
+    ! light
+        You would need an unlit torch, candle, or tinder for that.
+    ! extinguish
+        It would be foolish to put out your light in this dark night.

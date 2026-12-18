@@ -1,0 +1,49 @@
+' Batavia - Port Hazel Hill
+
+=== Port Hazel Hill ===
+A grassy hill behind the tavern. Wind and a good view.
+Wren the watcher sits with a spyglass.
+Mara's house stands north. The tavern is south.
+
+! south
+    : goto #port_tavern
+
+! north
+    : goto #port_house
+
+! east
+! west
+    Hill grass ends at fences. House north, tavern south.
+
+@ wren, watcher woman looker < person
+@ watcher, wren
+@ watchman, wren
+    Wren has sharp eyes and a louder voice.
+    ! examine
+    ! inspect
+        Wren watches ships from the hill. She sees everything, almost.
+    ! talk
+    ! ask
+    ! hello
+        Wren shades her eyes. "Ships east, ships west. Fog east... a gold glint sometimes. Batavia fog."
+    ! ask batavia
+        "East, in fog. On clear days... a glint. Gold roofs? Ghost roofs? Both, maybe."
+    ! ask ships
+        "Ferries to Turtle Cay, Brinehook, Widow's Rock, Parrot Island, Bone Island, Ember Cay. All safe. Weather changes, nothing more."
+    ! ask weather
+        "Calm, rough, storm. Days tick when you sail or wait. Fish bite once a day at docks."
+    ! ask mara
+        "Mara's house is north. Her brother Jon's log pages hide far and wide. Her house keeps one page, in her desk."
+    ! ask widow
+        "Ada's lamp on Widow's Rock. Dark without oil. Bring oil, get light and a chart piece."
+    ! ask fog
+        "Fog east hides Batavia. A lantern cuts it. A full chart shows the safe path."
+    ! ask spyglass
+        "Fine glass. I see sails at the edge of the world."
+
+@ view < scenery
+    The whole bay spreads below.
+    ! examine
+    ! inspect
+    ! look
+        Boats, islands, fog east. Gulls ride the wind.

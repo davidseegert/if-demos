@@ -1,0 +1,194 @@
+' Batavia - City Square
+
+=== Batavia Square ===
+An empty square of gold stone. House ghosts drift at windows.
+Captain Reed stands by a tall statue.
+? = 0 $$guard_done
+    A skeleton guard blocks the vault door north.
+~
+    The vault door stands open.
+The docks are south. Ruined market west. Ghost houses east.
+
+? = 1 $$hat_done
+    Captain Reed smiles and stands straighter.
+? = 0 $$guard_done
+    The skeleton guard rattles his sword at you.
+
+! south
+    : goto #batavia_docks
+
+! take hat
+! take captain hat
+    ? = 0 $$hat_done
+        ? not player_has @captain_hat
+            : player_take @captain_hat
+            You take the captain's hat.
+        ~
+            You already have the hat.
+    ~
+        The hat belongs to Captain Reed.
+! examine hat
+! examine captain hat
+    A fine captain's hat with a gold band. Reed misses it.
+! drop hat
+    ? player_has @captain_hat
+        : player_drop @captain_hat
+        You drop the hat.
+    ~
+        You have no hat.
+
+! north
+    ? = 1 $$guard_done
+        : goto #batavia_vault
+    ~
+        The skeleton guard blocks you. His sword is raised. Type fight guard with a cutlass... or let Captain Reed scare him.
+
+! west
+    : goto #batavia_market
+
+! east
+    : goto #batavia_houses
+
+@ reed, ghost_captain captain ghost captain_reed < person
+@ ghost, reed captain_reed
+    Captain Reed is tall, pale, and shining faintly. A hat should sit on his head... but it is gone.
+    ! examine
+    ! inspect
+        Captain Reed died guarding the vault. He is polite, for a ghost.
+    ! talk
+    ! ask
+    ! hello
+        ? = 0 $$hat_done
+            Reed bows. "Living feet! I have waited a hundred years. My captain's hat fell by the statue. Find it. Search the statue. Then I can guard... properly."
+        ~
+            Reed touches his hat. "Proper at last. The skeleton fears me. Go north. The vault is yours to open with my key."
+    ! ask batavia
+        "Batavia was rich and kind, once. Storm took it into fog. Pirates built the vault below. I guard it... after death."
+    ! ask treasure
+        ? = 1 $$hat_done
+            "The vault north holds pirate gold. My key opens it. Take your share, captain."
+        ~
+            "Gold below. First my hat. Then my key is yours."
+    ! ask hat
+        ? = 1 $$hat_done
+            "A fine hat. Thank you again."
+        ~
+            "My captain's hat fell by the statue. Search the statue here in the square."
+    ! ask key
+        ? = 1 $$hat_done
+            "Here. The brass key. Open the vault chest."
+        ~
+            "Hat first, living friend. Then the key."
+    ! ask guard
+    ! ask skeleton
+        "That skeleton was my lieutenant. He still obeys... old orders. Give me my hat and I will scare him off. Or fight him with a cutlass from Brinehook. Your choice."
+    ! ask vault
+        "North door. Guard, then chest. Brass key opens the chest, not the door. The door is guarded."
+    ! ask ghost
+        "I am dead, yet I stand here. The fog keeps souls who love a place. I loved Batavia... and hats."
+    ! ask death
+        "Death is cold water, then fog. Then this square. Not so bad."
+    ! ask ship
+        "My ship rests at the docks below, rotting sweetly. She brought me here. She keeps me company."
+    ! ask crew
+        "My crew drift in the houses, singing old songs. They are happy ghosts."
+    ! ask gold
+        "Gold in the vault. Enough for a life of sails. Take it. You earned the road."
+    ! ask lantern
+        "Your lantern led you through my fog. Good light, captain."
+
+    ! give @captain_hat
+    ! give @captain_hat to
+    ! use @captain_hat with
+    ! trade @captain_hat
+        ? player_has @captain_hat
+            ? = 0 $$hat_done
+                : set $$hat_done 1
+                : set $$guard_done 1
+                : player_use @captain_hat
+                : player_take @brass_key
+                : set $$heart + 1 $$heart
+                : set $$score + 20 $$score
+                Reed puts on his hat. He grows bright and tall. "Proper again! Take my brass key. And watch: skeleton... AWAY!"
+                The skeleton flees into a house. North is open now.
+            ~
+                Reed already wears his fine hat.
+        ~
+            Reed hopes for his hat. Search the statue here.
+
+@ statue, tall_statue captain_statue < scenery
+    A tall gold statue of a captain.
+    ! examine
+    ! inspect
+        The statue holds a hat... no. Its plinth hides something. Search it.
+    ! search
+        ? = 0 $$hat_done
+            ? not player_has @captain_hat
+                : player_take @captain_hat
+                You search the statue base... Captain Reed's hat!
+            ~
+                You already found the hat.
+        ~
+            Just gold dust and respect.
+
+@ captain_hat, hat gold_hat < item
+    Captain Reed's fine hat with a gold band.
+    ! take
+        ? = 0 $$hat_done
+            ? not player_has @captain_hat
+                : player_take @captain_hat
+                You take the captain's hat.
+            ~
+                You already have the hat.
+        ~
+            The hat belongs to Captain Reed.
+    ! drop
+        ? player_has @captain_hat
+            : player_drop @captain_hat
+            You drop the hat.
+        ~
+            You have no hat.
+    ! examine
+    ! inspect
+        A fine captain's hat. Reed misses it.
+
+@ brass_key, key vault_key < item
+@ key, brass vault_key
+    A heavy brass key for the vault chest.
+    ! examine
+    ! inspect
+        A heavy brass key. It opens the vault chest.
+@ guard, skeleton lieutenant < person
+@ skeleton, guard lieutenant
+    A skeleton in old captain's clothes. His sword arm never tires.
+    ! examine
+    ! inspect
+        The guard obeys old orders. He does not sleep, eat, or listen. A cutlass could fight him: type fight guard.
+    ! talk
+    ! ask
+    ! hello
+        The skeleton rattles his jaw. No words. Just sword.
+    ! ask vault
+        The skeleton points his sword north. Guarding.
+    ! ask treasure
+        The skeleton rattles. Guarding.
+    ! fight
+    ! attack
+    ! hit
+        ? = 1 $$guard_done
+            The skeleton is gone. Only bones rest here.
+        ~ player_has @cutlass
+            : set $$guard_done 1
+            : set $$score + 20 $$score
+            You fight the skeleton with your cutlass! Bones fly. He falls apart. North is open!
+        ~
+            The skeleton is too strong! You run back. You need a cutlass (Vex sells them), or Captain Reed's help.
+    ! use cutlass
+        ? = 1 $$guard_done
+            Only bones rest here.
+        ~ player_has @cutlass
+            : set $$guard_done 1
+            : set $$score + 20 $$score
+            You fight with your cutlass! The skeleton falls to bones. North is open!
+        ~
+            You need a cutlass to fight him.

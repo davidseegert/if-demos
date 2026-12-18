@@ -1,0 +1,166 @@
+$ _name "The Great Hall"
+[[B]]$_name [[/B]]
+[[IMAGE images/rittersaal.jpg]]
+Tall lancet windows and old war banners line the venerable hall of the Lords of Rabenstein.
+In an alcove curtained off with velvet hangings, Baron Konrad rests upon his canopy bed.
+? not $baron_healed
+    His face is ashen — he still lies in the deep Black Sleep!
+~
+    Baron Konrad sits upright upon his bed, strengthened by your antidote!
+On the north wall hangs a massive tapestry; behind it stands a stone raven statue.
+? $secret_passage_open
+    The plinth of the raven statue has slid aside, revealing a secret stone staircase leading NORTH (or DOWN) into the ancestral crypt!
+\n
+Exits: To the SOUTH, the portal leads back into the courtyard. To the WEST, the scent of bread wafts from the castle kitchen. To the EAST, a tall door leads into the castle library.
+? $secret_passage_open
+    To the NORTH (or DOWN), the secret stairs lead down into the ancestral crypt.
+
+! south
+! back
+! courtyard
+! yard
+    : goto #courtyard
+
+! west
+! castle kitchen
+! kitchen
+    : goto #castle_kitchen
+
+! east
+! library
+! archive
+    : goto #library
+
+! north
+! down
+! crypt
+! secret passage
+    ? $secret_passage_open
+        You descend the narrow, torchlit steps behind the raven statue into the depths...
+        : goto #crypt
+    ~
+        The north wall is still blocked by the tapestry and the raven statue. First the secret mechanism of the statue must be triggered!
+
+! corvus
+! talk corvus
+    ? not $secret_passage_open
+        Your voice echoes through the Great Hall: »CORVUS!«
+        The eyes of the stone raven statue behind the tapestry glow red for an instant. With a deep rumble, the stone plinth swings aside and uncovers the secret stairs leading NORTH and DOWN into the crypt!
+        : set $secret_passage_open true
+        : set $know_corvus true
+        : set $know_crypt true
+    ~
+        The secret stairway to the crypt already stands open.
+
+! heal baron
+! use antidote
+    ? $baron_healed
+        Baron Konrad is already completely healed!
+    ~ player_has @antidote
+        Carefully you administer the silvery glowing moonherb elixir to the unconscious Baron.
+        For a heartbeat it is dead silent — then Baron Konrad draws a deep breath and opens his eyes!
+        »Lukas! I knew Malachar had mixed shadowlily into my wine! Thank you! Descend through the secret passage behind the tapestry into the crypt — the signet ring, the black runestone, or the Latin word for our heraldic raven will open the statue!«
+        : player_use @antidote
+        : set $baron_healed true
+        : set $know_crypt true
+    ~
+        You do not yet have an antidote! Brew it in the alchemy lab from moonherb and a pure carrier.
+
+! talk <word$password>
+    ? $secret_passage_open
+        The secret entrance into the crypt is already open.
+    ~
+        Your words (» .. $password .. «) echo through the hall without stirring the mechanism. What was the Latin name of the raven again?
+
+@ baron < tpl_person , sick sleeping konrad lord ruler bed
+    The rightful lord of the County of Rabenstein.
+    ! examine
+        ? not $baron_healed
+            Baron Konrad breathes shallowly and coldly. His lips show the bluish tint of shadowlily poison. Only a pure antidote from the alchemy lab can save him!
+        ~
+            Color has returned to the Baron's face. Resolutely he grips the family banner in his hand.
+    ! talk
+        ? not $baron_healed
+            The Baron does not hear your words; the Black Sleep holds him in a tight grip.
+        ~
+            : set $know_crypt true
+            Baron Konrad lays a hand on your shoulder:
+            »You saved my life, faithful Lukas! Malachar has descended into the ancestral crypt beneath this hall to seize the Raven Seal. Behind the large tapestry, the stone raven statue guards the secret entrance — either my signet ring, an old black stone from the abbey, or the true Latin name of our heraldic bird will open it!«
+            ? $berthold_freed
+                »And that you freed my good court alchemist Berthold, I shall never forget!«
+            ? $alarm_bell_rung
+                »Do you hear that ringing outside? The whole valley stands behind us now!«
+    ! give antidote
+    ! use antidote
+    ! heal
+        ? $baron_healed
+            Baron Konrad is already completely healed!
+        ~ player_has @antidote
+            Carefully you administer the silvery glowing moonherb elixir to the unconscious Baron.
+            For a heartbeat it is dead silent — then Baron Konrad draws a deep breath and opens his eyes!
+            »Lukas! I knew Malachar had mixed shadowlily into my wine! Thank you! Descend through the secret passage behind the tapestry into the crypt — the signet ring, the black runestone, or the Latin word for our heraldic raven will open the statue!«
+            : player_use @antidote
+            : set $baron_healed true
+            : set $know_crypt true
+        ~
+            You do not yet have an antidote! Brew it in the alchemy lab in the east tower from moonherb and a pure carrier.
+    ! show chalice
+    ! show charter
+    ! show dispatch
+    ! show letter
+        ? not $baron_healed
+            The sleeping Baron cannot see anything — yet keep such proof ready for him or for the reckoning down in the crypt!
+        ~
+            Baron Konrad's gaze darkens with wrath: »Treason on every line! Keep that safe — with this we will pin Malachar down before all witnesses!«
+
+@ tapestry < tpl_container , huge old hanging
+    An intricately woven wall hanging depicting the founding of Castle Rabenstein.
+    ! examine
+    ! open
+    ! pull
+    ! push
+    ! use
+        You sweep the heavy fabric aside. Behind it lies a niche holding a life-sized stone raven statue!
+
+@ raven_statue < tpl_item , stone black statue stone_raven raven plinth
+@ statue
+    $ _name "Raven Statue"
+    A statue of a watchful raven carved from black basalt behind the tapestry.
+    ! examine
+        ? $secret_passage_open
+            The plinth of the statue has rolled aside; the secret stairs lead NORTH or DOWN into the crypt.
+        ~
+            : set $know_crypt true
+            In the breastplate of the raven statue you see an octagonal recess, fitting either the signet ring of the house or an old black runestone. Beneath it is written in faded letters: »Or call the black bird by the name of Rome.«
+    ! touch
+        The smooth basalt of the statue vibrates almost imperceptibly — behind it hides an entire hollow space with stone stairs.
+    ! use signet_ring
+    ! open signet_ring
+    ! push signet_ring
+    ! show signet_ring
+        ? $secret_passage_open
+            The secret passage is already open.
+        ~ player_has @signet_ring
+            You press the castellan's golden signet ring into the recess of the raven statue. A hidden clockwork clicks into place, and with a dull grinding the stone plinth slides aside! The secret stairs NORTH into the crypt are open!
+            : set $secret_passage_open true
+        ~
+            You do not have the signet ring with you.
+    ! use runestone
+    ! open runestone
+    ! push runestone
+    ! show runestone
+        ? $secret_passage_open
+            The secret passage is already open.
+        ~ player_has @runestone
+            You set the octagonal black runestone from the abbey sarcophagus into the chest of the raven statue. At once the stone clicks into place and the plinth grinds open to reveal the secret stairs NORTH into the crypt!
+            : set $secret_passage_open true
+        ~
+            You do not own a runestone.
+    ! corvus
+    ! talk corvus
+        ? not $secret_passage_open
+            You speak the password »CORVUS« directly before the stone beak. With a deep rumble the secret passage NORTH into the crypt opens!
+            : set $secret_passage_open true
+            : set $know_corvus true
+        ~
+            The secret passage already stands open.

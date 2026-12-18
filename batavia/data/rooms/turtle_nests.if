@@ -1,0 +1,41 @@
+' Batavia - Turtle Nests (west of village)
+
+=== Turtle Nests ===
+Warm sand mounds. Tiny tracks crawl to the sea.
+The village is east.
+
+! east
+    : goto #turtle_village
+
+! north
+! south
+! west
+    Nesting sand. East is the village. Do not step on the nests.
+
+@ nests, nest turtle_nests eggs < container
+@ turtles, nest eggs
+    $ counted 0
+    Sand mounds where turtles lay eggs.
+    ! examine
+    ! inspect
+        Tracks, shells... and tiny new turtles under the sand.
+    ! search
+    ! count
+    ! count turtles
+    ! count nests
+        ? = 1 $counted
+            Tiny tracks. Quiet sand. The babies sleep until night.
+        ~
+            : set $counted 1
+            : set $$nests_done 1
+            : set $$score + 10 $$score
+            You search gently... baby turtles! 41 tiny heads pop from the sand and race to the sea.
+            Tell Elder Saba in the village. Ask saba about babies.
+
+@ babies, baby_turtles hatchlings < animal
+    Tiny turtle babies racing to the water.
+    ! examine
+    ! inspect
+        So small. So fast. The sea waits for them.
+    ! touch
+        A baby turtle nips your finger, then runs on. Brave.

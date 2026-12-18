@@ -1,0 +1,19 @@
+! speichern <word$savename>
+! save <word$savename>
+    : save get $savename
+    Spielstand wurde gespeichert.
+
+! speichern
+! save
+    : save
+    Spielstand wurde gespeichert.
+
+! laden <word$savename>
+! load <word$savename>
+    : load get $savename
+    Spielstand wurde geladen.
+
+! laden
+! load
+    Bitte gib den Namen eines Speicherstandes an (z.B. LADEN 1).
+

@@ -1,0 +1,225 @@
+$ _name "The Secret Dungeon Cell"
+[[B]]$_name [[/B]]
+[[IMAGE images/alchemisten_zelle.jpg]]
+Behind the breached dungeon wall lies a musty, cramped hole barely two paces wide.
+Chained to the cold stone blocks hangs the aged court alchemist Master Berthold in heavy iron shackles.
+? $berthold_freed
+    The chains are broken! Your old master rubs his sore wrists and smiles wearily.
+    ? not player_has @fire_oil
+        In his coat pocket glimmers a sealed vial full of reddish fire oil.
+\n
+Exits: To the EAST, the breach in the wall leads back into the front castle dungeon.
+
+! east
+! back
+! dungeon
+    : goto #dungeon
+
+@ berthold < tpl_person , old court_alchemist teacher
+    Your own graying master in a torn velvet doublet, pale yet unbroken.
+    ! examine
+        Despite his long captivity, Master Berthold has kept his sharp, watchful eyes.
+        ? not $berthold_freed
+            Heavy iron chains shackle his wrists to an iron ring in the wall.
+    ! talk
+        : set $know_catalyst true
+        ? not $berthold_freed
+            Master Berthold whispers hoarsely: »Lukas, my boy! At last! I tossed my key into the village well before Malachar's henchmen walled me in here. These rusted chains are old and brittle — with the right tool or a strong heave they will surely give way.«
+        ~ not $berthold_tended
+            »Thank you for my freedom, Lukas! Remember for your antidote: moonherb alone evaporates in the retort — add either silverroot tincture or pure spring water! And take my last fire oil: with it you can break Malachar's blood warding circle in the crypt or temper your sword into a burning blade!«
+        ~
+            »You have given me new strength, Lukas! Hurry up above and destroy Malachar's dark ward — my fire oil will serve you well.«
+    ! give bread
+        ? player_has @bread
+            ? not $berthold_tended
+                : player_use @bread
+                : set $berthold_tended true
+                Master Berthold accepts the fresh farm bread gratefully and bites into it eagerly: »That brings life back into me, Lukas! Do not forget to pocket my fire oil!«
+                ? $berthold_freed
+                    ? not player_has @fire_oil
+                        : player_take @fire_oil
+                        He draws the little red vial from his doublet and hands it to you.
+            ~
+                »I am already nourished, lad — save your strength.«
+        ~
+            You have no bread with you.
+    ! give spring_water
+        ? player_has @spring_water
+            ? not $berthold_tended
+                Master Berthold takes a tiny sip, then hands the flask right back to you: »Pure spring water — save that for the antidote, Lukas!«
+            ~
+                »Better save the water for the alembic, my boy.«
+        ~
+            You have no spring water with you.
+    ! free
+    ! open
+        ? $berthold_freed
+            Master Berthold is already freed from his chains.
+        ~ player_has @guard_key
+            : set $berthold_freed true
+            : player_take @fire_oil
+            You unlock the heavy shackles with Albrecht's old guard captain's key! Relieved, Master Berthold throws his arms around your neck and presses a glowing vial of alchemical fire oil into your hand!
+        ~ player_has @lockpick
+            : set $berthold_freed true
+            : player_take @fire_oil
+            Deftly you pick the old chain lock with your lockpick! Master Berthold pulls free and hands you a vial of true fire oil in gratitude!
+        ~ player_has @crowbar
+            : set $berthold_freed true
+            : player_take @fire_oil
+            With one mighty heave you wrench the old wall hook loose with your crowbar! Master Berthold sinks to his knees freed and at once hands you his hidden fire oil!
+        ~ player_has @acid
+            : player_use @acid
+            : set $berthold_freed true
+            : player_take @fire_oil
+            Carefully you drip a drop of vitriol acid onto the chain lock — the iron hisses and snaps! Berthold thanks you deeply and presses a vial of fire oil into your hand along with his antidote counsel!
+        ~
+            The heavy iron chains cannot be undone with bare hands — some tool is needed.
+    ! use guard_key
+    ! open guard_key
+    ! free guard_key
+        ? $berthold_freed
+            Master Berthold is already freed from his chains.
+        ~ not player_has @guard_key
+            You have no old guard key with you.
+        ~
+            : set $berthold_freed true
+            : player_take @fire_oil
+            You unlock the heavy shackles with Albrecht's old guard captain's key! Relieved, Master Berthold throws his arms around your neck and presses a glowing vial of alchemical fire oil into your hand!
+    ! use lockpick
+    ! open lockpick
+    ! free lockpick
+        ? $berthold_freed
+            Master Berthold is already freed from his chains.
+        ~ not player_has @lockpick
+            You have no lockpick with you.
+        ~
+            : set $berthold_freed true
+            : player_take @fire_oil
+            Deftly you pick the old chain lock with your lockpick! Master Berthold pulls free and hands you a vial of true fire oil in gratitude!
+    ! use crowbar
+    ! open crowbar
+    ! free crowbar
+        ? $berthold_freed
+            Master Berthold is already freed from his chains.
+        ~ not player_has @crowbar
+            You have no crowbar with you.
+        ~
+            : set $berthold_freed true
+            : player_take @fire_oil
+            With one mighty heave you wrench the old wall hook loose with your crowbar! Master Berthold sinks to his knees freed and at once hands you his hidden fire oil!
+    ! use acid
+    ! open acid
+    ! free acid
+        ? $berthold_freed
+            Master Berthold is already freed from his chains.
+        ~ not player_has @acid
+            You have no acid with you.
+        ~
+            : player_use @acid
+            : set $berthold_freed true
+            : player_take @fire_oil
+            Carefully you drip a drop of vitriol acid onto the chain lock — the iron hisses and snaps! Berthold thanks you deeply and presses a vial of fire oil into your hand along with his antidote counsel!
+
+@ chains < tpl_door , heavy shackles handcuffs lock
+    Rusted iron links secured by a lock to a wall ring.
+    ! examine
+        ? not $berthold_freed
+            The lock on the shackles is old and heavy; with the right tool or brute force it ought to give way.
+        ~
+            The broken chains hang slack down the damp wall.
+    ! open
+    ! break
+        ? $berthold_freed
+            The chains have long been opened.
+        ~ player_has @guard_key
+            : set $berthold_freed true
+            : player_take @fire_oil
+            The old guard captain's key turns surprisingly smoothly in the shackle lock! Freed, Master Berthold gifts you his hidden vial of fire oil!
+        ~ player_has @lockpick
+            : set $berthold_freed true
+            : player_take @fire_oil
+            With a steady hand you feel out the tumblers in the chain lock — click! Master Berthold is free and hands you a vial of true fire oil!
+        ~ player_has @crowbar
+            : set $berthold_freed true
+            : player_take @fire_oil
+            You wedge the crowbar against the old wall ring and tear it from the crumbly stone! Master Berthold is freed and presses his red fire oil into your hand!
+        ~ player_has @acid
+            : player_use @acid
+            : set $berthold_freed true
+            : player_take @fire_oil
+            A few drops of acid eat through the rusted chain links in seconds! Master Berthold is free and hands you a vial of alchemical fire oil!
+        ~
+            Without a tool or key, these thick iron chains will not yield.
+    ! use guard_key
+    ! open guard_key
+        ? $berthold_freed
+            The chains have long been opened.
+        ~ not player_has @guard_key
+            Without a tool or key, these thick iron chains will not yield.
+        ~
+            : set $berthold_freed true
+            : player_take @fire_oil
+            The old guard captain's key turns surprisingly smoothly in the shackle lock! Freed, Master Berthold gifts you his hidden vial of fire oil!
+    ! use lockpick
+    ! open lockpick
+        ? $berthold_freed
+            The chains have long been opened.
+        ~ not player_has @lockpick
+            Without a tool or key, these thick iron chains will not yield.
+        ~
+            : set $berthold_freed true
+            : player_take @fire_oil
+            With a steady hand you feel out the tumblers in the chain lock — click! Master Berthold is free and hands you a vial of true fire oil!
+    ! use crowbar
+    ! open crowbar
+    ! break crowbar
+        ? $berthold_freed
+            The chains have long been opened.
+        ~ not player_has @crowbar
+            Without a tool or key, these thick iron chains will not yield.
+        ~
+            : set $berthold_freed true
+            : player_take @fire_oil
+            You wedge the crowbar against the old wall ring and tear it from the crumbly stone! Master Berthold is freed and presses his red fire oil into your hand!
+    ! use acid
+    ! open acid
+        ? $berthold_freed
+            The chains have long been opened.
+        ~ not player_has @acid
+            Without a tool or key, these thick iron chains will not yield.
+        ~
+            : player_use @acid
+            : set $berthold_freed true
+            : player_take @fire_oil
+            A few drops of acid eat through the rusted chain links in seconds! Master Berthold is free and hands you a vial of alchemical fire oil!
+
+@ fire_oil < tpl_potion , red alchemy_oil
+    $ _name "Fire Oil"
+    ? $berthold_freed
+        ? not player_has @fire_oil
+            A thick-walled glass vial full of fierily glowing alchemist's oil.
+    ! examine
+        Master Berthold's famed fire oil: either you coat the blade of your forged sword with it to make a devastating weapon, or you hurl it against Malachar's protective ward in the crypt!
+    ! take
+        ? player_has @fire_oil
+            You are already carrying the vial of fire oil safely.
+        ~ $berthold_freed
+            : player_take @fire_oil
+            You carefully pocket the glowing vial of fire oil.
+        ~
+            Master Berthold still keeps it hidden in his doublet until you free him.
+    ! throw
+        ? != $_room "#crypt"
+            You prefer to keep it together rather than hurl it away carelessly.
+        ~ not $circle_broken
+            : set $circle_broken true
+            You pour a flaming surge of Berthold's fire oil onto the circle! Blinding white-gold fire sweeps across the stone and tears the dark runes to shreds — and a drop still glows inside the vial!
+        ~
+            : player_use @fire_oil
+            : set $altar_destroyed true
+            : set $malachar_defeated true
+            : set $victory_type 3
+            : goto #victory
+            You hurl the remaining fire oil onto the blood altar — the mighty blaze shatters the dark ritual and strikes Malachar to the ground!
+    ! drink
+        Madness! That would burn you from the inside out!

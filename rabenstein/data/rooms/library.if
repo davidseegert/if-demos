@@ -1,0 +1,92 @@
+$ _name "The Castle Library"
+[[B]]$_name [[/B]]
+[[IMAGE images/bibliothek.jpg]]
+Tall oak shelves packed with parchment scrolls and pigskin-bound tomes line the quiet room. The scent of old paper and beeswax hangs in the air.
+In the center stands a wooden lectern with open chronicles.
+Against the back wall rises an especially tall bookshelf.
+? $secret_compartment_open
+    Behind the books, a hidden wall compartment stands open!
+    ? not player_has @charter
+        Inside lies a sealed succession charter.
+    ? not player_has @wax_seal
+        Beside the charter gleams a heavy bronze seal stamp.
+\n
+Exits: To the WEST, the passage leads back into the Great Hall.
+
+! west
+! back
+! great hall
+! hall
+    : goto #great_hall
+
+@ lectern < tpl_document , wooden chronicles
+    A carved lectern upon which the old annals of the County of Rabenstein lie open.
+    ! examine
+    ! read
+        You turn the yellowed pages and read two illuminating passages:
+        »...and so long as the Raven Seal rests untouched, an ancient blood ward protects those who seize it — unless consecrated silver, corrosive acid, alchemical fire oil, or the rightful power of Baron and guard break through the circle...«
+        On the last leaf stands a note from the old librarian: »The oldest Chronicle of the Black Wings rests firmly in the tall bookshelf opposite.«
+        : set $know_secret_compartment true
+        : set $know_crypt true
+
+@ bookshelf < tpl_container , tall chronicle books
+    A floor-to-ceiling bookshelf of dark oak. Three tomes stand out by their ornate spines: a »Treatise on the Plague«, a »Tax Roll of 1345«, and the »Chronicle of the Black Wings«.
+    ! examine
+    ! touch
+        You run your hand across the leather spines. The »Chronicle of the Black Wings« sits oddly loose and seems attached to a small iron pull — quite unlike the other books.
+    ! push
+    ! pull
+    ! open
+    ! read
+    ! take
+        ? $secret_compartment_open
+            The secret compartment behind the bookshelf already stands wide open.
+        ~
+            > Which tome would you like to pull from the shelf?
+                1 The »Treatise on the Plague«
+                    You pull the book out a little — it reveals only dust and empty boards and snaps back into place.
+                2 The »Tax Roll of 1345«
+                    A heavy ledger without any mechanism.
+                3 The »Chronicle of the Black Wings«
+                    : set $secret_compartment_open true
+                    : set $chronicle_read true
+                    : object_show @charter
+                    : object_show @wax_seal
+                    As you pull the chronicle toward you, a hidden latchwork clicks inside the wood! An entire section of the shelf swings silently aside, revealing a secret compartment — inside rest a forged charter and a bronze wax seal!
+                4 Touch none of the books
+                    You leave the tomes untouched.
+    ! search
+        ? not $secret_compartment_open
+            Behind the front volumes you feel a hollow compartment — evidently one of the special tomes can be pulled as a trigger.
+        ~
+            The open secret compartment holds nothing else besides the charter and the wax seal.
+
+@ charter < tpl_document , forged succession_charter decree
+    $ _name "Succession Charter"
+    ? not player_has @charter
+        A splendid parchment with forged handwriting and the imitated crest of Rabenstein.
+    ! examine
+    ! read
+        You scan the lines with cold fury: Malachar has drawn up a supposed last will of Baron Konrad, signing over to himself upon death »the County and the Raven Seal for all eternity« — dated tonight!
+    ! take
+        ? not player_has @charter
+            : player_take @charter
+            : set $proof_charter true
+            You roll up the forged succession charter and secure it beneath your doublet as Proof (2/3).
+        ~
+            You are already carrying the forged charter.
+
+@ wax_seal < tpl_item , bronze seal_stamp stamp
+@ stamp
+    $ _name "Wax Seal"
+    ? not player_has @wax_seal
+        A heavy bronze seal stamp bearing the double-headed raven emblem of the Inquisition.
+    ! examine
+        The Grand Inquisitor's official stamp for express dispatches and orders. Together with an enemy letter, counter-orders could be forged with it.
+    ! take
+        ? not player_has @wax_seal
+            : player_take @wax_seal
+            : set $seal_stamp_taken true
+            You take the heavy seal stamp of the Inquisition.
+        ~
+            You have already pocketed the seal stamp.

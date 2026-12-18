@@ -1,0 +1,19 @@
+' Systemkonfiguration - Der Fluch von Burg Rabenstein
+$ _id "rabenstein-de"
+$ _prompt "> "
+$ _message_unknown_command "Diesen Gedanken kannst du hier nicht ausführen. Tippe HILFE für Befehle oder TIPP für einen Denkanstoß."
+$ _message_empty_input ""
+$ _message_inventory_empty "Dein Gepäck ist leer."
+$ _message_inventory_header "Du trägst bei dir:"
+$ _message_contents_empty "Nichts weiter darin."
+$ _message_current_room "RAUM: $_room_name .. ."
+$ _message_mud_disabled "Der Befehl '&_command .. .' ist im Mehrspielermodus deaktiviert."
+$ _message_object_not_found "So etwas wie » .. &_object .. « gibt es hier nicht."
+$ _message_cant_do_that "Mit » .. &_object .. « lässt sich das hier nicht tun."
+$ _message_missing_object "Was möchtest du mit » .. &_command .. « tun?"
+$ _message_ambiguous "Was meinst du: &_objects .. ?"
+$ _choice_control_codes false
+$ _pre_control_codes true
+$ _start_room "#_main"
+$ _language "DE"
+$ _debug false

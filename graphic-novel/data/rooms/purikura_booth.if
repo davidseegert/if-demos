@@ -1,0 +1,15 @@
+[[SCENE purikura Monday Rei smile]]
+[Rei] "Step inside! Grab the touch stylus! We only have 60 seconds to draw glitter hearts and star stamps!"
+\n
+Inside the bright white curtained photo booth, the flashing ring light illuminates both of your faces. Rei scribbles 'TOKYO 2000 BESTIES' across the frame in neon pink calligraphy with digital sparkles.
+\n
+[Rei] "Say 'CHEEESE' on three! One, two..."
+
+> Strike a pose:
+  1 "Double peace sign next to Rei with a big grin!"
+    : goto #purikura_done
+  2 "Make a silly cat-paw pose together!"
+    : goto #purikura_done
+  3 "Give a cool retro hip-hop pose with shades on!"
+    : goto #purikura_done
+

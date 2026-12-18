@@ -1,0 +1,72 @@
+' Base template for people and conversation partners
+@ tpl_person
+    ! examine
+        You size up the person discreetly to gauge their mood and bearing.
+    ! read
+        Worry may be read on a face, yet nothing is written there.
+    ! smell
+        In the damp night air, the scent of wool, smoke, and cold rain mingles.
+    ! listen
+        You pay close attention to their breathing and tone of voice.
+    ! touch
+        That would be most impolite — and could quickly arouse suspicion.
+    ! search
+        You do not want to reach openly into anyone's pockets while being watched.
+    ! open
+    ! close
+        One truly cannot do such a thing to a human being.
+    ! push
+    ! pull
+    ! turn
+        A polite conversation will get you further here than tugging or shoving.
+    ! knock
+        You tap them lightly on the shoulder, receiving only a puzzled glance.
+    ! break
+    ! fight
+        You are a physician, not a brawler! Senseless violence would only betray your cause in the valley.
+    ! throw
+        Mischief or projectiles would only make you an enemy here.
+    ! take
+        You cannot just stuff a person into your pocket!
+    ! drop
+        You take a polite step back.
+    ! eat
+    ! drink
+        I beg your pardon? You shake your own head at that absurd thought.
+    ! light
+    ! extinguish
+        Best leave fire where it belongs.
+    ! climb
+        A most undignified notion — you think better of it.
+    ! talk
+        They give you a brief nod, though they have nothing new to report at the moment.
+    ! use
+        Better speak directly with this person or hand them something suitable.
+    ! give
+        They wave it off: »Keep your things, young Lukas.«
+    ! show
+        They glance at it briefly, then shrug helplessly.
+    ! buy
+        No trade is being conducted here at the moment.
+    ! fill
+        That makes no sense with a person.
+    ! forge_doc
+        There is nothing here to seal.
+    ! free
+        This person does not need to be freed in that way right now.
+    ! expose
+        You lack the solid proof here — or you are standing before the wrong person.
+    ! pray
+        You murmur a quiet prayer of protection for all honest folk in the valley.
+    ! ring
+        You shake your head at that strange notion.
+    ! forge
+        A human being is not a piece of iron.
+    ! brew
+        That is no ingredient for an alembic.
+    ! play
+        No one here is in the mood for a game right now.
+    ! heal
+        This person does not need any of your remedies right now.
+    ! shout
+        They are already standing right in front of you — no need to shout.

@@ -1,0 +1,149 @@
+======================================================
+G U A R D   H A L L W A Y
+======================================================
+You step out into a long stone corridor lit by a single smoky pitch torch set in an iron wall bracket.
+To the SOUTH is the iron door leading back into your damp cell.
+To the EAST, a stout arched doorway leads into the Castle Guardroom.
+To the WEST, a stone flight of stairs spirals down into the deep, darkened Crypt of Eldermere.
+Ahead on the stone floor lies an unlit brass lantern and a pair of discarded leather boots.
+\n
+? = 0 $$lantern_lit
+    The passage to the west looks completely pitch black. You will need a lit lantern to venture into the crypt.
+~
+    Your brass lantern casts a warm, reassuring amber glow, banishing the clinging shadows.
+
+! south
+! s
+    : goto #dungeon_cell
+
+! east
+! e
+    : goto #guardroom
+
+! west
+! w
+! down
+! d
+    ? = 1 $$lantern_lit
+        : goto #crypt
+    ~
+        The stairs plunge into absolute, impenetrable blackness. You hear unnatural skittering sounds from below. Walking blindly into the pitch dark without a lit lantern would be suicide.
+
+! north
+! n
+    A solid stone wall with heavy iron chains bolted to the rock blocks any passage north.
+
+@ lantern
+@ brass_lantern
+@ lamp
+    ? not player_has @lantern
+        A brass lantern with glass panels sits near the foot of the wall bracket.
+    ! x
+    ! examine
+        A sturdy traveler's lantern fashioned from stamped brass with clean glass panes. It has plenty of whale oil in its reservoir, but the wick is currently cold and unlit.
+    ! take
+    ! grab
+        ? not player_has @lantern
+            : player_take @lantern
+            You pick up the brass lantern by its iron wire handle.
+        ~
+            You are already holding the lantern.
+    ! drop
+        ? player_has @lantern
+            : player_drop @lantern
+            You set the brass lantern down on the stones.
+    ! light
+    ! ignite
+    ! use torch
+    ! use flint
+    ! light lantern
+    ! use torch on lantern
+    ! use torch with lantern
+        ? player_has @lantern
+            ? = 0 $$lantern_lit
+                : set $$lantern_lit 1
+                You hold the lantern wick up to the flaming pitch torch on the wall bracket. The oil catches with a gentle hiss, and golden flame radiates through the glass! The lantern is now lit!
+            ~
+                The lantern is already brightly lit.
+        ~
+            ? not player_has @lantern
+                You should take the lantern first before attempting to light it.
+    ! open
+        You unlatch the glass door on the side of the brass lantern.
+    ! close
+        You click the small brass latch shut, protecting the flame from drafts.
+    ! shake
+        You give the lantern a gentle shake. Sloshing sounds confirm the reservoir is filled with fragrant oil.
+
+@ torch
+@ wall_torch
+@ fire
+@ flame
+@ bracket
+    A smoking pitch torch crackles inside a blackened iron sconce mounted to the masonry.
+    ! x
+    ! examine
+        A thick wooden stake wrapped in hemp rope soaked in pine tar and mutton fat. It burns steadily, giving off pungent black smoke.
+    ! take
+    ! grab
+        The bracket is bolted tight with lead rivets, and the wooden shaft is burning down too low to safely carry in your bare hands.
+    ! touch
+        The heat radiates uncomfortably close. Touching the flames directly would scorch your fingers severely.
+    ! smell
+        It smells heavily of charred pitch, pine resin, and hot iron.
+    ! blow
+    ! extinguish
+        You try blowing at the thick torch, but the hot pine pitch stubbornly keeps blazing.
+
+@ boots
+@ leather_boots
+@ shoes
+    A pair of scuffed, mud-crusted soldier's riding boots left by the wall.
+    ! x
+    ! examine
+    ! search
+    ! look in
+    ! inspect
+        ? not player_has @flint
+            : player_take @flint
+            Well-worn calfskin boots with reinforced steel toe caps.
+            You reach into the toe of the left boot. Tucked into the lining, you discover a strike-a-light: a steel striker and a piece of dark flint! Added to inventory.
+        ~
+            Well-worn calfskin boots with reinforced steel toe caps. Both soles and linings are empty.
+    ! take flint
+    ! grab flint
+        ? not player_has @flint
+            : player_take @flint
+            You reach into the boot and take the flint and steel.
+        ~
+            You already have the flint and steel.
+    ! wear
+    ! put on
+        You kick off your thin prisoner slippers and pull on the sturdy leather boots. They fit snugly, giving you solid traction on the slick dungeon stones!
+    ! take
+        You could wear them, but carrying muddy boots in your hands seems unnecessary.
+    ! smell
+        They smell of damp leather, stale sweat, and horse stables.
+
+@ flint
+@ striker
+@ steel
+@ flint_and_steel
+    ? player_has @flint
+        ! x
+        ! examine
+            A curved oval steel fire-striker paired with a sharp nodule of English gray flint. Perfect for making sparks.
+        ! use
+        ! strike
+            ? player_has @lantern
+                ? = 0 $$lantern_lit
+                    : set $$lantern_lit 1
+                    You strike sparks from the flint and steel into the brass lantern wick. The oil catches with a gentle hiss, and golden flame radiates through the glass! The lantern is now lit!
+                    : return
+            You strike the steel against the flint edge. A bright shower of orange sparks crackles through the air!
+        ! drop
+            : player_drop @flint
+            You place the flint and steel onto the floor.
+        ! take
+            : player_take @flint
+            You retrieve the flint and steel.

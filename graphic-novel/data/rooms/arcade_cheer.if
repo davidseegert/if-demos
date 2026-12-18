@@ -1,0 +1,13 @@
+[[SCENE arcade Monday Rei wink]]
+[Rei] "Look at those arrow combos! AAA Rank! You see that, Ren? That's Queen of Shibuya status!"
+\n
+Rei poses with a double peace sign as the digital fanfare rings out across the arcade floor.
+\n
+[Rei] "Come on, hype-man! Time to claim our commemorative photo sticker!"
+
+> Continue:
+  1 "Lead the way to the photo booth!"
+    : goto #purikura_booth
+  2 "Let's check out the music store next."
+    : goto #music_store
+

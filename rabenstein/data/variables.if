@@ -1,0 +1,98 @@
+$ silver 5
+$ turn 0
+$ well_up false
+$ key_taken false
+$ dice_won false
+$ dice_wins 0
+$ dice_discovered false
+$ wine_bought false
+$ spy_distracted false
+$ pass_taken false
+$ sword_forged false
+$ sarcophagus_open false
+$ cross_blessed false
+$ anselm_riddle false
+$ grate_oiled false
+$ grate_open false
+$ gate_open false
+$ postern_inside_open false
+$ torch_lit false
+$ chest_open false
+$ letter_taken false
+$ antidote_brewed false
+$ acid_brewed false
+$ cell_open false
+$ castellan_freed false
+$ baron_healed false
+$ secret_passage_open false
+$ circle_broken false
+$ altar_destroyed false
+$ malachar_defeated false
+$ victory_type 0
+
+' Hints & Atmosphere
+$ hint_level 0
+$ hint_phase 0
+$ bell_phase 0
+
+' Mill & 3rd Castle Entrance
+$ millwheel_free false
+$ rope_attached false
+$ mara_spoken false
+
+' Herb Hut & Two-Stage Alchemy
+$ flask_taken false
+$ spring_water_taken false
+$ tincture_taken false
+$ recipe_read false
+$ poison_recognized false
+$ flint_taken false
+
+' Graveyard & Albrecht's Side Quest
+$ albrecht_quest false
+$ grave_candle_lit false
+$ locket_found false
+$ albrecht_helped false
+$ tomb_read false
+
+' Castle Kitchen
+$ martha_spoken false
+$ proof_chalice false
+$ bread_taken false
+$ pantry_open false
+
+' Library
+$ secret_compartment_open false
+$ proof_charter false
+$ seal_stamp_taken false
+$ chronicle_read false
+
+' Battlements
+$ dispatch_found false
+$ dispatch_forged false
+$ alarm_bell_rung false
+$ proof_dispatch false
+
+' Back Dungeon Wing (Master Berthold)
+$ wall_examined false
+$ wall_open false
+$ berthold_freed false
+$ berthold_tended false
+$ weapon_tempered false
+
+' Knowledge Flags for JOURNAL (only what was actually learned)
+$ know_well false
+$ know_grate false
+$ know_spy false
+$ know_wine false
+$ know_moonherb false
+$ know_catalyst false
+$ know_corvus false
+$ know_crypt false
+$ know_secret_compartment false
+$ know_berthold false
+$ know_mercenaries false
+$ tmp_proofs 0
+$ tmp_bet 1
+$ tmp_my_roll 0
+$ tmp_innkeeper_roll 0

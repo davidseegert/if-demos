@@ -1,0 +1,235 @@
+$ _name "The Old Watermill"
+[[B]]$_name [[/B]]
+[[IMAGE images/muehle.jpg]]
+At the edge of a foaming gorge, the old watermill clings to the slope.
+? not $millwheel_free
+    The great wooden millwheel stands motionless in the millstream; rusted iron bolts and a wedged branch block the shaft.
+~
+    The freed millwheel now turns again with a calm, steady splash in the stream.
+Beneath the awning, Miller Mara leans with folded arms, gazing worriedly at the still wheel.
+? $millwheel_free
+    ? not player_has @rope
+        ? not $rope_attached
+            On the beam beside the door hangs a long hemp rope with a forged grappling hook.
+\n
+Exits: To the EAST, the narrow footbridge leads back into the Darkwood.
+
+! east
+! back
+! darkwood
+! forest
+    : goto #darkwood
+
+@ mara < tpl_person , miller woman
+    A resolute miller woman in a flour-dusted apron, her brow furrowed with worry.
+    ! examine
+        Mara has strong hands from lifting sacks and wears a worn shawl against the night wind.
+    ! talk
+        : set $mara_spoken true
+        : set $know_wine true
+        ? not $millwheel_free
+            Mara sighs heavily: »Lukas! Good that at least you still dare to come out. My millwheel is jammed — a thick branch and dry rust on the iron shaft hold it fast. If you get it turning again, I'll give you my father's old grappling rope and two silver thalers! And one more thing: last evening hooded men crept past with black-sealed wine casks up toward the castle kitchen...«
+        ~
+            Mara nods to you gratefully: »Since the wheel started turning again, life has finally returned to the mill. With that grappling rope you should even be able to scale the high battlements of the castle, Lukas!«
+    ! show letter
+    ! show charter
+    ! show dispatch
+        Mara steps back a pace: »By all the saints! If that came from the castle, things are even worse with our Baron than we thought!«
+    ! show chalice
+        Mara sniffs briefly and shudders: »Bitter as poison murder. Malachar's people hauled casks like that through the night!«
+    ! give bread
+        ? player_has @bread
+            »Keep that fresh bread, lad — in times like these, someone else may need it more urgently than I.«
+        ~
+            You have no bread with you.
+
+@ millwheel < tpl_item , old wooden waterwheel wheel
+    A heavy wooden waterwheel with an iron axle journal.
+    ! examine
+        ? not $millwheel_free
+            The iron axle bristles with dry rust, and an arm-thick oak branch has wedged itself between two paddles. With some lubricating oil and sturdy levering, both could be freed.
+        ~
+            The wheel runs smoothly and drives the millstones inside the mill once more.
+    ! listen
+        ? not $millwheel_free
+            You hear the muffled gurgling of dammed-up water against the blocked paddles.
+        ~
+            The steady clacking of the millworks sounds soothing through the night.
+    ! touch
+        The shaft is bone-dry and rough with rust; the branch sits under tremendous tension.
+    ! use oil_can
+    ! oil_can
+        ? $millwheel_free
+            The shaft has long been greased and running smoothly.
+        ~ player_has @oil_can
+            You drip dark smith's oil onto the rusted axle journal. The red dust softens at once — now the wedged branch ought to come loose with a lever or a strong yank.
+            : set $wheel_oiled true
+        ~
+            You have no oil can with you.
+    ! use acid
+        ? $millwheel_free
+            The millwheel is already turning unhindered.
+        ~ player_has @acid
+            : set $wheel_oiled true
+            Carefully you drip a tiny drop of vitriol acid onto the rusted axle journal — hissing, the old rust dissolves in seconds! Now only the wedged branch remains!
+        ~
+            You have no acid with you.
+    ! break
+    ! break crowbar
+    ! push
+    ! pull
+    ! use crowbar
+    ! crowbar
+        ? $millwheel_free
+            The millwheel is already turning unhindered.
+        ~ not $wheel_oiled
+            Without greasing the rusted axle first, the wheel will not budge a finger's breadth — on the contrary, the dry iron bearings screech in warning.
+        ~ player_has @crowbar
+            You wedge your crowbar beneath the jammed branch and heave against it with your full weight. With a loud crack the wood snaps in two, the oiled millwheel lurches creaking into motion, and flings fountains of water into the night!
+            : set $millwheel_free true
+            : set $silver + 2 $silver
+            ? not player_has @rope
+                : player_take @rope
+                Mara cheers and presses two silver thalers as well as a long hemp rope with a forged grappling hook into your hand!
+            ~
+                Mara thanks you warmly and counts two bright silver thalers into your hand!
+        ~
+            With bare hands you cannot get the jammed branch out of the paddles — a sturdy prybar or a sharp blade would be needed.
+    ! use sword
+    ! fight
+        ? $millwheel_free
+            The millwheel is already turning unhindered.
+        ~ not $wheel_oiled
+            Without freeing the rusted axle from rust first, even a sword blow would not loosen the heavy wheel!
+        ~ player_has @sword
+            ? $sword_forged
+                : set $millwheel_free true
+                : set $silver + 2 $silver
+                With mighty strokes of your forged blade you chop right through the wedged oak branch between the paddles! The greased shaft lurches creaking into motion at once!
+                ? not player_has @rope
+                    : player_take @rope
+                    Mara cheers and hands you two silver thalers as well as the grappling rope!
+                ~
+                    Mara thanks you warmly and pays you two silver thalers!
+            ~
+                The dull, notched blade bounces uselessly off the hard oak branch — a lever tool or freshly tempered steel would be needed.
+        ~
+            You are not carrying a sword.
+    $ wheel_oiled false
+
+@ branch < tpl_item , wedged oak_branch twig
+    ? $millwheel_free
+        The broken branch is already drifting down the millstream.
+    ~
+        A wedged branch.
+    ! examine
+        ? $millwheel_free
+            The branch is broken and being washed away by the water.
+        ~
+            A wedged branch. It is jammed between the paddles of the millwheel. With lubricating oil on the shaft and a sturdy lever (crowbar) or a forged blade, it can be freed.
+    ! take
+        ? $millwheel_free
+            The branch is already drifting away in the stream.
+        ~
+            The branch is jammed far too tightly between the paddles — oil the shaft first, then free it with a crowbar or sharp sword.
+    ! use
+        ? $millwheel_free
+            The millwheel is already turning unhindered.
+        ~
+            The branch sits fast between the paddles. Without lubricating oil on the rusted shaft and a sturdy lever, nothing moves here.
+    ! use oil_can
+    ! oil_can
+        ? $millwheel_free
+            The millwheel is already turning unhindered.
+        ~ player_has @oil_can
+            : set @millwheel$wheel_oiled true
+            You drip dark smith's oil onto the rusted shaft and the wedged branch. The rust softens and the branch loosens with a creak — now all it needs is a sturdy lever!
+        ~
+            You have no oil can with you.
+    ! use acid
+        ? $millwheel_free
+            The millwheel is already turning unhindered.
+        ~ player_has @acid
+            : set @millwheel$wheel_oiled true
+            Carefully you drip a tiny drop of vitriol acid onto the rusted shaft at the base of the branch — hissing, the rust dissolves! Now all it needs is a sturdy lever for the branch!
+        ~
+            You have no acid with you.
+    ! break
+    ! break crowbar
+    ! use crowbar
+    ! crowbar
+    ! push
+    ! pull
+        ? $millwheel_free
+            The millwheel is already turning unhindered.
+        ~ not @millwheel$wheel_oiled
+            Without greasing the rusted axle first, the wheel will not budge a finger's breadth — on the contrary, the dry iron bearings screech in warning.
+        ~ player_has @crowbar
+            You wedge your crowbar beneath the jammed branch and heave against it with your full weight. With a loud crack the wood snaps in two, the oiled millwheel lurches creaking into motion, and flings fountains of water into the night!
+            : set $millwheel_free true
+            : set $silver + 2 $silver
+            ? not player_has @rope
+                : player_take @rope
+                Mara cheers and presses two silver thalers as well as a long hemp rope with a forged grappling hook into your hand!
+            ~
+                Mara thanks you warmly and counts two bright silver thalers into your hand!
+        ~
+            With bare hands you cannot get the jammed branch out of the paddles — a sturdy prybar or a sharp blade would be needed.
+    ! use sword
+    ! fight
+        ? $millwheel_free
+            The millwheel is already turning unhindered.
+        ~ not @millwheel$wheel_oiled
+            Without freeing the rusted axle from rust first, even a sword blow would not loosen the heavy wheel!
+        ~ player_has @sword
+            ? $sword_forged
+                : set $millwheel_free true
+                : set $silver + 2 $silver
+                With mighty strokes of your forged blade you chop right through the wedged oak branch between the paddles! The greased shaft lurches creaking into motion at once!
+                ? not player_has @rope
+                    : player_take @rope
+                    Mara cheers and hands you two silver thalers as well as the grappling rope!
+                ~
+                    Mara thanks you warmly and pays you two silver thalers!
+            ~
+                The dull, notched blade bounces uselessly off the hard oak branch — a lever tool or freshly tempered steel would be needed.
+        ~
+            You are not carrying a sword.
+
+@ rope < tpl_item , sturdy long grappling_hook cord hemp_rope
+    $ _name "Grappling Rope"
+    ? $millwheel_free
+        ? not player_has @rope
+            ? not $rope_attached
+                A twenty-pace braided hemp rope with a three-pronged grappling hook of forged iron.
+    ! examine
+        A light yet tear-proof climbing rope with a forged iron hook. With it, one could scale a high rampart or parapet.
+    ! take
+        ? player_has @rope
+            You are already carrying the grappling rope coiled over your shoulder.
+        ~ $rope_attached
+            The rope is already anchored firmly to the castle wall.
+        ~ $millwheel_free
+            : player_take @rope
+            You sling the heavy hemp rope with its grappling hook over your shoulder.
+        ~
+            Mara still holds the rope back: »Help me with the millwheel first, then the old grappling hook is yours!«
+    ! throw
+        Throwing the rope aimlessly here accomplishes nothing — find a high wall or battlements for it.
+
+@ millstream < tpl_item , foaming cold stream brook river
+    A swift mountain stream rushing down from the ravines of the Darkwood.
+    ! examine
+        The water swirls murky with autumn leaves over dark pebbles.
+    ! listen
+        The rushing of the stream swallows almost every footstep near the mill.
+    ! smell
+        It smells fresh of wet moss, pine needles, and stirred-up mud.
+    ! drink
+        You wet your lips briefly — ice-cold, though somewhat sandy from the millrace.
+    ! fill
+    ! use flask
+        ? player_has @flask
+            The stream water is too murky and full of floating leaf debris for pure alchemical distillation. For that you need clear spring water.
+        ~
+            You have no suitable vessel with you for drawing water.

@@ -1,0 +1,125 @@
+$ _name "Castle Kitchen and Pantry"
+[[B]]$_name [[/B]]
+[[IMAGE images/burgkueche.jpg]]
+Pleasant heat and the aroma of roasted leek and freshly baked bread fill the vaulted kitchen house.
+In the open fireplace blazes a strong cooking fire.
+On a prep table stands a tarnished silver chalice beside a loaf of fresh farm bread. Against the side wall stands a pantry.
+Kitchen maid Martha stirs nervously in a large copper cauldron and keeps glancing back toward the door.
+\n
+Exits: To the EAST, the arched door leads back into the Great Hall.
+
+! east
+! back
+! great hall
+! hall
+    : goto #great_hall
+
+! light torch
+    ? player_has @torch
+        ? not $torch_lit
+            : set $torch_lit true
+            You thrust your pitch torch briefly into the crackling cooking fire — at once it blazes brightly!
+        ~
+            Your pitch torch is already burning brightly.
+    ~
+        You are not carrying a torch.
+
+@ martha < tpl_person , nervous kitchen_maid maid
+    A young woman with flushed cheeks and floury sleeves, wiping her hands on her apron.
+    ! examine
+        Martha flinches at every sound. She clearly knows more about the evening of the poisoning than she likes.
+    ! talk
+        : set $martha_spoken true
+        : set $know_moonherb true
+        Martha whispers frantically: »Lukas! Thank goodness it's you and not one of Malachar's people! That evening when Lord Baron collapsed, a hooded messenger of the Inquisitor crept in here and poured something bluish into the wine! Since then no one touches that silver chalice. I am so scared...«
+        ? not $pantry_open
+            »Look inside the pantry too — a note fell out of his sleeve when he hurried out.«
+    ! show chalice
+        Martha claps her hands over her mouth: »Yes, that's the Baron's very chalice! Take it as proof — no one should say we in the kitchen were to blame!«
+    ! show letter
+    ! show charter
+    ! show dispatch
+        Martha turns pale: »Holy Mother of God! Those serpents planned the whole treason long in advance!«
+    ! give bread
+        »Oh, Lukas, I baked it myself! Better bring it to someone starving out in the cold.«
+
+@ chalice < tpl_potion , tarnished silver_chalice goblet
+    $ _name "Silver Chalice"
+    ? not player_has @chalice
+        A heavy silver chalice bearing the crest of Rabenstein, with bluish-black wine dregs still clinging to its bottom.
+    ! examine
+        At the bottom of the chalice glimmers an oily, blue-black sediment — unmistakably the deadly brew of shadowlily that cast Baron Konrad into the Black Sleep!
+        : set $poison_recognized true
+        : set $know_moonherb true
+    ! smell
+        A sharp, bitter-almond scent rises from the chalice. No doubt about it: that is shadowlily!
+        : set $poison_recognized true
+        : set $know_moonherb true
+    ! drink
+        Never! Even a single drop of this shadowlily residue would plunge you into the Black Sleep!
+    ! take
+        ? not player_has @chalice
+            : player_take @chalice
+            : set $proof_chalice true
+            : set $poison_recognized true
+            Carefully you wrap the poisoned silver chalice in a kitchen cloth and pocket it as solid Proof (1/3).
+        ~
+            You are already carrying the poisoned silver chalice.
+
+@ cooking_fire < tpl_lightsource , blazing kitchen_fire stove
+@ stove
+    A brick hearth with crackling beech logs beneath a wide chimney.
+    ! examine
+        The flames burn high and hot — plenty of embers to light a pitch torch anytime.
+    ! light
+    ! light torch
+    ! use torch
+        ? player_has @torch
+            ? not $torch_lit
+                : set $torch_lit true
+                You thrust your pitch torch into the crackling cooking fire until the dark resin catches fire with a bright hiss!
+            ~
+                Your pitch torch is already burning brightly.
+        ~
+            You are not carrying a torch right now.
+
+@ copper_cauldron < tpl_item , large bubbling cauldron
+@ cauldron
+    A large copper cauldron full of steaming soup, which kitchen maid Martha stirs nervously.
+    ! examine
+        The copper cauldron bubbles softly over the fire. Martha stirs it without taking her eyes off you.
+
+@ bread < tpl_potion , fresh farm_bread loaf
+    $ _name "Farm Bread"
+    ? not player_has @bread
+        A crusty, still-warm loaf of dark rye bread.
+    ! examine
+        Heartily baked and still warm — just the thing for someone hungry in the village or behind cold dungeon bars.
+    ! smell
+        The wonderful aroma of freshly baked rye bread fills you with new confidence.
+    ! eat
+        You break off a tiny piece of the crust and chew it quickly — you save most of the loaf for someone in need.
+    ! take
+        ? not player_has @bread
+            : player_take @bread
+            : set $bread_taken true
+            You wrap the loaf of farm bread in a cloth and pocket it.
+        ~
+            You are already carrying the bread.
+
+@ pantry < tpl_container , wooden larder cupboard
+    A tall oaken larder with its door left half ajar.
+    ! examine
+        ? not $pantry_open
+            The door sticks a little on the lower wooden latch, yet can easily be opened or searched.
+        ~
+            On the shelves stand spice jars, smoked ham, and lard crocks.
+    ! open
+    ! search
+        ? not $pantry_open
+            : set $pantry_open true
+            You pull open the creaking door and rummage between salt pots and flour sacks. On the floor lies a crumpled scrap with a hasty note: »Midnight in the crypt — no witness may survive the stairs.«
+        ~
+            Aside from everyday provisions, the pantry holds no further secrets.
+    ! close
+        You push the wooden door of the pantry quietly back into its latch.

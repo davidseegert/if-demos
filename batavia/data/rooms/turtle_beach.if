@@ -1,0 +1,172 @@
+' Batavia - Turtle Cay Beach
+
+=== Turtle Cay Beach ===
+Soft sand. Warm sun. A big old turtle naps by the water.
+Nona walks the beach with a basket.
+The dock is south. A pond lies east.
+..
+? = 1 $$ring_quest
+    ? = 0 $$ring_done
+        ? not player_has @silver_ring
+            Something silver glints in the wet sand!
+
+! south
+    : goto #turtle_dock
+
+! east
+    : goto #turtle_pond
+
+! north
+    : goto #turtle_village
+
+! west
+    Soft sand and warm water. No path that way.
+
+@ nona, keeper woman turtle_keeper < person
+    Nona has sun-brown skin and a kind, work-worn face.
+    ! examine
+    ! inspect
+        Nona keeps the turtles safe. She knows this beach grain by grain.
+    ! talk
+    ! ask
+    ! hello
+        ? = 0 $$ring_quest
+            : set $$ring_quest 1
+            Nona frowns at the sand. "Oh! My silver ring. I lost it in the wet sand. Search the sand, please. It must shine near the water."
+        ~ = 1 $$ring_done
+            Nona touches her ring and smiles. "Safe again. Thank you."
+        ~
+            Nona says, "My ring is in the wet sand. Type search sand."
+    ! ask ring
+        ? = 1 $$ring_done
+            "My ring is safe on my hand."
+        ~
+            : set $$ring_quest 1
+            "Silver ring, lost in the wet sand on this beach. Search the sand to find it."
+    ! ask silver_ring
+        "My silver ring. Search the sand here."
+    ! ask turtle
+        "Turtles nest here. Big Tolo is oldest. Do not wake him with loud feet."
+    ! ask pearl
+        "A pearl grows in our pond reeds, east from here. Search the reeds. Pia buys pearls."
+    ! ask pond
+        "The pond is east. Cool water, frogs, and tall reeds."
+    ! ask shell
+        "Pretty shells wash up. Pia in the market buys them."
+    ! ask batavia
+        "Old sailors say Batavia is a gold city far east. I never saw it. Tolo the big turtle is very old. Ask the turtle about batavia."
+    ! ask treasure
+        "Treasure? Pearls are treasure enough for me. And turtles."
+    ! ask home
+        "Home is this beach. Slow days. Warm water. I love it."
+    ! ask sand
+        "Wet sand near the water shines. Search it!"
+    ! give @silver_ring
+    ! give @silver_ring to
+    ! use @silver_ring with
+    ! trade @silver_ring
+        ? player_has @silver_ring
+            ? = 0 $$ring_done
+                : set $$ring_done 1
+                : player_use @silver_ring
+                : set $$gold + 12 $$gold
+                : set $$heart + 1 $$heart
+                : set $$score + 20 $$score
+                Nona slips the ring on. "My ring! Take 12 gold. My heart is full."
+            ~
+                Nona keeps her ring safe.
+        ~
+            Nona still hopes for her silver ring. Search the wet sand here.
+
+@ sand, wet_sand beach < scenery
+    $ shell_taken 0
+    Soft wet sand by the water.
+    ! examine
+    ! inspect
+        Wet sand sparkles with tiny shells.
+    ! search
+        ? = 1 $$ring_quest
+            ? = 0 $$ring_done
+                ? not player_has @silver_ring
+                    : player_take @silver_ring
+                    You search the wet sand... and find Nona's silver ring!
+                ~
+                    You already found the ring.
+            ~
+                ? = 0 $shell_taken
+                    : set $shell_taken 1
+                    : player_take @seashell
+                    You search the sand and find a pretty seashell.
+                ~
+                    Just soft sand and small shells.
+        ~
+            ? = 0 $shell_taken
+                : set $shell_taken 1
+                : player_take @seashell
+                You search the sand and find a pretty seashell.
+            ~
+                Warm sand. No ring that you know of. Talk to Nona.
+    ! dig
+        Search the sand instead.
+
+@ silver_ring, ring small shiny < item
+@ ring, silver small shiny
+    Nona's silver ring. It shines like a tiny moon.
+    ! take
+        ? = 1 $$ring_quest
+            ? not player_has @silver_ring
+                : player_take @silver_ring
+                You take the silver ring.
+            ~
+                You already have the ring.
+        ~
+            You need a closer look. Talk to Nona first.
+    ! drop
+        ? player_has @silver_ring
+            : player_drop @silver_ring
+            You drop the silver ring in the sand.
+        ~
+            You have no ring.
+    ! examine
+    ! inspect
+        A silver ring. Nona loves it. Give it to Nona.
+
+@ big_turtle, turtle old tolo < animal
+@ tolo, turtle big
+@ turtle, big old tolo
+    Tolo the big turtle is older than the island. Moss grows on his shell.
+    ! examine
+    ! inspect
+        Tolo is huge, slow, and very, very old.
+    ! talk
+    ! ask
+    ! hello
+        Tolo opens one eye. "Hmm. Young... walker."
+    ! ask batavia
+        Tolo lifts his head. "Batavia... east... in fog. Gold city. I was young... when ships... went there."
+    ! ask turtle
+        Tolo blinks. "We... carry... the beach... on our backs."
+    ! ask treasure
+        Tolo closes his eye. "Gold... sinks. Sand... stays."
+    ! ask sea
+        "The sea... is home... and road... and end."
+    ! ask age
+        "I... stopped... counting... years. Long ago."
+    ! ask nona
+        "Nona... is kind... She feeds... the babies."
+
+@ crab < animal
+    A red crab waves a claw at you.
+    ! examine
+    ! inspect
+        A crab thinks it owns the beach. It may be right.
+    ! talk
+        The crab clicks its claws. No words.
+
+@ pond, water < waterbody
+    A still green pond east of the beach.
+    ! examine
+    ! inspect
+        Reeds, frogs, and maybe a pearl. The pond path is east.
+    ! drink
+        You drink pond water. Green and fresh.

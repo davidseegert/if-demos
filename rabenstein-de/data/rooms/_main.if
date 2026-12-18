@@ -1,0 +1,19 @@
+$ _name "Der Fluch von Burg Rabenstein"
+[[B]]$_name [[/B]]
+Ein Mittelalter-Textadventure (Anno 1348)
+\n
+Spätherbst im Jahre des Herrn 1348. Kalter Nebel kriecht aus den Schluchten des Finsterwaldes hinauf zu den schwarzen Zinnen der Burg Rabenstein.
+Seit drei Tagen liegt Baron Konrad in einem rätselhaften, todesähnlichen Starreschlaf. Sein finsterer Berater, Großinquisitor Malachar, hat die Feste abriegeln lassen und regiert das Tal mit eiserner Hand.
+Doch heute Nacht, wenn die Mitternachtsglocke schlägt, will Malachar in der Ahnenkrypta das alte Rabensiegel an sich reißen.
+\n
+Aus der Ferne hallen bereits die dumpfen Schläge der alten Klosterglocke durch den Nebel:
+%schlag 1..3
+    Glockenschlag $schlag hallt dunkel durch das Tal...
+\n
+Du bist Lukas, einst Lehrling des verjagten Hofalchemisten Meister Berthold. Mit nur fünf Silbertalern im Beutel erreichst du bei Einbruch der Dunkelheit den Dorfplatz von Rabental.
+Heile den Baron, decke Malachars Verrat auf und halte das Ritual in der Krypta auf!
+\n
+Tippe HILFE für die Befehlsübersicht, TAGEBUCH für deine Notizen, KARTE für die Übersicht, STATUS für deine Lage oder TIPP für einen Denkanstoß.
+Mit UMSCHAUEN, UNTERSUCHE und FRAGE PERSON NACH THEMA kommst du mit allem und jedem ins Gespräch.
+\n
+: goto #dorfplatz

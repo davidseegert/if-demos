@@ -1,0 +1,18 @@
+' Base template for chests, cupboards, niches, and vessels
+@ tpl_container < tpl_item
+    ! examine
+        You inspect the container from the outside for bolts, cracks, or hiding places.
+    ! smell
+        A familiar scent of old wood, dust, or dried herbs wafts from within.
+    ! listen
+        You press an ear to the rim, but nothing stirs inside.
+    ! touch
+        You run your fingers along the edges and fittings, but find no hidden lever.
+    ! search
+        You look through it thoroughly, but there is nothing else to take inside.
+    ! open
+        It cannot be opened any further right now.
+    ! close
+        It is already closed — or has no lid to pull shut.
+    ! knock
+        You tap on it inquiringly. A hollow sound confirms it is a container.

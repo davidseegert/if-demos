@@ -1,0 +1,18 @@
+' Basis-Vorlage für Truhen, Schränke, Nischen und Gefäße
+@ tpl_behaelter < tpl_gegenstand
+    ! untersuche
+        Du begutachtest das Behältnis von außen nach Riegeln, Spalten oder Verstecken.
+    ! rieche
+        Aus dem Inneren dringt ein altvertrauter Geruch nach Holz, Staub oder trockenem Kraut.
+    ! lausche
+        Du horchst am Rand, doch im Inneren regt sich nichts.
+    ! taste
+        Du fährst mit den Fingern die Kanten und Beschläge ab, findest aber keinen verborgenen Hebel.
+    ! durchsuche
+        Du schaust gründlich nach, doch weiter ist darin nichts zu holen.
+    ! oeffne
+        Es lässt sich derzeit nicht weiter öffnen.
+    ! schliesse
+        Es ist bereits geschlossen — oder hat gar keinen Deckel, den du zuziehen könntest.
+    ! klopfe
+        Du klopfst prüfend dagegen. Ein hohles Geräusch bestätigt, dass es ein Behältnis ist.

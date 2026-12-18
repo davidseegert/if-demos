@@ -1,0 +1,41 @@
+' ── Duskhollow player state ──────────────────────────────────────────
+$ px 3
+$ py 10
+$ dir 1
+$ hp 20
+$ max_hp 20
+$ potions 1
+$ has_key 0
+$ has_sigil 0
+$ door_open 0
+$ won 0
+$ dead 0
+$ turns 0
+$ kills 0
+
+' ── Monsters: giant rats, a bone thrall and the Hollow Warden ────────
+$ r1x 10
+$ r1y 9
+$ r1hp 4
+$ r2x 12
+$ r2y 9
+$ r2hp 4
+$ skx 4
+$ sky 5
+$ skhp 8
+$ wdx 11
+$ wdy 2
+$ wdhp 15
+
+' ── Floor items and room discovery flags ──────────────────────────────
+$ key_taken 0
+$ pot1_taken 0
+$ pot2_taken 0
+$ pot3_taken 0
+$ seen_chapel 0
+$ seen_hall 0
+$ seen_crypt 0
+
+' ── Scratch globals used by the monster movement helper ───────────────
+$ ai_nx 0
+$ ai_ny 0

@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BATAVIA — The Lost City</title>
+    <style>
+        :root {
+            --ink: #332313;
+            --ink-soft: #5b4227;
+            --ink-faint: #83633d;
+            --parchment-light: #fcf4e1;
+            --parchment: #f5e7c8;
+            --parchment-deep: #ead5ab;
+            --sand: #d9bc84;
+            --sand-deep: #bb945c;
+            --wood: #8a5a2c;
+            --rust: #8f3f22;
+            --gold: #b47a24;
+            --sea: #1c5860;
+            --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, "Times New Roman", serif;
+            --font-display: "Copperplate", "Copperplate Gothic Light", Baskerville, "Iowan Old Style", Georgia, serif;
+            --font-hand: "Snell Roundhand", "Apple Chancery", "Segoe Script", "Bradley Hand", Georgia, serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            position: relative;
+            color: var(--ink);
+            font-family: var(--font-body);
+            background:
+                radial-gradient(ellipse at 18% 10%, rgba(255, 248, 224, 0.72), transparent 42%),
+                radial-gradient(ellipse at 82% 88%, rgba(119, 79, 35, 0.2), transparent 48%),
+                repeating-linear-gradient(115deg, rgba(120, 82, 38, 0.035) 0 2px, transparent 2px 7px),
+                linear-gradient(135deg, #ead6aa 0%, #d9bc84 44%, #c29b60 100%);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ---------- Faint sea-chart backdrop ---------- */
+        .chart-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            color: #6f4e27;
+            opacity: 0.22;
+        }
+
+        /* ---------- Loading parchment ---------- */
+        #loading {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+            padding: 1.5rem;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(255, 250, 233, 0.95), rgba(236, 216, 175, 0.98) 62%, #d4b47c 100%);
+            color: var(--ink);
+        }
+
+        .boot-title {
+            font-family: var(--font-display);
+            font-size: clamp(30px, 5vw, 54px);
+            font-weight: 700;
+            letter-spacing: 0.38em;
+            padding-left: 0.38em;
+            color: #3a2713;
+        }
+
+        .boot-subtitle {
+            font-size: 12px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        .boot-line {
+            margin-top: 0.3rem;
+            font-size: 17px;
+            font-style: italic;
+            color: var(--ink-soft);
+            animation: fadePulse 1.4s ease-in-out infinite;
+        }
+
+        @keyframes fadePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+
+        /* ---------- Page frame ---------- */
+        .page {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        .masthead {
+            flex: 0 0 auto;
+            padding: 0.42rem 0.9rem 0.4rem;
+            border-bottom: 1px solid rgba(105, 71, 31, 0.24);
+            background: linear-gradient(180deg, rgba(252, 243, 223, 0.62), rgba(234, 214, 174, 0.36));
+        }
+
+        .masthead-inner {
+            width: 100%;
+            max-width: 46rem;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 0;
+        }
+
+        .brand-compass {
+            flex: 0 0 auto;
+            width: 19px;
+            height: 19px;
+            color: #5b4020;
+            opacity: 0.9;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: clamp(17px, 1.75vw, 21px);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 0.25em;
+            color: #392511;
+            white-space: nowrap;
+            text-shadow: 0 1px 0 rgba(255, 249, 229, 0.7);
+        }
+
+        .brand-sub {
+            margin-left: 0.15rem;
+            padding-left: 0.6rem;
+            border-left: 1px solid rgba(91, 66, 39, 0.4);
+            color: var(--ink-soft);
+            font-size: 9px;
+            letter-spacing: 0.15em;
+            line-height: 1.2;
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .top-hints {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 0.24rem;
+            color: #5f4426;
+            font-size: 8.5px;
+            letter-spacing: 0.08em;
+            line-height: 1.2;
+            text-transform: uppercase;
+            white-space: nowrap;
+            opacity: 0.88;
+        }
+
+        .top-hints kbd {
+            display: inline-block;
+            padding: 0.02rem 0.22rem;
+            border: 1px solid rgba(102, 71, 34, 0.36);
+            border-radius: 2px;
+            background: rgba(255, 248, 232, 0.42);
+            font-family: var(--font-body);
+            font-size: 0.95em;
+            letter-spacing: 0.03em;
+            color: #4b341b;
+        }
+
+        /* ---------- Scroll / chronicle area ---------- */
+        .chronicle {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 0.55rem 0.85rem 1.1rem;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(111, 76, 30, 0.55) transparent;
+        }
+
+        .chronicle::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chronicle::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chronicle::-webkit-scrollbar-thumb {
+            background: rgba(111, 76, 30, 0.42);
+            border-radius: 8px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .chronicle-inner {
+            width: 100%;
+            max-width: 46rem;
+            margin: 0 auto;
+            padding: 0.42rem 0 0.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.82rem;
+        }
+
+        .command-echo {
+            display: flex;
+            align-items: baseline;
+            gap: 0.45rem;
+            max-width: 42rem;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 0.15rem;
+            color: #4d3418;
+            font-family: var(--font-hand);
+            font-size: clamp(15.5px, 1.2vw, 17.5px);
+            line-height: 1.22;
+            font-style: italic;
+        }
+
+        .command-echo::before {
+            content: "\27B6";
+            color: var(--rust);
+            font-family: var(--font-body);
+            font-size: 0.9em;
+            font-style: normal;
+        }
+
+        /* Parchment scroll card */
+        .scroll-entry {
+            position: relative;
+            width: 100%;
+            max-width: 44rem;
+            margin: 0 auto;
+            padding: 1.1rem 1.7rem 1.16rem;
+            border-left: 1px solid #c7a56f;
+            border-right: 1px solid #c7a56f;
+            border-top: 1px solid rgba(199, 165, 111, 0.35);
+            border-bottom: 1px solid rgba(155, 116, 61, 0.45);
+            border-radius: 2px;
+            background:
+                linear-gradient(90deg, rgba(117, 76, 32, 0.085), transparent 4.5%, transparent 95.5%, rgba(117, 76, 32, 0.085)),
+                repeating-linear-gradient(0deg, rgba(120, 82, 38, 0.032) 0 1px, transparent 1px 5px),
+                linear-gradient(180deg, #fdf7e8 0%, #f7ecd3 52%, #eedcba 100%);
+            box-shadow:
+                0 8px 18px rgba(57, 35, 11, 0.17),
+                0 2px 4px rgba(57, 35, 11, 0.1),
+                inset 0 0 34px rgba(151, 104, 42, 0.1);
+            animation: unroll 0.28s ease-out both;
+        }
+
+        /* Wooden scroll rollers */
+        .scroll-entry::before,
+        .scroll-entry::after {
+            content: "";
+            position: absolute;
+            left: -8px;
+            right: -8px;
+            height: 12px;
+            border-radius: 50% / 100%;
+            background: linear-gradient(180deg, #e2c894 0%, #bb9256 42%, #8f682f 58%, #d0ac72 100%);
+            box-shadow: 0 2px 4px rgba(61, 38, 12, 0.32), inset 0 1px 0 rgba(255, 245, 215, 0.45);
+            pointer-events: none;
+        }
+
+        .scroll-entry::before {
+            top: -6px;
+        }
+
+        .scroll-entry::after {
+            bottom: -6px;
+        }
+
+        @keyframes unroll {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scaleY(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scaleY(1);
+            }
+        }
+
+        .scroll-text {
+            max-width: 36.5rem;
+            margin: 0 auto;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            font-size: clamp(15px, 1.16vw, 16.5px);
+            line-height: 1.59;
+            letter-spacing: 0.002em;
+            color: var(--ink);
+            font-variant-ligatures: common-ligatures;
+            text-wrap: pretty;
+        }
+
+        .scroll-text::selection,
+        .scroll-text *::selection {
+            background: rgba(143, 63, 34, 0.2);
+        }
+
+        /* ---------- Composer / choices ---------- */
+        .composer {
+            flex: 0 0 auto;
+            padding: 0.32rem 0.85rem 0.42rem;
+            border-top: 1px solid rgba(105, 71, 31, 0.3);
+            background: linear-gradient(180deg, rgba(232, 212, 172, 0.58), rgba(207, 176, 121, 0.9));
+            box-shadow: 0 -6px 20px rgba(74, 46, 15, 0.11);
+            backdrop-filter: blur(2px);
+        }
+
+        .composer-inner {
+            width: 100%;
+            max-width: 44rem;
+            margin: 0 auto;
+        }
+
+        #choices {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.45rem;
+            margin-bottom: 0.45rem;
+        }
+
+        #choices .choice-btn {
+            appearance: none;
+            padding: 0.42rem 0.8rem;
+            border: 1px solid #a67b43;
+            border-radius: 2px;
+            background: linear-gradient(180deg, #fcf5e5, #f1dfbb);
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(57, 35, 11, 0.15);
+            transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        #choices .choice-btn:hover,
+        #choices .choice-btn:focus-visible {
+            background: linear-gradient(180deg, #fffaf0, #f6e6c6);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 9px rgba(57, 35, 11, 0.2);
+            outline: none;
+        }
+
+        .command-form {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin: 0;
+            padding: 0.4rem 0.56rem 0.4rem 0.8rem;
+            border: 1px solid #b28a50;
+            border-radius: 3px;
+            background: linear-gradient(180deg, #fdf8ec, #f7ebd3);
+            box-shadow:
+                inset 0 2px 4px rgba(111, 76, 30, 0.1),
+                0 2px 7px rgba(57, 35, 11, 0.14);
+            transition: border-color 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .command-form:focus-within {
+            border-color: #8d5a29;
+            box-shadow:
+                inset 0 2px 4px rgba(111, 76, 30, 0.1),
+                0 0 0 3px rgba(143, 63, 34, 0.12),
+                0 2px 7px rgba(57, 35, 11, 0.14);
+        }
+
+        .quill-mark {
+            flex: 0 0 auto;
+            color: var(--rust);
+            font-family: var(--font-display);
+            font-size: 0.94rem;
+            line-height: 1;
+            user-select: none;
+        }
+
+        #input {
+            flex: 1 1 auto;
+            min-width: 0;
+            padding: 0.12rem 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--ink);
+            caret-color: var(--rust);
+            font-family: var(--font-body);
+            font-size: clamp(14.5px, 1.14vw, 16px);
+            letter-spacing: 0.01em;
+        }
+
+        #input::placeholder {
+            color: #997c55;
+            font-style: italic;
+            opacity: 0.92;
+        }
+
+        .command-form button {
+            flex: 0 0 auto;
+            appearance: none;
+            padding: 0.36rem 0.74rem;
+            border: 1px solid #7d4a22;
+            border-radius: 2px;
+            background: linear-gradient(180deg, #a05c2e, #7f4321);
+            color: #fff4df;
+            font-family: var(--font-display);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255, 239, 202, 0.28), 0 2px 4px rgba(57, 35, 11, 0.22);
+            transition: background 0.12s ease, transform 0.1s ease;
+        }
+
+        .command-form button:hover,
+        .command-form button:focus-visible {
+            background: linear-gradient(180deg, #b46c3b, #8f4d26);
+            outline: none;
+        }
+
+        .command-form button:active {
+            transform: translateY(1px);
+        }
+
+        @media (max-width: 860px) {
+            .brand-sub {
+                display: none;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .masthead {
+                padding: 0.32rem 0.65rem 0.32rem;
+            }
+
+            .top-hints {
+                display: none;
+            }
+
+            .brand-compass {
+                width: 16px;
+                height: 16px;
+            }
+
+            .chronicle {
+                padding: 0.42rem 0.55rem 0.9rem;
+            }
+
+            .chronicle-inner {
+                gap: 0.68rem;
+            }
+
+            .scroll-entry {
+                padding: 0.82rem 0.95rem 0.88rem;
+            }
+
+            .scroll-text {
+                font-size: 14.5px;
+                line-height: 1.54;
+            }
+
+            .composer {
+                padding: 0.28rem 0.55rem 0.35rem;
+            }
+
+            .command-form {
+                gap: 0.42rem;
+                padding: 0.36rem 0.4rem 0.36rem 0.62rem;
+            }
+
+            .command-form button {
+                padding: 0.34rem 0.54rem;
+                font-size: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative sea-chart background -->
+    <svg class="chart-backdrop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.1">
+            <path d="M0 150 H1440 M0 300 H1440 M0 450 H1440 M0 600 H1440 M0 750 H1440" opacity="0.32" stroke-dasharray="2 10"/>
+            <path d="M180 0 V900 M360 0 V900 M540 0 V900 M720 0 V900 M900 0 V900 M1080 0 V900 M1260 0 V900" opacity="0.32" stroke-dasharray="2 10"/>
+            <!-- compass rose -->
+            <g transform="translate(1190 175)">
+                <circle r="92" opacity="0.55"/>
+                <circle r="66" opacity="0.35"/>
+                <path d="M0 -108 L18 -18 L108 0 L18 18 L0 108 L-18 18 L-108 0 L-18 -18 Z" opacity="0.6"/>
+                <path d="M0 -60 L12 -12 L60 0 L12 12 L0 60 L-12 12 L-60 0 L-12 -12 Z" opacity="0.45"/>
+                <path d="M-76 -76 L-14 -14 M76 76 L14 14 M-76 76 L-14 14 M76 -76 L14 -14" opacity="0.45"/>
+            </g>
+            <!-- dotted sailing route -->
+            <path d="M110 720 C 260 610, 400 760, 560 650 S 860 590, 1010 680 S 1260 610, 1380 690" stroke-width="2.2" stroke-dasharray="3 12" opacity="0.45"/>
+            <g fill="currentColor" opacity="0.45">
+                <circle cx="118" cy="716" r="5"/><circle cx="562" cy="650" r="5"/><circle cx="1008" cy="678" r="5"/><circle cx="1380" cy="690" r="5"/>
+            </g>
+            <!-- island hints -->
+            <path d="M90 772 q 42 -34 86 0 q -48 14 -86 0 Z" opacity="0.35"/>
+            <path d="M510 700 q 55 -42 112 0 q -60 17 -112 0 Z" opacity="0.35"/>
+            <path d="M1155 620 q 48 -38 98 0 q -52 16 -98 0 Z" opacity="0.35"/>
+            <!-- waves -->
+            <path d="M40 840 q 26 -14 52 0 t 52 0 t 52 0 t 52 0 t 52 0 t 52 0" opacity="0.35"/>
+            <path d="M880 820 q 28 -15 56 0 t 56 0 t 56 0 t 56 0 t 56 0" opacity="0.35"/>
+            <path d="M1010 862 q 24 -13 48 0 t 48 0 t 48 0 t 48 0 t 48 0" opacity="0.28"/>
+            <!-- little ship silhouette -->
+            <g transform="translate(330 540)" opacity="0.4">
+                <path d="M-46 18 Q -28 38 6 38 Q 34 38 48 18 Z"/>
+                <path d="M0 -46 L0 16 M0 -42 Q 34 -22 30 0 L0 -8 Z M-2 -38 Q -28 -18 -24 2 L-2 -6 Z"/>
+            </g>
+        </g>
+    </svg>
+
+    <div id="loading">
+        <div class="boot-title">BATAVIA</div>
+        <div class="boot-subtitle">The Lost City &middot; A Sailor&rsquo;s Chronicle</div>
+        <div class="boot-line">Unrolling the chart&hellip;</div>
+    </div>
+
+    <div id="game-container" class="page" style="display: none;">
+        <header class="masthead">
+            <div class="masthead-inner">
+                <div class="brand">
+                    <svg class="brand-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8.5"/>
+                        <path d="M12 3.2 L13.8 10.2 L20.8 12 L13.8 13.8 L12 20.8 L10.2 13.8 L3.2 12 L10.2 10.2 Z"/>
+                        <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>
+                    </svg>
+                    <h1 class="brand-title">BATAVIA</h1>
+                    <span class="brand-sub">The Lost City &middot; A Sailor's Chronicle</span>
+                </div>
+                <div class="top-hints" aria-label="Suggested commands">
+                    Try <kbd>look</kbd> &middot; <kbd>status</kbd> &middot; <kbd>inventory</kbd> &middot; <kbd>help</kbd> &middot; <kbd>hint</kbd>
+                </div>
+            </div>
+        </header>
+
+        <main id="chronicle" class="chronicle" aria-live="polite">
+            <div id="chronicle-inner" class="chronicle-inner"></div>
+        </main>
+
+        <footer class="composer">
+            <div class="composer-inner">
+                <div id="choices" class="hidden"></div>
+                <form id="form" class="command-form" autocomplete="off">
+                    <span class="quill-mark" aria-hidden="true">&#10002;</span>
+                    <input id="input" type="text" autofocus autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Write your command, captain...">
+                    <button type="submit">Write</button>
+                </form>
+            </div>
+        </footer>
+    </div>
+
+    <!-- BATAVIA_GAME_SCRIPT -->
+
+    <script>
+        (function () {
+            'use strict';
+
+            var loading = document.getElementById('loading');
+            var gameContainer = document.getElementById('game-container');
+            var chronicle = document.getElementById('chronicle');
+            var chronicleInner = document.getElementById('chronicle-inner');
+            var choicesEl = document.getElementById('choices');
+            var form = document.getElementById('form');
+            var input = document.getElementById('input');
+
+            var pendingOutput = '';
+            var flushTimer = null;
+            var currentChoicesJson = '';
+            var sendInputFn = null;
+            var isDirectJs = !!(window.IFGame && typeof window.IFGame.create === 'function');
+
+            function scrollToBottom() {
+                chronicle.scrollTop = chronicle.scrollHeight;
+            }
+
+            function filterControlTags(text) {
+                return text.replace(/\[\[([^\]]*)\]\]/g, function (match, inner) {
+                    var trimmed = String(inner).replace(/^\s+|\s+$/g, '');
+                    var parts = trimmed.split(/\s+/);
+                    var cmd = parts.length ? parts[0].toUpperCase() : '';
+                    if (cmd === 'PASSWORD_MODE') {
+                        input.type = 'password';
+                        return '';
+                    }
+                    if (cmd === 'PRE_START' || cmd === 'PRE_END') {
+                        return '\n';
+                    }
+                    return '';
+                });
+            }
+
+            function appendScrollEntry(text) {
+                var article = document.createElement('article');
+                article.className = 'scroll-entry';
+                var body = document.createElement('div');
+                body.className = 'scroll-text';
+                body.textContent = text;
+                article.appendChild(body);
+                chronicleInner.appendChild(article);
+                scrollToBottom();
+            }
+
+            function flushPendingOutput() {
+                if (flushTimer !== null) {
+                    clearTimeout(flushTimer);
+                    flushTimer = null;
+                }
+                var text = pendingOutput;
+                pendingOutput = '';
+                if (!text) {
+                    return;
+                }
+                if (text.slice(-2) === '> ') {
+                    text = text.slice(0, -2);
+                } else if (text.slice(-1) === '>') {
+                    text = text.slice(0, -1);
+                }
+                text = filterControlTags(text);
+                text = text.replace(/^\s*\n+/, '').replace(/\n+\s*$/, '');
+                if (!text.replace(/\s+/g, '')) {
+                    return;
+                }
+                appendScrollEntry(text);
+            }
+
+            function queueOutput(text) {
+                if (!text) {
+                    return;
+                }
+                pendingOutput += text;
+                if (flushTimer === null) {
+                    flushTimer = setTimeout(flushPendingOutput, 30);
+                }
+            }
+
+            function appendCommandEcho(val) {
+                if (!val) {
+                    return;
+                }
+                var line = document.createElement('div');
+                line.className = 'command-echo';
+                line.textContent = val;
+                chronicleInner.appendChild(line);
+                scrollToBottom();
+            }
+
+            function clearChoices() {
+                choicesEl.innerHTML = '';
+                choicesEl.classList.add('hidden');
+                currentChoicesJson = '';
+            }
+
+            function renderChoices(options) {
+                if (!options || !options.length) {
+                    clearChoices();
+                    return;
+                }
+                var json = JSON.stringify(options);
+                if (json === currentChoicesJson) {
+                    return;
+                }
+                currentChoicesJson = json;
+                choicesEl.innerHTML = '';
+                options.forEach(function (opt) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'choice-btn';
+                    btn.textContent = opt.label || opt.text;
+                    btn.addEventListener('click', function () {
+                        var val = opt.key;
+                        clearChoices();
+                        appendCommandEcho(val);
+                        if (sendInputFn) {
+                            sendInputFn(val);
+                        }
+                    });
+                    choicesEl.appendChild(btn);
+                });
+                choicesEl.classList.remove('hidden');
+                scrollToBottom();
+            }
+
+            function onReady() {
+                loading.classList.add('hidden');
+                gameContainer.style.display = '';
+                if (input && typeof input.focus === 'function') {
+                    input.focus();
+                }
+            }
+
+            /* ---------- Direct JS host (window.IFGame from batavia.js) ---------- */
+            function createLocalStorageAdapter(gameFactory) {
+                var id = (gameFactory && gameFactory.meta && gameFactory.meta.id) ? gameFactory.meta.id : 'default';
+                var prefix = 'if:' + id + ':js:';
+                var memFallback = {};
+                return {
+                    save: function (slot, data) {
+                        try {
+                            if (typeof window !== 'undefined' && window.localStorage) {
+                                window.localStorage.setItem(prefix + slot, data);
+                                return true;
+                            }
+                        } catch (e) { }
+                        memFallback[slot] = data;
+                        return true;
+                    },
+                    load: function (slot) {
+                        try {
+                            if (typeof window !== 'undefined' && window.localStorage) {
+                                var val = window.localStorage.getItem(prefix + slot);
+                                if (val !== null) {
+                                    return val;
+                                }
+                            }
+                        } catch (e) { }
+                        return Object.prototype.hasOwnProperty.call(memFallback, slot) ? memFallback[slot] : null;
+                    }
+                };
+            }
+
+            function clearGameSessionStorage(id) {
+                if (!id || typeof sessionStorage === 'undefined') {
+                    return;
+                }
+                var prefix = 'if:' + id + ':';
+                for (var i = sessionStorage.length - 1; i >= 0; i--) {
+                    var key = sessionStorage.key(i);
+                    if (key && key.indexOf(prefix) === 0) {
+                        sessionStorage.removeItem(key);
+                    }
+                }
+            }
+
+            window.IF_CLEAR_SESSION_STORAGE = clearGameSessionStorage;
+
+            if (isDirectJs) {
+                var directId = (window.IFGame.meta && window.IFGame.meta.id) ? window.IFGame.meta.id : '';
+                if (directId) {
+                    window.IF_GAME_ID = directId;
+                    clearGameSessionStorage(directId);
+                }
+                var game = window.IFGame.create({
+                    onOutput: queueOutput,
+                    onChoices: renderChoices,
+                    onClearChoices: clearChoices,
+                    storage: createLocalStorageAdapter(window.IFGame),
+                    stripProtocol: false
+                });
+                game.start();
+                flushPendingOutput();
+                sendInputFn = function (val) {
+                    if (!game) {
+                        return;
+                    }
+                    game.sendInput(val);
+                    flushPendingOutput();
+                };
+                onReady();
+            } else {
+                /* ---------- HTTP server host (if-server API) ---------- */
+                sendInputFn = function (val) {
+                    return fetch('/api/input', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ input: val })
+                    }).catch(function () { });
+                };
+                onReady();
+
+                if (typeof fetch === 'function') {
+                    fetch('/api/meta').then(function (r) {
+                        return r.ok ? r.json() : null;
+                    }).then(function (meta) {
+                        if (meta && meta.id) {
+                            window.IF_GAME_ID = meta.id;
+                            clearGameSessionStorage(meta.id);
+                        }
+                    }).catch(function () { });
+                }
+
+                function poll() {
+                    var outReq = fetch('/api/output').then(function (r) { return r.json(); });
+                    fetch('/api/choices').then(function (r) { return r.json(); }).then(function (choices) {
+                        var list = choices || [];
+                        var json = JSON.stringify(list);
+                        if (json !== currentChoicesJson) {
+                            if (list.length) {
+                                renderChoices(list);
+                            } else {
+                                clearChoices();
+                            }
+                        }
+                    }).catch(function () { });
+
+                    outReq.then(function (parts) {
+                        if (parts && parts.length) {
+                            queueOutput(parts.join(''));
+                        }
+                    }).catch(function () { }).then(function () {
+                        setTimeout(poll, 200);
+                    });
+                }
+                poll();
+            }
+
+            /* ---------- Compose & history ---------- */
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var val = input.value;
+                if (val && val.replace(/\s+/g, '') !== '') {
+                    commandHistory.push(val);
+                    historyIndex = -1;
+                    historyDraft = '';
+                }
+                input.value = '';
+                clearChoices();
+
+                var isPassword = input.type === 'password';
+                input.type = 'text';
+                input.placeholder = 'Write your command, captain...';
+
+                appendCommandEcho(isPassword ? '********' : val);
+                if (sendInputFn) {
+                    sendInputFn(val);
+                }
+                input.focus();
+            });
+
+            var commandHistory = [];
+            var historyIndex = -1;
+            var historyDraft = '';
+
+            function moveCaretToEnd() {
+                try {
+                    if (typeof input.setSelectionRange === 'function') {
+                        input.setSelectionRange(input.value.length, input.value.length);
+                    }
+                } catch (e) { }
+            }
+
+            input.addEventListener('keydown', function (e) {
+                var key = e.key || '';
+                var isUp = key === 'ArrowUp' || (!key && e.keyCode === 38);
+                var isDown = key === 'ArrowDown' || (!key && e.keyCode === 40);
+                if (!isUp && !isDown) {
+                    return;
+                }
+                if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) {
+                    return;
+                }
+                if (input.type === 'password') {
+                    return;
+                }
+                e.preventDefault();
+                if (isUp) {
+                    if (commandHistory.length === 0 || historyIndex >= commandHistory.length - 1) {
+                        return;
+                    }
+                    if (historyIndex === -1) {
+                        historyDraft = input.value;
+                    }
+                    historyIndex++;
+                    input.value = commandHistory[commandHistory.length - 1 - historyIndex];
+                    moveCaretToEnd();
+                } else {
+                    if (historyIndex === -1) {
+                        return;
+                    }
+                    if (historyIndex === 0) {
+                        historyIndex = -1;
+                        input.value = historyDraft;
+                    } else {
+                        historyIndex--;
+                        input.value = commandHistory[commandHistory.length - 1 - historyIndex];
+                    }
+                    moveCaretToEnd();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+[[SCENE music Monday Rei smile]]
+[Rei] "Put those big foam headphones on! Track 4 is pure gold!"
+\n
+Surrounded by colorful display stands stacked with Maxi-CD jewel cases, you press the oversized yellow preview button on the metal listening pole.
+\n
+Smooth late-90s R&B chords and upbeat city-pop synths fill your ears. Rei sways her shoulders to the rhythm, eyes closed with a gentle smile.
+\n
+[Rei] "Don't you wish days like this could just loop forever?"
+
+> Your reply:
+  1 "Yeah. Let's make every after-school afternoon count like this."
+    : goto #kissaten_cafe
+  2 "Only if we can hit Akihabara next for cyber-gear!"
+    : goto #akihabara_radio
+  3 "Let's head back to Inokashira Park to watch the sunset."
+    : goto #park_sunset
+

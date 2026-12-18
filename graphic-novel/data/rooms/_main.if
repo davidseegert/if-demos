@@ -1,0 +1,13 @@
+[[SCENE park Monday Rei surprise]]
+Inokashira Park, Monday afternoon. Rei crouches beside the fountain, scattering crumbs to a flock of impatient pigeons.
+
+[Rei] "They're hungry, Ren. Do I need any more reason than that?"
+
+> What do you say to Rei?
+  1 "You always say that, but pigeons never say thank you."
+    : goto #park_tease
+  2 "Fair enough. Did you buy breadcrumbs from the konbini again?"
+    : goto #park_konbini
+  3 "We should head over to Shibuya before the arcade gets packed."
+    : goto #park_rush
+

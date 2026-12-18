@@ -1,0 +1,198 @@
+[[IMAGE pi_office.jxl 0 0]]
+
+Your dingy office. The ceiling leaks and the wallpaper
+.. peels. But your hardware is top-tier.
+..
+A heavy decryption terminal sits on the desk.
+? = 1 $$terminal_prepped
+    It's humming softly — ready for work.
+~
+    It's dark and waiting for a connection.
+..
+? not player_has @flask
+    ? = 0 $$flask_given
+        A silver flask sits on the edge of the desk.
+..
+The police scanners are noisy. The Enforcers are close.
+The exit is east, down the fire escape.
+
+' --- Navigation ---
+
+! east
+    : goto #back_alley
+
+' --- Suite of Commands for the Terminal ---
+
+! use cable
+! use cable with terminal
+! use cable on terminal
+! connect terminal with cable
+! use wire
+! plug cable into terminal
+! plug cable into computer
+! connect cable to computer
+! plug wire into rig
+    ? = 0 $$terminal_prepped
+        ? player_has @cable
+            You hook up the neural-link cable, connecting it
+            .. from the terminal's input port to the desk jack.
+            .. The terminal whirs to life. It's ready.
+            : set $$terminal_prepped 1
+        ~
+            You don't have a cable to connect.
+    ~
+        The terminal is already connected.
+
+! use dongle
+! use dongle with terminal
+! use dongle on terminal
+! connect terminal with dongle
+    ? = 0 $$terminal_prepped
+        ? player_has @dongle
+            You plug the wireless dongle into the terminal's
+            .. USB port. A local sync network is established.
+            .. The terminal hums to life. It's ready.
+            : set $$terminal_prepped 1
+        ~
+            You don't have a wireless dongle.
+    ~
+        The terminal is already connected.
+
+! hack
+! hack datapad
+! decrypt
+! decrypt datapad
+! use datapad with terminal
+! use datapad on terminal
+! use datapad with rig
+! insert datapad
+! plug datapad into terminal
+! slot datapad into computer
+! insert datapad into computer
+    ? = 1 $$terminal_prepped
+        ? player_has @datapad
+            ? = 0 $$datapad_decrypted
+                You slot the datapad into the terminal's cradle.
+                ..
+                Lines of encrypted code scroll furiously across
+                .. the screen. The terminal chews through layer
+                .. after layer of corporate encryption.
+                ..
+                The screen flickers. Corporate guards are seen
+                .. killing Chrome in Ryu's Noodle Bar. It was a setup.
+                ..
+                The datapad is unlocked. You need to broadcast this.
+                : set $$datapad_decrypted 1
+            ~
+                The datapad has already been decrypted. You need
+                .. to find a broadcast console.
+        ~
+            You don't have a datapad to decrypt.
+    ~
+        The terminal isn't connected to anything. You need
+        .. a wired or wireless link first.
+
+! broadcast
+! broadcast datapad
+! broadcast truth
+! transmit
+    ? = 1 $$datapad_decrypted
+        Your terminal can't reach the whole city. You need 
+        .. a city-wide relay platform—like the one in the 
+        .. Transit Hub—to broadcast this evidence.
+    ~
+        You don't have anything decrypted worth broadcasting yet.
+
+' --- Objects ---
+
+' Flask only exists if not taken and not given to Bex
+@ flask
+    A silver flask of rare Earth whiskey.
+    ! take
+        ? = 1 $$flask_given
+            The flask is gone—you traded it to Bex.
+        ~
+            ? not player_has @flask
+                : player_take @flask
+                You pocket the flask. Added to inventory.
+            ~
+                You already have the flask.
+
+@ terminal
+    ? = 0 $$terminal_prepped
+        Your custom decryption rig. It needs a cable or
+        .. a wireless link to start.
+    ~
+        The rig is live and humming.
+        ? = 0 $$datapad_decrypted
+            It's ready to hack the datapad.
+
+    ! examine
+    ! x
+        A mess of wires and cooling fans. It's the most
+        .. expensive thing you own. 
+        ? = 0 $$terminal_prepped
+            It needs a cable or a wireless link to start. 
+            .. Once it's live, you can decrypt Chrome's data.
+        ~
+            It's live and humming, ready to hack the datapad.
+
+    ! touch
+        The casing is warm. You can feel the fans spinning.
+
+    ! kick
+        Don't. This machine cost more than your car.
+
+' --- Scenery ---
+
+@ ceiling, leaks leak roof drip
+    ! x
+    ! examine
+        It's leaking. A steady 'drip, drip, drip' into 
+        .. a bucket. You've been meaning to fix it for months.
+    ! touch
+        The plaster is soggy and cold.
+
+@ wallpaper, walls paper peeling
+    ! x
+    ! examine
+        Peeling and yellowed from synth-smoke. The pattern
+        .. was ugly even when it was new.
+    ! touch
+        It flakes off under your fingers.
+
+@ desk, table clutter terminal_desk
+    ! x
+    ! examine
+        A cluttered mess of old case files and empty coffee 
+        .. cups. The only clean spot is where the terminal sits.
+        ? not player_has @flask
+            ? = 0 $$flask_given
+                A silver flask sits precariously on the edge.
+    ! touch
+        The surface is sticky with spilled caffe-stim.
+
+@ scanners, monitor shelf rows bandwidth bands
+    ! x
+    ! examine
+        A row of police scanners on the shelf. They're 
+        .. currently scanning the lower-level enforcer bands.
+    ! listen
+        Static and occasional bursts of encrypted chatter.
+
+@ fan, ceiling_fan blades fan_blades
+    ! x
+    ! examine
+        An old ceiling fan spinning slowly. It's just
+        .. pushing the hot, stale air around.
+    ! kick
+        It's too high to reach.
+
+@ carpet, rug flooring stains
+    ! x
+    ! examine
+        The carpet is worn and stained with coffee. It's
+        .. been here since the office was built. You can
+        .. see the original gray color in the corners.
+    ! touch
+        It's rough and feels slightly damp.

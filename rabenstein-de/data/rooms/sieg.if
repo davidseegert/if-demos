@@ -1,0 +1,66 @@
+$ _name "Ein neuer Morgen über Rabenstein"
+[[B]]$_name [[/B]]
+[[IMAGE images/sieg.jpg]]
+\n
+Die dunklen Wolken über dem Tal von Rabental reißen auf, und die ersten goldenen Strahlen der Morgensonne fallen auf die Zinnen der Burg Rabenstein.
+\n
+? = 1 $sieg_art
+    ? $waffe_veredelt
+        Mit Meister Wielands geschmiedetem Ritterschwert — veredelt durch Bertholds glühendes Feueröl — hast du Großinquisitor Malachar im Zweikampf bezwungen und das Rabensiegel gerettet!
+    ~
+        Mit Meister Wielands geschmiedetem Ritterschwert hast du Großinquisitor Malachar im Zweikampf bezwungen und das Rabensiegel vor der Entweihung bewahrt!
+? = 2 $sieg_art
+    Durch die heilige Macht des geweihten Silberkreuzes von St. Severin hast du Malachars schwarzes Ritual gebrochen und die Finsternis aus der Krypta vertrieben!
+? = 3 $sieg_art
+    Mit deiner alchemistischen Kunst hast du den dunklen Blutaltar gesprengt und Malachars Verschwörung in Rauch und Asche zunichtegemacht!
+? = 4 $sieg_art
+    ? $kastellan_befreit
+        Durch deine Umsicht konntest du sowohl Baron Konrad heilen als auch Kastellan Wolfram befreien, sodass die vereinte Burggarde den Verräter Malachar ohne eigenes Blutvergießen festnehmen konnte!
+    ~
+        Auf deinen Ruf hin führten die durch deine Sturmglocke geweckten Getreuen Rabentals gemeinsam mit dem Baron bzw. Kastellan den Sturm auf die Krypta an und nahmen den Verräter Malachar ohne unnötiges Blutvergießen fest!
+? = 5 $sieg_art
+    Mit einer lückenlosen Beweiskette — Giftkelch, gefälschter Urkunde und Söldner-Depesche — hast du Großinquisitor Malachar öffentlich vor seinen eigenen Leuten und ganz Rabenstein des Hochverrats überführt!
+\n
+? $baron_geheilt
+    Baron Konrad tritt im Rittersaal vor die versammelte Bevölkerung und ernennt dich feierlich zum Ersten Hofmedicus und Siegelbewahrer von Burg Rabenstein!
+? not $baron_geheilt
+    Mit dem geborgenen Rabensiegel kehrst du nach oben zurück, sodass der Baron nun in Ruhe geheilt und die Ordnung in der Grafschaft wiederhergestellt werden kann.
+\n
+? $kastellan_befreit
+    Kastellan Wolfram lässt den geschlagenen Malachar in genau jene Kerkerzelle werfen, in der er selbst schmachten musste.
+? $berthold_befreit
+    Dein alter Lehrmeister Meister Berthold kehrt stolz in sein Alchemielabor zurück und nimmt dich wieder als gleichberechtigten Meister an seiner Seite auf.
+? $depesche_gefaelscht
+    Malachars herbeigerufene Söldner ziehen dank deiner gefälschten Depesche noch vor dem Morgengrauen kampflos vom Rabenpass ab.
+? $sturmglocke_gelaeutet
+    Durch dein Läuten der Sturmglocke waren die Bürger von Rabental rechtzeitig auf den Beinen, um die Tore zu sichern.
+? $muehlrad_frei
+    Im Tal dreht sich wieder das Wasserrad von Müllerin Mara und versorgt das befreite Dorf mit frischem Mehl.
+? $albrecht_geholfen
+    Der alte blinde Albrecht findet endlich seinen Frieden, da Claras Grab wieder im Licht einer Kerze steht und ihr Medaillon in seinen Händen ruht.
+\n
+& beweise 0
+: set &beweise 0
+? $beweis_kelch
+    : set &beweise + 1 &beweise
+? $beweis_urkunde
+    : set &beweise + 1 &beweise
+? $beweis_depesche
+    : set &beweise + 1 &beweise
+
+[[B]]Herzlichen Glückwunsch![[/B]]
+Du hast »Der Fluch von Burg Rabenstein« gemeistert!
+Deine Statistik:
+Benötigte Spielzüge: $zug
+Übrige Silbertaler:  $silber
+Gesammelte Beweise:  &beweise von 3
+
+Tippe NEUSTART, um ein neues Abenteuer zu beginnen, oder QUIT zum Beenden.
+
+! neustart
+    : stack_clear
+    : reset
+
+! quit
+! beenden
+    : quit

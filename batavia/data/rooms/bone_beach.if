@@ -1,0 +1,95 @@
+' Batavia - Bone Island Beach and Wreck
+
+=== Bone Island Beach ===
+A broken ship lies half in the sand. Its name is gone.
+Pale sand. Soft dig spots. A cave mouth north.
+The dock is south. Ship ribs east. Cliffs west.
+..
+? = 1 $$bell_quest
+    ? = 0 $$bell_done
+        ? not player_has @petrel_bell
+            Something brass glints in the wreck!
+
+! south
+    : goto #bone_dock
+
+! north
+    : goto #bone_cave
+
+! east
+    : goto #bone_ship
+
+! west
+    : goto #bone_cliff
+
+! dig
+    ? player_has @shovel
+        ? = 0 $$coins_dug
+            : set $$coins_dug 1
+            : player_take @old_coin
+            : set $$score + 20 $$score
+            You dig in soft sand... an old gold coin! Joss buys it for 15 gold.
+        ~
+            You dig sand. Nothing more here.
+    ~
+        Hard, dry sand. A shovel could dig here. Pia sells shovels (buy shovel).
+
+@ wreck, petrel_wreck ship_wreck broken_ship < scenery
+@ ribs, wreck ship
+@ petrel, wreck ship
+    The broken Petrel. Torn sails, splintered wood.
+    ! examine
+    ! inspect
+        Jon's ship. She broke here in a storm. Quiet now.
+    ! search
+    ! search ribs
+        ? = 1 $$bell_quest
+            ? = 0 $$bell_done
+                ? not player_has @petrel_bell
+                    : player_take @petrel_bell
+                    You search the wreck... Jon's brass bell!
+                ~
+                    You already found the bell.
+            ~
+                Just broken wood and rope now.
+        ~
+            Broken wood and wet rope. A sailor may know this wreck. Ask Captain Mara in the tavern.
+
+@ petrel_bell, bell brass ship_bell < item
+@ bell, brass petrel ship_bell
+    A brass ship bell with a bird on it.
+    ! take
+        ? = 1 $$bell_quest
+            ? not player_has @petrel_bell
+                : player_take @petrel_bell
+                You take the brass bell. It rings softly.
+            ~
+                You already have the bell.
+        ~
+            You leave the bell. It belongs to a lost ship. Ask Captain Mara first.
+    ! drop
+        ? player_has @petrel_bell
+            : player_drop @petrel_bell
+            You set the bell down gently.
+        ~
+            You have no bell.
+    ! examine
+    ! inspect
+        A brass bell with a small bird. Mara will love this.
+    ! ring
+        ? player_has @petrel_bell
+            The bell rings clear over the beach: ding... ding...
+        ~
+            You have no bell to ring.
+
+@ old_coin, coin gold_coin < item
+@ coin, old gold_coin
+    An old gold coin with a faded star.
+    ! examine
+    ! inspect
+        An old gold coin. Joss pays 15 gold. Pia pays 10 gold.
+@ bones < container
+    White bones scatter the pale sand.
+    ! examine
+    ! inspect
+        Bones of fish and birds. Respect them.

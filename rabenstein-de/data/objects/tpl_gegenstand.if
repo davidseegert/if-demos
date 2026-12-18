@@ -1,0 +1,81 @@
+' Basis-Vorlage für allgemeine Objekte und Vorrichtungen
+@ tpl_gegenstand
+    ! untersuche
+        Du betrachtest es aufmerksam von allen Seiten, entdeckst aber keine weiteren Besonderheiten.
+    ! lies
+        Darauf ist keine lesbare Schrift oder Inschrift zu erkennen.
+    ! rieche
+        Es riecht schwach nach kaltem Stein, Staub und der feuchten Nachtluft Rabentals.
+    ! lausche
+        Du hältst den Atem an und lauschst, doch es gibt keinen Laut von sich.
+    ! taste
+        Die Oberfläche fühlt sich kühl, fest und vom Alter gezeichnet an.
+    ! durchsuche
+        Du tastest alles sorgfältig ab, findest aber nichts Verborgenes darin oder darunter.
+    ! oeffne
+        Das lässt sich nicht einfach aufklappen oder öffnen.
+    ! schliesse
+        Hier gibt es nichts, was sich schließen ließe.
+    ! druecke
+        Du drückst kräftig dagegen, doch nichts rührt sich oder gibt nach.
+    ! ziehe
+        Du ziehst probeweise daran, aber es sitzt fest an seinem Platz.
+    ! drehe
+        Es lässt sich weder drehen noch wenden.
+    ! klopfe
+        Ein dumpfes, trockenes Klopfen hallt kurz zurück — nichts rührt sich.
+    ! brich
+        Rohe Gewalt richtet hier nichts aus.
+    ! kaempfe
+        Es ergibt keinen Sinn, darauf einzuschlagen. Ein kluger Medicus verliert nicht die Beherrschung.
+    ! wirf
+        Du behältst es lieber beisammen, statt es achtlos fortzuwerfen.
+    ! nimm
+        Das kannst du nicht einfach einstecken.
+    ! lege
+        Du lässt alles so, wie es ist — so hast du im Notfall alles griffbereit.
+    ! iss
+        Das ist wahrhaftig nicht zum Verzehr geeignet.
+    ! trinke
+        Daraus lässt sich nichts trinken.
+    ! entzuende
+        Das fängt kein Feuer — und selbst wenn, wäre das keine gute Idee.
+    ! loesche
+        Hier brennt nichts, was du löschen müsstest.
+    ! klettere
+        Daran hochzuklettern führt dich nicht weiter.
+    ! sprich
+        So sehr du dich auch bemühst: Es antwortet dir nicht.
+    ! benutze
+        So allein bewirkt das hier nichts. Vielleicht braucht es ein passendes Gegenstück oder einen anderen Ort.
+    ! gib
+        ? player_has $_object
+            Du wüsstest nicht, wem du das hier überreichen solltest.
+        ~
+            So etwas besitzt du nicht.
+    ! zeige
+        Du hältst es ins Licht, doch niemand reagiert hier besonders darauf.
+    ! kaufe
+        Das steht hier nicht zum Verkauf.
+    ! schoepfe
+        Hier lässt sich damit nichts schöpfen.
+    ! faelsche
+        Daran gibt es nichts zu fälschen oder zu siegeln.
+    ! befreie
+        Hier ist niemand gefangen, den du befreien könntest.
+    ! entlarve
+        Hiermit allein lässt sich niemand überführen.
+    ! bete
+        Du hältst einen stillen Augenblick inne und sammelst deine Gedanken.
+    ! laeute
+        Das gibt keinen Glockenklang von sich.
+    ! schmiede
+        Dafür ist die Esse eines Schmieds nicht gedacht.
+    ! braue
+        Daraus lässt sich kein alchemistischer Sud brauen.
+    ! spiele
+        Damit lässt sich kein Spiel treiben.
+    ! heile
+        Ein lebloses Objekt lässt sich nicht heilen.
+    ! rufe
+        Daraufhin rührt sich hier nichts.

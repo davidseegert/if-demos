@@ -1,0 +1,51 @@
+^ frage_malachar
+    ' Großinquisitor Malachar in der Ahnenkrypta.
+
+    ? = &thema "malachar"
+        Malachar lächelt kalt: »Ich bin der Großinquisitor dieses Tals. Die Kirche gab mir Macht — und ich werde das Rabensiegel nehmen, das rechtmäßig mir gebührt.«
+    ~ = &thema "baron"
+        »Konrad ist ein schwacher Narr, der sich von meinem Gift in den Schlaf wiegen ließ. Bald wird niemand mehr seinen Namen sprechen.«
+    ~ = &thema "berthold"
+        »Der Hofalchemist verweigerte mir den Dienst. Ich ließ ihn in Ketten werfen — seine Künste sind überflüssig geworden.«
+    ~ = &thema "kastellan"
+        »Wolfram klammerte sich an alte Treue wie ein Hund an seinen Knochen. Jetzt schmort er im Kerker, wo er hingehört.«
+    ~ = &thema "albrecht"
+        »Der blinde Wachmeister? Ich jagte ihn vom Hof, weil er zu viel sah — nun, jetzt sieht er ja nichts mehr. Eine Fügung.«
+    ~ = &thema "torwache"
+        »Halvar ist ein billiger Wächter, der sich mit einem Krug Wein kaufen lässt. Genau solche Werkzeuge brauche ich.«
+    ~ = &thema "schmied"
+        »Wieland schmiedet treue Klingen für einen sterbenden Baron. Seine Esse wird bald für die Inquisition brennen — oder erlöschen.«
+    ~ = &thema "wirt"
+        »Gregor? Ein geschwätziger Schenkwirt, der seine Gäste mit Wein und Gerüchten füttert. Ich habe keine Zeit für ihn.«
+    ~ = &thema "mara"
+        »Die Müllerin? Eine unbedeutende Frau mit einem rostigen Rad. Sie wird sich beugen wie alle im Tal.«
+    ~ = &thema "anselm"
+        »Ein alter Mönch in einer Ruine, der an Gebete glaubt. Sein Silberkreuz ist nicht mehr als ein glänzendes Stück Metall.«
+    ~ = &thema "martha"
+        »Die Küchenmagd hat gesehen, was sie nicht hätte sehen dürfen. Wenn sie klug ist, schweigt sie für immer.«
+    ~ = &thema "fremder"
+        »Mein Bote erfüllt seine Aufgabe; sein Passierschein öffnet mir jedes Tor. Was schert mich sein Schicksal?«
+    ~ = &thema "geruecht"
+        »Gerüchte sind der Atem der Schwachen. Ich forme die Wahrheit selbst — heute Nacht mit dem Rabensiegel.«
+    ~ = &thema "rabensiegel"
+        »Das Rabensiegel ist der Schlüssel zu alter Macht. Mit ihm wird aus Rabenstein mein Reich.«
+    ~ = &thema "krypta"
+        »Diese Krypta ist der Schauplatz meines Triumphes. Der Blutaltar wird das Siegel an mich binden.«
+    ~ = &thema "gegengift"
+        »Mondkraut und Quellwasser? Glaubst du, dein armseliges Gegengift könne meinen Plan noch aufhalten?«
+    ~ = &thema "mondkraut"
+        »Mondkraut ist eine Pflanze für Bauern und Quacksalber. Gegen meine Schattenlilie richtet es nichts aus.«
+    ~ = &thema "schattenlilie"
+        »Schattenlilie ist meine Meisterleistung. Ein Hauch davon, und selbst ein Baron schläft wie ein Stein.«
+    ~ = &thema "wein"
+        »Wein ist für Narren und Wächter. Ich trinke nur, was ich selbst vergifte.«
+    ~ = &thema "passierschein"
+        »Mein Siegel öffnet jedes Tor. Selbst deine Freunde dienen unwissentlich meinen Plänen.«
+    ~ = &thema "beweis"
+        »Beweise? Papiere und ein leerer Kelch? Ich bin der Großinquisitor — mein Wort allein genügt, um dich als Ketzer brennen zu lassen.«
+    ~ = &thema "feuereoel"
+        »Bertholds Feueröl? Der alte Narr hat mir nie verraten, wie er es mischt. Aber es wird ihn nicht retten.«
+    ~ = &thema "burg"
+        »Burg Rabenstein ist nur der Sockel meines künftigen Reiches. Von hier aus werde ich das ganze Tal beherrschen.«
+    ~
+        Malachar lacht verächtlich: »Deine Fragen langweilen mich, Wurm.«

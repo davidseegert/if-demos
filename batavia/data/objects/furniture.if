@@ -1,0 +1,17 @@
+@ furniture < scenery
+    $ desc "A solid piece of furniture."
+
+    ! examine
+    ! inspect
+        Sturdy wood, worn smooth by use.
+    ! sit
+        You sit for a moment. It takes your weight.
+    ! sleep
+        You would not sleep here.
+    ! stand
+        You stand up again.
+    ! push
+    ! shove
+        It is heavy. It does not move.
+    ! search
+        You search it. Nothing is hidden there.

@@ -1,0 +1,67 @@
+' Batavia - Brinehook Warehouse (east of alley)
+
+=== Brinehook Warehouse ===
+Tall crates, barrels, and rope. Smells of oil and spice.
+Nils the loader stacks boxes by the door.
+The alley is west.
+
+! west
+    : goto #brine_alley
+
+! north
+! east
+! south
+    Warehouse walls and crates. West is the alley.
+
+@ nils, loader man worker < person
+    Nils is big, patient, and humming.
+    ! examine
+    ! inspect
+        Nils loads crates for Joss. He hums sea songs while he works.
+    ! talk
+    ! ask
+    ! hello
+        Nils grunts a greeting tune.
+    ! ask crates
+        "Crates of rum, cloth, spice. Search crates. Sometimes... a coin falls in."
+    ! ask joss
+        "Joss pays fair. Mostly. He bought my boat boots once."
+    ! ask work
+        "Work? Tomas on Port Hazel has jobs. Bread, rum, banana runs. Type job there."
+    ! ask fish
+        "Fish bite at docks. One try a day. Pia pays 5 gold a fish."
+    ! ask song
+        Nils sings a line: "Roll on, roll on, over the sea..."
+
+@ crates < container
+@ crate, crates
+@ box, crates
+    $ searched 0
+    Stacked crates of rum and cloth.
+    ! examine
+    ! inspect
+        Heavy crates. One smells like coins.
+    ! search
+        ? = 1 $searched
+            Just crates and spice dust now.
+        ~
+            : set $searched 1
+            : player_take @old_coin
+            You search the crates... an old gold coin between the boxes!
+            Joss buys old coins at the dock for 15 gold.
+
+@ barrels, barrel < scenery
+    Heavy barrels of rum and salt fish.
+    ! examine
+    ! inspect
+        The barrels are sealed tight. One sloshes when you knock.
+    ! search
+        You knock and listen. Full, full, and almost empty.
+
+@ rope, coil warehouse_rope < scenery
+    A coil of tarred warehouse rope.
+    ! examine
+    ! inspect
+        Strong rope, smelling of tar. Nils keeps it neat.
+    ! search
+        You search the coil. Just rope and tar.

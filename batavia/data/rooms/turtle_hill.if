@@ -1,0 +1,50 @@
+' Batavia - Turtle Hill (north of pond)
+
+=== Turtle Hill ===
+A grassy hill above the pond. Wind chimes sing.
+The pond is south.
+
+! south
+    : goto #turtle_pond
+
+! north
+! east
+! west
+    Hilltop grass. South is the pond.
+
+@ chimes, wind_chimes bells < scenery
+    Shell wind chimes sing in the wind.
+    ! examine
+    ! inspect
+        Chimes made of shells. Saba's village made them.
+    ! listen
+        The chimes ring a slow island song.
+
+@ grass, hill_grass < plant
+    $ searched 0
+    Windy hill grass.
+    ! examine
+    ! inspect
+        Grass, flowers, and old stones.
+    ! search
+        ? = 1 $searched
+            Just grass and wind now.
+        ~
+            : set $searched 1
+            : set $$score + 5 $$score
+            You search the grass... an old flat stone with a map of shells scratched on it: "Every shore hides one. Five shores, one thanks."
+            Elder Saba and her shell string!
+
+@ stone, flat_stone old_stone < scenery
+    The old flat stone with shell scratches.
+    ! examine
+    ! inspect
+    ! read
+        "Every shore hides one. Five shores, one thanks." Scratched by island children, long ago.
+
+@ view < scenery
+    The whole cay below.
+    ! examine
+    ! inspect
+    ! look
+        Pond, beach, village smoke, and the wide sea.

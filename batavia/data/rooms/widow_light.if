@@ -1,0 +1,172 @@
+' Batavia - Widow's Rock Lighthouse
+
+=== Widow's Rock Lighthouse ===
+A tall lamp room. Glass walls. Sea below.
+? = 0 $$ada_done
+    Ada the keeper winds a cold lamp.
+    A chart piece lies under glass by the lamp.
+~
+    Ada the keeper smiles beside a warm lamp.
+The dock path is south.
+
+? = 0 $$ada_done
+    The great lamp is dark and dry. It needs oil.
+
+! south
+    : goto #widow_dock
+
+! north
+! east
+! west
+! up
+    You are at the top. South goes down.
+
+! examine cottage
+! examine keeper
+    The keeper's cottage is west of the dock below. Ada lives there.
+
+@ ada, keeper woman lighthouse_keeper < person
+    Ada is tall and grey, with storm-tired eyes.
+    ! examine
+    ! inspect
+        Ada keeps the lighthouse. She has not slept well since the Petrel sank.
+    ! talk
+    ! ask
+    ! hello
+        ? = 0 $$ada_done
+            Ada points at the lamp. "My lamp is dry. No oil, no light. Ships may die on these rocks. Pia at Port Hazel sells lamp oil. Bring oil, and I will give you what you seek."
+        ~
+            Ada smiles. The lamp turns above the sea. "Oil did that. Thank you."
+    ! ask oil
+        "Lamp oil. Pia sells it for 5 gold. Type buy oil at Port Hazel market. Give it to me here."
+    ! ask chart
+    ! ask map
+    ! ask piece
+        ? = 1 $$ada_done
+            "The first piece is yours. Two more pieces wait at sea."
+        ~
+            "I keep the first chart piece under the lamp glass. Oil for the lamp, and the piece is yours. Fair?"
+    ! ask lamp
+        "My lamp. Dark now. Oil wakes it. Pia sells oil."
+    ! ask light
+        "Light guides ships home. Oil feeds light."
+    ! ask storm
+        "Storms eat ships here. The Petrel... yes, I saw her go down near Bone Island. I think of Jon often."
+    ! ask petrel
+        "The Petrel lit the fog for one night, then dark. I hear her bell in storms. Captain Mara's brother."
+    ! ask jon
+        "Jon was kind. He brought oil to me once, free. I keep his chart piece safe. I owe him light."
+    ! ask mara
+        "Mara waits in Port Hazel. Tell her Ada remembers Jon. And oil, please."
+    ! ask batavia
+        "Jon showed me the chart. Batavia lies east in fog. Lantern light and a full chart show the way. A boat of your own, too."
+    ! ask ghost
+        "In storms, a ship with no crew slides past the rock. The Petrel bell rings. Maybe ghosts sail still."
+    ! ask boat
+        "Your own boat sails free. Tomas sells the Little Gull. Earn the gold."
+    ! give oil
+    ! give oil to ada
+    ! give ada oil
+    ! use oil with ada
+    ! trade oil
+        ? player_has @oil
+            ? = 0 $$ada_done
+                : set $$ada_done 1
+                : player_use @oil
+                : player_take @chart_piece_one
+                : set $$heart + 1 $$heart
+                : set $$score + 20 $$score
+                Ada pours the oil. The lamp blooms with light! "Light! Here is the first chart piece. Tell Mara... Jon was brave."
+                ? player_has @chart_piece_two
+                    ? player_has @chart_piece_three
+                        : player_use @chart_piece_two
+                        : player_use @chart_piece_three
+                        : player_use @chart_piece_one
+                        : player_take @full_chart
+                        : set $$chart_complete 1
+                        : set $$score + 50 $$score
+                        The 3 pieces fit! You made a full chart of Batavia!
+            ~
+                Ada already has oil. The lamp burns bright.
+        ~
+            Ada needs lamp oil. Pia sells it (buy oil) at Port Hazel market.
+
+    ! give bread
+    ! give bread to ada
+    ! give ada bread
+    ! use bread with ada
+    ! trade bread
+        ? player_has @bread
+            ? = 0 $$job_stage
+                : set $$job_stage 1
+                : player_use @bread
+                : set $$gold + 12 $$gold
+                : set $$score + 5 $$score
+                Ada eats the bread gratefully. "Tomas job done? Here is 12 gold. Next job waits on the board."
+            ~
+                : player_use @bread
+                : set $$gold + 3 $$gold
+                Ada thanks you and pays 3 gold for the bread.
+        ~
+            Ada could eat bread. Pia sells bread at Port Hazel market (buy bread).
+
+    ! give flowers
+    ! give flowers to ada
+    ! give ada flowers
+    ! use flowers with ada
+    ! trade flowers
+        ? player_has @flowers
+            ? = 0 $$memorial_done
+                : set $$memorial_done 1
+                : player_use @flowers
+                : set $$heart + 1 $$heart
+                : set $$score + 20 $$score
+                Ada takes the flowers to the memorial stone east of the dock. "For Jon, and all the lost. Thank you."
+            ~
+                Ada already laid flowers on the stone.
+        ~
+            Ada honors the lost sailors. Parrot Island waterfall pool blooms with flowers.
+
+@ chart_piece_one, torn first piece paper < item
+@ piece, chart torn first
+    The first chart piece under lamp glass. Fog and a gold star.
+    ! take
+        ? = 1 $$ada_done
+            ? not player_has @chart_piece_one
+                : player_take @chart_piece_one
+                You take the first chart piece.
+            ~
+                You already have the piece.
+        ~
+            Ada stops you. "Oil first. Light first. Then the piece."
+    ! drop
+        ? player_has @chart_piece_one
+            : player_drop @chart_piece_one
+            You drop the chart piece.
+        ~
+            You have no piece.
+    ! examine
+    ! inspect
+        A torn chart. Black rocks, fog, and a gold star.
+
+@ lamp, lighthouse_lamp light < scenery
+@ light, lamp
+    The great lighthouse lamp.
+    ! examine
+    ! inspect
+        ? = 1 $$ada_done
+            The lamp burns bright and turns over the sea.
+        ~
+            The lamp is dark. It needs oil.
+    ! light
+        ? = 1 $$ada_done
+            The lamp already burns.
+        ~
+            The lamp is dry. Ada needs oil from Pia.
+
+@ sea_view < scenery
+    The wild sea under the glass.
+    ! examine
+    ! inspect
+    ! look
+        Waves, wind, and far fog. A ship bell rings... or is it wind?

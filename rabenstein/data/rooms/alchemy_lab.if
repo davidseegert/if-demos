@@ -1,0 +1,396 @@
+$ _name "The Alchemist's Tower Chamber"
+[[B]]$_name [[/B]]
+[[IMAGE images/alchemielabor.jpg]]
+Everywhere in the round tower chamber stand glass flasks, mortars, and bundles of dried herbs.
+On the large workbench, a copper alchemy alembic bubbles softly over a spirit flame. Beside it lies an open recipe book.
+Against the wall stands a tall herb shelf, and on the floor a heavy, iron-bound chest.
+? $chest_open
+    The lid of the iron chest stands open!
+    ? not player_has @letter
+        Inside lies a sealed secret letter from Malachar.
+    ? not player_has @poison_vial
+        ? not $acid_brewed
+            Beside the letter rests a green poison vial.
+\n
+Exits: To the WEST, the spiral staircase leads down into the courtyard.
+
+! west
+! back
+! courtyard
+! yard
+    : goto #courtyard
+
+! brew antidote
+! use moonherb
+    ? $antidote_brewed
+        You have already successfully distilled the antidote.
+    ~ player_has @moonherb
+        ? player_has @tincture
+            You pour the golden silverroot tincture as a carrier into the glass flask and add the silvery moonherb leaves. Within moments, emerald vapor rises and condenses into a brightly glowing healing potion!
+            : player_use @moonherb
+            : player_use @tincture
+            : player_take @antidote
+            : set $antidote_brewed true
+        ~ player_has @spring_water
+            You pour the crystal-clear spring water from the flask into the retort and place the fresh moonherb leaves inside. Gently simmering, the pure water binds the essence into a vial of clear antidote!
+            : player_use @moonherb
+            : player_use @spring_water
+            : player_take @antidote
+            : set $antidote_brewed true
+        ~
+            : set $know_catalyst true
+            As you hold the moonherb leaves experimentally over the hot flask, you draw back: without a pure carrier, the volatile herb would simply vanish in the heat! Only with silverroot tincture or pure spring water will the distillation succeed.
+    ~
+        To brew the antidote for Baron Konrad, you need fresh moonherb from the Darkwood as well as a pure carrier!
+
+! use tincture
+    ? $antidote_brewed
+        You have already successfully distilled the antidote.
+    ~ not player_has @tincture
+        You have no silverroot tincture with you.
+    ~ not player_has @moonherb
+        To brew the antidote for Baron Konrad, you need fresh moonherb from the Darkwood as well as a pure carrier!
+    ~
+        You pour the golden silverroot tincture as a carrier into the glass flask and add the silvery moonherb leaves. Within moments, emerald vapor rises and condenses into a brightly glowing healing potion!
+        : player_use @moonherb
+        : player_use @tincture
+        : player_take @antidote
+        : set $antidote_brewed true
+
+! use spring water
+    ? $antidote_brewed
+        You have already successfully distilled the antidote.
+    ~ not player_has @spring_water
+        You have no pure spring water with you.
+    ~ not player_has @moonherb
+        To brew the antidote for Baron Konrad, you need fresh moonherb from the Darkwood as well as a pure carrier!
+    ~
+        You pour the crystal-clear spring water from the flask into the retort and place the fresh moonherb leaves inside. Gently simmering, the pure water binds the essence into a vial of clear antidote!
+        : player_use @moonherb
+        : player_use @spring_water
+        : player_take @antidote
+        : set $antidote_brewed true
+
+! brew acid
+! use sulfur
+! use poison vial
+    ? $acid_brewed
+        You have already made the vitriol acid.
+    ~ player_has @sulfur
+        ? player_has @poison_vial
+            You pour the yellow sulfur powder and the green poison from the vial together into the retort. Amid acrid fumes, a bubbling vial of fuming vitriol acid is formed!
+            You carefully pocket the acid-proof clay phial containing the vitriol acid.
+            : player_use @sulfur
+            : player_use @poison_vial
+            : player_take @acid
+            : set $acid_brewed true
+        ~
+            Besides the sulfur, you are still missing the green poison vial from the locked iron chest!
+    ~
+        To make the acid, you need both sulfur from the shelf and the poison vial from the iron chest!
+
+@ recipe_book < tpl_document , old open book tome alchemy_book recipe
+@ book
+    A pigskin-bound tome belonging to your old master Berthold.
+    ! examine
+    ! read
+        : set $recipe_read true
+        : set $know_moonherb true
+        : set $know_catalyst true
+        You read the two recipes marked in red ink:
+        1. »ELIXIR AGAINST THE BLACK SLEEP (Antidote): Place a tuft of true MOONHERB from the Darkwood together with a pure carrier — either silverroot tincture or pure spring water — into the alembic.«
+        2. »VITRIOL ACID (Iron-Eater): Mix yellow SULFUR from the shelf with concentrated serpent poison in the alembic. This acid eats through even the thickest dungeon locks, crumbly walls, and dark warding circles!«
+
+@ workbench < tpl_item , large heavy wooden_table
+    A large workbench covered with glass flasks, mortars, and bundles of dried herbs.
+    ! examine
+        Upon the workbench bubbles the copper alchemy alembic, and beside it lies the open recipe book.
+
+@ shelf < tpl_container , tall wooden herb_shelf cabinet
+    A floor-to-ceiling shelf full of crucibles and jars.
+    ! examine
+    ! search
+        Most of the jars were smashed by Malachar's henchmen.
+        ? not player_has @sulfur
+            ? not $acid_brewed
+                In one intact clay crucible, however, you still find pure yellow sulfur powder.
+            ~
+                Nothing usable remains among the shards.
+        ~
+            Nothing usable remains among the shards.
+
+@ sulfur < tpl_potion , yellow powder sulfur_powder
+    $ _name "Sulfur"
+    ? not player_has @sulfur
+        ? not $acid_brewed
+            A small clay crucible full of pungent-smelling yellow sulfur powder.
+    ! examine
+        Finely ground alchemical sulfur. Together with poison, an extremely strong corrosive acid can be made from it at the alembic.
+    ! smell
+        A biting, volcanic smell of brimstone stings your nose.
+    ! take
+        ? $acid_brewed
+            You have already used up the sulfur for the acid.
+        ~ not player_has @sulfur
+            : player_take @sulfur
+            You take the crucible of sulfur powder from the shelf.
+        ~
+            You have already pocketed the sulfur.
+
+@ iron_chest < tpl_container , heavy locked chest box coffer lock
+@ chest
+    A massive chest of oak wood and blackened iron bands.
+    ? not $chest_open
+        It is locked with an intricate serpent lock.
+    ~
+        It is unlocked.
+    ! examine
+        ? not $chest_open
+            Upon the lock gleams the serpent emblem of the court alchemist. A matching key — or a skilled lockpick — ought to work here.
+        ~
+            On the velvet lining of the open chest is space for secret items.
+            ? not player_has @letter
+                There lies a confidential secret letter from Malachar.
+            ? not player_has @poison_vial
+                ? not $acid_brewed
+                    Beside it rests a vial of green liquid.
+    ! open
+    ! use rusty_key
+    ! open rusty_key
+    ! use lockpick
+    ! open lockpick
+    ! use guard_key
+    ! open guard_key
+    ! use crowbar
+    ! open crowbar
+    ! use acid
+    ! open acid
+    ! break
+        ? $chest_open
+            The iron chest is already open.
+        ~ player_has @rusty_key
+            You insert the rusty iron key from the village well into the lock. With a crisp click the bolt springs open! Inside the chest you find an incriminating secret letter from Malachar as well as a green poison vial!
+            : set $chest_open true
+        ~ player_has @guard_key
+            Surprisingly, Albrecht's old guard captain's key fits the lock! With a dry snap the lid opens, revealing a secret letter from Malachar and a green poison vial!
+            : set $chest_open true
+        ~ player_has @lockpick
+            Deftly you slip the slender lockpick into the serpent lock and feel for the tumblers. Click! The chest springs open, revealing a secret letter from Malachar and a green poison vial!
+            : set $chest_open true
+        ~ player_has @crowbar
+            : set $chest_open true
+            With a mighty heave you wedge the crowbar under the iron binding of the lid until the serpent lock gives way with a groan! Inside lie Malachar's secret letter and a green poison vial!
+        ~ player_has @acid
+            : set $chest_open true
+            A drop of the corrosive vitriol acid dissolves the lock bolt with a hiss! The chest springs open, revealing Malachar's secret letter and a green poison vial!
+        ~
+            The chest is locked tight. The serpent lock demands either the court alchemist's key, a guard master key, a lockpick, or heavy tools.
+    ! close
+        You prefer to leave the heavy lid open so you can keep everything in sight.
+
+@ letter < tpl_document , malachar_letter secret_letter
+    $ _name "Secret Letter"
+    ? $chest_open
+        ? not player_has @letter
+            A confidential letter sealed in black wax, written in Grand Inquisitor Malachar's hand.
+    ! examine
+    ! read
+        ? not $chest_open
+            No such letter lies open here.
+        ~
+            You read the sharp handwriting: »To the Alchemist: As soon as the Baron sleeps through the shadowlily, I shall perform the blood ritual upon the Raven Seal in the crypt at midnight! He who keeps silent, lives.«
+    ! take
+        ? not $chest_open
+            The chest is still locked.
+        ~ not player_has @letter
+            : player_take @letter
+            : set $letter_taken true
+            You fold Malachar's secret letter and pocket it as a document.
+        ~
+            You are already carrying the secret letter.
+
+@ poison_vial < tpl_potion , green vial poison
+@ vial
+    $ _name "Poison Vial"
+    ? $chest_open
+        ? not player_has @poison_vial
+            ? not $acid_brewed
+                A sealed glass vial full of caustic, emerald-green serpent poison.
+    ! examine
+        Highly concentrated poison from Malachar's secret collection. Together with sulfur, an iron-eating corrosive acid can be brewed from it at the alembic.
+    ! take
+        ? $acid_brewed
+            You have already used up the poison vial for the acid.
+        ~ $chest_open
+            ? not player_has @poison_vial
+                : player_take @poison_vial
+                Carefully you take the green poison vial from the iron chest.
+            ~
+                You are already carrying the poison vial.
+        ~
+            You must open the iron chest first.
+
+@ alembic < tpl_container , copper alchemy_alembic still apparatus flask_still burner
+@ spirit_flame
+    An intricate apparatus of copper pipes, retorts, and a burning spirit lamp.
+    ! examine
+        The alembic is ready for use. In its retorts, an antidote can be distilled from moonherb and a pure carrier — or a biting acid from sulfur and poison.
+    ! brew antidote
+    ! use moonherb
+        ? $antidote_brewed
+            You have already successfully distilled the antidote.
+        ~ player_has @moonherb
+            ? player_has @tincture
+                You combine silverroot tincture and the silvery leaves of the moonherb in the glass flask of the alembic. Within moments the brew condenses into a crystal phial of brightly glowing healing potion!
+                : player_use @moonherb
+                : player_use @tincture
+                : player_take @antidote
+                : set $antidote_brewed true
+            ~ player_has @spring_water
+                You pour the clear spring water onto the moonherb leaves in the retort. Beneath gentle steam, a pure, silvery-gleaming healing potion forms!
+                : player_use @moonherb
+                : player_use @spring_water
+                : player_take @antidote
+                : set $antidote_brewed true
+            ~
+                : set $know_catalyst true
+                Moonherb alone evaporates too quickly over the flame! First you need a pure carrier — silverroot tincture or clear spring water.
+        ~
+            To brew the antidote for Baron Konrad, you need fresh moonherb from the Darkwood and a pure carrier!
+    ! use tincture
+        ? $antidote_brewed
+            You have already successfully distilled the antidote.
+        ~ not player_has @tincture
+            You have no silverroot tincture with you.
+        ~ not player_has @moonherb
+            To brew the antidote for Baron Konrad, you need fresh moonherb from the Darkwood and a pure carrier!
+        ~
+            You combine silverroot tincture and the silvery leaves of the moonherb in the glass flask of the alembic. Within moments the brew condenses into a crystal phial of brightly glowing healing potion!
+            : player_use @moonherb
+            : player_use @tincture
+            : player_take @antidote
+            : set $antidote_brewed true
+    ! use spring water
+        ? $antidote_brewed
+            You have already successfully distilled the antidote.
+        ~ not player_has @spring_water
+            You have no pure spring water with you.
+        ~ not player_has @moonherb
+            To brew the antidote for Baron Konrad, you need fresh moonherb from the Darkwood and a pure carrier!
+        ~
+            You pour the clear spring water onto the moonherb leaves in the retort. Beneath gentle steam, a pure, silvery-gleaming healing potion forms!
+            : player_use @moonherb
+            : player_use @spring_water
+            : player_take @antidote
+            : set $antidote_brewed true
+    ! brew acid
+    ! use sulfur
+    ! use poison vial
+        ? $acid_brewed
+            You have already made the vitriol acid.
+        ~ player_has @sulfur
+            ? player_has @poison_vial
+                You pour the yellow sulfur powder and the green poison from the vial together into the retort. Amid acrid fumes, a bubbling vial of fuming vitriol acid is formed!
+                You carefully pocket the acid-proof clay phial containing the vitriol acid.
+                : player_use @sulfur
+                : player_use @poison_vial
+                : player_take @acid
+                : set $acid_brewed true
+            ~
+                Besides the sulfur, you are still missing the green poison vial from the locked iron chest!
+        ~
+            To make the acid, you need both sulfur from the shelf and the poison vial from the iron chest!
+    ! brew
+    ! use
+        > What would you like to brew at the alchemy alembic?
+            0 Elixir against the Black Sleep (Antidote) ? not $antidote_brewed
+                ? and player_has @moonherb player_has @tincture
+                    : player_use @moonherb
+                    : player_use @tincture
+                    : player_take @antidote
+                    : set $antidote_brewed true
+                    You distill moonherb and silverroot tincture into a brightly glowing antidote!
+                ~ and player_has @moonherb player_has @spring_water
+                    : player_use @moonherb
+                    : player_use @spring_water
+                    : player_take @antidote
+                    : set $antidote_brewed true
+                    You distill moonherb and pure spring water into a phial of clear antidote!
+                ~ player_has @moonherb
+                    : set $know_catalyst true
+                    Moonherb alone evaporates in the heat! You still need silverroot tincture or clear spring water as a carrier.
+                ~
+                    You are missing the moonherb from the Darkwood.
+            0 Vitriol Acid (Iron-Eater) ? not $acid_brewed
+                ? and player_has @sulfur player_has @poison_vial
+                    : player_use @sulfur
+                    : player_use @poison_vial
+                    : player_take @acid
+                    : set $acid_brewed true
+                    Amid acrid fumes, sulfur and serpent poison yield a fuming phial of vitriol acid!
+                ~ player_has @sulfur
+                    You are still missing the green poison vial from the iron chest.
+                ~
+                    You are missing sulfur powder from the shelf and the poison vial.
+            0 Nothing else
+                You step back from the bubbling alembic.
+    ! light
+        The spirit flame beneath the copper flask is already burning steadily and blue.
+
+@ antidote < tpl_potion , clear glowing healing_potion potion elixir medicine
+    $ _name "Antidote"
+    ? player_has @antidote
+        A crystal phial full of pure, silvery-shimmering moonherb elixir.
+    ! examine
+        The freshly distilled antidote against the Black Sleep. Only Baron Konrad in the Great Hall should receive it.
+    ! brew
+        ? $antidote_brewed
+            You have already successfully distilled the antidote.
+        ~ player_has @moonherb
+            ? player_has @tincture
+                You combine silverroot tincture and the silvery leaves of the moonherb in the glass flask of the alembic. Within moments the brew condenses into a crystal phial of brightly glowing healing potion!
+                : player_use @moonherb
+                : player_use @tincture
+                : player_take @antidote
+                : set $antidote_brewed true
+            ~ player_has @spring_water
+                You pour the clear spring water onto the moonherb leaves in the retort. Beneath gentle steam, a pure, silvery-gleaming healing potion forms!
+                : player_use @moonherb
+                : player_use @spring_water
+                : player_take @antidote
+                : set $antidote_brewed true
+            ~
+                : set $know_catalyst true
+                Moonherb alone evaporates too quickly over the flame! First you need a pure carrier — silverroot tincture or clear spring water.
+        ~
+            To brew the antidote for Baron Konrad, you need fresh moonherb from the Darkwood and a pure carrier!
+    ! smell
+        It smells fresh of herbs and pure spring water.
+    ! drink
+        You are healthy — Baron Konrad in the Great Hall urgently needs this healing potion!
+
+@ acid < tpl_potion , fuming caustic corrosive vitriol
+    $ _name "Vitriol Acid"
+    ? player_has @acid
+        A thick-walled clay phial full of fuming vitriol acid.
+    ! examine
+        This alchemical acid eats effortlessly through iron bolts in the dungeon, crumbly masonry, or dark rune circles and blood altars!
+    ! brew
+        ? $acid_brewed
+            You have already made the vitriol acid.
+        ~ player_has @sulfur
+            ? player_has @poison_vial
+                You pour the yellow sulfur powder and the green poison from the vial together into the retort. Amid acrid fumes, a bubbling vial of fuming vitriol acid is formed!
+                You carefully pocket the acid-proof clay phial containing the vitriol acid.
+                : player_use @sulfur
+                : player_use @poison_vial
+                : player_take @acid
+                : set $acid_brewed true
+            ~
+                Besides the sulfur, you are still missing the green poison vial from the locked iron chest!
+        ~
+            To make the acid, you need both sulfur from the shelf and the poison vial from the iron chest!
+    ! smell
+        A stinging, dangerous odor rises from the clay neck — better not inhale too deeply!
+    ! drink
+        For heaven's sake! That would eat through your throat in an instant!

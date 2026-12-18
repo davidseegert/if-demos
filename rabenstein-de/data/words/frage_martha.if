@@ -1,0 +1,52 @@
+^ frage_martha
+    ' Küchenmagd Martha in der Burgküche.
+
+    ? = &thema "martha"
+        Martha wischt sich die Hände an der Schürze ab: »Ich bin nur die Küchenmagd hier. Aber ich habe in jener Nacht gesehen, was mit dem Wein des Barons geschah.«
+    ~ = &thema "malachar"
+        : set $wissen_mondkraut true
+        »Großinquisitor Malachar ist ein finsterer Mann. Wenn er durch die Küche geht, wird alles still. Er hat den Baron mit Gift in den Schlaf versetzt — ich bin mir sicher.«
+    ~ = &thema "fremder"
+        : set $wissen_mondkraut true
+        Martha flüstert hastig: »Ein vermummter Bote Malachars schlich hier herein und goss etwas Bläuliches in den Wein des Barons! Ich getraute mich nicht zu schreien. Er trug einen Rabenring wie der Fremde in der Schenke.«
+    ~ = &thema "baron"
+        »Baron Konrad war immer freundlich zu uns. Als er zusammenbrach, lag der vergiftete Silberkelch noch auf dem Anrichtetisch. Ich rühre ihn seither nicht mehr an.«
+    ~ = &thema "kastellan"
+        »Kastellan Wolfram ist ein strenger, aber gerechter Herr. Er hat Malachar widerstanden und wurde dafür in den Kerker geworfen. Er fehlt uns hier sehr.«
+    ~ = &thema "berthold"
+        »Meister Berthold ist der Hofalchemist. Er war immer freundlich und roch nach Kräutern. Malachars Leute schleppten ihn fort — ich bete, dass er noch lebt.«
+    ~ = &thema "albrecht"
+        »Der blinde Bettler unten im Dorf? Ich habe gehört, er war früher Wachmeister auf der Burg. Ich bringe ihm manchmal Brot, wenn ich unten bin. Er hat so traurige Augen.«
+    ~ = &thema "schmied"
+        »Meister Wieland unten in der Schmiede repariert unsere Messer. Ein großer Mann mit rauer Stimme, aber er ist gut zu uns Mägden. Er hat mir mal eine Suppenkelle geschmiedet.«
+    ~ = &thema "wirt"
+        »Wirt Gregor liefert den Gewürzwein für die Burg? Sein Wein ist stark. Der vermummte Bote Malachars trank auch davon, bevor er den Kelch des Barons vergiftete.«
+    ~ = &thema "mara"
+        »Müllerin Mara bringt das Mehl für unser Brot. Sie ist tüchtig und warnt uns immer vor den schwarzen Fässern, die nachts zur Burg geschleppt werden.«
+    ~ = &thema "anselm"
+        »Bruder Anselm vom Kloster? Ich habe nur von ihm gehört. Er soll ein heiliger Mann sein und die alten Schriften hüten. Vielleicht kann er helfen.«
+    ~ = &thema "torwache"
+        »Halvar am Tor? Er hat immer Hunger und Kälte. Ich schicke ihm manchmal Brot oder warme Brühe hinunter. Er tut mir leid, er ist so dünn.«
+    ~ = &thema "geruecht"
+        Martha senkt die Stimme: »In der Küche hört man alles. Malachar will heute Nacht in der Krypta das Rabensiegel an sich reißen, und der Bote mit dem blauen Gift war hier. Bitte sag es niemandem, dass ich es dir erzählt habe!«
+    ~ = &thema "wein"
+        »Der Gewürzwein kommt von Wirt Gregor. Ich selbst rühre ihn nicht mehr an, seit ich das Gift im Kelch des Barons gesehen habe. Mir wird ganz übel, wenn ich daran denke.«
+    ~ = &thema "passierschein"
+        »Der vermummte Bote trug einen Passierschein bei sich. Er schien sehr stolz auf dieses Siegel zu sein — und die Wachen am Tor ließen ihn ohne Frage durch.«
+    ~ = &thema "kelch"
+        »Der Silberkelch des Barons steht noch auf dem Anrichtetisch. Nehmt ihn als Beweis mit, bitte! Niemand soll sagen, wir in der Küche hätten Schuld gehabt.«
+    ~ = &thema "kueche"
+        »Die Küche ist mein ganzer Stolz, auch wenn ich hier zittere wie Espenlaub. In der Speisekammer fand ich neulich einen Zettel, der von Mitternacht in der Krypta sprach.«
+    ~ = &thema "gegengift"
+        »Von Gegengiften verstehe ich nichts, Lukas. Aber wenn du Meister Berthold findest, kann er dir bestimmt helfen. Er ist der beste Alchemist des Tals.«
+    ~ = &thema "mondkraut"
+        : set $wissen_mondkraut true
+        »Mondkraut? Das wächst im Finsterwald, sagt man. Ich habe nur gehört, dass es gegen das Gift helfen soll, das der Bote in den Wein gab.«
+    ~ = &thema "schattenlilie"
+        »Ich weiß nicht, wie es heißt, aber das Zeug im Kelch war bläulich und roch bitter. Der Bote schüttete es aus einem kleinen Fläschchen hinein.«
+    ~ = &thema "rabensiegel"
+        »Vom Rabensiegel habe ich nur gehört, dass Malachar es heute Nacht holen will. Es liegt angeblich auf dem Blutaltar in der Krypta.«
+    ~ = &thema "beweis"
+        »Der vergiftete Kelch ist ein Beweis! Nehmt ihn mit, bevor Malachars Leute ihn verschwinden lassen. Und der Zettel aus der Speisekammer ist auch wichtig.«
+    ~
+        Martha senkt den Blick: »Davon weiß ich nichts, Lukas. Ich bin nur die Küchenmagd und habe genug Angst.«

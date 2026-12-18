@@ -1,0 +1,152 @@
+' 10 - Vollstaendige Durchspielungen ohne Arrange-Abkuerzungen
+' (Durchlauf B nutzt echte Menue-Antworten, s. Kommentar).
+
+TEST durchlauf_a_schwert_route_vollstaendig
+    INPUT umschauen
+    OUTPUT Dorfplatz von Rabental
+    INPUT sprich albrecht
+    EXPECT $$wissen_mondkraut
+    INPUT drehe brunnen
+    INPUT nimm schluessel
+    EXPECT player_has @rostschluessel
+    INPUT westen
+    EXPECT = "#schenke" $_room
+    INPUT kaufe wein
+    EXPECT player_has @wein
+    EXPECT = 2 $$silber
+    INPUT gib wein bote
+    EXPECT $$spion_abgelenkt
+    INPUT nimm passierschein
+    EXPECT player_has @passierschein
+    INPUT osten
+    INPUT osten
+    EXPECT = "#schmiede" $_room
+    INPUT nimm brecheisen
+    INPUT nimm oelkanne
+    INPUT nimm schwert
+    INPUT schmiede schwert
+    EXPECT $$schwert_geschmiedet
+    INPUT westen
+    INPUT sueden
+    EXPECT = "#finsterwald" $_room
+    INPUT nimm mondkraut
+    INPUT sueden
+    INPUT nimm tinktur
+    INPUT nimm flasche
+    INPUT nimm feuerstein
+    INPUT lies notiz
+    EXPECT $$wissen_katalysator
+    INPUT norden
+    INPUT norden
+    INPUT norden
+    EXPECT = "#burgpforte" $_room
+    INPUT gib wein halvar
+    EXPECT $$tor_offen
+    INPUT norden
+    EXPECT = "#burghof" $_room
+    INPUT nimm fackel
+    INPUT entzuende fackel
+    EXPECT $$fackel_brennt
+    INPUT osten
+    EXPECT = "#alchemielabor" $_room
+    INPUT oeffne truhe
+    EXPECT $$truhe_offen
+    INPUT nimm brief
+    INPUT braue gegengift
+    EXPECT $$gegengift_gebraut
+    EXPECT player_has @gegengift
+    INPUT westen
+    INPUT norden
+    EXPECT = "#rittersaal" $_room
+    INPUT heile baron
+    EXPECT $$baron_geheilt
+    INPUT sueden
+    INPUT westen
+    EXPECT = "#kerker" $_room
+    INPUT nimm dietrich
+    EXPECT player_has @dietrich
+    INPUT benutze dietrich mit zellentuer
+    EXPECT $$zelle_offen
+    INPUT sprich kastellan
+    EXPECT player_has @wappenring
+    INPUT benutze brecheisen mit kerkerwand
+    EXPECT $$wand_offen
+    INPUT westen
+    EXPECT = "#alchemisten_zelle" $_room
+    INPUT benutze dietrich mit ketten
+    EXPECT $$berthold_befreit
+    EXPECT player_has @feuereoel
+    INPUT osten
+    INPUT osten
+    INPUT norden
+    INPUT benutze feuereoel mit schwert
+    EXPECT $$waffe_veredelt
+    INPUT sprich corvus
+    EXPECT $$geheimweg_offen
+    INPUT norden
+    EXPECT = "#krypta" $_room
+    INPUT benutze schwert mit bannkreis
+    EXPECT $$bannkreis_gebrochen
+    INPUT kaempfe malachar
+    OUTPUT feuerölgetränktes Ritterschwert
+    EXPECT $$malachar_besiegt
+    EXPECT = 1 $$sieg_art
+    EXPECT = "#sieg" $_room
+
+TEST durchlauf_b_beweis_route
+    ' Eintritt und Heilung wie in Durchlauf A (hier per goto
+    ' abgekuerzt, der Fokus liegt auf der Beweiskette).
+    : goto #burgkueche
+    INPUT nimm kelch
+    EXPECT $$beweis_kelch
+    INPUT osten
+    INPUT osten
+    EXPECT = "#bibliothek" $_room
+    INPUT nimm chronik
+    INPUT 3
+    EXPECT $$geheimfach_offen
+    INPUT nimm urkunde
+    EXPECT $$beweis_urkunde
+    INPUT nimm wachssiegel
+    EXPECT player_has @wachssiegel
+    INPUT westen
+    INPUT sueden
+    INPUT oben
+    EXPECT = "#wehrgang" $_room
+    INPUT nimm taubenschlag
+    EXPECT $$beweis_depesche
+    INPUT faelsche depesche
+    EXPECT $$depesche_gefaelscht
+    INPUT unten
+    INPUT norden
+    INPUT sprich corvus
+    EXPECT $$geheimweg_offen
+    INPUT norden
+    EXPECT = "#krypta" $_room
+    INPUT entlarve malachar
+    EXPECT $$bannkreis_gebrochen
+    EXPECT not $$malachar_besiegt
+    INPUT entlarve malachar
+    OUTPUT öffentlich vor seinen eigenen Leuten
+    EXPECT $$malachar_besiegt
+    EXPECT = 5 $$sieg_art
+    EXPECT = "#sieg" $_room
+
+TEST durchlauf_c_kreuz_route_kompakt
+    ' Kompakt-Durchlauf der Kreuz-Route (Sieg-Art 2) mit
+    ' arrangierten Gegenstaenden, aber echten Spielzuegen.
+    : goto #klosterruine
+    : player_take @brecheisen
+    INPUT benutze brecheisen mit sarkophag
+    INPUT nimm silberkreuz
+    INPUT gib silberkreuz anselm
+    EXPECT $$kreuz_gesegnet
+    : goto #rittersaal
+    INPUT sprich corvus
+    INPUT norden
+    EXPECT = "#krypta" $_room
+    INPUT benutze silberkreuz mit bannkreis
+    EXPECT $$bannkreis_gebrochen
+    INPUT zeige silberkreuz malachar
+    OUTPUT heiliges Leuchten durchbricht den Fluch
+    EXPECT = 2 $$sieg_art

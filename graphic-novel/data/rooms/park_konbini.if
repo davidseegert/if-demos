@@ -1,0 +1,15 @@
+[[SCENE park Monday Rei smile]]
+[Rei] "Hehe, of course! Famima melon pan crusts! The birds around Kichijoji know quality when they taste it."
+\n
+Rei dusts her hands, brushing crumbs off her navy blue sweater vest and pleated plaid skirt. The early summer breeze sways the lush green willow trees.
+\n
+[Rei] "Look at the time already! The sky is turning into a dreamy pastel gold."
+
+> Choose our next stop:
+  1 "Shibuya Crossing. The arcade on Center-Gai has the latest DDR machine!"
+    : goto #shibuya_crossing
+  2 "Akihabara Electric Town. I need to find parts for my walkman."
+    : goto #akihabara_radio
+  3 "The old Kissaten. A cold float will hit the spot."
+    : goto #kissaten_cafe
+

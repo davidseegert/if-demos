@@ -1,0 +1,74 @@
+^ show_journal
+    ' Dynamic journal: shows only clues and tasks actually discovered
+    & has_entry 0
+    & in_castle 0
+    ; set &has_entry 0
+    ; set &in_castle 0
+    ? $gate_open
+        ; set &in_castle 1
+    ? $grate_open
+        ; set &in_castle 1
+    ? $rope_attached
+        ; set &in_castle 1
+
+    [[B]]Lukas's Journal[[/B]]
+    ? $know_well
+        ; set &has_entry 1
+        - Village Square: The exiled court alchemist is said to have thrown something heavy into the village well shortly before his arrest.
+    ? $know_grate
+        ; set &has_entry 1
+        - Castle Wall: To the right of the castle gate is a rusted drain grate leading into the courtyard. With oil and a lever it could be opened silently.
+    ? $know_wine
+        ; set &has_entry 1
+        - Gate Guard: Halvar at the castle gate is freezing miserably and has a weakness for Gregor's hot spiced wine.
+    ? $know_spy
+        ; set &has_entry 1
+        - Tavern: One of Malachar's messengers carries a sealed pass on his belt there. A distraction should make him careless.
+    ? $millwheel_free
+        ; set &has_entry 1
+        - Watermill: Miller Mara's grappling rope reaches all the way up to the battlements of the castle wall.
+    ? $albrecht_quest
+        ? not $albrecht_helped
+            ; set &has_entry 1
+            - Albrecht's Request: In the old village graveyard behind the abbey ruins lies Albrecht's daughter Clara. A lit candle there and her lost locket would bring him peace.
+    ? $know_moonherb
+        ; set &has_entry 1
+        - Remedy: Baron Konrad was poisoned with shadowlily. A distillate of moonherb (from the Darkwood) can break the Black Sleep.
+    ? $know_catalyst
+        ; set &has_entry 1
+        - Alchemy: Moonherb evaporates when distilled alone. It needs a pure carrier — silverroot tincture from the herb hut or pure spring water from the castle well.
+    ? $know_secret_compartment
+        ; set &has_entry 1
+        - Castle Library: A secret compartment is said to be hidden behind the »Chronicle of the Black Wings«.
+    ? $know_berthold
+        ; set &has_entry 1
+        - Dungeon Wing: Behind a crumbly spot in the western dungeon wall, another prisoner — possibly my old master Berthold — might be walled in.
+    ? $know_corvus
+        ; set &has_entry 1
+        - Ancestral Crypt: The name of the heraldic bird in the tongue of Rome is CORVUS.
+    ? $know_crypt
+        ; set &has_entry 1
+        - Crypt Entrance: Behind the tapestry in the Great Hall, a secret mechanism on a raven statue leads down into the ancestral crypt.
+    ? $proof_chalice
+        ; set &has_entry 1
+        - Proof (1/3): The poisoned silver chalice from the castle kitchen proves the deed was done with shadowlily.
+    ? $proof_charter
+        ; set &has_entry 1
+        - Proof (2/3): The forged succession charter from the library's secret compartment exposes Malachar's grasp for power.
+    ? $proof_dispatch
+        ; set &has_entry 1
+        - Proof (3/3): The mercenary dispatch from the battlements proves that Malachar summoned foreign troops into the valley.
+    ? = 1 &in_castle
+        ? not $antidote_brewed
+            ; set &has_entry 1
+            - Goal in the Castle: I am inside the fortress. In the east tower lies the alchemy lab, in the west the dungeon, and to the north the Great Hall.
+    ? $antidote_brewed
+        ? not $baron_healed
+            ; set &has_entry 1
+            - Urgent: The finished antidote must be brought swiftly to Baron Konrad in the Great Hall!
+    ? $circle_broken
+        ? not $malachar_defeated
+            ; set &has_entry 1
+            - Crypt: Malachar's warding circle has fallen — now the decisive blow counts!
+    ? = 0 &has_entry
+        No confirmed findings are in my notebook yet. I should look around the village of Rabental and speak with the people in the village square, the tavern, or the smithy.

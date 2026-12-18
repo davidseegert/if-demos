@@ -1,0 +1,39 @@
+' Batavia - Ghost Garden (south of houses)
+
+=== Batavia Ghost Garden ===
+Dead-white flowers. A dry fountain. Quiet sighs.
+The ghost houses are north.
+
+! north
+    : goto #batavia_houses
+
+! south
+! east
+! west
+    Dead hedges. North is the houses.
+
+@ fountain, dry_fountain < scenery
+    $ searched 0
+    A dry gold fountain with a stone angel.
+    ! examine
+    ! inspect
+        The angel weeps dust. Something pale blooms in the basin.
+    ! search
+        ? = 0 $searched
+            : set $searched 1
+            : player_take @ghost_orchid
+            You search the fountain basin... a pale ghost orchid!
+            Pia buys orchids for 12 gold. Even dead ones.
+        ~
+            Just dust in the basin now.
+
+@ ghost_orchid, orchid pale_flower < item
+    A pale ghost orchid, glowing softly.
+    ! examine
+    ! inspect
+        A ghost orchid. Pia at Port Hazel market pays 12 gold.
+@ hedges < plant
+    Dead white hedges shaped like ships.
+    ! examine
+    ! inspect
+        Gardeners shaped them long ago. Ships still sail in green.

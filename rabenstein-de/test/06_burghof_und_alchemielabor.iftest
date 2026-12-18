@@ -1,0 +1,205 @@
+' 06 - Burghof (Pechfackel, Quellwasser) und Alchemielabor
+' (Eisentruhe, Geheimbrief, Schwefel/Giftphiole, Destille).
+
+TEST fackel_im_burghof_suchen_und_entzuenden
+    : goto #burghof
+    INPUT nimm fackel
+    OUTPUT ziehst die Pechfackel aus dem eisernen Wandring
+    EXPECT player_has @fackel
+    EXPECT not $$fackel_brennt
+    INPUT entzuende fackel
+    OUTPUT hältst deine Pechfackel in die Flammen der Feuerschale
+    EXPECT $$fackel_brennt
+    INPUT entzuende fackel
+    OUTPUT brennt bereits
+
+TEST fackel_entzuenden_nimmt_sie_automatisch_mit
+    : goto #burghof
+    INPUT entzuende fackel
+    OUTPUT nimmst die Pechfackel aus der Halterung und entzündest sie sogleich an der Feuerschale
+    EXPECT player_has @fackel
+    EXPECT $$fackel_brennt
+
+TEST fackel_loeschen_wird_abgelehnt
+    : goto #burghof
+    : player_take @fackel
+    INPUT loesche fackel
+    OUTPUT Sie brennt noch nicht
+    : set $$fackel_brennt true
+    INPUT loesche fackel
+    OUTPUT lässt die Fackel lieber brennen
+    EXPECT $$fackel_brennt
+
+TEST fackel_mit_feuerstein_ueberall_und_ohne
+    : goto #dorfplatz
+    : player_take @fackel
+    INPUT benutze feuerstein mit fackel
+    OUTPUT besitzt keinen Feuerstein
+    EXPECT not $$fackel_brennt
+    : player_take @feuerstein
+    INPUT benutze feuerstein mit fackel
+    OUTPUT schlägst Funken auf
+    EXPECT $$fackel_brennt
+
+TEST quellwasser_im_burghof_schoepfen
+    : goto #burghof
+    INPUT schoepfe
+    OUTPUT kein sauberes Gefäß zum Schöpfen
+    : player_take @flasche
+    INPUT schoepfe
+    OUTPUT füllst sie mit frischem Quellwasser
+    EXPECT $$quellwasser_genommen
+    EXPECT player_has @quellwasser
+    EXPECT not player_has @flasche
+    INPUT schoepfe
+    OUTPUT bereits eine volle Flasche
+
+TEST quellwasser_via_burgbrunnen_objekt
+    : goto #burghof
+    : player_take @flasche
+    INPUT benutze flasche mit burgbrunnen
+    OUTPUT füllst sie bis zum Rand mit glasklarem Quellwasser
+    EXPECT player_has @quellwasser
+    INPUT trinke quellwasser
+    OUTPUT brauchst du für die Destille im Alchemielabor
+
+TEST truhe_mit_rostschluessel_oeffnen
+    : goto #alchemielabor
+    INPUT oeffne truhe
+    OUTPUT Schlangenschloss verlangt entweder nach dem Schlüssel des Hofalchemisten
+    EXPECT not $$truhe_offen
+    : player_take @rostschluessel
+    INPUT oeffne truhe
+    OUTPUT Geheimbrief Malachars sowie eine grüne Giftphiole
+    EXPECT $$truhe_offen
+
+TEST truhe_weitere_schluessel_und_werkzeuge
+    : goto #alchemielabor
+    : player_take @wachschluessel
+    INPUT oeffne truhe
+    OUTPUT Wachmeisterschlüssel in das Schloss
+    EXPECT $$truhe_offen
+    : goto #alchemielabor
+    : set $$truhe_offen false
+    : player_drop @wachschluessel
+    : player_take @dietrich
+    INPUT oeffne truhe
+    OUTPUT Dietrich in das Schlangenschloss
+    EXPECT $$truhe_offen
+
+TEST truhe_mit_brecheisen_und_saeure
+    : goto #alchemielabor
+    : player_take @brecheisen
+    INPUT brich truhe
+    OUTPUT stemmst du das Brecheisen unter den Eisenbeschlag
+    EXPECT $$truhe_offen
+    INPUT oeffne truhe
+    OUTPUT Eisentruhe ist bereits offen
+
+TEST brief_und_giftphiole_aus_der_truhe
+    : goto #alchemielabor
+    INPUT nimm brief
+    OUTPUT Truhe ist noch verschlossen
+    : set $$truhe_offen true
+    INPUT lies brief
+    OUTPUT Blutritual am Rabensiegel
+    INPUT nimm brief
+    OUTPUT steckst ihn als Schriftstück ein
+    EXPECT $$brief_genommen
+    INPUT nimm giftphiole
+    OUTPUT nimmst du die grüne Giftphiole aus der Eisentruhe
+    EXPECT player_has @giftphiole
+
+TEST schwefel_aus_dem_regal
+    : goto #alchemielabor
+    INPUT durchsuche regal
+    OUTPUT reines gelbes Schwefelpulver
+    INPUT nimm schwefel
+    OUTPUT Tiegel mit dem Schwefelpulver aus dem Regal
+    EXPECT player_has @schwefel
+
+TEST rezeptbuch_lesen_vermittelt_wissen
+    : goto #alchemielabor
+    INPUT lies rezeptbuch
+    OUTPUT ELIXIER WIDER DEN SCHWARZEN SCHLAF
+    OUTPUT VITRIOL-ÄTZSÄURE
+    EXPECT $$rezept_gelesen
+    EXPECT $$wissen_katalysator
+    EXPECT $$wissen_mondkraut
+
+TEST destille_menue_wird_angezeigt
+    : goto #alchemielabor
+    INPUT benutze destille
+    OUTPUT Was möchtest du an der Alchemiedestille brauen
+    OUTPUT Elixier wider den Schwarzen Schlaf
+    OUTPUT Vitriol-Ätzsäure
+
+TEST destille_menue_gegengift_brauen
+    : goto #alchemielabor
+    : player_take @mondkraut
+    : player_take @tinktur
+    INPUT benutze destille
+    INPUT 1
+    OUTPUT destillierst Mondkraut und Silberwurz-Tinktur
+    EXPECT $$gegengift_gebraut
+    EXPECT player_has @gegengift
+
+TEST gegengift_mit_tinktur_brauen
+    : goto #alchemielabor
+    : player_take @mondkraut
+    : player_take @tinktur
+    INPUT braue gegengift
+    EXPECT $$gegengift_gebraut
+    EXPECT player_has @gegengift
+    EXPECT not player_has @mondkraut
+    EXPECT not player_has @tinktur
+    INPUT braue gegengift
+    OUTPUT bereits erfolgreich destilliert
+
+TEST gegengift_mit_quellwasser_brauen
+    : goto #alchemielabor
+    : player_take @mondkraut
+    : player_take @quellwasser
+    INPUT braue gegengift
+    EXPECT $$gegengift_gebraut
+    EXPECT player_has @gegengift
+    EXPECT not player_has @quellwasser
+
+TEST gegengift_ohne_traegerstoff_verpufft
+    : goto #alchemielabor
+    : player_take @mondkraut
+    INPUT braue gegengift
+    OUTPUT reinen Trägerstoff
+    EXPECT $$wissen_katalysator
+    EXPECT not $$gegengift_gebraut
+    EXPECT player_has @mondkraut
+
+TEST gegengift_ohne_mondkraut_unmoeglich
+    : goto #alchemielabor
+    INPUT braue gegengift
+    OUTPUT benötigst du frisches Mondkraut
+
+TEST saeure_brauen_aus_schwefel_und_gift
+    : goto #alchemielabor
+    INPUT braue saeure
+    OUTPUT benötigst du sowohl Schwefel aus dem Regal als auch die Giftphiole
+    : player_take @schwefel
+    INPUT braue saeure
+    OUTPUT fehlt neben dem Schwefel noch die grüne Giftphiole aus der verschlossenen Eisentruhe
+    : player_take @giftphiole
+    INPUT braue saeure
+    EXPECT $$saeure_gebraut
+    EXPECT player_has @saeure
+    EXPECT not player_has @schwefel
+    EXPECT not player_has @giftphiole
+    INPUT braue saeure
+    OUTPUT bereits hergestellt
+
+TEST gegengift_und_saeure_nicht_selbst_verzehren
+    : goto #alchemielabor
+    : player_take @gegengift
+    INPUT trinke gegengift
+    OUTPUT Baron Konrad im Rittersaal braucht diesen Heiltrank dringend
+    : player_take @saeure
+    INPUT trinke saeure
+    OUTPUT Kehle zerfressen

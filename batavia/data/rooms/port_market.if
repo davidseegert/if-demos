@@ -1,0 +1,211 @@
+' Batavia - Port Hazel Market
+
+=== Port Hazel Market ===
+Warm bread, fish, fruit and cloth fill the stalls.
+Pia sells food and tools here. Her stall is full.
+The tavern is north. The docks are south.
+..
+Type buy bread, buy rum, and so on. Type sell pearl to sell things.
+
+! south
+    : goto #_main
+
+! north
+    : goto #port_tavern
+
+! east
+    : goto #port_garden
+
+! west
+    No way that way. North is the tavern. South is the docks. East is Bram's garden.
+
+@ pia, seller woman trader < person
+    Pia is round and kind. Her hands smell of bread and herbs.
+    ! examine
+    ! inspect
+        Pia sells bread, rum, rope, oil, lanterns, bananas and shovels. She buys pearls and shells.
+    ! talk
+    ! ask
+    ! hello
+        Pia smiles. "Buy with buy rum, buy lantern. Sell with sell pearl. What do you need?"
+    ! ask bread
+        "Warm bread, 3 gold. Type buy bread. Eat it with eat bread."
+    ! ask rum
+        "Strong rum, 4 gold. Type buy rum. Many sailors love rum."
+    ! ask rope
+        "Good rope, 4 gold. Type buy rope. Rope helps in the jungle."
+    ! ask oil
+        "Lamp oil, 5 gold. Ada at Widow's Rock needs oil for her lighthouse lamp."
+    ! ask lantern
+        "A lantern is 8 gold. It cuts dark fog at sea. Very good for far trips."
+    ! ask banana
+        "Yellow bananas, 2 gold each. Monkeys love them. People do too."
+    ! ask shovel
+        "A strong shovel, 9 gold. For sand. For digging."
+    ! ask mango
+        ? = 0 $$mango_quest
+            Pia looks at the jungle fruit. "I love mangoes! Parrot Island jungle has mango trees. Bring me a mango and I pay well. You need a rope."
+        ~ = 1 $$mango_done
+            "That mango was sweet. Thank you!"
+        ~
+            "Mango trees grow on Parrot Island. Tie a rope in the jungle and take a mango."
+    ! ask pearl
+        "Pearls? I buy pearls for 20 gold! Type sell pearl here. Pearls grow in a pond on Turtle Cay, I hear."
+    ! ask shell
+    ! ask seashell
+        "Small seashells are pretty. I buy them for 3 gold. Type sell shell."
+    ! ask coin
+        "Old coins? I buy them for 10 gold. Joss at Brinehook pays 15 gold, the sneak."
+    ! ask batavia
+        "Batavia? A lost pirate city in fog. Captain Mara in the tavern knows the story. Ask her."
+    ! ask gold
+        "Gold comes from work and from selling pearls, shells, coins and jewels."
+    ! ask monkey
+        "Monkey King on Parrot Island? Bring a banana. He loves bananas."
+
+    ! give mango
+    ! give mango to pia
+    ! give pia mango
+    ! use mango with pia
+    ! trade mango
+        ? player_has @mango
+            ? = 0 $$mango_done
+                : set $$mango_quest 1
+                : set $$mango_done 1
+                : player_use @mango
+                : set $$gold + 10 $$gold
+                : set $$heart + 1 $$heart
+                : set $$score + 20 $$score
+                Pia bites the mango. Juice runs down her chin. "Sweet! Here is 10 gold. Thank you!"
+            ~
+                Pia is happy with her mango.
+        ~
+            Pia hopes for a mango from Parrot Island. "Bring me a mango!"
+
+@ stall, market_stall counter < scenery
+    A wooden stall full of food and tools.
+    ! examine
+    ! inspect
+        Bread, rum, rope, oil, lanterns, bananas and shovels. Type buy bread, buy rum, buy rope, buy oil, buy lantern, buy banana, or buy shovel.
+
+@ bread, loaf food < item
+    Warm brown bread. It smells good.
+    ! take
+        Pia laughs. "That bread is for sale. Type buy bread (3 gold)."
+    ! drop
+        ? player_has @bread
+            : player_drop @bread
+            You drop the bread on the market stones.
+        ~
+            You have no bread.
+    ! examine
+    ! inspect
+        Warm brown bread. Pia sells it for 3 gold.
+    ! eat
+        ? player_has @bread
+            : player_use @bread
+            You eat the warm bread. Good!
+        ~
+            You have no bread.
+
+@ rum, bottle drink ale < item
+    A bottle of strong rum.
+    ! take
+        "That rum is for sale. Type buy rum (4 gold)."
+    ! drop
+        ? player_has @rum
+            : player_drop @rum
+            You put the rum bottle down.
+        ~
+            You have no rum.
+    ! examine
+    ! inspect
+        Strong rum. Pia sells it for 4 gold. Joss at Brinehook loves rum.
+    ! drink
+        ? player_has @rum
+            : player_use @rum
+            You drink the rum. Warm and strong!
+        ~
+            You have no rum.
+
+@ rope, strong < item
+    A coil of strong rope.
+    ! take
+        Pia points at the price tag. "Rope is for sale. Type buy rope (4 gold)."
+    ! drop
+        ? player_has @rope
+            : player_drop @rope
+            You drop the rope.
+        ~
+            You have no rope.
+    ! examine
+    ! inspect
+        Strong rope. Good for trees and cliffs. Pia sells it for 4 gold.
+
+@ oil, lamp_oil bottle < item
+    A bottle of lamp oil.
+    ! take
+        "Oil is for sale. Type buy oil (5 gold). Ada needs it."
+    ! drop
+        ? player_has @oil
+            : player_drop @oil
+            You put the oil bottle down. Careful!
+        ~
+            You have no oil.
+    ! examine
+    ! inspect
+        Yellow lamp oil. A lighthouse lamp drinks it fast.
+
+@ lantern, lamp light < item
+    A good lantern with a strong light.
+    ! take
+        "Lanterns are for sale. Type buy lantern (8 gold)."
+    ! drop
+        ? player_has @lantern
+            : player_drop @lantern
+            You set the lantern down.
+        ~
+            You have no lantern.
+    ! examine
+    ! inspect
+        A lantern that cuts fog and dark. Pia sells it for 8 gold.
+    ! light
+    ! use
+        ? player_has @lantern
+            Your lantern shines warm and bright.
+        ~
+            You have no lantern.
+
+@ banana, yellow fruit < item
+    A yellow banana.
+    ! take
+        Pia grins. "Bananas are for sale. Type buy banana (2 gold)."
+    ! drop
+        ? player_has @banana
+            : player_drop @banana
+            You drop the banana.
+        ~
+            You have no banana.
+    ! examine
+    ! inspect
+        A yellow banana. Sweet and soft. A monkey king would love it.
+    ! eat
+        ? player_has @banana
+            : player_use @banana
+            You eat the banana. Sweet!
+        ~
+            You have no banana.
+
+@ shovel, spade tool < item
+    A strong shovel with a wood handle.
+    ! take
+        "Shovels are for sale. Type buy shovel (9 gold)."
+    ! drop
+        ? player_has @shovel
+            : player_drop @shovel
+            You drop the shovel.
+        ~
+            You have no shovel.
+    ! examine
+    ! inspect
+        A strong shovel. Good for sand and earth. Pia sells it for 9 gold.

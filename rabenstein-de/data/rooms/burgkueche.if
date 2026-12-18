@@ -1,0 +1,124 @@
+$ _name "Burgküche und Speisekammer"
+[[B]]$_name [[/B]]
+[[IMAGE images/burgkueche.jpg]]
+Wohlige Hitze und der Geruch von gebratenem Lauch und frisch gebackenem Brot erfüllen das gewölbte Küchenhaus.
+Im offenen Kamin lodert ein kräftiges Herdfeuer.
+Auf einem Anrichtetisch steht ein angelaufener Silberkelch neben einem Laib frischem Bauernbrot. An der Seitenwand steht eine Speisekammer.
+Küchenmagd Martha rührt nervös in einem großen Kupferkessel und blickt sich immer wieder zur Tür um.
+\n
+Wege: Im OSTEN führt die Bogentür zurück in den Großen Rittersaal.
+
+! osten
+! zurueck
+! rittersaal
+! saal
+    : goto #rittersaal
+
+! entzuende fackel
+    ? player_has @fackel
+        ? not $fackel_brennt
+            : set $fackel_brennt true
+            Du streckst deine Pechfackel kurz ins prasselnde Herdfeuer — sofort brennt sie lichterloh!
+        ~
+            Deine Pechfackel brennt bereits hell.
+    ~
+        Du trägst keine Fackel bei dir.
+
+@ martha < tpl_person , nervoese kuechenmagd magd
+    Eine junge Frau mit geröteten Wangen und mehligen Ärmeln, die ihre Hände an der Schürze abwischt.
+    ! untersuche
+        Martha zuckt bei jedem Geräusch zusammen. Sie weiß offenbar mehr über den Abend der Vergiftung, als ihr lieb ist.
+    ! sprich
+        : set $martha_gesprochen true
+        : set $wissen_mondkraut true
+        Martha flüstert gehetzt: »Lukas! Zum Glück seid Ihr es und keiner von Malachars Leuten! An jenem Abend, als der Herr Baron zusammenbrach, schlich ein vermummter Bote des Inquisitors hier herein und goss etwas Bläuliches in den Wein! Seitdem rührt niemand jenen Silberkelch an. Ich habe solche Angst...«
+        ? not $speisekammer_offen
+            »Schaut auch in die Speisekammer — ein Zettel fiel ihm damals beim Hinaushasten aus dem Ärmel.«
+    ! zeige kelch
+        Martha schlägt die Hände vor den Mund: »Ja, genau das ist der Kelch des Barons! Nehmt ihn als Beweis — niemand soll sagen, wir in der Küche hätten Schuld gehabt!«
+    ! zeige brief
+    ! zeige urkunde
+    ! zeige depesche
+        Martha erbleicht: »Heilige Mutter Gottes! Diese Schlangen haben den ganzen Verrat von langer Hand geplant!«
+    ! gib brot
+        »Ach, Lukas, ich hab es doch selbst gebacken! Bringt es lieber jemandem, der im Kalten hungern muss.«
+
+@ kelch < tpl_trank , angelaufener silberkelch becher
+    $ _name "Silberkelch"
+    ? not player_has @kelch
+        Ein schwerer Silberkelch mit dem Wappen Rabensteins, an dessen Boden noch bläulich-schwarze Weinreste kleben.
+    ! untersuche
+        Auf dem Boden des Kelchs schimmert ein öliger, blauschwarzer Bodensatz — unverkennbar der tödliche Sud der Schattenlilie, der Baron Konrad in den Schwarzen Schlaf warf!
+        : set $gift_erkannt true
+        : set $wissen_mondkraut true
+    ! rieche
+        Ein scharfer, bitter-mandeliger Duft steigt aus dem Kelch auf. Kein Zweifel: Das ist Schattenlilie!
+        : set $gift_erkannt true
+        : set $wissen_mondkraut true
+    ! trinke
+        Auf keinen Fall! Schon ein einziger Tropfen dieser Schattenlilien-Reste würde dich in den Schwarzen Schlaf stürzen!
+    ! nimm
+        ? not player_has @kelch
+            : player_take @kelch
+            : set $beweis_kelch true
+            : set $gift_erkannt true
+            Vorsichtig hüllst du den vergifteten Silberkelch in ein Küchentuch und steckst ihn als handfesten Beweis (1/3) ein.
+        ~
+            Du trägst den vergifteten Silberkelch bereits bei dir.
+
+@ herdfeuer < tpl_lichtquelle , loderndes kuechenfeuer herd
+    Ein gemauerter Herd mit prasselnden Buchenscheiten unter einem großen Schornstein.
+    ! untersuche
+        Die Flammen brennen hoch und heiß — genug Glut, um eine Pechfackel jederzeit zu entzünden.
+    ! entzuende
+    ! entzuende fackel
+    ! benutze fackel
+        ? player_has @fackel
+            ? not $fackel_brennt
+                : set $fackel_brennt true
+                Du streckst deine Pechfackel ins prasselnde Herdfeuer, bis das dunkle Harz mit einem hellen Zischen Feuer fängt!
+            ~
+                Deine Pechfackel brennt bereits lichterloh.
+        ~
+            Du trägst gerade keine Fackel bei dir.
+
+@ kupferkessel < tpl_gegenstand , grosser brodelnder kochkessel
+@ kessel
+    Ein großer Kupferkessel voll dampfender Suppe, in dem Küchenmagd Martha nervös rührt.
+    ! untersuche
+        Der Kupferkessel blubbert leise über dem Feuer. Martha rührt darin herum, ohne dich aus den Augen zu lassen.
+
+@ brot < tpl_trank , frisches bauernbrot laib
+    $ _name "Bauernbrot"
+    ? not player_has @brot
+        Ein knuspriger, noch warmer Laib dunkles Roggenbrot.
+    ! untersuche
+        Kräftig gebacken und noch warm — genau das Richtige für einen Hungernden im Dorf oder hinter kalten Kerkerstäben.
+    ! rieche
+        Der herrliche Duft von frisch gebackenem Roggenbrot erfüllt dich mit neuer Zuversicht.
+    ! iss
+        Du brichst ein winziges Stück von der Kruste ab und kaust es rasch — den Großteil des Laibs bewahrst du für jemanden in Not auf.
+    ! nimm
+        ? not player_has @brot
+            : player_take @brot
+            : set $brot_genommen true
+            Du wickelst den Laib Bauernbrot in ein Tuch und steckst ihn ein.
+        ~
+            Du trägst das Brot bereits bei dir.
+
+@ speisekammer < tpl_behaelter , hoelzerne vorratsschrank kammer
+    Ein hoher Vorratsschrank aus Eichenholz mit halb angelehnter Tür.
+    ! untersuche
+        ? not $speisekammer_offen
+            Die Tür klemmt ein wenig am unteren Holzriegel, lässt sich aber leicht öffnen oder durchsuchen.
+        ~
+            In den Regalen stehen Gewürztöpfe, Räucherschinken und Schmalztiegel.
+    ! oeffne
+    ! durchsuche
+        ? not $speisekammer_offen
+            : set $speisekammer_offen true
+            Du ziehst die knarrende Tür auf und stöberst zwischen Salztöpfen und Mehlsäcken. Auf dem Boden liegt ein zerknüllter Fetzen mit einer hastigen Notiz: »Mitternacht in der Krypta — kein Zeuge darf die Treppe überleben.«
+        ~
+            Außer alltäglichen Vorräten birgt die Speisekammer keine weiteren Geheimnisse.
+    ! schliesse
+        Du drückst die hölzerne Tür der Speisekammer wieder leise ins Schloss.

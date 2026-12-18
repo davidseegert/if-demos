@@ -1,0 +1,55 @@
+' Batavia - Widow's Rock Peak (east of dock)
+
+=== Widow's Rock Peak ===
+The top of the black rock. Wind tears at your coat.
+A memorial stone lists lost sailors.
+The dock is west. The sea shouts below.
+
+! west
+    : goto #widow_dock
+
+! put flowers
+! put flowers on memorial
+! place flowers
+! place flowers on memorial
+! give flowers to stone
+    ? player_has @flowers
+        ? = 0 $$memorial_done
+            : set $$memorial_done 1
+            : player_use @flowers
+            : set $$heart + 1 $$heart
+            : set $$score + 20 $$score
+            You lay the pool flowers on the memorial stone. The wind softens for a moment. "For Jon, and all the lost."
+        ~
+            Flowers already rest on the stone.
+    ~
+        You have no flowers. Parrot Island waterfall pool blooms with them.
+
+! north
+! east
+! south
+    Rock edge. West is the dock path.
+
+@ stone, memorial_stone memorial names_stone < scenery
+    A tall dark stone carved with ship names.
+    ! examine
+    ! inspect
+    ! read
+        Petrel... Gullwing... Mary Anne... Names of ships the storm ate. Fresh flowers would honor them. Ada lays flowers here.
+    ! search
+        Moss and old tears in the carving. The stone waits for flowers.
+
+@ wind < scenery
+    Wind howls over the peak.
+    ! examine
+    ! inspect
+        The wind carries bell sounds. Ring... ring... the lost Petrel.
+    ! listen
+        You hear a far bell, or the wind playing tricks.
+
+@ view < scenery
+    The wild sea under black rock.
+    ! examine
+    ! inspect
+    ! look
+        Waves explode white on stone. A light blinks north at the lighthouse.

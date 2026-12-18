@@ -1,0 +1,19 @@
+^ fuelle_flasche
+    ' Füllt die leere Kristallflasche an einer passenden Wasserquelle.
+    ? $quellwasser_genommen
+        Du hast bereits eine volle Flasche reinen Quellwassers bei dir.
+        : return
+    ? = $_room "#burghof"
+        ? player_has @flasche
+            : player_use @flasche
+            : player_take @quellwasser
+            : set $quellwasser_genommen true
+            Du tauchst die saubere Kristallflasche unter den steinernen Rabenschnabel und füllst sie bis zum Rand mit glasklarem Quellwasser!
+        ~
+            Du hast kein sauberes Gefäß zum Schöpfen bei dir.
+    ~ = $_room "#muehle"
+        Das trübe Bachwasser ist voller Laub und Schlick — dafür ist deine Flasche nicht gedacht.
+    ~ = $_room "#dorfplatz"
+        Das Brunnenwasser ist viel zu schlammig und trüb für feine Alchemie.
+    ~
+        Hier gibt es kein klares Wasser, das du in die Flasche füllen könntest.

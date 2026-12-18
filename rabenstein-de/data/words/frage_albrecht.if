@@ -1,0 +1,53 @@
+^ frage_albrecht
+    ' Albrecht auf dem Dorfplatz: antwortet auf Fragen über Personen und Themen.
+
+    ? = &thema "albrecht"
+        Albrecht lächelt müde: »Ich war zwanzig Jahre Wachmeister auf Burg Rabenstein. Seit Malachar mich vom Dienst jagte und meine Clara heimging, sitze ich hier und höre mehr als die meisten mit Augen.«
+    ~ = &thema "baron"
+        »Baron Konrad ist ein gerechter Herr. Er war immer gütig zu uns Alten, doch er vertraute Malachar zu blindlings. Nun liegt er im Schwarzen Schlaf.«
+    ~ = &thema "malachar"
+        : set $wissen_mondkraut true
+        Albrechts Stimme sinkt zu einem Zischen: »Großinquisitor Malachar ist ein kalter Fuchs. Er ließ den Baron vergiften und jagte jeden treuen Diener von der Burg — mich zuerst. Traue keinem seiner Worte.«
+    ~ = &thema "berthold"
+        : set $wissen_brunnen true
+        Albrecht hebt lauschend den Kopf: »Meister Berthold ist ein kluger, gütiger Mann. Als Malachars Schergen ihn gestern fortschleppten, hörte ich, wie er vorher noch etwas Schweres in den Dorfbrunnen warf. Sieh dort nach, Lukas.«
+    ~ = &thema "kastellan"
+        »Kastellan Wolfram ist ein Fels in der Brandung. Malachar hat ihn eingekerkert, weil er ihm nicht den Weg in die Krypta öffnen wollte. Ein treuerer Mann atmet nicht.«
+    ~ = &thema "torwache"
+        »Halvar am Tor ist ein guter Junge, aber ein schwacher Wächter. Er friert und träumt von heißem Gewürzwein. Für einen Krug lässt er wohl beide Augen zu.«
+    ~ = &thema "wirt"
+        »Gregor ist ein gescheiter Wirt. Er kennt jedes Gerücht im Tal und gibt mir manchmal eine warme Suppe ab. Wenn du etwas erfahren willst, frag ihn.«
+    ~ = &thema "schmied"
+        »Meister Wieland ist ein ehrlicher Schmied mit rauer Schale. Seine Klingen trugen das Rabenwappen, lange bevor Malachar kam. Ihm kannst du trauen.«
+    ~ = &thema "mara"
+        »Mara ist die Tochter des alten Müllers. Sie hält die Mühle mit eigener Kraft in Gang, seit ihr Vater tot ist. Ein mutiges Weib.«
+    ~ = &thema "anselm"
+        »Bruder Anselm von St. Severin ist ein frommer Gelehrter. Er hat meine Clara eingesegnet und ihr die letzte Ehre erwiesen. Seine Worte haben Gewicht.«
+    ~ = &thema "martha"
+        »Die kleine Martha aus der Burgküche? Ich kannte sie als Kind, bevor man mich fortjagte. Sie war immer schüchtern und gutherzig.«
+    ~ = &thema "fremder"
+        »Diesen vermummten Boten in der Schenke kenne ich nicht mit Namen, aber ich hörte seine kalte Stimme. Er trägt Malachars Rabenring und einen Passierschein bei sich.«
+    ~ = &thema "clara"
+        Albrechts Finger schließen sich um seinen Mantelrand: »Clara war meine Tochter. Sie ruht hinter dem Kloster auf dem Dorffriedhof unter Efeu. Eine Kerze und ihr Silbermedaillon würden mir Frieden geben.«
+    ~ = &thema "geruecht"
+        »Man munkelt, der Baron sei vergiftet und Malachar wolle heute Nacht das Rabensiegel an sich reißen. Die Glocken schlagen schon, Lukas. Die Zeit rinnt uns durch die Finger.«
+    ~ = &thema "wein"
+        »Ein Schluck von Gregors Gewürzwein wärmt alte Knochen. Doch spar dein Silber lieber für Torwache Halvar — ihm wird der Krug mehr nützen als mir.«
+    ~ = &thema "passierschein"
+        »Malachars Siegel öffnet jedes Tor der Burg. Wer einen solchen Schein bei sich trägt, gehört zu seinen Leuten. Nimm ihn einem Boten ab und du kommst hindurch.«
+    ~ = &thema "rabensiegel"
+        »Das Rabensiegel ist das alte Kleinod unseres Hauses. Solange es unberührt ruht, schützt es die Burg. Fällt es in Malachars Hand, vergeht Rabenstein.«
+    ~ = &thema "krypta"
+        »Die Ahnenkrypta liegt tief unter dem Rittersaal. Ich hörte die Wachen flüstern, dass hinter dem Wandteppich ein geheimer Zugang verborgen liegt.«
+    ~ = &thema "gegengift"
+        »Gegen den Schwarzen Schlaf hilft nur Mondkraut aus dem Finsterwald, destilliert zu einem reinen Gegengift. Meister Berthold wüsste mehr.«
+    ~ = &thema "mondkraut"
+        »Das silbrige Mondkraut wächst im Finsterwald an der alten hohlen Eiche. Pflücke es behutsam, ehe die Nacht dich verschlingt.«
+    ~ = &thema "schattenlilie"
+        »Schattenlilie ist ein tückisches Gift. Der Baron schläft wie tot, doch sein Geist ist noch nicht gegangen. Noch nicht.«
+    ~ = &thema "beweis"
+        »Ein Brief allein macht einen Großinquisitor nicht schuldig. Sammle handfeste Beweise aus Küche, Bibliothek und Wehrgang, dann kann selbst Malachar sich nicht herausreden.«
+    ~ = &thema "burg"
+        »Die Burg Rabenstein war einst ein stolzer Ort. Heute gleicht sie einem Käfig, in dem Malachars Schergen hausen. Ihre Mauern haben Ohren — und die Ohren sind blind, aber scharf.«
+    ~
+        Albrecht neigt den Kopf: »Davon weiß ich nichts, Lukas. Ich höre viel, aber nicht alles.«

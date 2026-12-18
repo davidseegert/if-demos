@@ -1,0 +1,34 @@
+^ give_log_page
+    ' Hand a Jon log page to Mara when the player is in the tavern.
+    ? = #port_tavern $_room
+        & done 0
+        ? player_has @log_page_one
+            : set &done 1
+            : player_use @log_page_one
+            : set $$pages_given + 1 $$pages_given
+            : set $$score + 15 $$score
+            Mara reads a log page with wet eyes. "Jon's hand. Thank you."
+        ? = 0 &done
+            ? player_has @log_page_two
+                : set &done 1
+                : player_use @log_page_two
+                : set $$pages_given + 1 $$pages_given
+                : set $$score + 15 $$score
+                Mara reads a log page with wet eyes. "Jon's hand. Thank you."
+        ? = 0 &done
+            ? player_has @log_page_three
+                : set &done 1
+                : player_use @log_page_three
+                : set $$pages_given + 1 $$pages_given
+                : set $$score + 15 $$score
+                Mara reads a log page with wet eyes. "Jon's hand. Thank you."
+        ? = 0 &done
+            You have no log page to give.
+        ? = 1 &done
+            ? = 3 $$pages_given
+                : set $$heart + 1 $$heart
+                : set $$gold + 20 $$gold
+                : set $$score + 20 $$score
+                Mara hugs the pages. "All of Jon's log! Take 20 gold. You are family now."
+    ~
+        Give the page to Mara in the tavern.

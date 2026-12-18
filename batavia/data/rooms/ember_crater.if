@@ -1,0 +1,42 @@
+' Batavia - Ember Cay Crater Rim
+
+=== Ember Cay Crater Rim ===
+The crater glows far below. Heat dances.
+Ash beach lies south.
+
+! south
+    : goto #ember_beach
+
+! north
+! east
+! west
+    Crater edge. South is the safe path.
+
+@ crater < scenery
+@ rocks, crater rim_rocks
+@ rim, crater
+    $ gem_taken 0
+    The sleeping mountain's crater, glowing below.
+    ! examine
+    ! inspect
+    ! look
+        Orange light pulses deep below. The mountain dreams.
+    ! search
+        ? = 0 $gem_taken
+            : set $gem_taken 1
+            : player_take @ember_gem
+            You search the rim rocks... an ember gem, warm and glowing!
+            Joss at Brinehook pays 22 gold for ember gems.
+        ~
+            Just hot rocks now. The mountain keeps the rest.
+
+@ ember_gem, gem glowing_gem warm_gem < item
+    An ember gem, warm as a coal.
+    ! examine
+    ! inspect
+        A glowing ember gem. Joss pays 22 gold at Brinehook dock.
+@ lava, magma < scenery
+    Bright lava far below, slow and patient.
+    ! examine
+    ! inspect
+        The mountain's blood. Beautiful. Much too warm.

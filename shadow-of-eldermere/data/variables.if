@@ -1,0 +1,12 @@
+$ dungeon_door_unlocked 0
+$ cell_searched 0
+$ lantern_lit 0
+$ moss_scraped 0
+$ water_drunk 0
+$ gargoyle_offered 0
+$ chest_unlocked 0
+$ altar_gem_placed 0
+$ guard_bribed 0
+$ bread_eaten 0
+$ turn_count 0
+

@@ -1,0 +1,38 @@
+[[IMAGE victory.jxl 0 0]]
+
+The morning air is crisp, and for the first time in weeks, 
+.. the clouds are starting to break. 
+..
+Below you, the city of Neo-Veridia is waking up to a 
+.. different world. On every skyscraper, on every 
+.. holographic billboard, your data is looping. The 
+.. corporate lies have been burned away by the truth.
+..
+Luma-Corp is scrambling. High-level arrests are already
+.. hitting the news-vines. But more importantly—the 
+.. warrant for your arrest has been rescinded.
+..
+You take a deep breath of the damp air. You're still a 
+.. private investigator in a city that doesn't care. 
+.. You're still broke, and you still need a better 
+.. office with a ceiling that doesn't leak.
+..
+But today, you're not a fugitive. Today, you're 
+.. the one who won.
+..
+======================================
+Y O U  W O N !
+======================================
+Thank you for playing Neon Rain.
+..
+Type RESTART to begin a new investigation.
+Type QUIT to exit the game.
+
+' --- Final Commands ---
+
+! restart
+    : stack_clear
+    : reset
+
+! quit
+    : quit

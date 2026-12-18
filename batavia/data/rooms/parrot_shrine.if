@@ -1,0 +1,111 @@
+' Batavia - Parrot Island Shrine
+
+=== Parrot Island Shrine ===
+An old stone shrine. Moss covers the throne.
+? = 0 $$monkey_done
+    The Monkey King sits high, holding a torn chart piece.
+~
+    The Monkey King sits high, grinning and unbothered.
+Jungle is south.
+
+! south
+    : goto #parrot_jungle
+
+! east
+    : goto #parrot_waterfall
+
+! north
+! west
+    Stone walls. South is the jungle. East is the waterfall.
+
+@ monkey_king, king monkey ruler < person
+@ king, monkey ruler
+@ monkey, king ruler
+    The Monkey King wears a leaf crown. He is fat, proud, and kind.
+    ! examine
+    ! inspect
+        The Monkey King rules the shrine. He loves bananas more than gold.
+    ! talk
+    ! ask
+    ! hello
+        ? = 0 $$monkey_done
+            The Monkey King thumps his chest. "King wants... yellow food. Banana! Bring banana. King gives shiny paper."
+        ~
+            The Monkey King grins. "King happy! Banana best!"
+    ! ask banana
+        "Banana! Yellow banana! Pia sells bananas at Port Hazel. Bring one. Trade!"
+    ! ask chart
+    ! ask map
+    ! ask piece
+        ? = 1 $$monkey_done
+            "Piece is yours. King keeps throne."
+        ~
+            "King piece! Shiny paper! One banana. Fair trade."
+    ! ask batavia
+        The King points east. "Gold city? King heard parrots talk. Fog east. Big boat needed."
+    ! ask treasure
+        "Treasure? King has shiny paper. Banana is treasure."
+    ! ask king
+        "King is king! Jungle is King's. Monkeys respect King. Polly copies King."
+    ! ask polly
+        "Polly talks too much. King likes Polly anyway."
+    ! ask mango
+        "Mango sweet. Banana better. King loves banana most."
+    ! give banana
+    ! give banana to monkey
+    ! give banana to monkey king
+    ! give monkey banana
+    ! give monkey king banana
+    ! give king banana
+    ! use banana with monkey
+    ! use banana with monkey_king
+    ! trade banana
+        ? player_has @banana
+            ? = 0 $$monkey_done
+                : set $$monkey_done 1
+                : player_use @banana
+                : player_take @chart_piece_three
+                : set $$heart + 1 $$heart
+                : set $$score + 20 $$score
+                The Monkey King eats the banana with great joy. "King happy! Take shiny paper. Third piece!"
+                ? player_has @chart_piece_one
+                    ? player_has @chart_piece_two
+                        : player_use @chart_piece_one
+                        : player_use @chart_piece_two
+                        : player_use @chart_piece_three
+                        : player_take @full_chart
+                        : set $$chart_complete 1
+                        : set $$score + 50 $$score
+                        The 3 pieces fit! You made a full chart of Batavia!
+            ~
+                The King already ate his banana.
+        ~
+            The King wants a banana. Pia sells bananas (buy banana). Bring one here.
+
+@ chart_piece_three, torn third piece paper shiny < item
+@ piece, chart torn third
+    The third chart piece. The King holds it like a toy.
+    ! take
+        ? = 1 $$monkey_done
+            ? not player_has @chart_piece_three
+                : player_take @chart_piece_three
+                You take the third chart piece.
+            ~
+                You already have the piece.
+        ~
+            The King slaps your hand. "Banana first! King trade!"
+    ! drop
+        ? player_has @chart_piece_three
+            : player_drop @chart_piece_three
+            You drop the chart piece.
+        ~
+            You have no piece.
+    ! examine
+    ! inspect
+        A torn chart. Rocks, fog... and a gold star.
+
+@ throne, stone_throne < furniture
+    A mossy stone throne with leaf carvings.
+    ! examine
+    ! inspect
+        The King's throne. Monkeys leave flowers here.

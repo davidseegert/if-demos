@@ -1,0 +1,46 @@
+' Batavia - Bone Island Cliff (west of beach)
+
+=== Bone Island Cliff ===
+White cliff over pale sand. An eagle watches.
+The beach is east.
+
+! east
+    : goto #bone_beach
+
+! north
+! south
+! west
+    Cliff edge. East is the beach.
+
+@ eagle_nest, nest eagle_nest_things < container
+@ nest, eagle_nest sticks
+@ rocks, cliff_rocks stones
+    $ shell_taken 0
+    A huge eagle nest of sticks and bones.
+    ! examine
+    ! inspect
+        The eagle watches you. Something white and pretty glints in the sticks.
+    ! search
+        ? player_has @seashell
+            ? = 0 $shell_taken
+                : set $shell_taken 1
+                : player_take @seashell
+                Carefully, while the eagle watches... a seashell in the nest!
+                Elder Saba collects shells.
+            ~
+                The eagle snaps its beak. Nothing more to take.
+        ~
+            ? = 0 $shell_taken
+                : set $shell_taken 1
+                : player_take @seashell
+                Carefully, while the eagle watches... a seashell in the nest!
+            ~
+                The eagle snaps its beak. Nothing more.
+
+@ eagle < animal
+    A great white eagle on the cliff.
+    ! examine
+    ! inspect
+        The eagle owns this cliff. You are a guest.
+    ! talk
+        The eagle screams once. Not friendly. Not mean. Eagle.

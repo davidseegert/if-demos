@@ -1,0 +1,166 @@
+' ======================================================
+' Standard Movement and Cardinal Direction Aliases
+' ======================================================
+n
+north
+
+s
+south
+
+e
+east
+
+w
+west
+
+u
+up
+climb_up
+ascend
+
+d
+down
+climb_down
+descend
+
+' ======================================================
+' Examination and Observation Aliases
+' ======================================================
+look
+l
+watch
+view
+gaze
+
+x
+ex
+examine
+inspect
+study
+read
+peer
+
+search
+rummage
+dig
+scavenge
+investigate
+forage
+
+' ======================================================
+' Inventory and Item Manipulation Aliases
+' ======================================================
+take
+get
+grab
+pick
+pick_up
+collect
+snatch
+
+drop
+discard
+throw
+toss
+
+use
+apply
+interact
+operate
+
+open
+unlock
+unseal
+pry
+
+close
+shut
+
+wear
+equip
+don
+
+drink
+quaff
+sip
+gulp
+
+eat
+consume
+bite
+taste
+
+light
+ignite
+strike
+
+' ======================================================
+' Physical Interaction Aliases
+' ======================================================
+push
+press
+shove
+nudge
+
+pull
+drag
+yank
+tug
+
+touch
+feel
+pat
+
+kick
+hit
+smash
+bash
+
+rub
+wipe
+clean
+scrape
+
+smell
+sniff
+
+listen
+hear
+
+talk
+speak
+chat
+greet
+hail
+
+give
+offer
+hand
+trade
+bribe
+
+' ======================================================
+' System and Helper Command Aliases
+' ======================================================
+help
+hints
+hint
+clues
+clue
+
+inv
+i
+inventory
+items
+bag
+pockets
+
+save
+_save
+
+load
+_load
+
+quit
+exit
+

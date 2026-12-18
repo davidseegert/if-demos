@@ -1,0 +1,74 @@
+^ zeig_tagebuch
+    ' Dynamisches Tagebuch: zeigt nur tatsächlich entdeckte Hinweise und Aufgaben
+    & hat_eintrag 0
+    & in_burg 0
+    ; set &hat_eintrag 0
+    ; set &in_burg 0
+    ? $tor_offen
+        ; set &in_burg 1
+    ? $gitter_offen
+        ; set &in_burg 1
+    ? $seil_befestigt
+        ; set &in_burg 1
+
+    [[B]]Tagebuch des Lukas[[/B]]
+    ? $wissen_brunnen
+        ; set &hat_eintrag 1
+        - Dorfplatz: Der verjagte Hofalchemist soll kurz vor seiner Festnahme etwas Schweres in den Dorfbrunnen geworfen haben.
+    ? $wissen_gitter
+        ; set &hat_eintrag 1
+        - Burgmauer: Rechts neben dem Burgtor gibt es ein verrostetes Abflussgitter in den Burghof. Mit Öl und einem Hebel ließe es sich lautlos öffnen.
+    ? $wissen_wein
+        ; set &hat_eintrag 1
+        - Torwache: Halvar am Burgtor friert jämmerlich und hat eine Schwäche für Gregors heißen Gewürzwein.
+    ? $wissen_spion
+        ; set &hat_eintrag 1
+        - Schenke: Ein Bote Malachars trägt dort einen gesiegelten Passierschein am Gürtel. Ablenkung dürfte ihn unvorsichtig machen.
+    ? $muehlrad_frei
+        ; set &hat_eintrag 1
+        - Wassermühle: Das Seil mit Enterhaken von Müllerin Mara reicht bis zu den Zinnen der Burgmauer.
+    ? $albrecht_auftrag
+        ? not $albrecht_geholfen
+            ; set &hat_eintrag 1
+            - Albrechts Bitte: Auf dem alten Dorffriedhof hinter der Klosterruine liegt Albrechts Tochter Clara begraben. Eine Kerze dort und ihr verlorenes Medaillon würden ihm Frieden geben.
+    ? $wissen_mondkraut
+        ; set &hat_eintrag 1
+        - Heilmittel: Baron Konrad wurde mit Schattenlilie vergiftet. Ein Destillat aus Mondkraut (aus dem Finsterwald) kann den Schwarzen Schlaf brechen.
+    ? $wissen_katalysator
+        ; set &hat_eintrag 1
+        - Alchemie: Mondkraut verflüchtigt sich beim Destillieren allein. Es braucht einen reinen Trägerstoff — Silberwurz-Tinktur aus der Kräuterhütte oder reines Quellwasser aus dem Burgbrunnen.
+    ? $wissen_geheimfach
+        ; set &hat_eintrag 1
+        - Burgbibliothek: Hinter der »Chronik der Schwarzen Schwingen« soll ein geheimes Fach verborgen sein.
+    ? $wissen_berthold
+        ; set &hat_eintrag 1
+        - Kerkertrakt: Hinter einer brüchigen Stelle in der westlichen Kerkerwand könnte ein weiterer Gefangener — womöglich mein alter Lehrmeister Berthold — eingemauert sein.
+    ? $wissen_corvus
+        ; set &hat_eintrag 1
+        - Ahnenkrypta: Der Name des Wappenvogels in der Sprache Roms lautet CORVUS.
+    ? $wissen_krypta
+        ; set &hat_eintrag 1
+        - Krypta-Zugang: Hinter dem Wandteppich im Rittersaal führt ein geheimer Mechanismus an einer Rabenstatue hinab in die Ahnenkrypta.
+    ? $beweis_kelch
+        ; set &hat_eintrag 1
+        - Beweis (1/3): Der vergiftete Silberkelch aus der Burgküche belegt die Tat mit Schattenlilie.
+    ? $beweis_urkunde
+        ; set &hat_eintrag 1
+        - Beweis (2/3): Die gefälschte Nachfolgeurkunde aus dem Geheimfach der Bibliothek entlarvt Malachars Griff nach der Macht.
+    ? $beweis_depesche
+        ; set &hat_eintrag 1
+        - Beweis (3/3): Die Söldner-Depesche vom Wehrgang beweist, dass Malachar fremde Truppen ins Tal gerufen hat.
+    ? = 1 &in_burg
+        ? not $gegengift_gebraut
+            ; set &hat_eintrag 1
+            - Ziel in der Burg: Ich bin im Inneren der Feste. Im Ostturm liegt das Alchemielabor, im Westen der Kerker und im Norden der Rittersaal.
+    ? $gegengift_gebraut
+        ? not $baron_geheilt
+            ; set &hat_eintrag 1
+            - Dringend: Das fertige Gegengift muss rasch zu Baron Konrad in den Rittersaal!
+    ? $bannkreis_gebrochen
+        ? not $malachar_besiegt
+            ; set &hat_eintrag 1
+            - Krypta: Malachars Schutzbann ist gefallen — jetzt zählt der entscheidende Schlag!
+    ? = 0 &hat_eintrag
+        Noch stehen keine gesicherten Erkenntnisse in meinem Notizbuch. Ich sollte mich im Dorf Rabental umsehen und mit den Leuten auf dem Dorfplatz, in der Schenke oder in der Schmiede sprechen.

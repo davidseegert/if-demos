@@ -1,0 +1,91 @@
+' Befragung einer anwesenden Person nach einer anderen Person oder einem Thema.
+' Beispiele: FRAGE WIELAND NACH ALBRECHT, FRAGE WIRT NACH GERÜCHTEN,
+' FRAGE DEN FREMDEN NACH DEM PASSIERSCHEIN, FRAGE BARON ÜBER MALACHAR.
+
+! frage <word$person> nach <text$thema>
+! frage <word$person> ueber <text$thema>
+! frage <word$person> über <text$thema>
+    : set &person_roh $person
+    : set &thema_roh $thema
+    : set &roh &person_roh
+    : frage_norm
+    : set &person &ziel
+    : set &roh &thema_roh
+    : frage_norm
+    : set &thema &ziel
+    ? = &person "albrecht"
+        ? = $_room "#dorfplatz"
+            : frage_albrecht
+        ~
+            : frage_nicht_da
+        : return
+    ~ = &person "wirt"
+        ? = $_room "#schenke"
+            : frage_wirt
+        ~
+            : frage_nicht_da
+        : return
+    ~ = &person "fremder"
+        ? = $_room "#schenke"
+            : frage_fremder
+        ~
+            : frage_nicht_da
+        : return
+    ~ = &person "schmied"
+        ? = $_room "#schmiede"
+            : frage_schmied
+        ~
+            : frage_nicht_da
+        : return
+    ~ = &person "mara"
+        ? = $_room "#muehle"
+            : frage_mara
+        ~
+            : frage_nicht_da
+        : return
+    ~ = &person "anselm"
+        ? = $_room "#klosterruine"
+            : frage_anselm
+        ~
+            : frage_nicht_da
+        : return
+    ~ = &person "torwache"
+        ? = $_room "#burgpforte"
+            : frage_torwache
+        ~
+            : frage_nicht_da
+        : return
+    ~ = &person "kastellan"
+        ? = $_room "#kerker"
+            : frage_kastellan
+        ~
+            : frage_nicht_da
+        : return
+    ~ = &person "berthold"
+        ? = $_room "#alchemisten_zelle"
+            : frage_berthold
+        ~
+            : frage_nicht_da
+        : return
+    ~ = &person "baron"
+        ? = $_room "#rittersaal"
+            : frage_baron
+        ~
+            : frage_nicht_da
+        : return
+    ~ = &person "martha"
+        ? = $_room "#burgkueche"
+            : frage_martha
+        ~
+            : frage_nicht_da
+        : return
+    ~ = &person "malachar"
+        ? = $_room "#krypta"
+            : frage_malachar
+        ~
+            : frage_nicht_da
+        : return
+    ~ = &person "unbekannt"
+        Mit » .. $person .. « lässt sich hier kein Gespräch führen.
+    ~
+        Hier ist niemand, den du als » .. $person .. « ansprechen könntest.

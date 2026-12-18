@@ -1,0 +1,95 @@
+^ zeig_hinweis
+    ' Dreistufiges, fortschrittsabhängiges Hinweissystem
+    & phase 1
+
+    ; set &phase 1
+    ? or_all $tor_offen $gitter_offen $seil_befestigt
+        ; set &phase 2
+    ? $gegengift_gebraut
+        ; set &phase 3
+    ? $baron_geheilt
+        ; set &phase 4
+    ? $geheimweg_offen
+        ; set &phase 5
+    ? $bannkreis_gebrochen
+        ; set &phase 6
+    ? $malachar_besiegt
+        ; set &phase 7
+
+    ? != &phase $hinweis_phase
+        ; set $hinweis_phase &phase
+        ; set $hinweis_stufe 0
+
+    ; set $hinweis_stufe min 3 + 1 $hinweis_stufe
+
+    [[B]]Gedankengang (Stufe $hinweis_stufe von 3)[[/B]]
+    ? = 1 &phase
+        ? = 1 $hinweis_stufe
+            Das Burgtor im Norden ist abgeriegelt, doch jede Burg hat schwache Stellen — und jede Wache hat einen Preis. Höre dich auf dem Dorfplatz, in der Schenke und in der Schmiede um und frage die Leute nach einander — jeder weiß etwas anderes.
+        ~ = 2 $hinweis_stufe
+            Es gibt drei Wege über oder unter die Mauer: Den gesiegelten Passierschein oder heißen Gewürzwein für Halvar aus der Schenke, das verrostete Abflussgitter mit Öl und Hebel aus der Schmiede, oder ein langes Enterhakenseil von der alten Wassermühle westlich des Finsterwaldes.
+        ~
+            Wähle deinen Weg ins Burginnere:
+            1) In der Schenke (westlich des Dorfplatzes) kannst du den Boten ablenken (Tisch anstoßen oder Wirt bestechen) und den Passierschein nehmen — oder für 3 Silbertaler Gewürzwein für Torwache Halvar kaufen.
+            2) In der Schmiede (östlich des Dorfplatzes) liegen Ölkanne und Brecheisen für das Abflussgitter rechts neben dem Burgtor.
+            3) In der Mühle (südlich -> westlich vom Finsterwald) erhältst du nach Befreiung des Mühlrads ein Enterhakenseil für die Burgmauer.
+
+    ? = 2 &phase
+        ? = 1 $hinweis_stufe
+            Im Ostturm liegt das Labor des Hofalchemisten, doch Baron Konrads Vergiftung mit Schattenlilie verlangt sowohl das rechte Kraut als auch einen reinen Trägerstoff, damit die Essenz nicht verfliegt.
+        ~ = 2 $hinweis_stufe
+            Lies das Rezeptbuch im Alchemielabor und schau dich südlich des Finsterwaldes in der alten Kräuterhütte um. Mondkraut allein reicht der Destille nicht — du brauchst entweder Silberwurz-Tinktur oder frisches Quellwasser in einer Flasche aus dem Burgbrunnen.
+        ~
+            So braust du das Gegengift:
+            1) Hole leuchtendes Mondkraut bei der hohlen Eiche im Finsterwald.
+            2) Besorge entweder die Silberwurz-Tinktur aus der Kräuterhütte (Finsterwald -> Süden) ODER die leere Kristallflasche dort und fülle sie am Burgbrunnen im Burghof mit Quellwasser.
+            3) Geh im Burghof nach Osten ins Alchemielabor und destilliere beides an der Alchemiedestille.
+
+    ? = 3 &phase
+        ? = 1 $hinweis_stufe
+            Du trägst die rettende Arznei bereits bei dir. Baron Konrad liegt noch immer in den Gemächern jenseits des nördlichen Portals.
+        ~ = 2 $hinweis_stufe
+            Begib dich vom Burghof nach Norden in den Großen Rittersaal und flöße Baron Konrad auf seinem Krankenlager das Gegengift ein.
+        ~
+            Geh in den Burghof und weiter nach Norden in den Rittersaal. Gib oder benutze dort das Gegengift bei Baron Konrad.
+
+    ? = 4 &phase
+        ? = 1 $hinweis_stufe
+            Malachar hält sich tief unter der Burg verborgen. Alte Bauwerke verbergen ihren Zugang oft hinter Prunk und Wappenbildern.
+        ~ = 2 $hinweis_stufe
+            Untersuche den großen Wandteppich an der Nordwand des Rittersaals. Der Mechanismus dahinter reagiert auf ein Erbstück des Kastellans aus dem Kerker, auf einen schwarzen Stein aus der Klosterruine oder auf das richtige lateinische Wort.
+        ~
+            Schiebe im Rittersaal den Wandteppich beiseite und öffne die Rabenstatue auf einem von drei Wegen:
+            1) Befreie Kastellan Wolfram im Kerker (mit brennender Fackel vom Burghof und dem Dietrich vom Skelett oder Werkzeug) und setze seinen Wappenring in die Statue.
+            2) Öffne mit dem Brecheisen den Sarkophag in der Klosterruine und nutze den schwarzen Runenstein.
+            3) Löse Bruder Anselms Rätsel in der Klosterruine und sprich vor der Statue das Losungswort CORVUS aus.
+
+    ? = 5 &phase
+        ? = 1 $hinweis_stufe
+            Unten in der Krypta schützt ein glühender Blut-Bannkreis den Großinquisitor. Ein unvorbereiteter Angriff prallt an dieser finsteren Macht ab.
+        ~ = 2 $hinweis_stufe
+            Du musst zuerst Malachars Schutzbann durchbrechen: mit geweihtem Silber aus der Klosterruine, alchemistischer Ätzsäure, Meister Bertholds Feueröl aus dem hinteren Kerkertrakt, vereinter Garde (Baron + Kastellan) oder drei stichhaltigen Beweisen aus Küche, Bibliothek und Wehrgang.
+        ~
+            Brich den Bannkreis in der Krypta auf einem der folgenden Wege:
+            - Weihe das Silberkreuz aus dem Klostersarkophag bei Bruder Anselm und halte es gegen den Bannkreis.
+            - Öffne die Eisentruhe im Alchemielabor (mit Rostschlüssel aus dem Dorfbrunnen, Dietrich oder Wachschlüssel) und braue aus Schwefel + Giftphiole Vitriol-Ätzsäure.
+            - Befreie hinter der brüchigen Kerkerwand Meister Berthold und nutze sein Feueröl (oder dein damit veredeltes Schwert).
+            - Rufe den geheilten Baron und den befreiten Kastellan Wolfram herbei — oder sammle Kelch (Burgküche), Urkunde (Bibliothek-Geheimfach) und Depesche (Wehrgang) zur Entlarvung.
+
+    ? = 6 &phase
+        ? = 1 $hinweis_stufe
+            Der Schutzbann ist zerrissen! Malachar steht nun schutzlos vor dem Blutaltar.
+        ~ = 2 $hinweis_stufe
+            Setze deinen entscheidenden Schlag gegen Malachar oder den Blutaltar — mit geschmiedeter Klinge, geweihtem Silberkreuz, Ätzsäure, Feueröl, der Burggarde oder deinen drei Beweisen.
+        ~
+            Nutze deine stärkste Waffe direkt gegen Malachar (oder sprich ihn an, um deine Tat zu wählen): geschmiedetes Ritterschwert aus der Schmiede, geweihtes Silberkreuz, Vitriol-Ätzsäure, die vereinte Burggarde oder die Entlarvung mit deinen drei Beweisen.
+
+    ? = 7 &phase
+        Das Abenteuer ist bereits siegreich vollendet!
+
+    ? and = $_room "#muehle" not $muehlrad_frei
+        \n
+        Ortstipp Mühle: Der Rost an der Welle muss zuerst mit Schmieröl gelöst werden. Danach lässt sich der verkeilte Ast mit einem kräftigen Hebel oder einer geschmiedeten Klinge entfernen — Mara belohnt dich mit dem Enterhakenseil.
+
+    Tippe TIPP erneut für genauere Gedanken, falls nötig.
+

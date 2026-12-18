@@ -1,0 +1,121 @@
+$ _name "Wehrgang und Glockenturm"
+[[B]]$_name [[/B]]
+[[IMAGE images/wehrgang.jpg]]
+Hoch oben auf den Zinnen der Burg Rabenstein peitscht dir eisiger Wind ins Gesicht. Unter dir glitzern die Lichter Rabentals und die schwarzen Wipfel des Finsterwalds.
+An einem hölzernen Glockenstuhl hängt die mächtige Sturmglocke der Feste.
+Gegen die Nordbrüstung lehnt ein hölzerner Taubenschlag, in dem leises Gurren zu hören ist.
+? $seil_befestigt
+    An den Zinnen hängt dein fest verankertes Enterhakenseil hinab zur äußeren Burgpforte.
+\n
+Wege: Im UNTEN führt die steinerne Wehrtreppe zurück in den Burghof.
+? $seil_befestigt
+    Über dein Seil an den Zinnen kannst du nach SÜDEN direkt hinab vor das Burgtor klettern.
+
+! unten
+! burghof
+! hof
+    : goto #burghof
+
+! sueden
+! klettere
+! zurueck
+! burgpforte
+! burgtor
+    ? $seil_befestigt
+        Geschickt greifst du das straffe Hanfseil und seilst dich sicher außen an der Burgmauer bis zur Burgpforte hinab.
+        : goto #burgpforte
+    ~
+        Ohne ein festes Seil wäre der Sprung von diesen Zinnen der sichere Tod!
+
+@ zinnen < tpl_gegenstand , hohe burgmauer mauer wehrgang
+    Schartenreiche Wehrzinnen aus dunklem Granit mit Blick über das ganze Tal.
+    ! untersuche
+        Von hier oben überblickst du sowohl den Dorfplatz als auch die Klosterruine. Tief unter dir steht Halvar am äußeren Burgtor.
+        ? $seil_befestigt
+            Dein Enterhakenseil hängt sicher um einen Zinnenzahn geschlungen und reicht bis hinab vor die Burgmauer.
+    ! benutze seil
+        ? $seil_befestigt
+            Dein Seil ist bereits sicher an der Mauer verankert.
+        ~ player_has @seil
+            : set $seil_befestigt true
+            : player_use @seil
+            Du knüpfst das Seil fest um eine der Steinzinnen und lässt es außen hinab — nun hast du jederzeit einen direkten Rückweg vor das Burgtor.
+        ~
+            Du hast kein Seil bei dir.
+
+@ sturmglocke < tpl_gegenstand , maechtige bronzene glocke turmglocke
+    Eine schwere Bronzeglocke mit gedrehtem Hanfseil, geweiht auf den Namen St. Georg.
+    ! untersuche
+        Ein einzelner voller Schlag dieser Glocke trägt über ganz Rabental und weckt selbst verschlafene Dorfbewohner und Getreue des Barons.
+    ! laeute
+    ! ziehe
+    ! kaempfe
+    ! benutze
+        ? not $sturmglocke_gelaeutet
+            : set $sturmglocke_gelaeutet true
+            Du ergreifst das dicke Glockenseil mit beiden Händen und ziehst kräftig! Ein mächtiger, eherner Klang donnert über Zinnen, Burghof und Dorf hinweg: DONG! DONG! DONG! Unten im Tal flackern sofort Fackeln auf, und loyale Wachen beginnen im Burghof zu tuscheln — Malachars Heimlichkeit ist dahin!
+        ~
+            Der eherne Nachhall der Sturmglocke vibriert noch immer über dem Tal; alle Getreuen sind bereits wachsam!
+
+@ taubenschlag < tpl_behaelter , hoelzerner taube brieftaube
+    Ein kleiner Verschlag aus verwitterten Brettern.
+    ! untersuche
+        Zwischen zwei schlafenden Vögeln sitzt eine graue Brieftaube mit einer roten Messingkapsel am Bein — abflugbereit!
+    ! lausche
+        Leises Gurren und das Rascheln von Federn dringt aus dem Schlag.
+    ! oeffne
+    ! durchsuche
+    ! nimm
+        ? not $depesche_gefunden
+            Du öffnest vorsichtig das Törchen des Taubenschlags und streichst der Brieftaube über die Federn. Aus ihrer Beinkapsel ziehst du eine frisch versiegelte Pergamentrolle: eine Eildepesche!
+            : set $depesche_gefunden true
+            : set $wissen_soeldner true
+            ? not player_has @depesche
+                : player_take @depesche
+                : set $beweis_depesche true
+        ~
+            ? $depesche_gefaelscht
+                Die Brieftaube ist bereits mit deinem gefälschten Gegenbefehl in die Nacht davongeflogen.
+            ~
+                Im Taubenschlag sitzen nur noch zwei schläfrige Tauben ohne Botschaft.
+
+@ depesche < tpl_dokument , versiegelte soeldnerbrief schreiben
+    $ _name "Söldner-Depesche"
+    ? $depesche_gefunden
+        Eine zusammengerollte Pergamentbotschaft aus der Kapsel der Brieftaube.
+    ! untersuche
+    ! lies
+        ? not $depesche_gefunden
+            : set $depesche_gefunden true
+            : set $wissen_soeldner true
+            Du greifst vorsichtig in den Taubenschlag, entnimmst der Brieftaube die versiegelte Rolle und liest sie mit pochendem Herzen:
+            »An Hauptmann Hagen im Rabenpass: Marschiert bei erstem Hahnenschrei mit dreißig Söldnern in Rabental ein und besetzt die Burg. Baron Konrad wird das Morgengrauen nicht mehr als Herr erleben. — M.«
+            ? not player_has @depesche
+                : player_take @depesche
+                : set $beweis_depesche true
+        ~ not $depesche_gefaelscht
+            : set $wissen_soeldner true
+            Du entrollst das Papier mit pochendem Herzen:
+            »An Hauptmann Hagen im Rabenpass: Marschiert bei erstem Hahnenschrei mit dreißig Söldnern in Rabental ein und besetzt die Burg. Baron Konrad wird das Morgengrauen nicht mehr als Herr erleben. — M.«
+        ~
+            Auf der Rückseite der Depesche prangt nun dein eigener gefälschter Gegenbefehl unter dem Siegel der Inquisition: Die Söldner werden umkehren, statt das Tal anzugreifen!
+    ! nimm
+        ? player_has @depesche
+            Du trägst die Depesche bereits bei dir als Beweis (3/3).
+        ~
+            : set $depesche_gefunden true
+            : set $wissen_soeldner true
+            : player_take @depesche
+            : set $beweis_depesche true
+            Du öffnest den nahen Taubenschlag, löst die kleine Pergamentrolle von der Brieftaube und nimmst die Söldner-Depesche als Beweis (3/3) an dich.
+    ! faelsche
+    ! benutze wachssiegel
+        ? not player_has @depesche
+            Du musst die Depesche erst aus dem Taubenschlag bergen.
+        ~ $depesche_gefaelscht
+            Du hast die Depesche bereits mit einem gefälschten Gegenbefehl versehen und die Taube losgeschickt.
+        ~ player_has @wachssiegel
+            : set $depesche_gefaelscht true
+            Ruhig streichst du die ursprüngliche Order durch, setzt einen Gegenbefehl zum sofortigen Abzug auf und prägst Malachars bronzenes Wachssiegel sauber darüber. Anschließend lässt du die Brieftaube mit einer Abschrift in die Nacht fliegen, während du das Original als Beweis behältst!
+        ~
+            Ohne das offizielle Wachssiegel der Inquisition (vielleicht aus der Burgbibliothek) lässt sich kein glaubwürdiger Gegenbefehl ausstellen.

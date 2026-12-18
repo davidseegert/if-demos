@@ -1,0 +1,262 @@
+======================================================
+D U N G E O N   C E L L
+======================================================
+Water drips monotonously from the low vaulted ceiling into a cold puddle on the flagstones.
+In the corner lies a damp straw mattress, infested with mildew and shadows.
+Across from you, an iron cell door with a barred viewing grate blocks the way NORTH into the hallway.
+\n
+? = 0 $$dungeon_door_unlocked
+    The heavy iron door is firmly locked.
+~
+    The iron door stands slightly ajar, swinging on ancient hinges.
+
+! north
+! n
+! leave
+! exit
+! go north
+    ? = 1 $$dungeon_door_unlocked
+        : goto #guard_hall
+    ~
+        The cell door is locked shut with a heavy iron latch. You cannot pass through cold steel bars with your bare hands.
+
+! south
+! s
+! east
+! e
+! west
+! w
+    Cold, mossy dungeon walls block your way in that direction.
+
+@ door
+@ iron_door
+@ cell_door
+@ gate
+@ bars
+    A heavy door made of blackened iron banded with thick studs.
+    ! x
+    ! examine
+        The door has an intricate keyhole below the eye-level grate.
+        ? = 1 $$dungeon_door_unlocked
+            The locking bolt has been thrown back. The door is unlocked.
+        ~
+            It is held fast by a sturdy medieval ward lock. A large iron key would turn it easily.
+    ! open
+        ? = 1 $$dungeon_door_unlocked
+            You push the heavy iron door open. It groans softly on its grease-starved hinges.
+            : goto #guard_hall
+        ~
+            You rattle the door, but the lock holds fast. You need a key.
+    ! close
+    ! shut
+        ? = 1 $$dungeon_door_unlocked
+            You pull the door shut, but leave the latch unlocked.
+        ~
+            The door is already shut and locked.
+    ! kick
+    ! strike
+    ! hit
+    ! bash
+        You slam your boot into the solid iron. The dull clang echoes painfully through your heel. The iron doesn't budge an inch.
+    ! shake
+    ! rattle
+        The bars rattle with a harsh metallic clang against the stonework, scattering dust from the archway.
+    ! touch
+        The iron feels biting cold and damp with dungeon condensation.
+    ! unlock
+    ! use key
+    ! use iron_key
+    ! use key on door
+    ! use key with door
+    ! use iron_key on door
+    ! use iron_key with door
+        ? player_has @iron_key
+            ? = 0 $$dungeon_door_unlocked
+                : set $$dungeon_door_unlocked 1
+                You slide the heavy iron key into the lock and turn it with all your strength. *CLACK!* The heavy iron bolt slides back smoothly! The cell door is unlocked!
+            ~
+                The door is already unlocked.
+        ~
+            You don't have a key that fits this lock.
+    ! lock
+        ? = 1 $$dungeon_door_unlocked
+            ? player_has @iron_key
+                : set $$dungeon_door_unlocked 0
+                You turn the key back, relocking the heavy iron bolt.
+            ~
+                You need the iron key to lock it again.
+        ~
+            The door is already locked.
+
+@ mattress
+@ straw
+@ bed
+@ cot
+@ straw_mattress
+    A moldy heap of coarse burlap stuffed with rotting straw.
+    ! x
+    ! examine
+        Torn in several places. Rats have evidently nested here over many long winters.
+    ! search
+    ! rummage
+    ! dig
+    ! look in
+    ! look under
+        ? = 0 $$cell_searched
+            : set $$cell_searched 1
+            You plunge your hands into the itchy, damp straw. Among dry husks and rat droppings, your fingers curl around a bent, rusty spoon and a small piece of stale crust bread!
+        ~
+            You search the straw thoroughly once more, but find nothing else except loose chaff and cobwebs.
+    ! sleep
+    ! rest
+    ! lie
+    ! sit
+        You sit on the mattress. The damp chill instantly soaks through your breeches. Sleeping here would surely give you the dungeon ague.
+    ! smell
+        It smells of mildew, stale beer, and damp neglect.
+    ! kick
+        A cloud of musty dust and dry straw bursts into the air, making you sneeze violently.
+
+@ spoon
+@ rusty_spoon
+    ? = 1 $$cell_searched
+        ? not player_has @rusty_spoon
+            A rusty iron spoon lies discarded among the straw.
+    ! x
+    ! examine
+        An old mess-hall spoon with a notched, flattened handle. It is rusted, but surprisingly stiff and sharp at the tip. It would make an effective pry tool.
+    ! take
+    ! grab
+    ! pick
+        ? not player_has @rusty_spoon
+            : player_take @rusty_spoon
+            You pick up the rusty spoon and slide it into your belt.
+        ~
+            You already possess the spoon.
+    ! drop
+        ? player_has @rusty_spoon
+            : player_drop @rusty_spoon
+            You drop the rusty spoon back onto the flagstones.
+    ! lick
+    ! taste
+        It tastes strongly of metallic rust, dust, and dried gruel. Unpleasant, to say the least.
+
+@ bread
+@ stale_bread
+@ crust
+@ food
+    ? = 1 $$cell_searched
+        ? not player_has @bread
+            ? = 0 $$bread_eaten
+                A rock-hard crust of rye bread rests near the straw.
+    ! x
+    ! examine
+        A dense, hard crust of black rye bread. It is rock-hard, but free of mold and still edible.
+    ! take
+    ! grab
+        ? = 0 $$bread_eaten
+            ? not player_has @bread
+                : player_take @bread
+                You pocket the crust of black bread.
+            ~
+                You already carry the bread.
+        ~
+            You already ate the bread.
+    ! drop
+        ? player_has @bread
+            : player_drop @bread
+            You toss the crust of bread onto the floor.
+    ! eat
+    ! consume
+    ! bite
+        ? player_has @bread
+            : set $$bread_eaten 1
+            : player_drop @bread
+            You gnaw through the hard rye crust. Your jaw aches, but the bread fills your hollow stomach and restores your vigor!
+        ~
+            ? = 1 $$cell_searched
+                ? = 0 $$bread_eaten
+                    : set $$bread_eaten 1
+                    You pick up the crust and eat it hungrily right there. It gives you renewed strength!
+                ~
+                    There is no more bread left.
+            ~
+                You don't have any food on you.
+    ! smell
+        It smells of earthy sourdough and caraway seeds.
+
+@ wall
+@ stones
+@ loose_stone
+@ crack
+@ moss
+    The north wall is made of rough-hewn granite blocks joined with crumbling mortar.
+    ! x
+    ! examine
+        Near the floor behind the door, one of the smaller granite blocks appears uneven. Thick green phosphorescent moss grows around its edges.
+    ! touch
+        The stone feels loose. When you push it, it wobbles slightly in its socket!
+    ! push
+        You press against the stone. It shifts an inch deeper into the wall cavity.
+    ! pull
+    ! pry
+    ! scrape
+    ! use spoon
+    ! use rusty_spoon
+    ! use spoon on wall
+    ! use spoon with wall
+    ! use spoon on stone
+    ! use spoon with stone
+        ? player_has @rusty_spoon
+            ? not player_has @iron_key
+                ? = 0 $$dungeon_door_unlocked
+                    : player_take @iron_key
+                    You wedge the flattened handle of the rusty spoon into the mortar gap and lever it with all your weight. The stone block slides free with a gritty scrape! Inside the hollow nook lies a heavy, ornate IRON KEY! You immediately take it into your hand.
+                ~
+                    The secret wall cavity is already empty.
+            ~
+                The stone cavity is empty; you already claimed the key.
+        ~
+            You claw at the stone with your fingernails, but the mortar gap is too tight. You need a thin, sturdy metal tool to wedge into the seam.
+    ! search
+        ? not player_has @iron_key
+            ? = 0 $$dungeon_door_unlocked
+                There is something hidden behind the loose stone in the wall, but you need a lever to pry the stone loose.
+        ~
+            The secret nook in the wall is empty.
+
+@ key
+@ iron_key
+@ dungeon_key
+    ? player_has @iron_key
+        ! x
+        ! examine
+            A heavy cast-iron key with a square bow and intricate ward cuts. It looks like it was made specifically for the dungeon cell door.
+        ! drop
+            : player_drop @iron_key
+            You place the iron key down on the cold flagstones.
+        ! take
+            : player_take @iron_key
+            You pick the iron key back up.
+
+@ puddle
+@ water
+@ drops
+    A shallow puddle of dark, brackish seepage that has gathered in a dip in the flagstones.
+    ! x
+    ! examine
+        Ripples distort the murky reflection of your face every time a drop falls from the ceiling.
+    ! drink
+        ? = 0 $$water_drunk
+            : set $$water_drunk 1
+            You scoop a handful of water and take a cautious sip. It tastes of limestone, saltpeter, and rainwater, but it cools your dry throat.
+        ~
+            You have quenched your immediate thirst; drinking more stagnant dungeon seepage might cause stomach cramps.
+    ! touch
+        Ice cold.
+    ! splash
+    ! kick
+        You stomp in the puddle, sending chilly droplets splashing against the dungeon walls.
+    ! listen
+        *Plink... plink... plink...* The rhythmic dripping echoes like a relentless clock in the darkness.
+

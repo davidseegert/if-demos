@@ -1,0 +1,110 @@
+' Batavia - Brinehook Market
+
+=== Brinehook Market ===
+Lanterns, knives, locks, and other useful things.
+Vex keeps a stall east of the dock path.
+A locked hut stands east.
+The dock is south.
+..
+Type buy cutlass or buy lockpick here. Joss buys coins and jewels.
+
+! south
+    : goto #brine_dock
+
+! east
+    ? = 1 $$hut_open
+        : goto #brine_hut
+    ~
+        A locked hut door blocks the way. Vex sells a lockpick.
+
+! north
+    : goto #brine_alley
+
+! west
+    Stalls and walls. East is the hut. South is the dock. North is a dark alley.
+
+! unlock hut
+! open hut
+    The hut door is east. Type unlock door (with a lockpick) or buy lockpick from Vex.
+
+! examine hut
+    A locked hut stands east. Vex sells a lockpick that opens it.
+
+! examine lock
+    The hut door east has a strong iron lock. A lockpick would open it.
+
+@ vex, seller man trader stall_keeper < person
+    Vex is lean and quick. Knives line his stall like teeth.
+    ! examine
+    ! inspect
+        Vex sells cutlasses and lockpicks. No questions asked.
+    ! talk
+    ! ask
+    ! hello
+        Vex taps a cutlass. "Buy cutlass (14 gold) or buy lockpick (7 gold). Fair price. Almost."
+    ! ask cutlass
+        "A sharp cutlass, 14 gold. Type buy cutlass. Good for... old guards who still stand."
+    ! ask lockpick
+        "A thin lockpick, 7 gold. Type buy lockpick. That hut east? It opens."
+    ! ask sword
+        "Cutlass is the word. Type buy cutlass."
+    ! ask hut
+        "The hut east is locked. A lockpick opens it. Things inside sell well with Joss."
+    ! ask door
+        "Use the lockpick on the hut door. Type unlock door."
+    ! ask gold
+        "Sell old coins (15 gold) and jewels (25 gold) to Joss at the dock. Type sell coin, sell jewel."
+    ! ask batavia
+        Vex shrugs. "Gold city? Maybe. A cutlass helps everywhere. Even there."
+
+@ stall, counter knives < scenery
+    A stall of knives and thin tools.
+    ! examine
+    ! inspect
+        Cutlasses and lockpicks. Type buy cutlass or buy lockpick.
+
+@ hut_door, door locked_door wooden_door < scenery
+@ door, hut_door locked wooden_door
+    A dusty hut door with a strong lock.
+    ! examine
+    ! inspect
+        A strong lock. A lockpick could open it.
+    ! unlock
+    ! open
+        ? = 1 $$hut_open
+            The hut door is already open.
+        ~ player_has @lockpick
+            : set $$hut_open 1
+            : player_use @lockpick
+            : set $$score + 10 $$score
+            Click! Your lockpick opens the hut door. East is open now.
+        ~
+            Locked tight. Vex sells a lockpick here. Type buy lockpick.
+
+@ cutlass, knife sword sharp < item
+    A sharp cutlass in a black scabbard.
+    ! take
+        Vex slaps your hand. "For sale! Type buy cutlass (14 gold)."
+    ! drop
+        ? player_has @cutlass
+            : player_drop @cutlass
+            You drop the cutlass. Careful!
+        ~
+            You have no cutlass.
+    ! examine
+    ! inspect
+        A sharp cutlass. Vex sells it for 14 gold.
+
+@ lockpick, pick thin_tool < item
+    A thin metal lockpick.
+    ! take
+        Vex grins. "For sale! Type buy lockpick (7 gold)."
+    ! drop
+        ? player_has @lockpick
+            : player_drop @lockpick
+            You drop the lockpick.
+        ~
+            You have no lockpick.
+    ! examine
+    ! inspect
+        A thin lockpick. It opens locked doors. Vex sells it for 7 gold.

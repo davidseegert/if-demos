@@ -1,0 +1,217 @@
+' Batavia - The Salty Gull Tavern
+
+=== The Salty Gull Tavern ===
+Warm fire, loud songs, and the smell of rum.
+Captain Mara sits by the fire. Old Finn sleeps at a table.
+The market is south.
+..
+Rum is sold here. Type buy rum.
+
+! south
+    : goto #port_market
+
+! north
+    : goto #port_hill
+
+! east
+! west
+    The tavern walls. South is the market. A hill path climbs north behind the tavern.
+
+@ mara, captain woman < person
+    Captain Mara has black hair, a scarred hand, and sad eyes. A parrot tattoo climbs her arm.
+    ! examine
+    ! inspect
+        Captain Mara was a great sailor. Now she waits, and hopes.
+    ! talk
+    ! ask
+    ! hello
+        ? = 0 $$met_mara
+            : set $$met_mara 1
+            Mara looks up. "Sit. My brother lost his ship, the Petrel. A chart of Batavia was cut in 3 pieces. Help me find them?"
+            "Ada at Widow's Rock has one piece. She needs oil. Joss at Brinehook has one. He wants rum. The Monkey King on Parrot Island has one. He wants a banana."
+            "With a full chart, your own boat and a lantern, you can sail to Batavia. Please... find my brother's bell too, if you can."
+        ~ = 1 $$bell_done
+            Mara smiles at the bell on the shelf. "Thank you. You gave me back a piece of my brother."
+        ~
+            Mara says, "3 chart pieces: Ada needs oil, Joss wants rum, Monkey King wants a banana. Ask me about batavia, chart, brother, bell, or treasure."
+    ! ask batavia
+        "Batavia is a lost pirate city in dark fog. Gold streets. A vault full of pirate treasure. My brother sailed to find it. His ship never came home."
+    ! ask chart
+    ! ask map
+    ! ask piece
+        ? = 1 $$chart_complete
+            Mara holds your full chart. "You did it. Batavia!"
+        ~
+            "3 pieces. One with Ada (Widow's Rock, wants oil). One with Joss (Brinehook, wants rum). One with the Monkey King (Parrot Island, wants a banana). Pia in the market sells oil, rum and bananas."
+    ! ask brother
+        "My little brother Jon. He captained the Petrel. Brave, kind, foolish. He wanted Batavia. I want his ship bell back. It lies on a wreck at Bone Island, I think."
+    ! ask bell
+        ? = 0 $$bell_quest
+            : set $$bell_quest 1
+            "The Petrel bell. Brass, with a bird on it. Search the wreck on Bone Island beach. Bring it to me. Please."
+        ~ = 1 $$bell_done
+            "There it is. My brother's bell. Thank you. Thank you."
+        ~
+            "Search the wreck at Bone Island beach. Type search wreck there."
+    ! ask petrel
+        "The Petrel was a fast little ship. Jon named it for a sea bird. It broke on Bone Island in a storm."
+    ! ask treasure
+    ! ask gold
+        "Pirate gold fills the Batavia vault. But the road there... the road is the treasure. Help people. Earn gold. Buy a boat from Tomas."
+    ! ask boat
+        "You need your own boat for Batavia. Tomas at the docks sells the Little Gull for 30 gold. Type buy boat at the docks."
+    ! ask ada
+    ! ask widow
+        "Ada keeps the lighthouse on Widow's Rock. She guards a chart piece. Her lamp is dry. Bring lamp oil from Pia (buy oil)."
+    ! ask joss
+    ! ask brine
+        "Joss smuggles on Brinehook. He has a chart piece. He loves rum. Bring rum from here or the market."
+    ! ask monkey
+    ! ask parrot
+        "The Monkey King sits on a stone throne on Parrot Island. He guards a chart piece. He loves bananas. Pia sells bananas."
+    ! ask turtle
+        "Turtle Cay is west... by boat. Calm people, big turtles, a quiet pond."
+    ! ask bone
+        "Bone Island is sad and quiet. Wrecks, bones, and a hermit named Crabbe. My brother's ship died there."
+    ! ask ghost
+        "Dead pirates? Batavia square sings with ghosts, they say. Captain Reed guards the vault there. Dead... but not gone."
+    ! ask storm
+        "Fog and storm hide Batavia. A lantern cuts fog. A full chart shows the safe way. A good boat holds the waves."
+    ! ask finn
+        "Old Finn was Jon's friend. He talks fish and lost things. Ask him about his pipe."
+    ! ask log
+    ! ask page
+    ! ask journal
+        ? = 3 $$pages_given
+            Mara reads the last log page slowly. "Jon's handwriting. Thank you for bringing all of him home."
+        ~
+            "Jon kept a log. Pages fly far: my house on the hill, his ship cabin at Bone Island, the Batavia tower. Bring any page to me."
+    ! ask rum
+        "Rum warms the hands and loosens tongues. Joss wants rum. Crabbe the hermit might too."
+    ! ask lantern
+        "Buy a lantern from Pia. Without light, Batavia fog will turn you back."
+
+    ! give @petrel_bell
+    ! give @petrel_bell to
+    ! use @petrel_bell with
+    ! trade @petrel_bell
+        ? player_has @petrel_bell
+            ? = 0 $$bell_done
+                : set $$bell_done 1
+                : player_use @petrel_bell
+                : set $$gold + 15 $$gold
+                : set $$heart + 1 $$heart
+                : set $$score + 20 $$score
+                Mara holds the brass bell. Tears stand in her eyes. "Jon's bell. You found it. Take 15 gold. And my thanks."
+            ~
+                Mara keeps Jon's bell safe on the shelf.
+        ~
+            Mara hopes for her brother's bell from the Bone Island wreck.
+
+    ! give @log_page_one
+    ! give @log_page_two
+    ! give @log_page_three
+    ! give @log_page_one to
+    ! give @log_page_two to
+    ! give @log_page_three to
+    ! use @log_page_one with
+    ! trade @log_page_one
+        & done 0
+        ? player_has @log_page_one
+            : set &done 1
+            : player_use @log_page_one
+            : set $$pages_given + 1 $$pages_given
+            : set $$score + 15 $$score
+            Mara reads a log page with wet eyes. "Jon's hand. Thank you."
+        ? = 0 &done
+            ? player_has @log_page_two
+                : set &done 1
+                : player_use @log_page_two
+                : set $$pages_given + 1 $$pages_given
+                : set $$score + 15 $$score
+                Mara reads a log page with wet eyes. "Jon's hand. Thank you."
+        ? = 0 &done
+            ? player_has @log_page_three
+                : set &done 1
+                : player_use @log_page_three
+                : set $$pages_given + 1 $$pages_given
+                : set $$score + 15 $$score
+                Mara reads a log page with wet eyes. "Jon's hand. Thank you."
+        ? = 0 &done
+            Mara shakes her head. "No log page. Jon's pages hide in my house, his ship, and the Batavia tower."
+        ? = 1 &done
+            ? = 3 $$pages_given
+                : set $$heart + 1 $$heart
+                : set $$gold + 20 $$gold
+                : set $$score + 20 $$score
+                Mara hugs the pages. "All of Jon's log! Take 20 gold. You are family now."
+
+@ finn, old man drunk < person
+    Old Finn has a white beard and one boot. He snores, then wakes, then snores.
+    ! examine
+    ! inspect
+        Old Finn was a sailor. He lost a pipe, a boot, and many songs.
+    ! talk
+    ! ask
+    ! hello
+        Finn blinks. "Eh? Pipe? My brass pipe! Lost it on the cliffs east of the docks. Search the rocks there. Bring it back, lad."
+        ? = 0 $$finn_quest
+            : set $$finn_quest 1
+    ! ask pipe
+        ? = 1 $$finn_done
+            "Ah, that pipe still sings sweet."
+        ~
+            : set $$finn_quest 1
+            "My brass pipe. On the cliffs, east of the docks. Search the rocks. Bring it here."
+    ! ask pearl
+        "Pearls grow in the pond on Turtle Cay. Search the reeds east of the beach. Pia pays 20 gold for pearls!"
+    ! ask turtle
+        "Turtle Cay. Nona and the turtles. Soft sand. A ring lost there, maybe? Ask Nona."
+    ! ask batavia
+        Finn whistles. "Batavia! Gold city. Reed was captain there. Dead long ago. Ghosts keep his vault."
+    ! ask mara
+        "Mara? Good captain. Sad since Jon. Help her find that chart."
+    ! ask rum
+        "Rum! Buy rum here. Type buy rum. One for me? Ha!"
+    ! ask gold
+        "Gold? Pearls, shells, coins. Sell them. Work is gold too."
+    ! ask boot
+        "Me boot? A crab stole it. True story. Maybe."
+    ! give pipe
+    ! give pipe to finn
+    ! give finn pipe
+    ! give brass_pipe
+    ! give brass_pipe to finn
+    ! give finn brass_pipe
+    ! use pipe with finn
+    ! trade pipe
+        ? player_has @brass_pipe
+            ? = 0 $$finn_done
+                : set $$finn_done 1
+                : player_use @brass_pipe
+                : set $$gold + 8 $$gold
+                : set $$heart + 1 $$heart
+                : set $$score + 20 $$score
+                Finn puffs the pipe happily. "My pipe! Take 8 gold. And a secret: pearls grow in the pond reeds on Turtle Cay. Search them!"
+            ~
+                Finn is happy with his pipe.
+        ~
+            Finn wants his brass pipe. Cliffs east of the docks. Search the rocks.
+
+@ fire, fireplace hearth < scenery
+    A warm fire crackles in the stone hearth.
+    ! examine
+    ! inspect
+        The fire smells of wood and salt air.
+
+@ tables < furniture
+    Wood tables with cups and plates.
+    ! examine
+    ! inspect
+        Fish, bread crumbs, and empty cups. Sailors ate here.
+
+@ shelf < container
+    A shelf with cups, bottles and old rope.
+    ! examine
+    ! inspect
+        Bottles of rum wait for thirsty sailors. Type buy rum here.

@@ -1,0 +1,165 @@
+$ _name "The Inner Courtyard"
+[[B]]$_name [[/B]]
+[[IMAGE images/burghof.jpg]]
+You stand in the wide, cobblestone inner courtyard of Castle Rabenstein. High battlements and the mighty keep rise into the night sky.
+Beside the stairway burns an iron brazier.
+? not player_has @torch
+    In a wall bracket beside the brazier rests an unlit pitch torch.
+In the center of the courtyard, a stone castle well splashes softly.
+\n
+Exits: To the NORTH, the portal leads into the Great Hall. To the EAST, a spiral staircase winds up into the alchemy lab. To the WEST, damp steps lead down into the dungeon. UP leads onto the battlements. To the SOUTH lies the outer castle gate.
+
+! north
+! great hall
+! hall
+    : goto #great_hall
+
+! east
+! alchemy lab
+! lab
+! tower
+    : goto #alchemy_lab
+
+! west
+! dungeon
+    : goto #dungeon
+
+! up
+! battlements
+    : goto #battlements
+
+! south
+! back
+! castle gate
+! gate
+    ? not $gate_open
+        ? not $grate_open
+            : set $postern_inside_open true
+            : set $gate_open true
+            From the inside you slide back the heavy iron bolt of the small side postern so you can pass between courtyard and gate anytime.
+    : goto #castle_gate
+
+! light torch
+    ? not player_has @torch
+        : player_take @torch
+        : set $torch_lit true
+        You pull the pitch torch from the wall bracket and light it at once in the crackling brazier!
+    ~ not $torch_lit
+        : set $torch_lit true
+        You hold your pitch torch into the blazing brazier — at once the resin catches fire fiercely!
+    ~
+        Your pitch torch is already burning brightly.
+
+! fill
+! take spring water
+    ? $spring_water_taken
+        You already have a full flask of pure spring water with you.
+    ~ player_has @flask
+        : player_use @flask
+        : player_take @spring_water
+        : set $spring_water_taken true
+        You dip your clean crystal flask into the clear basin of the castle well and fill it with fresh spring water!
+    ~
+        You have no clean vessel with you for drawing water.
+
+! use flask castle well
+    : fill_flask
+
+@ brazier < tpl_lightsource , iron burning fire_basket flame
+    A forged fire basket in which resinous pinewood blazes with a crackle.
+    ! examine
+        The flames give off pleasant warmth and bright light — ideal for lighting a dry torch or pine splinter.
+    ! light
+
+@ torch < tpl_lightsource , resinous pitch_torch pine_splinter
+    $ _name "Pitch Torch"
+    ? not $torch_lit
+        A wooden stave soaked in pitch and tow, still unlit.
+    ~
+        A brightly blazing pitch torch that lights up dark vaults and dungeons.
+    ! examine
+        ? not $torch_lit
+            The pitch torch is still cold. It could be lit at the nearby brazier or a hearth.
+        ~
+            The flame of the pitch torch crackles brightly and drives back all darkness.
+    ! take
+        ? not player_has @torch
+            : player_take @torch
+            You pull the pitch torch from the iron wall ring.
+        ~
+            You already hold the torch in your hand.
+    ! light
+    ! light brazier
+    ! use brazier
+        ? not player_has @torch
+            : player_take @torch
+            : set $torch_lit true
+            You take the pitch torch from the bracket and light it at once at the brazier!
+        ~ not $torch_lit
+            ? = $_room "#courtyard"
+                You hold your pitch torch into the flames of the brazier. The pitch ignites with a crackle!
+                : set $torch_lit true
+            ~ = $_room "#tavern"
+                You hold your pitch torch into the crackling peat fire of the hearth. At once it blazes up!
+                : set $torch_lit true
+            ~ = $_room "#smithy"
+                You hold your pitch torch to the white-hot forge — in an instant it burns brightly!
+                : set $torch_lit true
+            ~ = $_room "#castle_kitchen"
+                You hold your pitch torch into the crackling cooking fire until it burns fiercely!
+                : set $torch_lit true
+            ~ player_has @flint
+                You strike sparks with your flint and ignite the pitch of the torch!
+                : set $torch_lit true
+            ~
+                There is neither open fire nor tinder here to light the torch.
+        ~
+            Your pitch torch is already burning.
+    ! use flint
+        ? player_has @flint
+            ? not $torch_lit
+                : set $torch_lit true
+                You strike sparks onto the tinder and set the pitch torch ablaze!
+            ~
+                The torch is already burning.
+        ~
+            You do not own a flint.
+    ! extinguish
+        ? $torch_lit
+            In the dark dungeon you need every bit of light — you prefer to let the torch keep burning.
+        ~
+            It is not burning yet.
+
+@ castle_well < tpl_item , stone courtyard_well basin water
+    $ _name "Castle Well"
+    A round well basin with a gargoyle spout shaped like a raven's head.
+    ! examine
+        From the stone beak flows crystal-clear spring water straight from the deep mountain vein. Carved upon the rim is: »Loyalty to the House of Rabenstein unto death.«
+    ! listen
+        The clear water splashes brightly and steadily into the stone basin.
+    ! smell
+        Pure, cold mountain water — completely free of dust or rot.
+    ! drink
+        You drink a sip of the ice-cold spring water and feel refreshed.
+    ! fill
+    ! take
+    ! use flask
+        ? $spring_water_taken
+            You already have a flask full of spring water with you.
+        ~ player_has @flask
+            : player_use @flask
+            : player_take @spring_water
+            : set $spring_water_taken true
+            You dip the clean crystal flask beneath the stone raven's beak and fill it to the brim with crystal-clear spring water!
+        ~
+            You have no clean vessel with you for drawing water — perhaps an empty flask can be found in an herb hut.
+
+@ spring_water < tpl_potion , pure clear spring
+@ spring
+    $ _name "Spring Water"
+    ? player_has @spring_water
+        A crystal flask filled to the brim with crystal-clear spring water from the castle well.
+    ! examine
+        Purest mountain water without a trace of cloudiness — an ideal carrier for fine alchemical distillation.
+    ! drink
+        Better not drink it all! You need this pure water for the alembic in the alchemy lab.

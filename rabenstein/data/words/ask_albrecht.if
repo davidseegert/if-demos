@@ -1,0 +1,53 @@
+^ ask_albrecht
+    ' Albrecht at the village square: answers questions about people and topics.
+
+    ? = &topic "albrecht"
+        Albrecht smiles wearily: »For twenty years I was captain of the guard at Castle Rabenstein. Since Malachar drove me from service and my Clara passed away, I sit here and hear more than most folk with eyes.«
+    ~ = &topic "baron"
+        »Baron Konrad is a just lord. He was always kind to us old folk, yet he trusted Malachar too blindly. Now he lies in the Black Sleep.«
+    ~ = &topic "malachar"
+        : set $know_moonherb true
+        Albrecht's voice drops to a hiss: »Grand Inquisitor Malachar is a cold fox. He had the Baron poisoned and drove every loyal servant from the castle — me first. Trust not a word he says.«
+    ~ = &topic "berthold"
+        : set $know_well true
+        Albrecht tilts his head, listening: »Master Berthold is a wise, kind man. When Malachar's henchmen dragged him away yesterday, I heard him toss something heavy into the village well beforehand. Check there, Lukas.«
+    ~ = &topic "castellan"
+        »Castellan Wolfram is a rock in the storm. Malachar threw him in the dungeon because he refused to open the way into the crypt for him. No truer man draws breath.«
+    ~ = &topic "gate_guard"
+        »Halvar at the gate is a good lad, but a weak guard. He is freezing and dreams of hot spiced wine. For a jug, he would likely turn a blind eye.«
+    ~ = &topic "innkeeper"
+        »Gregor is a shrewd innkeeper. He knows every rumor in the valley and sometimes spares me a warm bowl of soup. If you want to learn something, ask him.«
+    ~ = &topic "smith"
+        »Master Wieland is an honest smith with a rough exterior. His blades bore the raven crest long before Malachar came. You can trust him.«
+    ~ = &topic "mara"
+        »Mara is the old miller's daughter. She has kept the mill running by her own strength since her father died. A brave woman.«
+    ~ = &topic "anselm"
+        »Brother Anselm of St. Severin is a devout scholar. He blessed my Clara and paid her last honors. His words carry weight.«
+    ~ = &topic "martha"
+        »Little Martha from the castle kitchen? I knew her as a child before they drove me away. She was always shy and kindhearted.«
+    ~ = &topic "stranger"
+        »I do not know the hooded messenger in the tavern by name, but I heard his cold voice. He carries Malachar's raven ring and a pass on him.«
+    ~ = &topic "clara"
+        Albrecht's fingers tighten around the edge of his cloak: »Clara was my daughter. She rests behind the abbey in the village graveyard beneath the ivy. A candle and her silver locket would bring me peace.«
+    ~ = &topic "rumor"
+        »Word has it the Baron is poisoned and Malachar means to seize the Raven Seal tonight. The bells are already tolling, Lukas. Time is slipping through our fingers.«
+    ~ = &topic "wine"
+        »A sip of Gregor's spiced wine warms old bones. Yet save your silver for gate guard Halvar — the jug will serve you better with him than with me.«
+    ~ = &topic "pass"
+        »Malachar's seal opens every gate in the castle. Whoever carries such a pass belongs to his people. Take it from a messenger and you will get through.«
+    ~ = &topic "raven_seal"
+        »The Raven Seal is the ancient heirloom of our house. So long as it rests untouched, it protects the castle. Should it fall into Malachar's hand, Rabenstein will perish.«
+    ~ = &topic "crypt"
+        »The ancestral crypt lies deep beneath the Great Hall. I heard the guards whisper that a secret passage lies hidden behind the tapestry.«
+    ~ = &topic "antidote"
+        »Against the Black Sleep, only moonherb from the Darkwood helps, distilled into a pure antidote. Master Berthold would know more.«
+    ~ = &topic "moonherb"
+        »Silvery moonherb grows in the Darkwood by the old hollow oak. Pick it carefully before the night swallows you.«
+    ~ = &topic "shadowlily"
+        »Shadowlily is a treacherous poison. The Baron sleeps as if dead, yet his spirit has not departed. Not yet.«
+    ~ = &topic "proof"
+        »A single letter does not convict a Grand Inquisitor. Gather solid evidence from the kitchen, library, and battlements, and even Malachar will not be able to talk his way out.«
+    ~ = &topic "castle"
+        »Castle Rabenstein was once a proud place. Today it is like a cage where Malachar's henchmen dwell. Its walls have ears — and those ears are blind, yet sharp.«
+    ~
+        Albrecht bows his head: »I know nothing of that, Lukas. I hear much, yet not everything.«

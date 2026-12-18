@@ -1,0 +1,57 @@
+' Batavia - Inside the Petrel Wreck (east of Bone Beach)
+
+=== Inside the Petrel ===
+Jon's broken ship. A cabin tilts in sand and shadow.
+The beach is west.
+
+! west
+    : goto #bone_beach
+
+! north
+! east
+! south
+    Broken hull walls. West is the beach.
+
+@ cabin_desk, desk drawer captain_desk < container
+@ cabin, desk
+@ drawer, desk
+    $ page_taken 0
+    Jon's cabin desk, swollen with salt water.
+    ! examine
+    ! inspect
+        Papers, a lamp, and a drawer that sticks.
+    ! search
+    ! search ship
+    ! search cabin
+        ? = 0 $page_taken
+            : set $page_taken 1
+            : player_take @log_page_two
+            You search the cabin desk... a water-stained log page!
+            Give it to Mara in the tavern.
+        ~
+            Just damp papers now.
+
+@ log_page_two, page torn_page log_two < item
+@ page, log_page_two log torn
+    A water-stained log page in Jon's handwriting.
+    ! examine
+    ! inspect
+    ! read
+        "...Storm took the sail. Crabbe waved from the cave. If the Petrel dies here, let my bell go home to Mara. Day 14. Fog smells of gold."
+    ! give
+    ! give to mara
+    ! give log page two to mara
+        : give_log_page
+
+@ hammock < furniture
+    A rotting hammock swings slowly.
+    ! examine
+    ! inspect
+        Jon slept here. The sea still rocks it.
+
+@ porthole < scenery
+    A round window to grey sea.
+    ! examine
+    ! inspect
+    ! look
+        Waves. Bones on the beach. Quiet.

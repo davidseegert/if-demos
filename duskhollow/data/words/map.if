@@ -1,0 +1,92 @@
+' ── Duskhollow map geometry ─────────────────────────────────────────
+' Tile codes: 0 wall, 1 floor, 2 locked iron gate, 3 stair, 4 pillar.
+' Rooms: Entry Hall (SW), Chapel (NW), Great Hall (E), Crypt (NE).
+' Only the Warden's alcove at (11,1) lies behind his cell at (11,2).
+
+^ emit_map
+    [[MAP]] 000000000000000
+    [[MAP]] 000000000001000
+    [[MAP]] 000000001111110
+    [[MAP]] 000000001411140
+    [[MAP]] 000000001111110
+    [[MAP]] 000000000001000
+    [[MAP]] 000000000002000
+    [[MAP]] 000100000111110
+    [[MAP]] 001111000141410
+    [[MAP]] 001111000111110
+    [[MAP]] 001111111111110
+    [[MAP]] 003111000000000
+    [[MAP]] 000000000000000
+
+^ in_rect <integer&x> <integer&y> <integer&x1> <integer&y1> <integer&x2> <integer&y2>
+    ? >= &x &x1
+        ? <= &x &x2
+            ? >= &y &y1
+                ? <= &y &y2
+                    : return true
+    : return false
+
+^ tile_at <integer&x> <integer&y>
+    ? and = &x 11 = &y 6
+        : return 2
+    ? and = &x 2 = &y 11
+        : return 3
+    ? and = &x 10 = &y 8
+        : return 4
+    ? and = &x 12 = &y 8
+        : return 4
+    ? and = &x 9 = &y 3
+        : return 4
+    ? and = &x 13 = &y 3
+        : return 4
+    ? in_rect &x &y 2 8 5 11
+        : return 1
+    ? in_rect &x &y 2 4 5 6
+        : return 1
+    ? in_rect &x &y 3 7 3 7
+        : return 1
+    ? in_rect &x &y 6 10 8 10
+        : return 1
+    ? in_rect &x &y 9 7 13 10
+        : return 1
+    ? in_rect &x &y 8 2 13 4
+        : return 1
+    ? in_rect &x &y 11 5 11 5
+        : return 1
+    ? in_rect &x &y 11 1 11 1
+        : return 1
+    : return 0
+
+^ is_walkable <integer&x> <integer&y>
+    : set &tile tile_at &x &y
+    ? = &tile 0
+        : return false
+    ? = &tile 4
+        : return false
+    ? = &tile 2
+        ? = 1 $$door_open
+            : return true
+        : return false
+    : return true
+
+^ monster_at <integer&x> <integer&y>
+    ? > $$r1hp 0
+        ? and = &x $$r1x = &y $$r1y
+            : return 1
+    ? > $$r2hp 0
+        ? and = &x $$r2x = &y $$r2y
+            : return 2
+    ? > $$skhp 0
+        ? and = &x $$skx = &y $$sky
+            : return 3
+    ? > $$wdhp 0
+        ? and = &x $$wdx = &y $$wdy
+            : return 4
+    : return 0
+
+^ adjacent <integer&ax> <integer&ay>
+    : set &dx abs - $$px &ax
+    : set &dy abs - $$py &ay
+    ? = + &dx &dy 1
+        : return true
+    : return false

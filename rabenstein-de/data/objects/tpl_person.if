@@ -1,0 +1,72 @@
+' Basis-Vorlage für Personen und Gesprächspartner
+@ tpl_person
+    ! untersuche
+        Du musterst dein Gegenüber unauffällig, um seine Stimmung und Haltung einzuschätzen.
+    ! lies
+        Auf einem Gesicht lässt sich wohl Sorge ablesen, doch geschrieben steht dort nichts.
+    ! rieche
+        In der feuchten Nachtluft mischt sich der Geruch von Wolle, Rauch und kaltem Regen.
+    ! lausche
+        Du achtest genau auf den Atem und den Tonfall deines Gegenübers.
+    ! taste
+        Das wäre höchst unhöflich — und könnte schnell Misstrauen wecken.
+    ! durchsuche
+        Du willst niemandem offen in die Taschen greifen, solange man dich dabei sieht.
+    ! oeffne
+    ! schliesse
+        So etwas lässt sich bei einem Menschen wahrlich nicht tun.
+    ! druecke
+    ! ziehe
+    ! drehe
+        Ein höfliches Gespräch bringt dich hier weiter als Zerren oder Stoßen.
+    ! klopfe
+        Du klopfst deinem Gegenüber leicht auf die Schulter, erhältst aber nur einen verwunderten Blick.
+    ! brich
+    ! kaempfe
+        Du bist Medicus, kein Raufbold! Sinnlose Gewalt würde deine Sache im Tal nur verraten.
+    ! wirf
+        Mit Unfug oder Geschossen würdest du dir hier nur einen Feind machen.
+    ! nimm
+        Du kannst keine Person einfach in deine Tasche stecken!
+    ! lege
+        Du trittst einen höflichen Schritt zurück.
+    ! iss
+    ! trinke
+        Wie bitte? Du schüttelst selbst den Kopf über diesen abwegigen Gedanken.
+    ! entzuende
+    ! loesche
+        Lass das Feuer lieber dort, wo es hingehört.
+    ! klettere
+        Eine höchst würdelose Vorstellung — das lässt du lieber bleiben.
+    ! sprich
+        Dein Gegenüber nickt dir kurz zu, weiß im Moment aber nichts Neues zu berichten.
+    ! benutze
+        Sprich lieber direkt mit dieser Person oder überreiche ihr etwas Passendes.
+    ! gib
+        Dein Gegenüber winkt ab: »Behalte deine Sachen nur, junger Lukas.«
+    ! zeige
+        Dein Gegenüber wirft einen kurzen Blick darauf, zuckt aber ratlos mit den Schultern.
+    ! kaufe
+        Hier wird gerade kein Handel getrieben.
+    ! schoepfe
+        Das ergibt bei einer Person keinen Sinn.
+    ! faelsche
+        Hier gibt es nichts zu siegeln.
+    ! befreie
+        Diese Person braucht gerade nicht auf diese Weise befreit zu werden.
+    ! entlarve
+        Dafür fehlen dir hier die handfesten Beweise — oder du stehst vor dem Falschen.
+    ! bete
+        Du murmelst ein leises Schutzgebet für alle Aufrechten im Tal.
+    ! laeute
+        Du schüttelst den Kopf über diesen seltsamen Einfall.
+    ! schmiede
+        Ein Mensch ist kein Eisenstück.
+    ! braue
+        Das ist keine Zutat für eine Destille.
+    ! spiele
+        Im Moment steht hier niemandem der Sinn nach einem Spielchen.
+    ! heile
+        Diese Person braucht gerade keine deiner Heilmittel.
+    ! rufe
+        Dein Gegenüber steht bereits dicht vor dir — du brauchst nicht zu rufen.

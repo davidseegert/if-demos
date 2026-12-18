@@ -1,0 +1,226 @@
+$ _name "Abbey Ruins of St. Severin"
+[[B]]$_name [[/B]]
+[[IMAGE images/klosterruine.jpg]]
+Through the collapsed vault of the old abbey, pale moonlight falls upon broken pillars.
+Beside the stone abbey altar, the aged monk Brother Anselm keeps vigil by the glow of a single wax candle.
+Against the north wall rests a heavy, mossy stone sarcophagus.
+? $sarcophagus_open
+    The stone slab of the sarcophagus has been pushed aside!
+    ? not player_has @silver_cross
+        Inside rests an ornate old silver cross.
+    ? not player_has @runestone
+        Beside the cross sparkles a black runestone.
+\n
+Exits: To the WEST, the forest trail leads back into the Darkwood. To the EAST, beyond a low gate, lies the old village graveyard.
+
+! west
+! darkwood
+! forest
+    : goto #darkwood
+
+! east
+! graveyard
+    : goto #graveyard
+
+! talk corvus
+    ? not $anselm_riddle
+        : set $anselm_riddle true
+        : set $know_corvus true
+        : set $know_crypt true
+        Brother Anselm raises his brows in surprise and smiles wisely: »Yes — CORVUS, the raven! You already know the name of our fortress in the tongue of Rome, Lukas. Speak it in the Great Hall before the stone statue!«
+    ~
+        Brother Anselm nods in confirmation: »Yes, my son — CORVUS opens the way into the depths for you up above behind the tapestry.«
+
+@ pillars < tpl_item , broken stone abbey_pillars
+    Broken pillars of the old abbey.
+    ! examine
+        Broken pillars of the old abbey.
+
+@ vault < tpl_item , collapsed abbey_vault nave
+    The collapsed vault of the abbey.
+    ! examine
+        The collapsed vault of the abbey.
+
+@ gate < tpl_door , low stone abbey_gate graveyard_gate
+    A low stone gate.
+    ! examine
+        A low stone gate.
+
+@ abbey_candle < tpl_lightsource , burning wax_candle altar_candle
+@ candle
+    A single wax candle beside the abbey altar.
+    ! examine
+        A single wax candle beside the abbey altar.
+
+@ anselm < tpl_person , aged monk brother father
+    A tall old Benedictine monk with a kind yet earnest face.
+    ! examine
+        Brother Anselm is the last keeper of the abandoned Abbey of St. Severin and guardian of the old chronicles of the House of Rabenstein.
+    ! talk
+        Brother Anselm raises his hand in blessing:
+        »Praised be the Lord, young Lukas! Dark powers are at work tonight beneath the castle. Malachar has given himself over to black magic. If you recover the old silver cross from Abbot Severin's sarcophagus, I can bless it for you at the altar. Also, in the old village graveyard just east of here, the family tomb still preserves ancient lore. And if you seek the secret passage to the ancestral crypt behind the tapestry in the Great Hall, you must pass my test of wisdom.«
+        \n
+        > What would you like to discuss with Brother Anselm?
+            0 Take the test of wisdom (secret word of the crypt) ? not $anselm_riddle
+                Brother Anselm looks at you piercingly:
+                »Speak then, Lukas: What proud black bird has adorned the crest of Rabenstein since ancient times — and what is its name in the sacred tongue of Rome?«
+                \n
+                > Your answer to Brother Anselm:
+                    1 Aquila (The Eagle)
+                        »No, my son. The eagle belongs to the Emperor — think of the name of our valley and try again.«
+                    2 Corvus (The Raven)
+                        : set $anselm_riddle true
+                        : set $know_corvus true
+                        : set $know_crypt true
+                        Brother Anselm smiles with satisfaction:
+                        »Wisely spoken! Remember the old word CORVUS. Before the stone raven statue behind the tapestry in the Great Hall, this word opens the way into the depths just as well as the Baron's crest or the black stone from the sarcophagus!«
+                    3 Bubo (The Owl)
+                        »Not so, Lukas. Look upon the crest of Rabenstein!«
+                    4 Falco (The Falcon)
+                        »The falcon hunts in the valley, aye, yet our patron is another black bird.«
+            0 Have the silver cross blessed ? and player_has @silver_cross not $cross_blessed
+                : set $cross_blessed true
+                Brother Anselm lays the old silver cross upon the altar, sprinkles it with holy water, and speaks a mighty blessing. A pure silver light courses through the relic!
+                »Carry this consecrated silver cross into the crypt, Lukas. No dark spell of Malachar's can withstand its light!«
+            0 Ask about the antidote for the Baron ? not $baron_healed
+                : set $know_moonherb true
+                : set $know_catalyst true
+                »Baron Konrad was poisoned with the extract of shadowlily. Take the moonherb from the Darkwood and distill it in the castle's alchemy lab — yet remember a pure carrier, such as is mentioned in the old writings of the herb hut!«
+            0 Ask about the sarcophagus and Abbot Severin
+                : set &topic "sarcophagus"
+                : ask_anselm
+            0 Ask about the ancestral crypt and the secret passage
+                : set &topic "crypt"
+                : ask_anselm
+            0 Ask about the abbey and the village graveyard
+                : set &topic "abbey"
+                : ask_anselm
+                : set &topic "graveyard"
+                : ask_anselm
+            0 Ask about Malachar and the Raven Seal
+                : set &topic "malachar"
+                : ask_anselm
+            0 End the conversation
+                »Go with God, Lukas!«
+    ! pray
+    ! give silver_cross
+        ? not player_has @silver_cross
+            You do not have a silver cross with you yet.
+            : return
+        ? $cross_blessed
+            Your silver cross is already consecrated.
+            : return
+        : set $cross_blessed true
+        Brother Anselm solemnly blesses your silver cross at the altar. It flashes briefly with a pure, bright radiance!
+    ! show charter
+    ! show letter
+    ! show dispatch
+        Anselm crosses himself gravely: »Guard this testimony of his guilt well, Lukas! Before the Baron or in the presence of the loyal, this writing will weigh heavily!«
+    ! show locket
+        »That must belong to an unfortunate father from the valley — Albrecht's daughter rests just east in the graveyard.«
+    ! talk corvus
+        ? not $anselm_riddle
+            : set $anselm_riddle true
+            : set $know_corvus true
+            : set $know_crypt true
+            Brother Anselm nods appreciatively: »Yes — CORVUS, the raven! You have the right instinct, Lukas. Speak that same word in the Great Hall before the stone statue!«
+        ~
+            »Yes, my son — CORVUS opens the way into the depths for you up above behind the tapestry.«
+
+@ altar < tpl_item , stone abbey_altar sacrificial_stone
+    A plain altar block of gray sandstone with a basin of holy water.
+    ! examine
+        Upon the altar burns a consecrated candle. Here Brother Anselm can bless holy relics.
+    ! use silver_cross
+    ! pray
+        ? not player_has @silver_cross
+            You bow before the altar and draw fresh courage for your journey into the castle.
+            : return
+        ? $cross_blessed
+            You speak a brief prayer at the altar. Your silver cross is already consecrated.
+            : return
+        : set $cross_blessed true
+        Together with Brother Anselm you hold the silver cross above the holy water basin of the altar. A warm glow fills the metal — the cross is now consecrated!
+
+@ sarcophagus < tpl_container , mossy heavy stone_coffin tomb_chest coffin
+    A massive stone sarcophagus from the 12th century.
+    ? not $sarcophagus_open
+        The heavy stone lid is shifted ajar by a crack, yet too heavy for bare hands.
+    ~
+        The lid has been pried open.
+    ! examine
+        Carved upon the lid is the relief of Abbot Severin.
+        ? not $sarcophagus_open
+            A strong iron bar would fit squarely into the gap beneath the lid.
+        ~
+            Inside the opened sarcophagus rest the bones of the abbot.
+            ? not player_has @silver_cross
+                Upon his chest lies a magnificent silver cross.
+            ? not player_has @runestone
+                In his folded hand lies a black runestone.
+    ! open
+    ! break
+    ! push
+    ! use crowbar
+    ! open crowbar
+    ! break crowbar
+        ? not $sarcophagus_open
+            ? player_has @crowbar
+                You wedge the iron crowbar into the crack of the stone sarcophagus and heave against it with all your strength. With a grinding rumble the heavy stone slab slides aside! Inside you glimpse an old silver cross and a black runestone!
+                : set $sarcophagus_open true
+            ~
+                The stone slab is far too heavy for your bare hands. You need a sturdy prying tool like a crowbar from the smithy!
+        ~
+            The sarcophagus is already open.
+    ! use acid
+    ! open acid
+        ? not $sarcophagus_open
+            ? player_has @acid
+                : set $sarcophagus_open true
+                Carefully you pour a few drops of vitriol acid along the old mortar seam — hissing, the acid dissolves the centuries-old crust so that you can shove the stone lid aside with combined strength! Inside lie an old silver cross and a black runestone!
+            ~
+                You have no acid with you.
+        ~
+            The sarcophagus is already open.
+    ! use sword
+    ! open sword
+        Trying to pry open this heavy stone lid with a sword blade would snap the steel at once — a sturdy crowbar or corrosive acid would be far wiser!
+
+@ silver_cross < tpl_item , old consecrated cross relic amulet
+@ cross
+    $ _name "Silver Cross"
+    ? not $cross_blessed
+        A heavy medieval silver cross from the grave of Abbot Severin.
+    ~
+        The consecrated silver cross of St. Severin, radiating a palpable holy power.
+    ! examine
+        ? not $cross_blessed
+            An intricately crafted cross of pure silver. On a consecrated altar its ancient blessing could be renewed.
+        ~
+            The cross was consecrated by Brother Anselm. It is a mighty weapon against Malachar's dark blood ritual!
+    ! take
+        ? $sarcophagus_open
+            ? not player_has @silver_cross
+                : player_take @silver_cross
+                Reverently you take the old silver cross from the sarcophagus.
+            ~
+                You are already carrying the silver cross.
+        ~
+            The sarcophagus is still sealed.
+
+@ runestone < tpl_item , black polished stone ravenstone gem
+    $ _name "Runestone"
+    ? $sarcophagus_open
+        ? not player_has @runestone
+            An octagonally cut black obsidian engraved with the symbol of a raven.
+    ! examine
+        An octagonal black runestone of polished obsidian. Its shape fits exactly into an old stone socket, such as those found in the secret mechanisms of Castle Rabenstein.
+    ! take
+        ? $sarcophagus_open
+            ? not player_has @runestone
+                : player_take @runestone
+                You take the black runestone from the sarcophagus and pocket it.
+            ~
+                You have already pocketed the runestone.
+        ~
+            You must open the sarcophagus first.

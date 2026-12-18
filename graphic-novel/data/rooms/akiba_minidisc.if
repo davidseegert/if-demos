@@ -1,0 +1,13 @@
+[[SCENE akiba Monday Rei wink]]
+[Rei] "It's so sleek! Look at the LCD remote inline on the headphone wire—it scrolls the kanji song titles!"
+\n
+The shopkeeper hands you the demo unit. The magnesium shell is cold and light. Rei leans in close to peek at the backlit neon-blue display.
+\n
+[Rei] "The millennium is truly here. Technology looks so magical when it's translucent!"
+
+> Next step:
+  1 "Let's treat ourselves to melon cream sodas at the kissaten!"
+    : goto #kissaten_cafe
+  2 "Head to the park to catch the Tokyo evening sunset."
+    : goto #park_sunset
+

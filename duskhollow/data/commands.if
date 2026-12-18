@@ -1,0 +1,82 @@
+' ── Duskhollow canvas interface actions ─────────────────────────────
+' The UI sends these hidden commands; the canvas never shows a prompt.
+
+! forward
+! f
+! step
+    : move_cmd 0
+
+! back
+! b
+! backward
+    : move_cmd 1
+
+! strafeleft
+! sl
+    : move_cmd 2
+
+! straferight
+! sr
+    : move_cmd 3
+
+! turnleft
+! tl
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : set $$dir mod + $$dir 3 4
+    : set $$turns + $$turns 1
+    : monster_phase
+
+! turnright
+! tr
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : set $$dir mod + $$dir 1 4
+    : set $$turns + $$turns 1
+    : monster_phase
+
+! attack
+! hit
+! strike
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : do_attack
+    : monster_phase
+
+! use
+! interact
+! open
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : do_use
+
+! drink
+! potion
+! quaff
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : do_drink
+
+! wait
+! rest
+    ? = 1 $$dead
+        : return
+    ? = 1 $$won
+        : return
+    : set $$turns + $$turns 1
+    [[LOG]] You steady your breath and listen to the dark.
+    : monster_phase
+
+! look
+! map
+    [[LOG]] You are in the barrow. Seek the Ember Sigil, then return to the stair.

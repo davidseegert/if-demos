@@ -1,0 +1,23 @@
+@ container < scenery
+    $ desc "A wooden container."
+    $ open 0
+
+    ! examine
+    ! inspect
+        A container, closed against the salt air.
+    ! search
+    ! rummage
+        You search it. You find nothing more.
+    ! open
+        ? = 1 $open
+            It is already open.
+        ~
+            : set $open 1
+            It opens.
+    ! close
+    ! shut
+        ? = 1 $open
+            : set $open 0
+            It closes.
+        ~
+            It is already closed.

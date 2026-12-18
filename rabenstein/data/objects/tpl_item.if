@@ -1,0 +1,81 @@
+' Base template for general objects and devices
+@ tpl_item
+    ! examine
+        You inspect it closely from all sides, but spot nothing else unusual.
+    ! read
+        There is no legible writing or inscription on it.
+    ! smell
+        It smells faintly of cold stone, dust, and the damp night air of Rabental.
+    ! listen
+        You hold your breath and listen, but it makes no sound.
+    ! touch
+        The surface feels cool, solid, and worn by age.
+    ! search
+        You feel around carefully, but find nothing hidden inside or beneath it.
+    ! open
+        That cannot simply be opened or pried apart.
+    ! close
+        There is nothing here that can be closed.
+    ! push
+        You push firmly against it, but nothing stirs or gives way.
+    ! pull
+        You tug at it experimentally, but it is fixed firmly in place.
+    ! turn
+        It can neither be turned nor twisted.
+    ! knock
+        A dull, dry knock echoes briefly — nothing moves.
+    ! break
+        Brute force achieves nothing here.
+    ! fight
+        There is no sense in striking at that. A wise physician does not lose his temper.
+    ! throw
+        You prefer to keep your things together rather than hurl them away carelessly.
+    ! take
+        You cannot simply pocket that.
+    ! drop
+        You leave everything as it is — best to keep it handy in case of need.
+    ! eat
+        That is truly not fit for consumption.
+    ! drink
+        Nothing can be drunk from that.
+    ! light
+        That will not catch fire — and even if it did, it would not be wise.
+    ! extinguish
+        Nothing is burning here that you need to put out.
+    ! climb
+        Climbing up that will get you nowhere.
+    ! talk
+        Try as you might, it does not answer you.
+    ! use
+        On its own, that accomplishes nothing here. Perhaps it needs a matching counterpart or a different place.
+    ! give
+        ? player_has $_object
+            You do not know whom you should hand that to here.
+        ~
+            You do not have such a thing.
+    ! show
+        You hold it up to the light, but no one here reacts to it.
+    ! buy
+        That is not for sale here.
+    ! fill
+        Nothing can be scooped or filled with that here.
+    ! forge_doc
+        There is nothing on it to forge or seal.
+    ! free
+        No one is imprisoned here whom you could free.
+    ! expose
+        With this alone, no one can be exposed.
+    ! pray
+        You pause for a quiet moment and gather your thoughts.
+    ! ring
+        That produces no bell chime.
+    ! forge
+        You cannot forge or sharpen that here.
+    ! brew
+        That cannot simply be brewed like this.
+    ! play
+        That is no game of dice.
+    ! heal
+        You cannot heal or awaken that.
+    ! shout
+        You call out into the night, but no answer comes back.

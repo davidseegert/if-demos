@@ -1,0 +1,82 @@
+$ _name "Misty Path in the Darkwood"
+[[B]]$_name [[/B]]
+[[IMAGE images/finsterwald.jpg]]
+Gnarled firs and ancient oaks reach like black fingers into the night sky. Thick ground mist swallows every sound.
+At the edge of the path stands a mighty hollow oak, beside it a weathered stone raven shrine.
+? not player_has @moonherb
+    Among the roots of the old oak shimmers a rare bluish plant: moonherb!
+\n
+Exits: To the NORTH, the path leads back to the village square. To the EAST, the arches of a ruined abbey glimmer among the trees. To the WEST, water rushes near an old mill. To the SOUTH, a narrow trail fades toward a lonely herb hut.
+
+! north
+! village square
+! village
+    : goto #village_square
+
+! east
+! abbey ruins
+! abbey
+! ruins
+    : goto #abbey_ruins
+
+! west
+! mill
+    : goto #mill
+
+! south
+! herb hut
+! hut
+    : goto #herb_hut
+
+@ oak < tpl_container , ancient hollow tree trunk hollow_tree
+    A centuries-old oak with a gaping cleft in its rootwork.
+    ! examine
+    ! search
+        Among the damp, mossy roots lingers a strange silvery glow.
+        ? not player_has @moonherb
+            A tuft of true, glowing moonherb grows there!
+        ~
+            You have already picked the moonherb from among the roots.
+    ! listen
+        Only the rustling of the night wind in the high branches and a distant owl can be heard.
+    ! smell
+        It smells cool and earthy of wet oak leaves and night frost.
+    ! climb
+        The mossy bark is slick as glass from the rain, and up in the canopy no path leads onward.
+    ! take
+    ! use sword
+        ? not player_has @moonherb
+            : player_take @moonherb
+            Carefully you free the glowing moonherb from the damp oak roots and stow it safely in your pouch!
+        ~
+            No more moonherb grows among the roots.
+
+@ moonherb < tpl_potion , blue glowing herb healing_plant plant flower blossom
+    $ _name "Moonherb"
+    ? not player_has @moonherb
+        A night-blooming healing plant with silvery shimmering leaves.
+    ! examine
+        True moonherb (Lunaria argentea). According to your old master's teachings, its distillate forms the base against the poison of shadowlily — though it evaporates rapidly during boiling without a suitable carrier.
+    ! smell
+        A cool, spicy-sweet scent of mint and damp forest air rises from it.
+    ! take
+        ? not player_has @moonherb
+            : player_take @moonherb
+            Carefully you pick the glowing moonherb along with its roots and stow it safely in your pouch.
+        ~
+            You are already carrying the moonherb.
+
+@ shrine < tpl_document , weathered stone raven_shrine stone_monument
+    An ancient wayside shrine of granite, crowned by a stone raven.
+    ! examine
+    ! read
+        Into the plinth of the shrine are chiseled Latin words:
+        »IN UMBRA ALARUM TUARUM — Beneath the shadow of thy wings. Whoso calls the black bird by the true name of Rome, to him shall the halls of the ancestors open.«
+        : set $know_crypt true
+    ! pray
+        You pause for a moment. A cool gust of wind sweeps through the boughs, as though the ancestors of Rabenstein held a protective hand over you.
+    ! talk corvus
+        Your voice echoes softly back from the granite — here in the forest no gate opens yet, though high above in the heart of the castle the same word ought to work wonders.
+    ! use silver_cross
+    ! use runestone
+        A cool breath of air brushes the ancient wayside shrine, yet its true counterpart waits deep beneath the Great Hall.

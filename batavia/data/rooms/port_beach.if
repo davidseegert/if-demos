@@ -1,0 +1,56 @@
+' Batavia - Port Hazel Beach
+
+=== Port Hazel Beach ===
+A small cove beach below the cliffs.
+A sandcastle crumbles by the water. Pip the fisher kid digs nearby.
+The docks are west. Cliffs climb north.
+
+! west
+    : goto #_main
+
+! north
+    : goto #port_cliff
+
+! south
+! east
+    Sea and rocks. West is the docks. North is the cliffs.
+
+@ pip, kid fisher boy child < person
+    Pip is small, sun-brown, and always digging.
+    ! examine
+    ! inspect
+        Pip digs for treasure every day. Mostly he finds shells.
+    ! talk
+    ! ask
+    ! hello
+        Pip waves a wet spade. "Hi! I dig shells. Elder Saba on Turtle Cay collects them. Search my sandcastle!"
+    ! ask shell
+        "My sandcastle hides a shell. Search sandcastle. Saba on Turtle Cay pays 3 gold per shell. Pia too."
+    ! ask sandcastle
+        "Search it! Type search sandcastle. Shells hide in there."
+    ! ask batavia
+        Pip stops digging. "Mara says a gold city hides in fog. I will sail there when I am ten. I am nine."
+    ! ask tomas
+        "Tomas is my uncle. He fishes with me. Fish at the docks, one try a day. He told me."
+    ! ask fish
+        "Fish bite at docks. Type fish at any dock. One try per day, Tomas says."
+    ! ask treasure
+        "Treasure is shells, fish, and shiny stones. Grown-ups say gold. Grown-ups are wrong."
+    ! ask crab
+        "Crabs pinch. Do not step on crabs. They pinch kings too."
+
+@ sandcastle, castle sand_castle < scenery
+    $ shell_taken 0
+    A crumbling sandcastle with a moat.
+    ! examine
+    ! inspect
+        Pip built it well. Something white peeks from a turret.
+    ! search
+        ? = 0 $shell_taken
+            : set $shell_taken 1
+            : player_take @seashell
+            You search the sandcastle... a pretty seashell in a turret!
+        ~
+            Just wet sand now. Pip rebuilds it.
+    ! dig
+        Pip protests. "Not the castle! Dig the beach sand instead... search sandcastle for shells."

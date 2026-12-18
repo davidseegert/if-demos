@@ -1,0 +1,19 @@
+# Engine binaries
+/if
+/if-cli
+/if-server
+/rabenstein
+/rabenstein-cli
+/rabenstein-server
+# Generated game artifacts
+*.z8
+*.ulx
+*.blob
+/game.c
+/game.js
+/wasm-dist/
+/log/
+# Runtime state
+save/
+.DS_Store
+._*

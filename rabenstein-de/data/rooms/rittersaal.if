@@ -1,0 +1,165 @@
+$ _name "Der große Rittersaal"
+[[B]]$_name [[/B]]
+[[IMAGE images/rittersaal.jpg]]
+Hohe Spitzbogenfenster und alte Kriegsbanner säumen die ehrwürdige Halle der Herren von Rabenstein.
+In einem mit Samtvorhängen abgetrennten Alkoven ruht Baron Konrad auf seinem Himmelbett.
+? not $baron_geheilt
+    Sein Gesicht ist aschfahl — er liegt noch immer im tiefen Schwarzen Schlaf!
+~
+    Baron Konrad sitzt aufrecht auf seinem Lager, gestärkt durch dein Gegengift!
+An der Nordwand hängt ein gewaltiger Wandteppich, dahinter steht eine steinerne Rabenstatue.
+? $geheimweg_offen
+    Der Sockel der Rabenstatue ist zur Seite geglitten und gibt eine geheime Steintreppe nach NORDEN (oder UNTEN) in die Ahnenkrypta frei!
+\n
+Wege: Im SÜDEN führt das Portal zurück in den Burghof. Im WESTEN duftet es nach Brot aus der Burgküche. Im OSTEN führt eine hohe Tür in die Burgbibliothek.
+? $geheimweg_offen
+    Im NORDEN (oder UNTEN) führt die geheime Treppe hinab in die Ahnenkrypta.
+
+! sueden
+! zurueck
+! burghof
+! hof
+    : goto #burghof
+
+! westen
+! burgkueche
+! kueche
+    : goto #burgkueche
+
+! osten
+! bibliothek
+! archiv
+    : goto #bibliothek
+
+! norden
+! unten
+! krypta
+! geheimweg
+    ? $geheimweg_offen
+        Du steigst die schmalen, fackelerhellten Stufen hinter der Rabenstatue hinab in die Tiefe...
+        : goto #krypta
+    ~
+        Die Nordwand wird noch vom Wandteppich und der Rabenstatue versperrt. Erst muss der geheime Mechanismus der Statue ausgelöst werden!
+
+! corvus
+! sprich corvus
+    ? not $geheimweg_offen
+        Deine Stimme hallt durch den Rittersaal: »CORVUS!«
+        Die Augen der steinernen Rabenstatue hinter dem Wandteppich glühen kurz rot auf. Mit tiefem Grollen schwingt der Steinsockel zur Seite und legt die geheime Treppe nach NORDEN und UNTEN in die Krypta frei!
+        : set $geheimweg_offen true
+        : set $wissen_corvus true
+        : set $wissen_krypta true
+    ~
+        Der geheime Treppengang zur Krypta steht bereits offen.
+
+! heile baron
+! benutze gegengift
+    ? $baron_geheilt
+        Baron Konrad ist bereits vollständig geheilt!
+    ~ player_has @gegengift
+        Behutsam flößt du dem bewusstlosen Baron das silbrig leuchtende Mondkraut-Elixier ein.
+        Einen Herzschlag lang ist es totenstill — dann schlägt Baron Konrad tief atmend die Augen auf!
+        »Lukas! Ich wusste, dass Malachar mir Schattenlilie in den Wein gemischt hat! Hab Dank! Steig durch den Geheimgang hinter dem Wandteppich hinab in die Krypta — der Wappenring, der schwarze Runenstein oder das lateinische Wort für unseren Wappenraben öffnen die Statue!«
+        : player_use @gegengift
+        : set $baron_geheilt true
+        : set $wissen_krypta true
+    ~
+        Du besitzt noch kein Gegengift! Braue es im Alchemielabor aus Mondkraut und einem reinen Trägerstoff.
+
+! sprich <word$losung>
+    ? $geheimweg_offen
+        Der geheime Zugang in die Krypta ist bereits geöffnet.
+    ~
+        Deine Worte (» .. $losung .. «) verhallen im Saal, ohne dass sich der Mechanismus rührt. Wie lautete noch gleich der lateinische Name des Raben?
+
+@ baron < tpl_person , kranker schlafender konrad burgherr herrscher bett
+    Der rechtmäßige Herr der Grafschaft Rabenstein.
+    ! untersuche
+        ? not $baron_geheilt
+            Baron Konrad atmet flach und kalt. Seine Lippen zeigen die bläuliche Färbung des Schattenlilien-Gifts. Nur ein reines Gegengift aus dem Alchemielabor kann ihn retten!
+        ~
+            Die Farbe ist in das Gesicht des Barons zurückgekehrt. Entschlossen hält er das Familienbanner in der Hand.
+    ! sprich
+        ? not $baron_geheilt
+            Der Baron vernimmt deine Worte nicht; der Schwarze Schlaf hält ihn fest umklammert.
+        ~
+            : set $wissen_krypta true
+            Baron Konrad legt dir die Hand auf die Schulter:
+            »Du hast mir das Leben gerettet, treuer Lukas! Malachar ist in die Ahnenkrypta unter diesem Saal hinabgestiegen, um das Rabensiegel an sich zu bringen. Hinter dem großen Wandteppich wacht die steinerne Rabenstatue über den geheimen Zugang — entweder öffnen ihn mein Wappenring, ein alter schwarzer Stein aus dem Kloster oder der wahre lateinische Name unseres Wappenvogels!«
+            ? $berthold_befreit
+                »Und dass du meinen guten Hofalchemisten Berthold befreit hast, werde ich dir nie vergessen!«
+            ? $sturmglocke_gelaeutet
+                »Hörst du das Läuten da draußen? Das ganze Tal steht nun hinter uns!«
+    ! gib gegengift
+    ! benutze gegengift
+    ! heile
+        ? $baron_geheilt
+            Baron Konrad ist bereits vollständig geheilt!
+        ~ player_has @gegengift
+            Behutsam flößt du dem bewusstlosen Baron das silbrig leuchtende Mondkraut-Elixier ein.
+            Einen Herzschlag lang ist es totenstill — dann schlägt Baron Konrad tief atmend die Augen auf!
+            »Lukas! Ich wusste, dass Malachar mir Schattenlilie in den Wein gemischt hat! Hab Dank! Steig durch den Geheimgang hinter dem Wandteppich hinab in die Krypta — der Wappenring, der schwarze Runenstein oder das lateinische Wort für unseren Wappenraben öffnen die Statue!«
+            : player_use @gegengift
+            : set $baron_geheilt true
+            : set $wissen_krypta true
+        ~
+            Du besitzt noch kein Gegengift! Braue es im Alchemielabor im Ostturm aus Mondkraut und einem reinen Trägerstoff.
+    ! zeige kelch
+    ! zeige urkunde
+    ! zeige depesche
+    ! zeige brief
+        ? not $baron_geheilt
+            Der schlafende Baron kann nichts erkennen — doch halte solche Beweise für ihn oder für die Abrechnung unten in der Krypta bereit!
+        ~
+            Baron Konrads Blick verfinstert sich vor Zorn: »Verrat auf jeder Zeile! Bewahre das auf — damit nageln wir Malachar vor allen Zeugen fest!«
+
+@ wandteppich < tpl_behaelter , gewaltiger alter gobelin teppich behang
+    Ein kunstvoll gewebter Wandbehang, der die Gründung der Burg Rabenstein zeigt.
+    ! untersuche
+    ! oeffne
+    ! ziehe
+    ! druecke
+    ! benutze
+        Du schlägst den schweren Stoff zur Seite. Dahinter befindet sich eine Nische mit einer lebensgroßen steinernen Rabenstatue!
+
+@ rabenstatue < tpl_gegenstand , steinerne schwarze statue steinrabe rabe sockel
+    $ _name "Rabenstatue"
+    Eine aus schwarzem Basalt gehauene Statue eines wachsamen Raben hinter dem Wandteppich.
+    ! untersuche
+        ? $geheimweg_offen
+            Der Sockel der Statue ist zur Seite gerollt; die geheime Treppe führt nach NORDEN oder UNTEN in die Krypta.
+        ~
+            : set $wissen_krypta true
+            Im Brustschild der Rabenstatue siehst du eine achteckige Vertiefung, exakt passend für den Wappenring des Hauses oder einen alten schwarzen Runenstein. Darunter steht in verblassten Lettern: »Oder nenne den schwarzen Vogel beim Namen Roms.«
+    ! taste
+        Der glatte Basalt der Statue vibriert kaum merklich — dahinter verbirgt sich ein ganzer Hohlraum samt Steintreppe.
+    ! benutze wappenring
+    ! oeffne wappenring
+    ! druecke wappenring
+    ! zeige wappenring
+        ? $geheimweg_offen
+            Der Geheimgang ist bereits offen.
+        ~ player_has @wappenring
+            Du drückst den goldenen Wappenring des Kastellans in die Vertiefung der Rabenstatue. Ein verborgenes Uhrwerk rastet ein, und mit dumpfem Mahlen gleitet der Steinsockel zur Seite! Die geheime Treppe nach NORDEN in die Krypta ist offen!
+            : set $geheimweg_offen true
+        ~
+            Du hast den Wappenring nicht bei dir.
+    ! benutze runenstein
+    ! oeffne runenstein
+    ! druecke runenstein
+    ! zeige runenstein
+        ? $geheimweg_offen
+            Der Geheimgang ist bereits offen.
+        ~ player_has @runenstein
+            Du setzt den achteckigen schwarzen Runenstein aus dem Klostersarkophag in die Brust der Rabenstatue ein. Sofort rastet der Stein ein und der Sockel gibt knirschend die geheime Treppe nach NORDEN in die Krypta frei!
+            : set $geheimweg_offen true
+        ~
+            Du besitzt keinen Runenstein.
+    ! corvus
+    ! sprich corvus
+        ? not $geheimweg_offen
+            Du sprichst das Losungswort »CORVUS« direkt vor dem steinernen Schnabel aus. Mit tiefem Grollen öffnet sich der Geheimgang nach NORDEN in die Krypta!
+            : set $geheimweg_offen true
+            : set $wissen_corvus true
+        ~
+            Der Geheimgang steht bereits offen.

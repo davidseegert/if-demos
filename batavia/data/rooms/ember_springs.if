@@ -1,0 +1,35 @@
+' Batavia - Ember Cay Hot Springs
+
+=== Ember Cay Hot Springs ===
+Steam pools in black rock. Warm water, sweet air.
+The dock is south. An ash beach lies north.
+
+! south
+    : goto #ember_dock
+
+! north
+    : goto #ember_beach
+
+! east
+! west
+    Steaming rocks. South is the dock. North is the beach.
+
+! swim
+    You swim in the warm pool. Steam curls around you. Shoulders melt.
+
+@ pools, hot_pools steam_pools < waterbody
+@ springs, hot_springs steam_pools
+    Warm steaming pools.
+    ! examine
+    ! inspect
+        Hett was right. Best water in the sea.
+    ! swim
+        You soak in the warm pool... pure comfort.
+
+@ rocks, hot_rocks black_rocks < scenery
+    Black rocks warm to the touch.
+    ! examine
+    ! inspect
+        The mountain breathes heat through them. A kind mountain.
+    ! touch
+        Warm... warm... too warm. You snatch your hand back.

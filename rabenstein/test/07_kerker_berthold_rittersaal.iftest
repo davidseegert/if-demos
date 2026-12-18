@@ -1,0 +1,242 @@
+' 07 - Kerker (Dunkelheit, Dietrich, Zelle, Westwand),
+' geheime Kerkerzelle (Meister Berthold) und Rittersaal
+' (Baron heilen, Rabenstatue-Geheimweg).
+
+TEST kerker_ohne_licht_stockfinster
+    : goto #kerker
+    INPUT umschauen
+    OUTPUT stockfinstere Nacht
+    OUTPUT kaum die Hand vor Augen erkennen
+    INPUT nimm dietrich
+    OUTPUT In der Dunkelheit kannst du nichts finden
+    EXPECT not player_has @dietrich
+    INPUT durchsuche skelett
+    OUTPUT viel zu dunkel
+
+TEST kerker_mit_licht_dietrich_finden
+    : goto #kerker
+    : set $$fackel_brennt true
+    INPUT umschauen
+    OUTPUT Skelett an der Wand
+    OUTPUT Dietrich
+    INPUT nimm dietrich
+    OUTPUT ziehst den eisernen Dietrich vorsichtig aus den Knochenfingern
+    EXPECT player_has @dietrich
+    INPUT nimm dietrich
+    OUTPUT bereits eingesteckt
+
+TEST zelle_mit_dietrich_oeffnen_und_wolfram_sprechen
+    : goto #kerker
+    : set $$fackel_brennt true
+    : player_take @dietrich
+    INPUT sprich kastellan
+    OUTPUT arme Tropf hatte einst einen Dietrich bei sich
+    INPUT benutze dietrich mit zellentuer
+    OUTPUT Zellentür schwingt quietschend auf
+    EXPECT $$zelle_offen
+    INPUT sprich kastellan
+    OUTPUT Wappenring des Barons
+    EXPECT $$kastellan_befreit
+    EXPECT player_has @wappenring
+    INPUT sprich kastellan
+    OUTPUT Eile in den Rittersaal
+
+TEST zelle_mit_wachschluessel_befreit_direkt
+    : goto #kerker
+    : set $$fackel_brennt true
+    : player_take @wachschluessel
+    INPUT befreie kastellan
+    OUTPUT schließt du rasch die Zellentür auf
+    EXPECT $$zelle_offen
+    EXPECT $$kastellan_befreit
+    EXPECT player_has @wappenring
+
+TEST zelle_mit_brecheisen_und_saeure
+    : goto #kerker
+    : set $$fackel_brennt true
+    : player_take @brecheisen
+    INPUT benutze brecheisen mit zellentuer
+    OUTPUT stemmst du das Brecheisen zwischen Türangel
+    EXPECT $$zelle_offen
+    INPUT benutze brecheisen mit zellentuer
+    OUTPUT Zellentür ist schon offen
+
+TEST zelle_ohne_werkzeug_und_im_dunkeln
+    : goto #kerker
+    : set $$fackel_brennt true
+    INPUT benutze dietrich mit zellentuer
+    OUTPUT brauchst ein Werkzeug wie einen Dietrich
+    EXPECT not $$zelle_offen
+    : set $$fackel_brennt false
+    : player_take @dietrich
+    INPUT benutze dietrich mit zellentuer
+    OUTPUT Stockdunkeln siehst du das Schlüsselloch nicht
+
+TEST kerkerwand_klopfen_verraet_gefangenen
+    : goto #kerker
+    : set $$fackel_brennt true
+    INPUT klopfe kerkerwand
+    OUTPUT Gegenklopfen von der anderen Seite
+    EXPECT $$wand_untersucht
+    EXPECT $$wissen_berthold
+    INPUT westen
+    OUTPUT feuchte Westwand versperrt dort noch jeden Weg
+    EXPECT = "#kerker" $_room
+
+TEST kerkerwand_mit_brecheisen_durchbrechen
+    : goto #kerker
+    : set $$fackel_brennt true
+    INPUT untersuche kerkerwand
+    OUTPUT frisch und bröckelig
+    EXPECT $$wand_untersucht
+    : player_take @brecheisen
+    INPUT benutze brecheisen mit kerkerwand
+    OUTPUT hebelst einen schweren Quader nach dem anderen heraus
+    EXPECT $$wand_offen
+    INPUT westen
+    OUTPUT modriges, enges Loch
+    EXPECT = "#alchemisten_zelle" $_room
+    INPUT osten
+    EXPECT = "#kerker" $_room
+
+TEST kerkerwand_mit_saeure_und_ohne_werkzeug
+    : goto #kerker
+    : set $$fackel_brennt true
+    INPUT benutze brecheisen mit kerkerwand
+    OUTPUT Mit bloßen Händen bekommst du die Steinquadern nicht heraus
+    EXPECT not $$wand_offen
+    : player_take @saeure
+    INPUT benutze saeure mit kerkerwand
+    OUTPUT löst den weichen Kalkmörtel zischend auf
+    EXPECT $$wand_offen
+
+TEST berthold_mit_dietrich_befreien_gibt_feueroel
+    : goto #alchemisten_zelle
+    INPUT sprich berthold
+    OUTPUT Ich warf meinen Schlüssel in den Dorfbrunnen
+    EXPECT $$wissen_katalysator
+    : player_take @dietrich
+    INPUT benutze dietrich mit ketten
+    OUTPUT tastest du die Federn im Kettenschloss ab
+    EXPECT $$berthold_befreit
+    EXPECT player_has @feuereoel
+    INPUT sprich berthold
+    OUTPUT mein letztes Feueröl
+
+TEST berthold_mit_saeure_befreien_verbraucht_saeure
+    : goto #alchemisten_zelle
+    INPUT nimm feuereoel
+    OUTPUT hält es noch in seinem Wams verborgen
+    : player_take @saeure
+    INPUT benutze saeure mit berthold
+    OUTPUT Tropfen Vitriol-Ätzsäure auf das Kettenschloss
+    EXPECT $$berthold_befreit
+    EXPECT not player_has @saeure
+    EXPECT player_has @feuereoel
+
+TEST berthold_ohne_werkzeug_nicht_zu_befreien
+    : goto #alchemisten_zelle
+    INPUT benutze dietrich mit ketten
+    OUTPUT geben diese dicken Eisenketten nicht nach
+    EXPECT not $$berthold_befreit
+
+TEST berthold_mit_brot_versorgen_gibt_feueroel
+    : goto #alchemisten_zelle
+    : set $$berthold_befreit true
+    : player_take @brot
+    INPUT gib brot berthold
+    OUTPUT nimmt das frische Bauernbrot dankbar an
+    EXPECT $$berthold_versorgt
+    EXPECT player_has @feuereoel
+    EXPECT not player_has @brot
+    INPUT gib brot berthold
+    OUTPUT hast kein Brot bei dir
+
+TEST berthold_quellwasser_wird_zurueckgegeben
+    : goto #alchemisten_zelle
+    : set $$berthold_befreit true
+    : player_take @quellwasser
+    INPUT gib quellwasser berthold
+    OUTPUT bewahr das für das Gegengift auf
+    EXPECT player_has @quellwasser
+    EXPECT not $$berthold_versorgt
+
+TEST baron_heilen_mit_und_ohne_gegengift
+    : goto #rittersaal
+    INPUT heile baron
+    OUTPUT besitzt noch kein Gegengift
+    EXPECT not $$baron_geheilt
+    : player_take @gegengift
+    INPUT heile baron
+    OUTPUT schlägt Baron Konrad tief atmend die Augen auf
+    EXPECT $$baron_geheilt
+    EXPECT not player_has @gegengift
+    INPUT heile baron
+    OUTPUT bereits vollständig geheilt
+
+TEST baron_gegengift_geben_und_sprechen
+    : goto #rittersaal
+    INPUT sprich baron
+    OUTPUT Schwarze Schlaf hält ihn fest umklammert
+    : player_take @gegengift
+    : set $$berthold_befreit true
+    INPUT gib gegengift baron
+    EXPECT $$baron_geheilt
+    INPUT sprich baron
+    OUTPUT hast mir das Leben gerettet, treuer Lukas
+    OUTPUT meinen guten Hofalchemisten Berthold befreit hast
+
+TEST baron_zeige_beweise_vor_und_nach_heilung
+    : goto #rittersaal
+    : player_take @kelch
+    INPUT zeige kelch baron
+    OUTPUT schlafende Baron kann nichts erkennen
+    : player_take @gegengift
+    INPUT heile baron
+    INPUT zeige kelch baron
+    OUTPUT damit nageln wir Malachar vor allen Zeugen fest
+
+TEST wandteppich_verbirgt_rabenstatue
+    : goto #rittersaal
+    INPUT oeffne wandteppich
+    OUTPUT Nische mit einer lebensgroßen steinernen Rabenstatue
+    INPUT untersuche rabenstatue
+    OUTPUT achteckige Vertiefung
+    OUTPUT Namen Roms
+    EXPECT $$wissen_krypta
+
+TEST geheimweg_via_corvus_und_norden_blockiert_vorher
+    : goto #rittersaal
+    INPUT norden
+    OUTPUT Erst muss der geheime Mechanismus der Statue ausgelöst werden
+    EXPECT = "#rittersaal" $_room
+    INPUT sprich corvus
+    OUTPUT CORVUS
+    EXPECT $$geheimweg_offen
+    INPUT norden
+    OUTPUT Ahnenkrypta
+    EXPECT = "#krypta" $_room
+
+TEST geheimweg_via_wappenring_und_runenstein
+    : goto #rittersaal
+    INPUT benutze wappenring mit rabenstatue
+    OUTPUT hast den Wappenring nicht bei dir
+    : player_take @wappenring
+    INPUT benutze wappenring mit rabenstatue
+    OUTPUT drückst den goldenen Wappenring des Kastellans in die Vertiefung
+    EXPECT $$geheimweg_offen
+    INPUT benutze wappenring mit rabenstatue
+    OUTPUT Geheimgang ist bereits offen
+
+TEST geheimweg_via_runenstein
+    : goto #rittersaal
+    : player_take @runenstein
+    INPUT druecke runenstein an rabenstatue
+    OUTPUT setzt den achteckigen schwarzen Runenstein
+    EXPECT $$geheimweg_offen
+
+TEST falsches_losungswort_verhallt
+    : goto #rittersaal
+    INPUT sprich aquila
+    OUTPUT verhallen im Saal, ohne dass sich der Mechanismus rührt
+    EXPECT not $$geheimweg_offen

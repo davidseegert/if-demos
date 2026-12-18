@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Curse of Castle Rabenstein</title>
+    <style>
+        body { margin: 0 0 4.5em 0; padding: 1em; }
+        #output { white-space: pre-wrap; }
+        #output img { display: block; max-width: 100%; height: auto; margin: 0.75em 0; }
+        #controls { position: fixed; bottom: 0; left: 0; right: 0; padding: 0.5em 1em; background: Canvas; }
+        #controls form { display: flex; gap: 0.5em; }
+        #controls input { flex: 1; }
+        #choices { display: flex; flex-wrap: wrap; gap: 0.5em; margin-bottom: 0.5em; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div id="output"></div>
+    <div id="controls">
+        <div id="choices" class="hidden"></div>
+        <form id="form">
+            <input type="text" id="input" autocomplete="off" placeholder="Enter command..." />
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script>
+        (async function () {
+            const output = document.getElementById('output');
+            const choicesEl = document.getElementById('choices');
+            const form = document.getElementById('form');
+            const input = document.getElementById('input');
+
+            // Safe localStorage fallback for strict file:// browser profiles
+            try {
+                const testKey = '__if_ls_test__';
+                window.localStorage.setItem(testKey, '1');
+                window.localStorage.removeItem(testKey);
+            } catch (_) {
+                const mem = Object.create(null);
+                Object.defineProperty(window, 'localStorage', {
+                    value: {
+                        getItem: (k) => (k in mem ? mem[k] : null),
+                        setItem: (k, v) => { mem[k] = String(v); },
+                        removeItem: (k) => { delete mem[k]; },
+                        key: (i) => Object.keys(mem)[i] ?? null,
+                        get length() { return Object.keys(mem).length; }
+                    }
+                });
+            }
+
+            let sendFn = null;
+            let lastChoicesJson = '';
+            let activeBoldEl = null;
+            let activePreEl = null;
+
+            function scrollToBottom() {
+                window.scrollTo(0, document.body.scrollHeight);
+            }
+
+            function appendText(text) {
+                const target = activePreEl || output;
+                target.appendChild(document.createTextNode(text));
+                scrollToBottom();
+            }
+
+            function appendSegment(text) {
+                if (!text) return;
+                const target = activePreEl || activeBoldEl || output;
+                target.appendChild(document.createTextNode(text));
+                scrollToBottom();
+            }
+
+            function openBold() {
+                if (!activeBoldEl) {
+                    activeBoldEl = document.createElement('strong');
+                    output.appendChild(activeBoldEl);
+                }
+            }
+
+            function closeBold() {
+                activeBoldEl = null;
+            }
+
+            function appendFormattedChunk(line, addNewline) {
+                const tagRe = /\[\[([^\]]*)\]\]/g;
+                let lastIdx = 0;
+                let match;
+                while ((match = tagRe.exec(line)) !== null) {
+                    if (match.index > lastIdx) {
+                        appendSegment(line.slice(lastIdx, match.index));
+                    }
+                    const inner = match[1].trim();
+                    const cmd = inner.toUpperCase();
+                    if (cmd === 'B') {
+                        openBold();
+                    } else if (cmd === '/B') {
+                        closeBold();
+                    } else if (inner) {
+                        handleControl(match[0]);
+                    }
+                    lastIdx = tagRe.lastIndex;
+                }
+                if (lastIdx < line.length) {
+                    appendSegment(line.slice(lastIdx));
+                }
+                if (addNewline) {
+                    closeBold();
+                    appendText('\n');
+                }
+            }
+
+            function appendImage(src) {
+                const img = document.createElement('img');
+                img.src = src.replace(/['"]+/g, '');
+                img.alt = '';
+                img.addEventListener('load', scrollToBottom);
+                output.appendChild(img);
+                scrollToBottom();
+            }
+
+            function handleControl(trimmed) {
+                const inner = trimmed.slice(2, -2).trim();
+                if (!inner) return;
+                const parts = inner.split(/\s+/);
+                const cmd = parts[0].toUpperCase();
+                if (cmd === 'B') {
+                    openBold();
+                } else if (cmd === '/B') {
+                    closeBold();
+                } else if (cmd === 'IMAGE' && parts.length >= 2) {
+                    appendImage(parts[1]);
+                } else if (cmd === 'PASSWORD_MODE') {
+                    input.type = 'password';
+                    input.placeholder = 'Passwort...';
+                } else if (cmd === 'PRE_START') {
+                    if (!activePreEl) {
+                        activePreEl = document.createElement('pre');
+                        activePreEl.className = 'if-pre';
+                        output.appendChild(activePreEl);
+                        scrollToBottom();
+                    }
+                } else if (cmd === 'PRE_END') {
+                    activePreEl = null;
+                }
+            }
+
+            function handleOutput(text) {
+                if (!text) return;
+                if (text.endsWith('> ')) {
+                    text = text.slice(0, -2);
+                } else if (text.endsWith('>')) {
+                    text = text.slice(0, -1);
+                }
+                const lines = text.split('\n');
+                lines.forEach((line, idx) => {
+                    const trimmed = line.trim();
+                    if (/^\[\[[^\]]+\]\]$/.test(trimmed)) {
+                        handleControl(trimmed);
+                        return;
+                    }
+                    if (idx < lines.length - 1) {
+                        appendFormattedChunk(line, true);
+                    } else if (line) {
+                        appendFormattedChunk(line, false);
+                    }
+                });
+            }
+
+            function clearChoices() {
+                choicesEl.innerHTML = '';
+                choicesEl.classList.add('hidden');
+                form.classList.remove('hidden');
+                lastChoicesJson = '';
+            }
+
+            function renderChoices(options) {
+                if (!options || options.length === 0) {
+                    clearChoices();
+                    return;
+                }
+                const json = JSON.stringify(options);
+                if (json === lastChoicesJson) return;
+                lastChoicesJson = json;
+
+                choicesEl.innerHTML = '';
+                options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = opt.label || opt.text;
+                    btn.addEventListener('click', () => {
+                        const val = opt.key;
+                        clearChoices();
+                        appendText('> ' + val + '\n');
+                        if (sendFn) sendFn(val);
+                    });
+                    choicesEl.appendChild(btn);
+                });
+                choicesEl.classList.remove('hidden');
+                scrollToBottom();
+            }
+
+            window.renderChoices = renderChoices;
+            window.clearChoices = clearChoices;
+
+            function submitCommand(val) {
+                clearChoices();
+                const displayVal = (input.type === 'password') ? '********' : val;
+                appendText('> ' + displayVal + '\n');
+                input.type = 'text';
+                input.placeholder = 'Befehl eingeben...';
+                if (sendFn) sendFn(val);
+            }
+
+            const commandHistory = [];
+            let historyIndex = -1;
+            let historyDraft = '';
+
+            function recordHistory(val) {
+                if (val && val.trim() !== '') {
+                    commandHistory.push(val);
+                }
+                historyIndex = -1;
+                historyDraft = '';
+            }
+
+            function moveCaretToEnd() {
+                try {
+                    if (typeof input.setSelectionRange === 'function') {
+                        input.setSelectionRange(input.value.length, input.value.length);
+                    }
+                } catch (_) { }
+            }
+
+            input.addEventListener('keydown', (e) => {
+                const isUp = e.key === 'ArrowUp' || e.keyCode === 38;
+                const isDown = e.key === 'ArrowDown' || e.keyCode === 40;
+                if (!isUp && !isDown) return;
+                if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+                if (input.type === 'password') return;
+                e.preventDefault();
+                if (isUp) {
+                    if (commandHistory.length === 0 || historyIndex >= commandHistory.length - 1) return;
+                    if (historyIndex === -1) {
+                        historyDraft = input.value;
+                    }
+                    historyIndex++;
+                    input.value = commandHistory[commandHistory.length - 1 - historyIndex];
+                    moveCaretToEnd();
+                } else {
+                    if (historyIndex === -1) return;
+                    if (historyIndex === 0) {
+                        historyIndex = -1;
+                        input.value = historyDraft;
+                    } else {
+                        historyIndex--;
+                        input.value = commandHistory[commandHistory.length - 1 - historyIndex];
+                    }
+                    moveCaretToEnd();
+                }
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const val = input.value;
+                const isPassword = input.type === 'password';
+                input.value = '';
+                if (!isPassword) {
+                    recordHistory(val);
+                }
+                submitCommand(val);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    input.focus();
+                }
+            });
+            input.focus();
+
+            function loadScript(src) {
+                return new Promise((resolve, reject) => {
+                    const s = document.createElement('script');
+                    s.src = src;
+                    s.onload = resolve;
+                    s.onerror = reject;
+                    document.head.appendChild(s);
+                });
+            }
+
+            function decodeBase64(b64) {
+                const bin = atob(b64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) {
+                    bytes[i] = bin.charCodeAt(i);
+                }
+                return bytes;
+            }
+
+            async function startWasmFromBytes(bytes) {
+                const go = new Go();
+                const result = await WebAssembly.instantiate(bytes, go.importObject);
+                go.run(result.instance);
+                sendFn = (val) => wasmSendInput(val);
+                wasmInit(handleOutput, renderChoices, clearChoices);
+            }
+
+            const isFile = location.protocol === 'file:';
+            let wasmReady = false;
+
+            if (isFile) {
+                try {
+                    await loadScript('wasm_exec.js');
+                    await loadScript('if-wasm.b64.js');
+                    if (typeof Go === 'function' && typeof window.IF_WASM_B64 === 'string') {
+                        await startWasmFromBytes(decodeBase64(window.IF_WASM_B64));
+                        window.IF_WASM_B64 = null;
+                        wasmReady = true;
+                    }
+                } catch (err) {
+                    appendText('Fehler beim Laden der lokalen WASM-Version: ' + err + '\n');
+                }
+                if (!wasmReady) {
+                    appendText('Bitte wasm-dist/index.html öffnen oder ./rabenstein-server starten.\n');
+                }
+                return;
+            }
+
+            // HTTP(S): prefer streaming WASM if present, otherwise use HTTP server API
+            try {
+                await loadScript('wasm_exec.js');
+                const resp = await fetch('if-wasm.wasm');
+                if (resp.ok && typeof Go === 'function') {
+                    const go = new Go();
+                    let result;
+                    if (WebAssembly.instantiateStreaming) {
+                        try {
+                            result = await WebAssembly.instantiateStreaming(resp, go.importObject);
+                        } catch (_) {
+                            const bytes = await (await fetch('if-wasm.wasm')).arrayBuffer();
+                            result = await WebAssembly.instantiate(bytes, go.importObject);
+                        }
+                    } else {
+                        const bytes = await resp.arrayBuffer();
+                        result = await WebAssembly.instantiate(bytes, go.importObject);
+                    }
+                    go.run(result.instance);
+                    sendFn = (val) => wasmSendInput(val);
+                    wasmInit(handleOutput, renderChoices, clearChoices);
+                    wasmReady = true;
+                }
+            } catch (_) {
+                wasmReady = false;
+            }
+
+            if (!wasmReady) {
+                sendFn = async (val) => {
+                    await fetch('/api/input', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ input: val })
+                    });
+                };
+
+                async function poll() {
+                    try {
+                        const [outRes, choicesRes] = await Promise.all([
+                            fetch('/api/output'),
+                            fetch('/api/choices')
+                        ]);
+                        const parts = await outRes.json();
+                        if (parts && parts.length > 0) {
+                            handleOutput(parts.join(''));
+                        }
+                        const choices = await choicesRes.json();
+                        if (choices && choices.length > 0) {
+                            renderChoices(choices);
+                        } else if (lastChoicesJson) {
+                            clearChoices();
+                        }
+                    } catch (_) { }
+                    setTimeout(poll, 200);
+                }
+                poll();
+            }
+        })();
+    </script>
+</body>
+</html>

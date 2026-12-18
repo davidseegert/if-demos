@@ -1,0 +1,69 @@
+^ frage_anselm
+    ' Bruder Anselm in der Klosterruine St. Severin.
+
+    ? = &thema "anselm"
+        Bruder Anselm faltet die Hände: »Ich bin der letzte Hüter von St. Severin. Hier bewahre ich die alten Chroniken und bete für dieses gequälte Tal.«
+    ~ = &thema "baron"
+        : set $wissen_mondkraut true
+        »Baron Konrad stammt aus altem Geschlecht; sein Haus trägt den Raben seit Graf Raban. Malachar hat ihn mit Schattenlilie vergiftet. Nur ein Gegengift aus Mondkraut und einem reinen Trägerstoff kann ihn retten.«
+    ~ = &thema "malachar"
+        »Er ist ein Mann voller Hochmut und schwarzer Künste. Er verlangt nach dem Rabensiegel, doch dieses Kleinod schützt nur die rechtmäßigen Ahnen und die Getreuen des Hauses.«
+    ~ = &thema "berthold"
+        »Meister Berthold ist ein frommer Gelehrter. Er studierte einst hier die Kräuterchroniken. Ich bete, dass er noch lebt und du ihn findest.«
+    ~ = &thema "albrecht"
+        »Albrecht war ein treuer Hüter der Burg. Ich segnete seine Tochter Clara, bevor sie heimging. Ich weiß, wie sehr er unter ihrem Verlust leidet.«
+    ~ = &thema "clara"
+        »Clara ruht auf dem Dorffriedhof östlich von hier. Sie war ein sanftes Mädchen. Entzünde ihr eine Kerze, wenn du kannst, Lukas.«
+    ~ = &thema "kastellan"
+        »Wolfram ist ein Ehrenmann. Er hielt die Burg zusammen, als Malachar sie mit Lügen und Furcht überzog.«
+    ~ = &thema "torwache"
+        »Halvar? Ein junger Wachmann, den ich kaum kenne. Man sagt, er habe ein weiches Herz und eine Schwäche für Wein.«
+    ~ = &thema "wirt"
+        »Gregor ist ein weltlicher Mann, aber gastfreundlich. Sein Gewürzwein könnte so manchen Sünder erwärmen — und manchen Wächter bestechen.«
+    ~ = &thema "schmied"
+        »Wieland ist ein ehrbarer Handwerker. Seine Klingen dienten nie dem Unrecht, solange er sie mit eigener Hand schmiedete.«
+    ~ = &thema "mara"
+        »Die Müllerin Mara versorgt das Tal mit Brot. Ihr Vater war ein gottesfürchtiger Mann, der oft am Kloster betete.«
+    ~ = &thema "martha"
+        »Die Küchenmagd der Burg ist mir nur vom Hörensagen bekannt. Sie soll erschrocken sein über das, was sie in jener Nacht sah. Vielleicht kann sie Zeugnis ablegen.«
+    ~ = &thema "fremder"
+        »Einen Boten der Inquisition kenne ich nicht persönlich. Doch Malachars Leute tragen das Siegel des Raben und trauen keinem Wort.«
+    ~ = &thema "geruecht"
+        »Die Chroniken berichten, dass der Blutbann nur durch geweihtes Silber, fressende Säure, alchemistisches Feueröl oder die rechtmäßige Macht von Baron und Garde gebrochen werden kann. Auch eine lückenlose Beweiskette vermag ihn zu erschüttern.«
+    ~ = &thema "wein"
+        »Ich trinke nur Wasser aus dem Klosterbrunnen. Zu viel Wein verwirrt den Geist und lässt den Menschen vergessen, was recht ist.«
+    ~ = &thema "passierschein"
+        »Ein Siegel Malachars ist weltliche Macht. Vor Gottes Gericht und den alten Ahnen wird es wenig gelten.«
+    ~ = &thema "rabensiegel"
+        »Das Rabensiegel ist ein Reichskleinod unseres Hauses. In unrechten Händen öffnet es dunkle Mächte. Nur die Ahnen können es tragen.«
+    ~ = &thema "krypta"
+        »Unter dem Rittersaal liegt die Ahnenkrypta; der Geheimweg hinter dem Wandteppich führt hinab. CORVUS ist der Name des Raben in der Sprache Roms.«
+    ~ = &thema "gegengift"
+        : set $wissen_katalysator true
+        »Mondkraut allein verflüchtigt sich in der Destille. Es bedarf eines reinen Trägerstoffs: Silberwurz-Tinktur aus der Kräuterhütte oder frisches Quellwasser aus dem Burghof.«
+    ~ = &thema "mondkraut"
+        »Mondkraut wächst im Finsterwald an der hohlen Eiche. Pflücke es im Schutz der Nacht, wie es sich für eine Gabe der Schöpfung ziemt.«
+    ~ = &thema "schattenlilie"
+        »Schattenlilie ist das Gift des Schwarzen Schlafes. Ihr Name klingt süß, doch sie raubt dem Menschen Licht und Stimme.«
+    ~ = &thema "silberkreuz"
+        »Das Silberkreuz aus dem Sarkophag des Abtes Severin muss am Altar geweiht werden. Dann ist es eine mächtige Waffe gegen Malachars Finsternis.«
+    ~ = &thema "kloster"
+        »St. Severin war einst eine blühende Abtei. Heute bin ich ihr letzter Hüter, und die Steine erinnern sich an mehr, als die Menschen glauben.«
+    ~ = &thema "chronik"
+        : set $wissen_geheimfach true
+        »Die alten Chroniken von St. Severin berichten von Graf Raban, der Burg Rabenstein unter den Schwingen des schwarzen Vogels gründete. Drei Zeichen bewahren die Ahnen: das Gold der Treue, der Stein des Abtes und der Name des Raben in der Sprache Roms. Die älteste Chronik der Schwarzen Schwingen ruht in der Burgbibliothek — hinter ihr soll ein Geheimfach verborgen sein.«
+    ~ = &thema "kerze"
+        »Die Wachskerze auf dem Altar brennt als Zeichen des Glaubens. Auf dem Dorffriedhof steht eine weitere Kerze auf Albrechts Tochter Clara Grab. Entzünde sie mit deiner Fackel oder einem Feuerstein, um dem alten Mann Frieden zu schenken.«
+    ~ = &thema "sarkophag"
+        ? $sarkophag_offen
+            »Der Sarkophag Abt Severins steht offen. Silberkreuz und Runenstein sind ans Licht gekommen — Glaube und Weisheit, die zusammengehören.«
+        ~
+            »In dem bemoosten Steinsarkophag an der Nordwand ruht Abt Severin, der erste Hüter unserer Abtei. Der Deckel ist zu schwer für bloße Hände; mit einem Brecheisen oder fressender Säure lässt er sich öffnen. Im Inneren sollen sein Silberkreuz und ein schwarzer Runenstein ruhen.«
+    ~ = &thema "friedhof"
+        »Der Dorffriedhof liegt gleich östlich hinter der niedrigen Pforte. Dort ruhen die Toten Rabentals — und die Gruft derer von Rabenstein.«
+    ~ = &thema "beweis"
+        »Zeugnisse menschlicher Schuld sind vergänglich, doch vor dem ganzen Tal können sie einen Verräter stürzen. Bewahre sie sorgfältig auf.«
+    ~ = &thema "burg"
+        »Die Burg Rabenstein wurde unter den Schwingen des schwarzen Vogels gegründet. Drei Zeichen bewahren ihre Ahnen: Gold der Treue, Stein des Abtes und der Name des Raben.«
+    ~
+        Bruder Anselm neigt den Kopf: »Davon weiß ich nichts Genaues, Lukas. Frag mich gern nach dem Sarkophag, der Krypta, dem Kloster, dem Friedhof, den Chroniken, der Kerze oder den Menschen im Tal.«

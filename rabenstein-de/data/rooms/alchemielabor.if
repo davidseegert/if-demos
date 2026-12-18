@@ -1,0 +1,393 @@
+$ _name "Turmzimmer des Alchemisten"
+[[B]]$_name [[/B]]
+[[IMAGE images/alchemielabor.jpg]]
+Überall im runden Turmgemach stehen Glaskolben, Mörser und getrocknete Kräuterbündel.
+Auf dem großen Arbeitstisch blubbert leise eine kupferne Alchemiedestille über einer Spiritusflamme. Daneben liegt ein aufgeschlagenes Rezeptbuch.
+An der Wand steht ein hohes Kräuterregal und am Boden eine schwere, eisenbeschlagene Truhe.
+? $truhe_offen
+    Der Deckel der Eisentruhe steht offen!
+    ? not player_has @brief
+        Darin liegt ein versiegelter Geheimbrief Malachars.
+    ? not player_has @giftphiole
+        ? not $saeure_gebraut
+            Neben dem Brief ruht eine grüne Giftphiole.
+\n
+Wege: Im WESTEN führt die Wendeltreppe hinab in den Burghof.
+
+! westen
+! zurueck
+! burghof
+! hof
+    : goto #burghof
+
+! braue gegengift
+! benutze mondkraut
+    ? $gegengift_gebraut
+        Du hast das Gegengift bereits erfolgreich destilliert.
+    ~ player_has @mondkraut
+        ? player_has @tinktur
+            Du gießt die goldene Silberwurz-Tinktur als Trägerstoff in den Glaskolben und fügst die silbrigen Mondkrautblätter hinzu. Binnen weniger Augenblicke steigt smaragdener Dampf auf und kondensiert zu einem leuchtend klaren Heiltrank!
+            : player_use @mondkraut
+            : player_use @tinktur
+            : player_take @gegengift
+            : set $gegengift_gebraut true
+        ~ player_has @quellwasser
+            Du füllst das kristallklare Quellwasser aus der Flasche in die Retorte und legst die frischen Mondkrautblätter hinein. Unter leisem Sieden bindet das reine Wasser die Essenz zu einer Phiole klaren Gegengifts!
+            : player_use @mondkraut
+            : player_use @quellwasser
+            : player_take @gegengift
+            : set $gegengift_gebraut true
+        ~
+            : set $wissen_katalysator true
+            Als du die Blätter des Mondkrauts prüfend über den heißen Kolben hältst, zuckst du zurück: Ohne einen reinen Trägerstoff würde das flüchtige Kraut bloß in der Hitze verpuffen! Erst mit Silberwurz-Tinktur oder reinem Quellwasser gelingt die Destillation.
+    ~
+        Um das Gegengift für Baron Konrad zu brauen, benötigst du frisches Mondkraut aus dem Finsterwald sowie einen reinen Trägerstoff!
+
+! benutze tinktur
+    ? $gegengift_gebraut
+        Du hast das Gegengift bereits erfolgreich destilliert.
+    ~ not player_has @tinktur
+        Du hast keine Silberwurz-Tinktur bei dir.
+    ~ not player_has @mondkraut
+        Um das Gegengift für Baron Konrad zu brauen, benötigst du frisches Mondkraut aus dem Finsterwald sowie einen reinen Trägerstoff!
+    ~
+        Du gießt die goldene Silberwurz-Tinktur als Trägerstoff in den Glaskolben und fügst die silbrigen Mondkrautblätter hinzu. Binnen weniger Augenblicke steigt smaragdener Dampf auf und kondensiert zu einem leuchtend klaren Heiltrank!
+        : player_use @mondkraut
+        : player_use @tinktur
+        : player_take @gegengift
+        : set $gegengift_gebraut true
+
+! benutze quellwasser
+    ? $gegengift_gebraut
+        Du hast das Gegengift bereits erfolgreich destilliert.
+    ~ not player_has @quellwasser
+        Du hast kein reines Quellwasser bei dir.
+    ~ not player_has @mondkraut
+        Um das Gegengift für Baron Konrad zu brauen, benötigst du frisches Mondkraut aus dem Finsterwald sowie einen reinen Trägerstoff!
+    ~
+        Du füllst das kristallklare Quellwasser aus der Flasche in die Retorte und legst die frischen Mondkrautblätter hinein. Unter leisem Sieden bindet das reine Wasser die Essenz zu einer Phiole klaren Gegengifts!
+        : player_use @mondkraut
+        : player_use @quellwasser
+        : player_take @gegengift
+        : set $gegengift_gebraut true
+
+! braue saeure
+! benutze schwefel
+! benutze giftphiole
+    ? $saeure_gebraut
+        Du hast die Vitriol-Ätzsäure bereits hergestellt.
+    ~ player_has @schwefel
+        ? player_has @giftphiole
+            Du schüttest das gelbe Schwefelpulver und das grüne Gift aus der Phiole zusammen in die Retorte. Unter stechendem Dampf entsteht eine brodelnde Phiole rauchender Vitriol-Ätzsäure!
+            Du steckst das säurefeste Tonfläschchen mit der Ätzsäure vorsichtig ein.
+            : player_use @schwefel
+            : player_use @giftphiole
+            : player_take @saeure
+            : set $saeure_gebraut true
+        ~
+            Dir fehlt neben dem Schwefel noch die grüne Giftphiole aus der verschlossenen Eisentruhe!
+    ~
+        Um die Ätzsäure herzustellen, benötigst du sowohl Schwefel aus dem Regal als auch die Giftphiole aus der Eisentruhe!
+
+@ rezeptbuch < tpl_dokument , altes aufgeschlagenes buch foliant alchemiebuch rezept
+    Ein in Schweinsleder gebundener Foliant deines alten Lehrmeisters Berthold.
+    ! untersuche
+    ! lies
+        : set $rezept_gelesen true
+        : set $wissen_mondkraut true
+        : set $wissen_katalysator true
+        Du liest die beiden mit roter Tinte markierten Rezepte:
+        1. »ELIXIER WIDER DEN SCHWARZEN SCHLAF (Gegengift): Man gebe ein Büschel echtes MONDKRAUT aus dem Finsterwald zusammen mit einem reinen Trägerstoff — entweder Silberwurz-Tinktur oder reinem Quellwasser — in die Destille.«
+        2. »VITRIOL-ÄTZSÄURE (Eisenfresser): Man mische gelben SCHWEFEL aus dem Regal mit konzentriertem Schlangengift in der Destille. Diese Säure zerfrisst selbst dickste Kerkerschlösser, brüchige Wände und dunkle Bannkreise!«
+
+@ arbeitstisch < tpl_gegenstand , grosser schwerer holztisch
+    Ein großer Arbeitstisch voller Glaskolben, Mörser und getrockneter Kräuterbündel.
+    ! untersuche
+        Auf dem Arbeitstisch blubbert die kupferne Alchemiedestille, daneben liegt das aufgeschlagene Rezeptbuch.
+
+@ regal < tpl_behaelter , hohes holzernes kraeuterregal schrank
+    Ein bis zur Decke reichendes Regal voller Tiegel und Gläser.
+    ! untersuche
+    ! durchsuche
+        Die meisten Gläser wurden von Malachars Schergen zerschlagen.
+        ? not player_has @schwefel
+            ? not $saeure_gebraut
+                In einem intakten Tontiegel findest du jedoch noch reines gelbes Schwefelpulver.
+            ~
+                Zwischen den Scherben ist nichts Brauchbares mehr übrig.
+        ~
+            Zwischen den Scherben ist nichts Brauchbares mehr übrig.
+
+@ schwefel < tpl_trank , gelbes schwefelpulver pulver
+    $ _name "Schwefel"
+    ? not player_has @schwefel
+        ? not $saeure_gebraut
+            Ein kleiner Tontiegel voll stechend riechendem, gelbem Schwefelpulver.
+    ! untersuche
+        Fein gemahlener alchemistischer Schwefel. Zusammen mit Gift lässt sich daraus an der Destille eine extrem starke Ätzsäure herstellen.
+    ! rieche
+        Ein beißender, vulkanischer Geruch nach Schwefel sticht dir in die Nase.
+    ! nimm
+        ? $saeure_gebraut
+            Du hast den Schwefel bereits für die Ätzsäure verbraucht.
+        ~ not player_has @schwefel
+            : player_take @schwefel
+            Du nimmst den Tiegel mit dem Schwefelpulver aus dem Regal.
+        ~
+            Du hast den Schwefel bereits eingesteckt.
+
+@ eisentruhe < tpl_behaelter , schwere verschlossene truhe kiste schatulle schloss
+    Eine massive Truhe aus Eichenholz und geschwärzten Eisenbändern.
+    ? not $truhe_offen
+        Sie ist mit einem komplizierten Schlangenschloss verriegelt.
+    ~
+        Sie ist aufgeschlossen.
+    ! untersuche
+        ? not $truhe_offen
+            Auf dem Schloss prangt das Schlangensymbol des Hofalchemisten. Ein passender Schlüssel — oder ein geschickter Sperrhaken — müsste hier greifen.
+        ~
+            Auf dem Samtboden der offenen Truhe liegt Raum für geheime Gegenstände.
+            ? not player_has @brief
+                Dort liegt ein vertraulicher Geheimbrief Malachars.
+            ? not player_has @giftphiole
+                ? not $saeure_gebraut
+                    Daneben ruht eine Phiole mit grüner Flüssigkeit.
+    ! oeffne
+    ! benutze rostschluessel
+    ! oeffne rostschluessel
+    ! benutze dietrich
+    ! oeffne dietrich
+    ! benutze wachschluessel
+    ! oeffne wachschluessel
+    ! benutze brecheisen
+    ! oeffne brecheisen
+    ! benutze saeure
+    ! oeffne saeure
+    ! brich
+        ? $truhe_offen
+            Die Eisentruhe ist bereits offen.
+        ~ player_has @rostschluessel
+            Du steckst den rostigen Eisenschlüssel aus dem Dorfbrunnen ins Schloss. Mit einem satten Klicken springt der Riegel auf! In der Truhe findest du einen belastenden Geheimbrief Malachars sowie eine grüne Giftphiole!
+            : set $truhe_offen true
+        ~ player_has @wachschluessel
+            Überraschend fügt sich Albrechts alter Wachmeisterschlüssel in das Schloss! Mit trockenem Knacken öffnet sich der Deckel und gibt einen Geheimbrief Malachars sowie eine grüne Giftphiole frei!
+            : set $truhe_offen true
+        ~ player_has @dietrich
+            Geschickt führst du den schmalen Dietrich in das Schlangenschloss ein und ertastest die Federn. Klick! Die Truhe springt auf und gibt einen Geheimbrief Malachars und eine grüne Giftphiole frei!
+            : set $truhe_offen true
+        ~ player_has @brecheisen
+            : set $truhe_offen true
+            Mit wuchtigem Ruck stemmst du das Brecheisen unter den Eisenbeschlag des Deckels, bis das Schlangenschloss ächzend nachgibt! Darin liegen Malachars Geheimbrief und eine grüne Giftphiole!
+        ~ player_has @saeure
+            : set $truhe_offen true
+            Ein Tropfen der fressenden Vitriol-Ätzsäure löst den Schlossriegel zischend auf! Die Truhe springt auf und gibt Malachars Geheimbrief sowie eine grüne Giftphiole frei!
+        ~
+            Die Truhe ist fest verschlossen. Das Schlangenschloss verlangt entweder nach dem Schlüssel des Hofalchemisten, einem Generalschlüssel der Wache, einem Dietrich oder grobem Werkzeug.
+    ! schliesse
+        Du lässt den schweren Deckel lieber offen, damit du alles im Blick behältst.
+
+@ brief < tpl_dokument , malacharbrief geheimbrief
+    $ _name "Geheimbrief"
+    ? $truhe_offen
+        ? not player_has @brief
+            Ein vertraulicher, mit schwarzem Wachs gesiegelter Brief aus Großinquisitor Malachars Hand.
+    ! untersuche
+    ! lies
+        ? not $truhe_offen
+            Hier liegt kein solcher Brief offen herum.
+        ~
+            Du liest die scharfe Handschrift: »An den Alchemisten: Sobald der Baron durch die Schattenlilie schläft, vollziehe ich um Mitternacht in der Krypta das Blutritual am Rabensiegel! Wer schweigt, lebt.«
+    ! nimm
+        ? not $truhe_offen
+            Die Truhe ist noch verschlossen.
+        ~ not player_has @brief
+            : player_take @brief
+            : set $brief_genommen true
+            Du faltest Malachars Geheimbrief zusammen und steckst ihn als Schriftstück ein.
+        ~
+            Du trägst den Geheimbrief bereits bei dir.
+
+@ giftphiole < tpl_trank , gruene phiole giftphiolen gift
+    $ _name "Giftphiole"
+    ? $truhe_offen
+        ? not player_has @giftphiole
+            ? not $saeure_gebraut
+                Eine versiegelte Glasphiole voll ätzendem, smaragdgrünem Schlangengift.
+    ! untersuche
+        Hochkonzentriertes Gift aus Malachars geheimer Sammlung. Zusammen mit Schwefel lässt sich daraus an der Destille eine eisenzerfressende Ätzsäure brauen.
+    ! nimm
+        ? $saeure_gebraut
+            Du hast die Giftphiole bereits für die Ätzsäure verbraucht.
+        ~ $truhe_offen
+            ? not player_has @giftphiole
+                : player_take @giftphiole
+                Vorsichtig nimmst du die grüne Giftphiole aus der Eisentruhe.
+            ~
+                Du trägst die Giftphiole bereits bei dir.
+        ~
+            Du musst zuerst die Eisentruhe öffnen.
+
+@ destille < tpl_behaelter , kupferne alchemiedestille apparatur kolben brenner
+@ spiritusflamme
+    Eine kunstvolle Apparatur aus Kupferrohren, Retorten und einem brennenden Spiritusbrenner.
+    ! untersuche
+        Die Destille ist betriebsbereit. In ihren Retorten lässt sich ein Gegengift aus Mondkraut samt reinem Trägerstoff destillieren — oder eine beißende Ätzsäure aus Schwefel und Gift.
+    ! braue gegengift
+    ! benutze mondkraut
+        ? $gegengift_gebraut
+            Du hast das Gegengift bereits erfolgreich destilliert.
+        ~ player_has @mondkraut
+            ? player_has @tinktur
+                Du gibst Silberwurz-Tinktur und die silbrigen Blätter des Mondkrauts zusammen in den Glaskolben der Destille. Binnen weniger Augenblicke kondensiert der Sud in einer Kristallphiole zu einem leuchtend klaren Heiltrank!
+                : player_use @mondkraut
+                : player_use @tinktur
+                : player_take @gegengift
+                : set $gegengift_gebraut true
+            ~ player_has @quellwasser
+                Du gießt das klare Quellwasser zu den Mondkrautblättern in die Retorte. Unter leisem Dampf entsteht ein reiner, silbrig glänzender Heiltrank!
+                : player_use @mondkraut
+                : player_use @quellwasser
+                : player_take @gegengift
+                : set $gegengift_gebraut true
+            ~
+                : set $wissen_katalysator true
+                Mondkraut allein verflüchtigt sich zu schnell über der Flamme! Du brauchst zuerst einen reinen Trägerstoff — Silberwurz-Tinktur oder klares Quellwasser.
+        ~
+            Um das Gegengift für Baron Konrad zu brauen, benötigst du frisches Mondkraut aus dem Finsterwald und einen reinen Trägerstoff!
+    ! benutze tinktur
+        ? $gegengift_gebraut
+            Du hast das Gegengift bereits erfolgreich destilliert.
+        ~ not player_has @tinktur
+            Du hast keine Silberwurz-Tinktur bei dir.
+        ~ not player_has @mondkraut
+            Um das Gegengift für Baron Konrad zu brauen, benötigst du frisches Mondkraut aus dem Finsterwald und einen reinen Trägerstoff!
+        ~
+            Du gibst Silberwurz-Tinktur und die silbrigen Blätter des Mondkrauts zusammen in den Glaskolben der Destille. Binnen weniger Augenblicke kondensiert der Sud in einer Kristallphiole zu einem leuchtend klaren Heiltrank!
+            : player_use @mondkraut
+            : player_use @tinktur
+            : player_take @gegengift
+            : set $gegengift_gebraut true
+    ! benutze quellwasser
+        ? $gegengift_gebraut
+            Du hast das Gegengift bereits erfolgreich destilliert.
+        ~ not player_has @quellwasser
+            Du hast kein reines Quellwasser bei dir.
+        ~ not player_has @mondkraut
+            Um das Gegengift für Baron Konrad zu brauen, benötigst du frisches Mondkraut aus dem Finsterwald und einen reinen Trägerstoff!
+        ~
+            Du gießt das klare Quellwasser zu den Mondkrautblättern in die Retorte. Unter leisem Dampf entsteht ein reiner, silbrig glänzender Heiltrank!
+            : player_use @mondkraut
+            : player_use @quellwasser
+            : player_take @gegengift
+            : set $gegengift_gebraut true
+    ! braue saeure
+    ! benutze schwefel
+    ! benutze giftphiole
+        ? $saeure_gebraut
+            Du hast die Vitriol-Ätzsäure bereits hergestellt.
+        ~ player_has @schwefel
+            ? player_has @giftphiole
+                Du schüttest das gelbe Schwefelpulver und das grüne Gift aus der Phiole zusammen in die Retorte. Unter stechendem Dampf entsteht eine brodelnde Phiole rauchender Vitriol-Ätzsäure!
+                Du steckst das säurefeste Tonfläschchen mit der Ätzsäure vorsichtig ein.
+                : player_use @schwefel
+                : player_use @giftphiole
+                : player_take @saeure
+                : set $saeure_gebraut true
+            ~
+                Dir fehlt neben dem Schwefel noch die grüne Giftphiole aus der verschlossenen Eisentruhe!
+        ~
+            Um die Ätzsäure herzustellen, benötigst du sowohl Schwefel aus dem Regal als auch die Giftphiole aus der Eisentruhe!
+    ! braue
+    ! benutze
+        > Was möchtest du an der Alchemiedestille brauen?
+            0 Elixier wider den Schwarzen Schlaf (Gegengift) ? not $gegengift_gebraut
+                ? and player_has @mondkraut player_has @tinktur
+                    : player_use @mondkraut
+                    : player_use @tinktur
+                    : player_take @gegengift
+                    : set $gegengift_gebraut true
+                    Du destillierst Mondkraut und Silberwurz-Tinktur zu einem leuchtend klaren Gegengift!
+                ~ and player_has @mondkraut player_has @quellwasser
+                    : player_use @mondkraut
+                    : player_use @quellwasser
+                    : player_take @gegengift
+                    : set $gegengift_gebraut true
+                    Du destillierst Mondkraut und reines Quellwasser zu einer Phiole klaren Gegengifts!
+                ~ player_has @mondkraut
+                    : set $wissen_katalysator true
+                    Mondkraut allein verfliegt in der Hitze! Dir fehlt noch Silberwurz-Tinktur oder klares Quellwasser als Trägerstoff.
+                ~
+                    Dir fehlt das Mondkraut aus dem Finsterwald.
+            0 Vitriol-Ätzsäure (Eisenfresser) ? not $saeure_gebraut
+                ? and player_has @schwefel player_has @giftphiole
+                    : player_use @schwefel
+                    : player_use @giftphiole
+                    : player_take @saeure
+                    : set $saeure_gebraut true
+                    Unter stechendem Dampf entsteht aus Schwefel und Schlangengift eine rauchende Phiole Vitriol-Ätzsäure!
+                ~ player_has @schwefel
+                    Dir fehlt noch die grüne Giftphiole aus der Eisentruhe.
+                ~
+                    Dir fehlen Schwefelpulver aus dem Regal und die Giftphiole.
+            0 Nichts weiter
+                Du trittst von der blubbernden Destille zurück.
+    ! entzuende
+        Die Spiritusflamme unter dem Kupferkolben brennt bereits ruhig und blau.
+
+@ gegengift < tpl_trank , klares leuchtendes heiltrank trank elixier medizin
+    $ _name "Gegengift"
+    ? player_has @gegengift
+        Eine Kristallphiole voll reinem, silbrig schimmerndem Mondkraut-Elixier.
+    ! untersuche
+        Das frisch destillierte Gegengift gegen den Schwarzen Schlaf. Nur Baron Konrad im Großen Rittersaal sollte es erhalten.
+    ! braue
+        ? $gegengift_gebraut
+            Du hast das Gegengift bereits erfolgreich destilliert.
+        ~ player_has @mondkraut
+            ? player_has @tinktur
+                Du gibst Silberwurz-Tinktur und die silbrigen Blätter des Mondkrauts zusammen in den Glaskolben der Destille. Binnen weniger Augenblicke kondensiert der Sud in einer Kristallphiole zu einem leuchtend klaren Heiltrank!
+                : player_use @mondkraut
+                : player_use @tinktur
+                : player_take @gegengift
+                : set $gegengift_gebraut true
+            ~ player_has @quellwasser
+                Du gießt das klare Quellwasser zu den Mondkrautblättern in die Retorte. Unter leisem Dampf entsteht ein reiner, silbrig glänzender Heiltrank!
+                : player_use @mondkraut
+                : player_use @quellwasser
+                : player_take @gegengift
+                : set $gegengift_gebraut true
+            ~
+                : set $wissen_katalysator true
+                Mondkraut allein verflüchtigt sich zu schnell über der Flamme! Du brauchst zuerst einen reinen Trägerstoff — Silberwurz-Tinktur oder klares Quellwasser.
+        ~
+            Um das Gegengift für Baron Konrad zu brauen, benötigst du frisches Mondkraut aus dem Finsterwald und einen reinen Trägerstoff!
+    ! rieche
+        Es duftet frisch nach Kräutern und reinem Quellwasser.
+    ! trinke
+        Du bist gesund — Baron Konrad im Rittersaal braucht diesen Heiltrank dringend!
+
+@ saeure < tpl_trank , rauchende aetzende aetztrank aetzsaeure vitriol
+    $ _name "Vitriol-Ätzsäure"
+    ? player_has @saeure
+        Ein dickwandiges Tonfläschchen voll rauchender Vitriol-Ätzsäure.
+    ! untersuche
+        Diese alchemistische Säure frisst sich mühelos durch Eisenriegel im Kerker, morsches Mauerwerk oder finstere Runenkreise und Blutaltäre!
+    ! braue
+        ? $saeure_gebraut
+            Du hast die Vitriol-Ätzsäure bereits hergestellt.
+        ~ player_has @schwefel
+            ? player_has @giftphiole
+                Du schüttest das gelbe Schwefelpulver und das grüne Gift aus der Phiole zusammen in die Retorte. Unter stechendem Dampf entsteht eine brodelnde Phiole rauchender Vitriol-Ätzsäure!
+                Du steckst das säurefeste Tonfläschchen mit der Ätzsäure vorsichtig ein.
+                : player_use @schwefel
+                : player_use @giftphiole
+                : player_take @saeure
+                : set $saeure_gebraut true
+            ~
+                Dir fehlt neben dem Schwefel noch die grüne Giftphiole aus der verschlossenen Eisentruhe!
+        ~
+            Um die Ätzsäure herzustellen, benötigst du sowohl Schwefel aus dem Regal als auch die Giftphiole aus der Eisentruhe!
+    ! rieche
+        Ein stechender, gefährlicher Geruch steigt aus dem Tonhals — bloß nicht zu tief einatmen!
+    ! trinke
+        Um Himmels willen! Das würde dir augenblicklich die Kehle zerfressen!

@@ -1,0 +1,69 @@
+^ ask_anselm
+    ' Brother Anselm in the abbey ruins of St. Severin.
+
+    ? = &topic "anselm"
+        Brother Anselm folds his hands: »I am the last keeper of St. Severin. Here I preserve the old chronicles and pray for this tormented valley.«
+    ~ = &topic "baron"
+        : set $know_moonherb true
+        »Baron Konrad comes of ancient lineage; his house has borne the raven since Count Raban. Malachar poisoned him with shadowlily. Only an antidote of moonherb and a pure carrier can save him.«
+    ~ = &topic "malachar"
+        »He is a man full of pride and dark arts. He covets the Raven Seal, yet that heirloom protects only the rightful ancestors and the loyal of the house.«
+    ~ = &topic "berthold"
+        »Master Berthold is a devout scholar. He once studied the herbal chronicles here. I pray he still lives and that you find him.«
+    ~ = &topic "albrecht"
+        »Albrecht was a faithful guardian of the castle. I blessed his daughter Clara before she passed away. I know how deeply he suffers from her loss.«
+    ~ = &topic "clara"
+        »Clara rests in the village graveyard east of here. She was a gentle girl. Light a candle for her if you can, Lukas.«
+    ~ = &topic "castellan"
+        »Wolfram is a man of honor. He held the castle together when Malachar covered it in lies and fear.«
+    ~ = &topic "gate_guard"
+        »Halvar? A young guardsman whom I scarcely know. They say he has a soft heart and a weakness for wine.«
+    ~ = &topic "innkeeper"
+        »Gregor is a worldly man, yet hospitable. His spiced wine could warm many a sinner — and bribe many a guard.«
+    ~ = &topic "smith"
+        »Wieland is an honorable craftsman. His blades never served injustice so long as he forged them with his own hand.«
+    ~ = &topic "mara"
+        »Miller Mara supplies the valley with bread. Her father was a God-fearing man who often prayed at the abbey.«
+    ~ = &topic "martha"
+        »The castle's kitchen maid is known to me only by hearsay. She is said to be terrified by what she saw that night. Perhaps she can bear witness.«
+    ~ = &topic "stranger"
+        »I do not know any messenger of the Inquisition personally. Yet Malachar's people wear the seal of the raven and trust no one's word.«
+    ~ = &topic "rumor"
+        »The chronicles tell that the blood ward can only be broken by consecrated silver, corrosive acid, alchemical fire oil, or the rightful power of Baron and guard. An airtight chain of proof can also shatter it.«
+    ~ = &topic "wine"
+        »I drink only water from the abbey well. Too much wine clouds the mind and makes men forget what is right.«
+    ~ = &topic "pass"
+        »A seal of Malachar is worldly power. Before God's judgment and the old ancestors it will count for little.«
+    ~ = &topic "raven_seal"
+        »The Raven Seal is a sacred heirloom of our house. In the wrong hands it unlocks dark powers. Only the ancestors may bear it.«
+    ~ = &topic "crypt"
+        »Beneath the Great Hall lies the ancestral crypt; the secret passage behind the tapestry leads down. CORVUS is the name of the raven in the tongue of Rome.«
+    ~ = &topic "antidote"
+        : set $know_catalyst true
+        »Moonherb evaporates alone in the alembic. It requires a pure carrier: silverroot tincture from the herb hut or fresh spring water from the courtyard.«
+    ~ = &topic "moonherb"
+        »Moonherb grows in the Darkwood by the hollow oak. Pick it under cover of night, as befits a gift of creation.«
+    ~ = &topic "shadowlily"
+        »Shadowlily is the poison of the Black Sleep. Its name sounds sweet, yet it robs a man of light and voice.«
+    ~ = &topic "silver_cross"
+        »The silver cross from Abbot Severin's sarcophagus must be blessed at the altar. Then it is a mighty weapon against Malachar's darkness.«
+    ~ = &topic "abbey"
+        »St. Severin was once a flourishing abbey. Today I am its last keeper, and the stones remember more than men believe.«
+    ~ = &topic "chronicle"
+        : set $know_secret_compartment true
+        »The old chronicles of St. Severin tell of Count Raban, who founded Castle Rabenstein beneath the wings of the black bird. Three signs guard the ancestors: the gold of loyalty, the stone of the abbot, and the name of the raven in the tongue of Rome. The oldest Chronicle of the Black Wings rests in the castle library — a secret compartment is said to be hidden behind it.«
+    ~ = &topic "candle"
+        »The wax candle on the altar burns as a sign of faith. In the village graveyard stands another candle on Albrecht's daughter Clara's grave. Light it with your torch or a flint to grant the old man peace.«
+    ~ = &topic "sarcophagus"
+        ? $sarcophagus_open
+            »Abbot Severin's sarcophagus stands open. Silver cross and runestone have come to light — faith and wisdom, which belong together.«
+        ~
+            »In the mossy stone sarcophagus by the north wall rests Abbot Severin, the first keeper of our abbey. The lid is too heavy for bare hands; with a crowbar or corrosive acid it can be opened. Inside are said to rest his silver cross and a black runestone.«
+    ~ = &topic "graveyard"
+        »The village graveyard lies just east beyond the low gate. There rest the dead of Rabental — and the tomb of the House of Rabenstein.«
+    ~ = &topic "proof"
+        »Testimonies of human guilt are fleeting, yet before the whole valley they can bring down a traitor. Guard them carefully.«
+    ~ = &topic "castle"
+        »Castle Rabenstein was founded beneath the wings of the black bird. Three signs guard its ancestors: gold of loyalty, stone of the abbot, and the name of the raven.«
+    ~
+        Brother Anselm bows his head: »I know nothing certain of that, Lukas. Feel free to ask me about the sarcophagus, the crypt, the abbey, the graveyard, the chronicles, the candle, or the people of the valley.«

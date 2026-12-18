@@ -1,0 +1,312 @@
+$ _name "Tavern »The Black Raven«"
+[[B]]$_name [[/B]]
+[[IMAGE images/schenke.jpg]]
+Thick pipe smoke and the scent of fried bacon and hot spiced wine greet you. In the hearth crackles a warm peat fire.
+Behind the heavy oak counter, Innkeeper Gregor polishes his mugs.
+In a dark corner sits a hooded stranger at an oak table; sticking out of his belt pouch is a sealed pass.
+\n
+Exits: To the EAST, the door leads back to the village square.
+
+! east
+! back
+! village square
+! village
+    : goto #village_square
+
+! light torch
+    ? player_has @torch
+        ? not $torch_lit
+            : set $torch_lit true
+            You hold your pitch torch briefly into the crackling peat fire of the hearth — at once it blazes brightly!
+        ~
+            Your pitch torch is already burning brightly.
+    ~
+        You are not carrying a torch.
+
+! buy wine
+    ? player_has @wine
+        You are already carrying a jug of spiced wine.
+    ~ $wine_bought
+        You have already bought the last jug of the good spiced wine.
+    ~ >= $silver 3
+        : set $silver - $silver 3
+        : set $wine_bought true
+        : player_take @wine
+        You pay 3 silver thalers and receive a fragrant jug of spiced wine from Innkeeper Gregor.
+    ~
+        You lack the necessary 3 silver thalers. Perhaps you can win some at the dice game!
+
+@ innkeeper < tpl_person , stout gregor bartender counter
+    A stocky man with a soot-stained apron and a watchful gaze.
+    ! examine
+        Innkeeper Gregor knows every rumor in the valley. Behind him stand jugs full of heavy, steaming spiced wine — a whole jug costs three silver thalers.
+    ! talk
+        : set $know_wine true
+        : set $know_spy true
+        Gregor leans conspiratorially over the counter:
+        »Dark times, Lukas! Up at the castle gate today, Halvar is standing watch — that fellow would gladly turn both eyes blind for a jug of my best spiced wine. A jug costs 3 silver thalers. And do you see that fellow in the corner? That's one of Malachar's messengers with a pass! If a little commotion suddenly breaks out in the tavern, he's bound to take his eyes off his pouch.«
+        \n
+        > What would you like to do with Innkeeper Gregor?
+            0 Buy a jug of spiced wine (3 silver thalers) ? and not player_has @wine not $wine_bought
+                ? >= $silver 3
+                    : set $silver - $silver 3
+                    : set $wine_bought true
+                    : player_take @wine
+                    You lay 3 silver thalers on the counter. Innkeeper Gregor draws you a heavy clay jug of steaming spiced wine and slides it over.
+                ~
+                    »A jug costs 3 silver thalers, lad! At best you could win a bit more silver at the dice game.«
+            0 Roll dice for silver thalers ? and < $dice_wins 3 >= $silver 1
+                > How much silver do you want to wager against Gregor?
+                    0 Bet 1 silver thaler
+                        : set $tmp_bet 1
+                    0 Bet 2 silver thalers ? >= $silver 2
+                        : set $tmp_bet 2
+                    0 Bet 3 silver thalers ? >= $silver 3
+                        : set $tmp_bet 3
+                : set $tmp_my_roll random 1 6
+                ? $dice_discovered
+                    : set $tmp_my_roll min 6 + 1 $tmp_my_roll
+                : set $tmp_innkeeper_roll random 1 6
+                The bone dice clatter across the oak wood: you roll a $tmp_my_roll .. , Innkeeper Gregor a $tmp_innkeeper_roll .. !
+                ? > $tmp_my_roll $tmp_innkeeper_roll
+                    : set $silver + $tmp_bet $silver
+                    : set $dice_wins + 1 $dice_wins
+                    : set $dice_won true
+                    »Confound it, you've got a lucky hand!« laughs Gregor and pays you $tmp_bet silver thalers.
+                ~ = $tmp_my_roll $tmp_innkeeper_roll
+                    »A tie! The silver stays on the table.«
+                ~
+                    : set $silver - $silver $tmp_bet
+                    »Lady Luck smiles on me this time, Lukas!« grunts Gregor and sweeps up your stake.
+            0 Ask the innkeeper to distract the messenger (2 silver thalers) ? not $spy_distracted
+                ? >= $silver 2
+                    : set $silver - $silver 2
+                    : set $spy_distracted true
+                    You secretly slip Gregor 2 silver thalers. With a loud crash, the innkeeper drops an entire tray of pewter tankards right beside the hearth! The hooded stranger spins around in alarm — his belt pouch on the table is now completely unguarded!
+                ~
+                    »For a 2 silver thaler tip, I'd gladly arrange a little mishap, Lukas!«
+            0 Ask about rumors in the valley
+                : set &topic "rumor"
+                : ask_innkeeper
+            0 Ask about the hooded messenger
+                : set &topic "stranger"
+                : ask_innkeeper
+            0 Ask about Halvar at the castle gate
+                : set &topic "gate_guard"
+                : ask_innkeeper
+            0 Nothing else
+                You nod to the innkeeper and step back from the counter.
+    ! buy wine
+    ! give silver
+        ? player_has @wine
+            You are already carrying a jug of spiced wine.
+        ~ $wine_bought
+            You have already bought the last jug of the good spiced wine.
+        ~ >= $silver 3
+            : set $silver - $silver 3
+            : set $wine_bought true
+            : player_take @wine
+            You pay 3 silver thalers and receive a fragrant jug of spiced wine.
+        ~
+            You lack the necessary 3 silver thalers. Perhaps you can win some at the dice game!
+    ! play
+        ? >= $dice_wins 3
+            Gregor waves it off laughing: »I'm not rolling dice against you again tonight!«
+        ~ < $silver 1
+            »You don't have a single silver thaler left to wager!«
+        ~
+            : set $tmp_my_roll random 1 6
+            ? $dice_discovered
+                : set $tmp_my_roll min 6 + 1 $tmp_my_roll
+            : set $tmp_innkeeper_roll random 1 6
+            You wager one silver thaler and roll a $tmp_my_roll against Gregor's $tmp_innkeeper_roll .. .
+            ? >= $tmp_my_roll $tmp_innkeeper_roll
+                : set $silver + 1 $silver
+                : set $dice_wins + 1 $dice_wins
+                : set $dice_won true
+                »You win!« mutters Gregor and slides a silver thaler to you.
+            ~
+                : set $silver - $silver 1
+                »This time the silver thaler goes to the house!« grins Gregor.
+    ! show letter
+    ! show charter
+    ! show dispatch
+        Gregor's eyes widen and he whispers hastily: »Put that away fast before the spy in the corner sees it! That's pure dynamite against Malachar!«
+    ! show chalice
+        Gregor sniffs briefly and shudders: »None of my wines smell that bitter! Someone mixed poison in there!«
+    ! give
+        »For 3 silver thalers I'll draw you a jug of hot spiced wine — and for 2 silver thalers I'll gladly arrange a little clatter by the hearth!«
+
+@ hearth < tpl_lightsource , crackling peat_fire fireplace
+    A wide chimney where peat and beechwood glow steadily.
+    ! examine
+        The heat of the peat fire warms the entire taproom. An unlit torch would catch fire here at once.
+    ! light
+    ! light torch
+    ! use torch
+        ? player_has @torch
+            ? not $torch_lit
+                : set $torch_lit true
+                You hold your pitch torch briefly to the blazing embers of the hearth. At once it burns brightly!
+            ~
+                Your pitch torch is already burning.
+        ~
+            You have no torch with you.
+    ! push
+    ! break
+    ! use crowbar
+    ! use oil_can
+        ? not $spy_distracted
+            : set $spy_distracted true
+            You poke vigorously into the burning peat, sending a whole shower of crackling sparks flying into the taproom! The hooded messenger leaps up in alarm and stares transfixed at the hearth — his belt pouch on the table is now unguarded!
+        ~
+            The messenger is still staring transfixed over at the hearth anyway.
+
+@ wine < tpl_potion , heavy jug spiced_wine wine_jug
+    $ _name "Spiced Wine"
+    A sealed clay jug full of hot red wine spiced with cloves and cinnamon.
+    ! examine
+        Innkeeper Gregor's famous spiced wine. The scent alone could make a frozen gate guard go soft.
+    ! smell
+        Cinnamon, cloves, honey, and heavy red wine rise warmly to your nose.
+    ! buy
+    ! give silver
+        ? player_has @wine
+            You are already carrying a jug of spiced wine.
+        ~ $wine_bought
+            You have already bought the last jug of the good spiced wine.
+        ~ >= $silver 3
+            : set $silver - $silver 3
+            : set $wine_bought true
+            : player_take @wine
+            You pay 3 silver thalers and receive a fragrant jug of spiced wine from Innkeeper Gregor.
+        ~
+            You lack the necessary 3 silver thalers.
+    ! take
+        ? player_has @wine
+            You already have the spiced wine in your pack.
+        ~
+            The spiced wine belongs to the innkeeper — without payment, Gregor won't part with the jug.
+    ! drink
+        Better not! You may still need this fine brew as a bribe for the gate guard.
+
+@ stranger < tpl_person , hooded spy messenger hooded_man
+    A gaunt man in black Inquisition garb.
+    ! examine
+        He wears the black raven ring of the Inquisition.
+        ? not $spy_distracted
+            He guards his belt pouch with the pass with a suspicious eye.
+        ~
+            He is distracted by the commotion at the hearth!
+            ? not player_has @pass
+                The pass sticks out within easy reach from his pouch on the bench.
+    ! listen
+        Under his hood, he mutters curses about the wet, cold weather and the delayed mercenaries in the pass.
+    ! smell
+        A cheap scent of wax and stable reek clings to his damp cloak.
+    ! talk
+        »Be off, peasant lout!« hisses the messenger. »I am awaiting orders from His Grace Malachar.«
+    ! search
+        ? not $spy_distracted
+            As you step too close, he glares at you menacingly and lays a hand on his dagger.
+        ~ not player_has @pass
+            Now that he is looking away, you can easily reach for the pass.
+        ~
+            You do not want to risk taking anything more from him than the purloined pass.
+    ! fight
+        Starting a brawl here in the tavern would alert the village watch at once. Cunning is wiser than force here!
+    ! show pass
+        ? player_has @pass
+            You wisely keep the pass hidden — waving the messenger's own document under his nose would be most foolish!
+    ! give wine
+        ? player_has @wine
+            ? not $spy_distracted
+                : set $spy_distracted true
+                You step up to the table in a friendly manner and offer your jug for a toast — while he sniffs suspiciously and turns aside, his gaze finally slips away from the belt pouch! (You keep a firm grip on your good jug.)
+            ~
+                The messenger is already distracted.
+        ~
+            You have no jug of wine with you.
+    ! give
+        The sinister messenger snorts contemptuously: »Begone! I do not deal with rabble.«
+
+@ table < tpl_container , heavy oak_table
+    A scarred oak table in the dim corner of the tavern.
+    ! examine
+        On the table lie two worn bone dice.
+        ? not $pass_taken
+            At the edge of the bench lies the messenger's pouch with the pass.
+    ! play
+        ? >= $dice_wins 3
+            Gregor calls over from the counter: »Enough dice for today, Lukas!«
+        ~ < $silver 1
+            You have not a single silver thaler left to wager.
+        ~
+            : set $tmp_my_roll random 1 6
+            ? $dice_discovered
+                : set $tmp_my_roll min 6 + 1 $tmp_my_roll
+            : set $tmp_innkeeper_roll random 1 6
+            You roll the bone dice across the scarred oak against the innkeeper: a $tmp_my_roll against Gregor's $tmp_innkeeper_roll .. !
+            ? >= $tmp_my_roll $tmp_innkeeper_roll
+                : set $silver + 1 $silver
+                : set $dice_wins + 1 $dice_wins
+                : set $dice_won true
+                »You win!« calls Gregor laughing and tosses you a silver thaler.
+            ~
+                : set $silver - $silver 1
+                »That one goes to the house!« grins Gregor and pockets a silver thaler.
+    ! break
+    ! push
+    ! use
+        ? not $spy_distracted
+            You intentionally bump hard against the table, knocking over the messenger's mug! Cursing, the messenger leaps up to wipe his cloak — his belt pouch with the pass lies exposed for a moment!
+            : set $spy_distracted true
+        ~
+            The messenger is already distracted.
+
+@ dice < tpl_item , bone_dice
+    $ _name "Bone Dice"
+    Two smoothly worn bone dice on the oak table.
+    ! examine
+    ! touch
+        ? not $dice_discovered
+            : set $dice_discovered true
+            As you weigh the dice carefully between your fingers, you notice that one of them is lightly weighted with lead on the side opposite the six! This small advantage could help you when playing against Gregor.
+        ~
+            You already know the little secret of this weighted die.
+    ! play
+        ? >= $dice_wins 3
+            »Three times in a row is enough!« Gregor waves you off.
+        ~ < $silver 1
+            You lack a silver thaler for the wager.
+        ~
+            : set $tmp_my_roll random 1 6
+            ? $dice_discovered
+                : set $tmp_my_roll min 6 + 1 $tmp_my_roll
+            : set $tmp_innkeeper_roll random 1 6
+            The bone dice roll — you show a $tmp_my_roll against Gregor's $tmp_innkeeper_roll .. !
+            ? >= $tmp_my_roll $tmp_innkeeper_roll
+                : set $silver + 1 $silver
+                : set $dice_wins + 1 $dice_wins
+                : set $dice_won true
+                Gregor pays you a silver thaler with a chuckle!
+            ~
+                : set $silver - $silver 1
+                This time Gregor wins a silver thaler.
+
+@ pass < tpl_document , sealed permit document safe_conduct
+    $ _name "Pass"
+    ? not $pass_taken
+        A parchment stamped with the red wax seal of the Inquisition.
+    ! examine
+    ! read
+        An official warrant bearing Grand Inquisitor Malachar's signature: »The bearer of this letter is to be granted unhindered entry into Castle Rabenstein at any hour.«
+    ! take
+        ? player_has @pass
+            You have long since pocketed the pass.
+        ~ $spy_distracted
+            : player_take @pass
+            : set $pass_taken true
+            With nimble fingers you draw the sealed pass from the distracted messenger's pouch and slip it beneath your doublet!
+        ~
+            As you reach for the pass, the messenger slaps at your hand: »Hands off, thief!« As long as he is watching, you cannot get to it — you will need a clever distraction.

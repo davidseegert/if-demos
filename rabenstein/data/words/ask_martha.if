@@ -1,0 +1,52 @@
+^ ask_martha
+    ' Kitchen maid Martha in the castle kitchen.
+
+    ? = &topic "martha"
+        Martha wipes her hands on her apron: »I am only the kitchen maid here. Yet I saw what happened to the Baron's wine that night.«
+    ~ = &topic "malachar"
+        : set $know_moonherb true
+        »Grand Inquisitor Malachar is a sinister man. Whenever he walks through the kitchen, everything falls silent. He put the Baron to sleep with poison — I am sure of it.«
+    ~ = &topic "stranger"
+        : set $know_moonherb true
+        Martha whispers hastily: »One of Malachar's hooded messengers crept in here and poured something bluish into the Baron's wine! I dared not scream. He wore a raven ring like the stranger in the tavern.«
+    ~ = &topic "baron"
+        »Baron Konrad was always kind to us. When he collapsed, the poisoned silver chalice was still sitting on the prep table. I haven't touched it since.«
+    ~ = &topic "castellan"
+        »Castellan Wolfram is a stern yet just lord. He stood up to Malachar and was thrown into the dungeon for it. We miss him dearly here.«
+    ~ = &topic "berthold"
+        »Master Berthold is the court alchemist. He was always kind and smelled of herbs. Malachar's men dragged him away — I pray he is still alive.«
+    ~ = &topic "albrecht"
+        »The blind beggar down in the village? I heard he used to be guard captain at the castle. I sometimes bring him bread when I am down there. He has such sad eyes.«
+    ~ = &topic "smith"
+        »Master Wieland down in the smithy repairs our knives. A big man with a rough voice, yet he is good to us maids. He once forged me a soup ladle.«
+    ~ = &topic "innkeeper"
+        »Innkeeper Gregor supplies the spiced wine for the castle? His wine is strong. Malachar's hooded messenger drank some too before he poisoned the Baron's chalice.«
+    ~ = &topic "mara"
+        »Miller Mara brings the flour for our bread. She is capable and always warns us about the black casks hauled up to the castle at night.«
+    ~ = &topic "anselm"
+        »Brother Anselm from the abbey? I have only heard of him. He is said to be a holy man guarding the old writings. Perhaps he can help.«
+    ~ = &topic "gate_guard"
+        »Halvar at the gate? He is always hungry and cold. I sometimes send bread or warm broth down to him. I feel sorry for him; he is so thin.«
+    ~ = &topic "rumor"
+        Martha lowers her voice: »In the kitchen you hear everything. Malachar means to seize the Raven Seal in the crypt tonight, and the messenger with the blue poison was here. Please tell no one I told you!«
+    ~ = &topic "wine"
+        »The spiced wine comes from Innkeeper Gregor. I haven't touched it myself since I saw the poison in the Baron's chalice. It turns my stomach just thinking about it.«
+    ~ = &topic "pass"
+        »The hooded messenger carried a pass on him. He seemed very proud of that seal — and the guards at the gate let him right through without question.«
+    ~ = &topic "chalice"
+        »The Baron's silver chalice still stands on the prep table. Take it as proof, please! No one should say we in the kitchen were to blame.«
+    ~ = &topic "kitchen"
+        »The kitchen is my whole pride, even if I'm shaking like an aspen leaf here. In the pantry I recently found a note speaking of midnight in the crypt.«
+    ~ = &topic "antidote"
+        »I know nothing of antidotes, Lukas. Yet if you find Master Berthold, he can surely help you. He is the best alchemist in the valley.«
+    ~ = &topic "moonherb"
+        : set $know_moonherb true
+        »Moonherb? It grows in the Darkwood, they say. I only heard that it is supposed to help against the poison the messenger put in the wine.«
+    ~ = &topic "shadowlily"
+        »I do not know what it is called, but the stuff in the chalice was bluish and smelled bitter. The messenger poured it in from a little vial.«
+    ~ = &topic "raven_seal"
+        »Of the Raven Seal I have only heard that Malachar means to take it tonight. Supposedly it lies upon the blood altar in the crypt.«
+    ~ = &topic "proof"
+        »The poisoned chalice is proof! Take it with you before Malachar's people make it vanish. And the note from the pantry is important too.«
+    ~
+        Martha lowers her gaze: »I know nothing of that, Lukas. I am only the kitchen maid and frightened enough as it is.«

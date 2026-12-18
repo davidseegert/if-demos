@@ -1,0 +1,18 @@
+' Base template for letters, books, charters, and inscriptions
+@ tpl_document < tpl_item
+    ! examine
+        Neat ink on heavy parchment or old paper — best to read it carefully.
+    ! read
+        You scan the lines once more attentively so as not to miss a single detail.
+    ! smell
+        It smells of dry parchment, soot-ink, and old beeswax.
+    ! touch
+        The material crinkles lightly between your fingers; a seal or watermark stands out.
+    ! open
+        It is already unfolded and readable.
+    ! close
+        You fold it neatly for a moment and keep it close at hand.
+    ! light
+        Never! A burned document could rob you of an irreplaceable piece of evidence.
+    ! forge_doc
+        Without the proper official seal, you cannot alter it convincingly.

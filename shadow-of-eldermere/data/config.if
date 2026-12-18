@@ -1,0 +1,10 @@
+$ _id "shadow-of-eldermere"
+$ _prompt "What now? > "
+$ _choice_control_codes false
+$ _start_room "#_main"
+$ _language "EN"
+$ _debug false
+$ _message_unknown_command "You cannot do that or the action is unclear. (Type HELP or HINT if you are stuck)"
+$ _message_inventory_header "You are carrying:"
+$ _message_inventory_empty "Your pockets and belt are completely bare."
+

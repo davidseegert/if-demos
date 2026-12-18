@@ -1,0 +1,235 @@
+$ _name "Die alte Wassermühle"
+[[B]]$_name [[/B]]
+[[IMAGE images/muehle.jpg]]
+Am Rande einer schäumenden Schlucht klammert sich die alte Wassermühle an den Hang.
+? not $muehlrad_frei
+    Das große hölzerne Mühlrad steht reglos im Mühlbach; verrostete Eisenbolzen und ein verkeilter Ast blockieren die Welle.
+~
+    Das befreite Mühlrad dreht sich nun wieder mit ruhigem, gleichmäßigem Plätschern im Bach.
+Unter dem Vordach lehnt Müllerin Mara mit verschränkten Armen und blickt besorgt auf das stille Rad.
+? $muehlrad_frei
+    ? not player_has @seil
+        ? not $seil_befestigt
+            Am Balken neben der Tür hängt ein langes Hanfseil mit einem geschmiedeten Enterhaken.
+\n
+Wege: Im OSTEN führt der schmale Steg zurück in den Finsterwald.
+
+! osten
+! zurueck
+! finsterwald
+! wald
+    : goto #finsterwald
+
+@ mara < tpl_person , muellerin frau
+    Eine resolute Müllerin in mehlbestäubter Schürze, deren Stirn vor Sorge gerunzelt ist.
+    ! untersuche
+        Mara hat kräftige Hände vom Säckeheben und trägt ein abgewetztes Tuch gegen den Nachtwind.
+    ! sprich
+        : set $mara_gesprochen true
+        : set $wissen_wein true
+        ? not $muehlrad_frei
+            Mara seufzt schwer: »Lukas! Gut, dass wenigstens du dich noch heraustraust. Mein Mühlrad klemmt — ein dicker Ast und trockener Rost an der eisernen Welle halten es fest. Wenn du es wieder in Gang bringst, schenke ich dir meines Vaters altes Enterhakenseil und zwei Silbertaler! Und noch etwas: Gestern Abend schlichen vermummte Männer mit schwarz gesiegelten Weinfässern hinauf zur Burgküche...«
+        ~
+            Mara nickt dir dankbar zu: »Seit das Rad wieder läuft, kehrt endlich Leben in die Mühle zurück. Mit dem Enterhakenseil solltest du sogar die hohen Zinnen der Burg erklimmen können, Lukas!«
+    ! zeige brief
+    ! zeige urkunde
+    ! zeige depesche
+        Mara weicht einen Schritt zurück: »Bei allen Heiligen! Wenn das aus der Burg stammt, steht es noch schlimmer um unseren Baron, als wir dachten!«
+    ! zeige kelch
+        Mara schnuppert kurz und schaudert: »Bitter wie Giftmord. Solche Fässer schleppten Malachars Leute durch die Nacht!«
+    ! gib brot
+        ? player_has @brot
+            »Behalt das frische Brot nur, Junge — in diesen Zeiten braucht es ein anderer vielleicht dringender als ich.«
+        ~
+            Du hast kein Brot bei dir.
+
+@ muehlrad < tpl_gegenstand , altes hoelzernes wasserrad rad
+    Ein schweres hölzernes Wasserrad mit eisernem Achszapfen.
+    ! untersuche
+        ? not $muehlrad_frei
+            Die eiserne Achse starrt vor trockenem Rost, und zwischen zwei Schaufeln hat sich ein armdicker Eichenast verkeilt. Mit etwas Schmieröl und kräftigem Hebeln ließe sich beides lösen.
+        ~
+            Das Rad läuft rund und treibt die Mahlsteine im Inneren der Mühle wieder an.
+    ! lausche
+        ? not $muehlrad_frei
+            Du hörst das gedrückte Gurgeln des angestauten Wassers gegen die blockierten Schaufeln.
+        ~
+            Das gleichmäßige Klackern des Mahlwerks klingt beruhigend durch die Nacht.
+    ! taste
+        Die Welle ist knochentrocken und rau vor Rost; der Ast sitzt unter gewaltiger Spannung.
+    ! benutze oelkanne
+    ! oelkanne
+        ? $muehlrad_frei
+            Die Welle läuft längst geschmiert und rund.
+        ~ player_has @oelkanne
+            Du träufelst dunkles Schmiedeöl auf den verrosteten Achszapfen. Der rote Staub weicht sofort auf — jetzt müsste sich der verkeilte Ast mit einem Hebel oder kräftigem Ruck lösen lassen.
+            : set $rad_geoelt true
+        ~
+            Du hast keine Ölkanne bei dir.
+    ! benutze saeure
+        ? $muehlrad_frei
+            Das Mühlrad dreht sich längst ungehindert.
+        ~ player_has @saeure
+            : set $rad_geoelt true
+            Vorsichtig träufelst du einen winzigen Tropfen der Vitriol-Ätzsäure auf den verrosteten Achszapfen — zischend löst sich der alte Rost in Sekunden auf! Jetzt fehlt nur noch der verkeilte Ast!
+        ~
+            Du hast keine Ätzsäure bei dir.
+    ! brich
+    ! brich brecheisen
+    ! druecke
+    ! ziehe
+    ! benutze brecheisen
+    ! brecheisen
+        ? $muehlrad_frei
+            Das Mühlrad dreht sich bereits ungehindert.
+        ~ not $rad_geoelt
+            Ohne die verrostete Achse vorher zu schmieren, rührt sich das Rad keinen Fingerbreit — im Gegenteil, die trockenen Eisenlager knirschen warnend.
+        ~ player_has @brecheisen
+            Du klemmst dein Brecheisen unter den verkeilten Ast und stemmst dich mit vollem Gewicht dagegen. Mit einem lauten Knacken bricht das Holz entzwei, das geölte Mühlrad setzt sich ächzend in Bewegung und wirft Wasserfontänen in die Nacht!
+            : set $muehlrad_frei true
+            : set $silber + 2 $silber
+            ? not player_has @seil
+                : player_take @seil
+                Mara jubelt auf und drückt dir zwei Silbertaler sowie ein langes Hanfseil mit geschmiedetem Enterhaken in die Hand!
+            ~
+                Mara dankt dir herzlich und zählt dir zwei blanke Silbertaler in die Hand!
+        ~
+            Mit bloßen Händen bekommst du den eingeklemmten Ast nicht aus den Schaufeln — ein stabiles Hebeleisen oder eine scharfe Klinge wäre nötig.
+    ! benutze schwert
+    ! kaempfe
+        ? $muehlrad_frei
+            Das Mühlrad dreht sich bereits ungehindert.
+        ~ not $rad_geoelt
+            Ohne die verrostete Achse vorher vom Rost zu befreien, würde selbst ein Schwertschlag das schwere Rad noch nicht lösen!
+        ~ player_has @schwert
+            ? $schwert_geschmiedet
+                : set $muehlrad_frei true
+                : set $silber + 2 $silber
+                Mit kräftigen Hieben deiner geschmiedeten Klinge schlägst du den verkeilten Eichenast zwischen den Schaufeln durch! Die geschmierte Welle setzt sich sofort ächzend in Bewegung!
+                ? not player_has @seil
+                    : player_take @seil
+                    Mara jubelt und überreicht dir zwei Silbertaler sowie das Enterhakenseil!
+                ~
+                    Mara dankt dir herzlich und zahlt dir zwei Silbertaler aus!
+            ~
+                Die stumpfe, schartige Klinge prallt wirkungslos an dem harten Eichenast ab — ein Hebelwerkzeug oder frisch gehärteter Stahl wäre nötig.
+        ~
+            Du trägst kein Schwert bei dir.
+    $ rad_geoelt false
+
+@ ast < tpl_gegenstand , verkeilter eichenast zweig
+    ? $muehlrad_frei
+        Der zerbrochene Ast treibt bereits im Mühlbach.
+    ~
+        Ein verkeilter Ast.
+    ! untersuche
+        ? $muehlrad_frei
+            Der Ast ist zerbrochen und wird vom Wasser fortgespült.
+        ~
+            Ein verkeilter Ast. Er klemmt zwischen den Schaufeln des Mühlrads. Mit Schmieröl an der Welle und einem kräftigen Hebel (Brecheisen) oder einer geschmiedeten Klinge lässt er sich lösen.
+    ! nimm
+        ? $muehlrad_frei
+            Der Ast treibt bereits im Bach davon.
+        ~
+            Der Ast klemmt viel zu fest zwischen den Schaufeln — erst die Welle ölen, dann mit Brecheisen oder scharfem Schwert lösen.
+    ! benutze
+        ? $muehlrad_frei
+            Das Mühlrad dreht sich bereits ungehindert.
+        ~
+            Der Ast sitzt fest zwischen den Schaufeln. Ohne Schmieröl an der rostigen Welle und einen kräftigen Hebel rührt sich hier nichts.
+    ! benutze oelkanne
+    ! oelkanne
+        ? $muehlrad_frei
+            Das Mühlrad dreht sich bereits ungehindert.
+        ~ player_has @oelkanne
+            : set @muehlrad$rad_geoelt true
+            Du träufelst dunkles Schmiedeöl auf die rostige Welle und den verkeilten Ast. Der Rost weicht auf und der Ast lockert sich knirschend — jetzt fehlt nur noch ein kräftiger Hebel!
+        ~
+            Du hast keine Ölkanne bei dir.
+    ! benutze saeure
+        ? $muehlrad_frei
+            Das Mühlrad dreht sich bereits ungehindert.
+        ~ player_has @saeure
+            : set @muehlrad$rad_geoelt true
+            Vorsichtig träufelst du einen winzigen Tropfen der Vitriol-Ätzsäure auf die verrostete Welle am Astansatz — zischend löst sich der Rost! Jetzt fehlt nur noch ein kräftiger Hebel für den Ast!
+        ~
+            Du hast keine Ätzsäure bei dir.
+    ! brich
+    ! brich brecheisen
+    ! benutze brecheisen
+    ! brecheisen
+    ! druecke
+    ! ziehe
+        ? $muehlrad_frei
+            Das Mühlrad dreht sich bereits ungehindert.
+        ~ not @muehlrad$rad_geoelt
+            Ohne die verrostete Achse vorher zu schmieren, rührt sich das Rad keinen Fingerbreit — im Gegenteil, die trockenen Eisenlager knirschen warnend.
+        ~ player_has @brecheisen
+            Du klemmst dein Brecheisen unter den verkeilten Ast und stemmst dich mit vollem Gewicht dagegen. Mit einem lauten Knacken bricht das Holz entzwei, das geölte Mühlrad setzt sich ächzend in Bewegung und wirft Wasserfontänen in die Nacht!
+            : set $muehlrad_frei true
+            : set $silber + 2 $silber
+            ? not player_has @seil
+                : player_take @seil
+                Mara jubelt auf und drückt dir zwei Silbertaler sowie ein langes Hanfseil mit geschmiedetem Enterhaken in die Hand!
+            ~
+                Mara dankt dir herzlich und zählt dir zwei blanke Silbertaler in die Hand!
+        ~
+            Mit bloßen Händen bekommst du den eingeklemmten Ast nicht aus den Schaufeln — ein stabiles Hebeleisen oder eine scharfe Klinge wäre nötig.
+    ! benutze schwert
+    ! kaempfe
+        ? $muehlrad_frei
+            Das Mühlrad dreht sich bereits ungehindert.
+        ~ not @muehlrad$rad_geoelt
+            Ohne die verrostete Achse vorher vom Rost zu befreien, würde selbst ein Schwertschlag das schwere Rad noch nicht lösen!
+        ~ player_has @schwert
+            ? $schwert_geschmiedet
+                : set $muehlrad_frei true
+                : set $silber + 2 $silber
+                Mit kräftigen Hieben deiner geschmiedeten Klinge schlägst du den verkeilten Eichenast zwischen den Schaufeln durch! Die geschmierte Welle setzt sich sofort ächzend in Bewegung!
+                ? not player_has @seil
+                    : player_take @seil
+                    Mara jubelt und überreicht dir zwei Silbertaler sowie das Enterhakenseil!
+                ~
+                    Mara dankt dir herzlich und zahlt dir zwei Silbertaler aus!
+            ~
+                Die stumpfe, schartige Klinge prallt wirkungslos an dem harten Eichenast ab — ein Hebelwerkzeug oder frisch gehärteter Stahl wäre nötig.
+        ~
+            Du trägst kein Schwert bei dir.
+
+@ seil < tpl_gegenstand , stabiles langes enterhaken strick hanfseil
+    $ _name "Enterhakenseil"
+    ? $muehlrad_frei
+        ? not player_has @seil
+            ? not $seil_befestigt
+                Ein zwanzig Schritt langes, geflochtenes Hanfseil mit einem dreizackigen Enterhaken aus geschmiedetem Eisen.
+    ! untersuche
+        Ein leichtes, aber reißfestes Kletterseil mit geschmiedetem Eisenhaken. Damit ließe sich eine hohe Wehrmauer oder Brüstung überwinden.
+    ! nimm
+        ? player_has @seil
+            Du trägst das Enterhakenseil bereits eingerollt über der Schulter.
+        ~ $seil_befestigt
+            Das Seil hängt bereits fest verankert an der Burgmauer.
+        ~ $muehlrad_frei
+            : player_take @seil
+            Du hängst das schwere Hanfseil mit Enterhaken über deine Schulter.
+        ~
+            Mara hält das Seil noch zurück: »Hilf mir erst mit dem Mühlrad, dann gehört der alte Enterhaken dir!«
+    ! wirf
+        Das Seil hier ziellos auszuwerfen nützt nichts — such dir eine hohe Mauer oder Zinne dafür.
+
+@ muehlbach < tpl_gegenstand , schaeumender kalter bach fluss
+    Ein schneller Bergbach, der aus den Klüften des Finsterwaldes herabschießt.
+    ! untersuche
+        Das Wasser wirbelt trüb vom Herbstlaub über dunkle Kieselsteine dahin.
+    ! lausche
+        Das Rauschen des Bachs schluckt fast jeden Schritt in der Nähe der Mühle.
+    ! rieche
+        Es riecht frisch nach nassem Moos, Fichtennadeln und aufgewühltem Schlamm.
+    ! trinke
+        Du benetzt dir kurz die Lippen — eiskalt, aber etwas sandig vom Mühlgerinne.
+    ! schoepfe
+    ! benutze flasche
+        ? player_has @flasche
+            Das Bachwasser ist zu trüb und voller Laubschwebstoffe für eine reine alchemistische Destillation. Dafür brauchst du klares Quellwasser.
+        ~
+            Du hast kein passendes Gefäß zum Schöpfen bei dir.

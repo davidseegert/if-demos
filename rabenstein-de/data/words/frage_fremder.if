@@ -1,0 +1,51 @@
+^ frage_fremder
+    ' Der vermummte Bote der Inquisition in der Schenke.
+
+    ? = &thema "fremder"
+        Der Vermummte zieht die Kapuze tiefer: »Ich bin ein Bote Seiner Gnaden Malachar. Wer ich bin, geht dich nichts an, Bauernlümmel.«
+    ~ = &thema "malachar"
+        »Großinquisitor Malachar ist mein Herr. Heute Nacht wird er das Rabensiegel an sich nehmen, und niemand in diesem erbärmlichen Tal wird ihn aufhalten.«
+    ~ = &thema "baron"
+        »Baron Konrad? Ein schlafender Narr auf seinem Himmelbett. Bald wird niemand mehr nach ihm fragen — außer den Würmern, wenn Malachar es befiehlt.«
+    ~ = &thema "kastellan"
+        »Der alte Wolfram sitzt hinter Eisen. Er hätte sich meinem Herrn nicht in den Weg stellen sollen. Jetzt kann er dort unten verrotten.«
+    ~ = &thema "berthold"
+        »Der Hofalchemist war ein störrischer Tropf. Er weigerte sich, die rechte Arznei zu brauen, und schmort nun im Kerker. Ein Narr, der seine Kunst nicht einsetzt.«
+    ~ = &thema "torwache"
+        »Halvar am Tor zittert vor Kälte und Angst. Für einen Krug Wein oder ein Siegel lässt er jeden durch. Widerstand ist nicht seine Stärke.«
+    ~ = &thema "wirt"
+        »Gregor plappert zu viel und hört noch besser zu. Aber sein Wein ist trinkbar — und sein Geschwätz lenkt die Bauern von wichtigeren Dingen ab.«
+    ~ = &thema "martha"
+        »Das Küchenmädchen mit den zittrigen Händen hat mich gesehen, als ich den Wein des Barons würzte. Sie sollte lieber schweigen, wenn ihr Leben ihr lieb ist.«
+    ~ = &thema "albrecht"
+        »Der blinde Bettler auf dem Dorfplatz? Ein alter Narr, der längst nichts mehr zu melden hat. Seine Ohren mögen scharf sein, seine Macht ist es nicht.«
+    ~ = &thema "schmied"
+        »Der Schmied schmiedet Klingen für einen sterbenden Baron. Bald wird er für die Inquisition arbeiten — oder seine Esse wird erlöschen.«
+    ~ = &thema "mara"
+        »Die Müllerin an der Schlucht? Ich habe wichtigere Botengänge, als mich um ein rostiges Mühlrad zu kümmern. Sie soll beten, dass mein Herr sie nicht bemerkt.«
+    ~ = &thema "anselm"
+        »Ein abergläubischer Mönch in einer alten Ruine. Seine Gebete halten keinem Stahl stand und schon gar nicht meinem Herrn.«
+    ~ = &thema "geruecht"
+        »Ich pfeife auf das Geschwätz der Bauern. Gerüchte sind für Leute, die nichts zu tun haben. Ich habe Befehle.«
+    ~ = &thema "wein"
+        »Der Wein hier ist zu dünn für meinen Geschmack. Aber er hält die Bauern still und macht sie schläfrig — das ist alles, was er tun muss.«
+    ~ = &thema "passierschein"
+        Der Bote legt schützend die Hand auf seine Gürteltasche: »Das ist der gesiegelte Passierschein des Großinquisitors. Ohne dieses Papier kommt niemand durch das Burgtor. Finger weg!«
+    ~ = &thema "krypta"
+        »Der Blutaltar in der Krypta wartet bereits auf meinen Herrn. Mitternacht ist nahe — du wirst den Ruf der Glocke nicht aufhalten.«
+    ~ = &thema "rabensiegel"
+        »Das Rabensiegel gehört bald Großinquisitor Malachar. Ein dreckiger Lehrling wie du wird es nicht einmal zu Gesicht bekommen.«
+    ~ = &thema "gegengift"
+        »Glaubst du wirklich, ein armseliges Gegengift könne den Plan meines Herrn vereiteln? Die Schattenlilie wirkt schneller, als du brauen kannst.«
+    ~ = &thema "mondkraut"
+        »Mondkraut? Ich habe keine Zeit für Kräutersuche. Bald ist ohnehin alles vorbei.«
+    ~ = &thema "schattenlilie"
+        »Ein feines Gift, nicht wahr? Ein paar Tropfen im Kelch des Barons, und er schläft wie ein Stein. Mein Herr versteht sich auf solche Tränke.«
+    ~ = &thema "kueche"
+        »Die Burgküche war leicht zugänglich für einen Boten mit dem richtigen Siegel. Der Silberkelch dort ist ein hübsches Andenken an meinen Besuch.«
+    ~ = &thema "burg"
+        »Die Burg Rabenstein wird schon in wenigen Stunden meinem Herrn gehören. Tor und Mauern öffnen sich vor dem Siegel der Inquisition.«
+    ~ = &thema "beweis"
+        »Was willst du beweisen? Ein toter Baron, ein schweigsames Mädchen und ein paar Papiere? Malachar lacht über deine Anklage.«
+    ~
+        Der Vermummte starrt dich finster an: »Was kümmert mich dein Bauerngerede? Verschwinde, ehe ich die Geduld verliere.«

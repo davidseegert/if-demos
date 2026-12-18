@@ -1,0 +1,37 @@
+' Base template for people. Custom talk/ask/give handlers still win.
+@ person < scenery
+    $ desc "A living person."
+
+    ! examine
+    ! inspect
+        A living person. They watch you back.
+    ! talk
+    ! ask
+    ! hello
+        They have nothing to say about that just now.
+    ! ask about
+        They shake their head. "I do not know about that."
+
+    ! give to <word$what>
+    ! hand to <word$what>
+        They do not want that.
+    ! trade <word$what>
+        They are not interested in a trade.
+    ! use with <word$what>
+        They watch you, but nothing comes of it.
+
+    ! touch
+    ! feel
+        You would not touch a stranger without asking.
+    ! hug
+        You give them a quick hug. They are surprised, but pleased.
+    ! kiss
+        That would be rude.
+    ! push
+        They step back and frown at you.
+    ! take
+        You cannot take a person!
+    ! search
+        You should not search people.
+    ! kick
+        You think better of it.

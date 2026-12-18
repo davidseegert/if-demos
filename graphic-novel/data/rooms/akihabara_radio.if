@@ -1,0 +1,15 @@
+[[SCENE akiba Monday Rei surprise]]
+[Rei] "Whoaaa! Look at all the CRT monitors and component bins spilled onto the sidewalks!"
+\n
+Akihabara Electric Town under the overhead Sobu Line railway bridge. Narrow alleys packed with cathode-ray tubes, soldering irons, custom radio transistors, and translucent candy-colored gadgets.
+\n
+[Rei] "Is this the legendary radio market? Ren, look at that transparent blue MiniDisc player in the glass case!"
+
+> What do you want to inspect?
+  1 "Check out the transparent cyan MiniDisc player and test the sound."
+    : goto #akiba_minidisc
+  2 "Dig through the retro game cart bins for obscure import gems."
+    : goto #akiba_games
+  3 "Satisfy our thirst at the vintage Showa kissaten nearby."
+    : goto #kissaten_cafe
+

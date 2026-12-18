@@ -1,0 +1,24 @@
+^ zeig_karte
+    ' Dynamische Übersichtskarte von Rabental und Burg Rabenstein
+    [[B]]Karte von Rabental[[/B]]
+    ? $geheimweg_offen
+        |                    [Krypta]
+        |                       | (unten/N)
+    |[Burgküche] -- [Rittersaal] -- [Bibliothek]
+    |                   |
+    ? $wand_offen
+        |    [Berthold] -- [Kerker] -- [Burghof] -- [Alchemielabor]
+    ~
+        |                  [Kerker] -- [Burghof] -- [Alchemielabor]
+        |                                 |   \ (oben)
+        |                                 |    [Wehrgang]
+        |                                 | (Tor / Gitter / Seil)
+        |                            [Burgpforte]
+        |                                 |
+    |[Schenke] ---- [Dorfplatz] ---- [Schmiede]
+    |                                 |
+    |[Mühle] ------- [Finsterwald] -- [Klosterruine] -- [Friedhof]
+    |                     |
+    |               [Kräuterhütte]
+
+    Aktueller Standort: $_room_name

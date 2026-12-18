@@ -1,0 +1,49 @@
+^ ask_gate_guard
+    ' Gate guard Halvar at the outer castle gate.
+
+    ? = &topic "gate_guard"
+        Halvar wraps his arms around himself: »I am only a guardsman at the outer gate. I do as I am ordered — even if the cold creeps right into my bones.«
+    ~ = &topic "malachar"
+        »Grand Inquisitor Malachar ordered us to let no one in without a seal. He has a voice that makes even me run cold. What he is planning in the crypt tonight I do not know — and do not want to know.«
+    ~ = &topic "baron"
+        »Baron Konrad? A good lord, though I never see him. Since his illness, Malachar's people have been in command of the castle.«
+    ~ = &topic "castellan"
+        »Castellan Wolfram was our captain; a stern teacher, yet fair. Since Malachar led him away, I do not know if he is still alive — he is probably sitting in the dungeon.«
+    ~ = &topic "berthold"
+        »The court alchemist was taken away yesterday by Malachar's men. He struggled and shouted something about his herbs. I could do nothing; I only have my halberd.«
+    ~ = &topic "albrecht"
+        »Old Albrecht is still remembered as the former guard captain. They say Malachar drove him away. A pity about the old man; he was always fair.«
+    ~ = &topic "smith"
+        »Wieland forges our blades and repairs the gate hinges. A good smith who sometimes presses a hot iron bar into my hand when it gets too cold.«
+    ~ = &topic "innkeeper"
+        : set $know_wine true
+        »Gregor in the tavern is a friend in need. His spiced wine warms better than any blanket — tell him Halvar sends his regards.«
+    ~ = &topic "mara"
+        »The miller woman? I only know her in passing. They say she is hardworking and grinds the finest flour in the valley.«
+    ~ = &topic "anselm"
+        »Brother Anselm from the abbey? His prayers used to reach all the way to the gate. A devout man, though sadly he brings me no warm drink.«
+    ~ = &topic "martha"
+        »Martha from the kitchen sometimes sends hot broth to the gate. She is shy, yet kindhearted. Without her I would have frozen to death here long ago.«
+    ~ = &topic "stranger"
+        »The hooded messenger with the pass is one of Malachar's people. He flashes his seal and sweeps through the gate as if he owned the castle. I am not allowed to stop him.«
+    ~ = &topic "rumor"
+        »Among the guards they whisper that Malachar means to finish something in the crypt tonight. I have no orders to tell you anything about it, though — and I'd still love a jug of wine.«
+    ~ = &topic "wine"
+        : set $know_wine true
+        »A jug of Gregor's spiced wine! Just the thought makes me shiver a little less. But orders are orders — without a seal or a hot sip, I stay right here.«
+    ~ = &topic "pass"
+        »Only with Malachar's sealed pass are you allowed through the main gate. Without a seal I remain incorruptible — well, almost incorruptible.«
+    ~ = &topic "antidote"
+        »Antidote? I know nothing about that. I watch the gate, not sickbeds.«
+    ~ = &topic "moonherb"
+        »Moonherb grows in the Darkwood, I've heard. I don't go in there; the forest is haunted.«
+    ~ = &topic "shadowlily"
+        »Shadowlily? Never heard of it. Sounds like something the Baron wouldn't want in his wine.«
+    ~ = &topic "crypt"
+        »The crypt lies deep beneath the Great Hall. Down there Malachar is said to hold his ritual tonight. I'm glad I'm standing up here at the gate.«
+    ~ = &topic "raven_seal"
+        »The Raven Seal? An ancient gold piece of the counts. Malachar wants it, they say. I only have orders to guard the gate.«
+    ~ = &topic "castle"
+        »Castle Rabenstein is a cold, gloomy stone pile. Since Malachar took charge, it has grown even less welcoming. At least I'm not locked up inside.«
+    ~
+        Halvar shrugs: »I know nothing of that, Lukas. I just stand here at the gate and keep watch.«

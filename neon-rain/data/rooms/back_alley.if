@@ -1,0 +1,236 @@
+[[IMAGE back_alley.jxl 0 0]]
+
+A narrow alley smelling of chemicals. Rain pours down
+.. the fire escapes.
+..
+? not player_has @crowbar
+    A rusted dumpster sits here. Something shiny is inside.
+~
+    A rusted dumpster sits here, empty.
+? = 0 $$box_opened
+    There is a locked corporate box against the wall.
+~
+    There is a broken utility box against the wall.
+    ? not player_has @cracker
+        A small device is visible inside.
+..
+The door to Ryu's is south. A fire escape leads west
+.. to your office. The alley opens east to the Market.
+
+' --- Navigation ---
+
+! south
+    : goto #noodle_bar
+
+! west
+    : goto #pi_office
+
+! east
+    : goto #neon_market
+
+' --- Room Commands ---
+
+! pry
+! pry box
+! use crowbar with box
+! use crowbar on box
+! use crowbar on padlock
+! open box with crowbar
+! force box with crowbar
+! wrench box with crowbar
+    ? = 0 $$box_opened
+        ? player_has @crowbar
+            You jam the crowbar under the padlock and heave.
+            .. The lock snaps with a sharp crack. Inside is
+            .. an illegal datacracker module.
+            : set $$box_opened 1
+        ~
+            The padlock is too strong. You need a tool with
+            .. more leverage.
+    ~
+        The box is already open.
+
+! cut
+! cut box
+! use laser with box
+! use laser on box
+! use laser on padlock
+! cut box with laser
+! open box with laser
+    ? = 0 $$box_opened
+        ? player_has @laser
+            You ignite the laser and melt straight through the
+            .. hinges. The door clatters to the ground, revealing
+            .. an illegal datacracker module inside.
+            : set $$box_opened 1
+        ~
+            You'd need a cutting tool to get through this metal.
+    ~
+        The box is already open.
+
+' --- Objects ---
+
+@ dumpster, bin garbage receptacle dumbster tumpster
+    ! examine
+    ! x
+        A heavy metal bin filled with trash and old tech.
+        .. It's covered in grime and old corporate logos.
+        ? not player_has @crowbar
+            Something shiny is catching the neon light 
+            .. inside the garbage.
+
+    ! search
+    ! investigate
+    ! look in
+        ? not player_has @crowbar
+            : player_take @crowbar
+            You dig through the filth and find a heavy
+            .. steel crowbar. Added to inventory.
+        ~
+            Just rotting synthetic food and scrap metal.
+
+    ! examine tech
+    ! x tech
+        There are shattered glass-fiber cables and 
+        .. burnt-out chips everywhere.
+
+    ! examine logos
+    ! x logos
+        Faded branding for Luma-Corp and Omni-Dyne.
+        .. The logos are scratched across by graffiti.
+
+    ! kick
+    ! hit
+        A loud, hollow CLANG echoes through the alley.
+
+    ! touch
+        It's slimy and cold.
+
+? not player_has @crowbar
+    A heavy steel tool is lying in the trash.
+
+@ crowbar, bar tool shiny shiny_thing
+    ! x
+    ! examine
+        A rusty but sturdy steel crowbar. Heavy enough to
+        .. pry open just about anything.
+    ! take
+        ? not player_has @crowbar
+            : player_take @crowbar
+            You pull the crowbar free from the garbage.
+            .. Added to inventory.
+        ~
+            You already have the crowbar.
+
+@ box, maintenance_box utility_box utility-box padlock lock cabinet
+    A utility box for city services.
+    ? = 0 $$box_opened
+        It's held shut by a heavy padlock.
+    ~
+        The door hangs open.
+        ? not player_has @cracker
+            Inside is an illegal datacracker.
+
+    ! examine
+    ! x
+        The box is reinforced plasteel. The padlock looks
+        .. old but strong.
+
+    ! touch
+        The metal is vibrating slightly from the power
+        .. lines inside.
+
+    ! kick
+        The box is bolted to the wall. It doesn't budge.
+
+? = 1 $$box_opened
+    ? not player_has @cracker
+        Inside is an illegal datacracker.
+
+@ cracker, datacracker module
+    ! x
+    ! examine
+        ? = 1 $$box_opened
+            An illegal datacracker module. Military-grade hardware
+            .. designed to crack encrypted keypads in seconds.
+        ~
+            The utility box is locked tight. You can't get a look
+            .. at what's inside.
+    ! take
+        ? = 0 $$box_opened
+            The utility box is locked. You need to get it open
+            .. before you can reach the datacracker.
+        ~
+            ? not player_has @cracker
+                : player_take @cracker
+                You pocket the datacracker module. Added to inventory.
+            ~
+                You already have the datacracker.
+
+' --- Scenery ---
+
+@ rain
+    It's heavy and acidic. It stings your skin.
+    ! x
+    ! examine
+        Black rain, common in this sector. It never stops.
+
+@ fire_escape
+    A rusted metal ladder leads up to your office.
+    ! x
+    ! examine
+        It's shaky but strong enough to hold you.
+
+@ wall
+    Cold, damp brick covered in graffiti.
+    ! x
+    ! examine
+        Layers of old posters and gang tags.
+
+@ graffiti
+@ tags
+@ posters
+    Dozens of gang tags fight for space on the wall.
+    ! x
+    ! examine
+        The 'Hard-Links' seem to have the most territory here.
+
+@ junk, trash debris tech tech_junk
+    ! examine
+    ! x
+        Heaps of wet rubbish and broken tech. You spot 
+        .. a broken neural dampener and some empty stim-packs.
+    ! take
+        Most of this is garbage. You don't have enough 
+        .. room in your coat for junk.
+
+@ logos, branding logo
+    ! examine
+    ! x
+        Faded logos for Luma-Corp and Omni-Dyne.
+        .. The logos are scratched across by graffiti.
+
+@ stim-packs, stims packs
+    ! examine
+    ! x
+        Empty plastic injectors. The seals are broken. 
+        .. There's no medicine left in these.
+    ! take
+        They're empty and worthless. Leave them in the trash.
+
+@ dampener, neural_dampener
+    ! examine
+    ! x
+        A cracked neural dampener. This would usually 
+        .. protect you, but the circuit board is snapped.
+    ! take
+        It's beyond repair. 
+
+@ shiny, shiny_thing
+    ? not player_has @crowbar
+        ! examine
+        ! x
+            Something is catching the neon light inside 
+            .. the dumpster. It looks like a heavy tool.
+    ~
+        There's nothing shiny left in the bin.

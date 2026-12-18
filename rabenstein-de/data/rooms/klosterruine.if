@@ -1,0 +1,227 @@
+$ _name "Klosterruine St. Severin"
+[[B]]$_name [[/B]]
+[[IMAGE images/klosterruine.jpg]]
+Durch das eingestürzte Gewölbe der alten Abtei fällt fahles Mondlicht auf zerbrochene Säulen.
+Neben dem steinernen Klosteraltar wacht der greise Mönch Bruder Anselm im Schein einer einzelnen Wachskerze.
+An der Nordwand ruht ein schwerer, bemooster Steinsarkophag.
+? $sarkophag_offen
+    Die Steinplatte des Sarkophags ist beiseite geschoben!
+    ? not player_has @silberkreuz
+        Darin ruht ein kunstvolles altes Silberkreuz.
+    ? not player_has @runenstein
+        Neben dem Kreuz funkelt ein schwarzer Runenstein.
+\n
+Wege: Im WESTEN führt der Waldpfad zurück in den Finsterwald. Im OSTEN liegt hinter einer niedrigen Pforte der alte Dorffriedhof.
+
+! westen
+! finsterwald
+! wald
+    : goto #finsterwald
+
+! osten
+! friedhof
+    : goto #friedhof
+
+! sprich corvus
+    ? not $anselm_raetsel
+        : set $anselm_raetsel true
+        : set $wissen_corvus true
+        : set $wissen_krypta true
+        Bruder Anselm hebt überrascht die Brauen und lächelt weise: »Ja — CORVUS, der Rabe! Du kennst den Namen unserer Feste in der Sprache Roms bereits, Lukas. Sprich ihn im Rittersaal vor der steinernen Statue aus!«
+    ~
+        Bruder Anselm nickt bestätigend: »Ja, mein Sohn — CORVUS öffnet dir droben hinter dem Wandteppich den Weg in die Tiefe.«
+
+@ saeulen < tpl_gegenstand , zerbrochene steinerne klostersaeulen
+@ säulen
+    Zerbrochene Säulen der alten Abtei.
+    ! untersuche
+        Zerbrochene Säulen der alten Abtei.
+
+@ gewoelbe < tpl_gegenstand , eingestuerztes klostergewoelbe kirchenschiff
+@ gewölbe
+    Das eingestürzte Gewölbe der Abtei.
+    ! untersuche
+        Das eingestürzte Gewölbe der Abtei.
+
+@ pforte < tpl_tuer , niedrige steinerne klosterpforte friedhofspforte
+    Eine niedrige Steinpforte.
+    ! untersuche
+        Eine niedrige Steinpforte.
+
+@ klosterkerze < tpl_lichtquelle , brennende wachskerze altarkerze
+@ kerze
+    Eine einzelne Wachskerze neben dem Klosteraltar.
+    ! untersuche
+        Eine einzelne Wachskerze neben dem Klosteraltar.
+
+@ anselm < tpl_person , greiser moench bruder pater
+    Ein hochgewachsener alter Benediktinermönch mit gütigem, aber ernstem Gesicht.
+    ! untersuche
+        Bruder Anselm ist der letzte Hüter der verlassenen Abtei St. Severin und Bewahrer der alten Chroniken des Hauses Rabenstein.
+    ! sprich
+        Bruder Anselm hebt segnend die Hand:
+        »Gelobt sei der Herr, junger Lukas! Dunkle Mächte wirken heute Nacht unter der Burg. Malachar hat sich der schwarzen Magie verschrieben. Wenn du das alte Silberkreuz aus dem Sarkophag von Abt Severin birgst, kann ich es am Altar für dich weihen. Auch auf dem alten Dorffriedhof gleich östlich von hier bewahrt die Familiengruft noch uralte Kunde. Und falls du den geheimen Zugang zur Ahnenkrypta hinter dem Wandteppich im Rittersaal suchst, musst du meine Prüfung der Weisheit bestehen.«
+        \n
+        > Worüber möchtest du mit Bruder Anselm sprechen?
+            0 Die Prüfung der Weisheit ablegen (Geheimwort der Krypta) ? not $anselm_raetsel
+                Bruder Anselm blickt dich prüfend an:
+                »So sprich, Lukas: Welcher stolze, schwarze Vogel ziert seit alters her das Wappen von Rabenstein — und wie lautet sein Name in der heiligen Sprache Roms?«
+                \n
+                > Deine Antwort an Bruder Anselm:
+                    1 Aquila (Der Adler)
+                        »Nein, mein Sohn. Der Adler gehört dem Kaiser — denke an den Namen unseres Tals und versuche es erneut.«
+                    2 Corvus (Der Rabe)
+                        : set $anselm_raetsel true
+                        : set $wissen_corvus true
+                        : set $wissen_krypta true
+                        Bruder Anselm lächelt zufrieden:
+                        »Weise gesprochen! Merke dir das alte Wort CORVUS. Vor der steinernen Rabenstatue hinter dem Wandteppich im Rittersaal öffnet dieses Wort ebenso den Weg in die Tiefe wie das Wappen des Barons oder der schwarze Stein aus dem Sarkophag!«
+                    3 Bubo (Die Eule)
+                        »Nicht doch, Lukas. Schau auf das Wappen von Rabenstein!«
+                    4 Falco (Der Falke)
+                        »Der Falke jagt wohl im Tal, doch unser Schutzpatron ist ein anderer schwarzer Vogel.«
+            0 Das Silberkreuz segnen lassen ? and player_has @silberkreuz not $kreuz_gesegnet
+                : set $kreuz_gesegnet true
+                Bruder Anselm legt das alte Silberkreuz auf den Altar, besprengt es mit Weihwasser und spricht einen machtvollen Segensspruch. Ein reines, silbernes Licht durchströmt die Reliquie!
+                »Trage dieses geweihte Silberkreuz in die Krypta, Lukas. Kein Finsterniszauber Malachars kann seinem Licht widerstehen!«
+            0 Nach dem Gegengift für den Baron fragen ? not $baron_geheilt
+                : set $wissen_mondkraut true
+                : set $wissen_katalysator true
+                »Baron Konrad wurde mit dem Extrakt der Schattenlilie vergiftet. Nimm das Mondkraut aus dem Finsterwald und destilliere es im Alchemielabor der Burg — doch denke an einen reinen Trägerstoff, wie er in den alten Schriften der Kräuterhütte erwähnt wird!«
+            0 Nach dem Sarkophag und Abt Severin fragen
+                : set &thema "sarkophag"
+                : frage_anselm
+            0 Nach der Ahnenkrypta und dem Geheimweg fragen
+                : set &thema "krypta"
+                : frage_anselm
+            0 Nach dem Kloster und dem Dorffriedhof fragen
+                : set &thema "kloster"
+                : frage_anselm
+                : set &thema "friedhof"
+                : frage_anselm
+            0 Nach Malachar und dem Rabensiegel fragen
+                : set &thema "malachar"
+                : frage_anselm
+            0 Das Gespräch beenden
+                »Geh mit Gott, Lukas!«
+    ! bete
+    ! gib silberkreuz
+        ? not player_has @silberkreuz
+            Du hast noch kein Silberkreuz bei dir.
+            : return
+        ? $kreuz_gesegnet
+            Dein Silberkreuz ist bereits geweiht.
+            : return
+        : set $kreuz_gesegnet true
+        Bruder Anselm weiht dein Silberkreuz feierlich am Altar. Es leuchtet kurz in reinem, hellem Glanz auf!
+    ! zeige urkunde
+    ! zeige brief
+    ! zeige depesche
+        Anselm bekreuzigt sich ernst: »Bewahre dieses Zeugnis seiner Schuld gut auf, Lukas! Vor dem Baron oder im Angesicht der Getreuen wird diese Schrift schwer wiegen!«
+    ! zeige medaillon
+        »Das muss einem unglücklichen Vater aus dem Tal gehören — Albrechts Tochter ruht gleich östlich auf dem Friedhof.«
+    ! sprich corvus
+        ? not $anselm_raetsel
+            : set $anselm_raetsel true
+            : set $wissen_corvus true
+            : set $wissen_krypta true
+            Bruder Anselm nickt anerkennend: »Ja — CORVUS, der Rabe! Du hast das rechte Gespür, Lukas. Sprich dasselbe Wort im Rittersaal vor der steinernen Statue aus!«
+        ~
+            »Ja, mein Sohn — CORVUS öffnet dir droben hinter dem Wandteppich den Weg in die Tiefe.«
+
+@ altar < tpl_gegenstand , steinerner klosteraltar opferstein
+    Ein schlichter Altarblock aus grauem Sandstein mit einer Schale Weihwasser.
+    ! untersuche
+        Auf dem Altar brennt eine geweihte Kerze. Hier kann Bruder Anselm heilige Reliquien weihen.
+    ! benutze silberkreuz
+    ! bete
+        ? not player_has @silberkreuz
+            Du verneigst dich vor dem Altar und schöpfst neuen Mut für deinen Gang in die Burg.
+            : return
+        ? $kreuz_gesegnet
+            Du sprichst ein kurzes Gebet am Altar. Dein Silberkreuz ist bereits geweiht.
+            : return
+        : set $kreuz_gesegnet true
+        Gemeinsam mit Bruder Anselm hältst du das Silberkreuz über die Weihwasserschale des Altars. Ein warmes Leuchten erfüllt das Metall — das Kreuz ist nun geweiht!
+
+@ sarkophag < tpl_behaelter , bemooster schwerer steinsarg grabmal sarg
+    Ein massiver Steinsarkophag aus dem 12. Jahrhundert.
+    ? not $sarkophag_offen
+        Der schwere Steindeckel ist einen Spaltbreit verschoben, aber für bloße Hände zu schwer.
+    ~
+        Der Deckel ist aufgehebelt.
+    ! untersuche
+        Auf dem Deckel ist das Relief von Abt Severin eingemeißelt.
+        ? not $sarkophag_offen
+            In den Spalt unter dem Deckel würde exakt eine starke Eisenstange passen.
+        ~
+            Im Inneren des geöffneten Sarkophags ruhen die Gebeine des Abtes.
+            ? not player_has @silberkreuz
+                Auf seiner Brust liegt ein prächtiges Silberkreuz.
+            ? not player_has @runenstein
+                In seiner gefalteten Hand liegt ein schwarzer Runenstein.
+    ! oeffne
+    ! brich
+    ! druecke
+    ! benutze brecheisen
+    ! oeffne brecheisen
+    ! brich brecheisen
+        ? not $sarkophag_offen
+            ? player_has @brecheisen
+                Du setzt das eiserne Brecheisen in den Spalt des Steinsarkophags und stemmst dich mit aller Kraft dagegen. Mit knirschendem Mahlen gleitet die schwere Steinplatte zur Seite! Im Inneren erblickst du ein altes Silberkreuz und einen schwarzen Runenstein!
+                : set $sarkophag_offen true
+            ~
+                Die Steinplatte ist viel zu schwer für deine bloßen Hände. Du brauchst ein stabiles Hebelwerkzeug wie ein Brecheisen aus der Schmiede!
+        ~
+            Der Sarkophag ist bereits geöffnet.
+    ! benutze saeure
+    ! oeffne saeure
+        ? not $sarkophag_offen
+            ? player_has @saeure
+                : set $sarkophag_offen true
+                Vorsichtig gießt du ein paar Tropfen Vitriol-Ätzsäure entlang der alten Mörtelfuge — zischend löst die Säure die jahrhundertealte Verkrustung, sodass du den Steindeckel mit vereinter Kraft beiseiteschieben kannst! Darin liegen ein altes Silberkreuz und ein schwarzer Runenstein!
+            ~
+                Du hast keine Ätzsäure bei dir.
+        ~
+            Der Sarkophag ist bereits geöffnet.
+    ! benutze schwert
+    ! oeffne schwert
+        Mit einer Schwertklinge diesen schweren Steindeckel aufzuhebeln würde sofort den Stahl abbrechen — ein kräftiges Brecheisen oder ätzende Säure wäre weit klüger!
+
+@ silberkreuz < tpl_gegenstand , altes geweihtes kreuz reliquie amulett
+    $ _name "Silberkreuz"
+    ? not $kreuz_gesegnet
+        Ein schweres mittelalterliches Silberkreuz aus dem Grab von Abt Severin.
+    ~
+        Das geweihte Silberkreuz von St. Severin, das eine spürbare heilige Kraft ausstrahlt.
+    ! untersuche
+        ? not $kreuz_gesegnet
+            Ein kunstvoll gearbeitetes Kreuz aus reinem Silber. Auf einem geweihten Altar ließe sich sein alter Segen erneuern.
+        ~
+            Das Kreuz wurde von Bruder Anselm geweiht. Es ist eine mächtige Waffe gegen Malachars finsteres Blutritual!
+    ! nimm
+        ? $sarkophag_offen
+            ? not player_has @silberkreuz
+                : player_take @silberkreuz
+                Ehrfürchtig nimmst du das alte Silberkreuz aus dem Sarkophag.
+            ~
+                Du trägst das Silberkreuz bereits bei dir.
+        ~
+            Der Sarkophag ist noch verschlossen.
+
+@ runenstein < tpl_gegenstand , schwarzer polierter stein rabenstein edelstein
+    $ _name "Runenstein"
+    ? $sarkophag_offen
+        ? not player_has @runenstein
+            Ein achteckig geschliffener schwarzer Obsidian mit dem eingravierten Symbol eines Raben.
+    ! untersuche
+        Ein achteckiger schwarzer Runenstein aus poliertem Obsidian. Seine Form passt exakt in eine alte Steinfassung, wie man sie in den Geheimmechanismen der Burg Rabenstein findet.
+    ! nimm
+        ? $sarkophag_offen
+            ? not player_has @runenstein
+                : player_take @runenstein
+                Du nimmst den schwarzen Runenstein aus dem Sarkophag und steckst ihn ein.
+            ~
+                Du hast den Runenstein bereits eingesteckt.
+        ~
+            Du musst zuerst den Sarkophag öffnen.

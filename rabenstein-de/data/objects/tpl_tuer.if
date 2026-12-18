@@ -1,0 +1,18 @@
+' Basis-Vorlage für Türen, Tore, Gitter und Durchgänge
+@ tpl_tuer < tpl_gegenstand
+    ! untersuche
+        Du prüfst die Verankerung, die Angeln und das Schloss des Durchgangs.
+    ! lausche
+        Du legst ein Ohr an die Schwelle, vernimmst aber nur das leise Pfeifen des Windes.
+    ! taste
+        Das Material ist kalt, schwer und massiv verbaut.
+    ! oeffne
+        So einfach lässt sich dieser Durchgang nicht öffnen.
+    ! schliesse
+        Du lässt den Durchgang lieber, wie er ist.
+    ! klopfe
+        Du pochst kräftig dagegen, doch auf der anderen Seite rührt sich niemand.
+    ! brich
+        Ohne das richtige Werkzeug oder einen geölten Ansatzpunkt gibt dieser Durchgang nicht nach.
+    ! klettere
+        Hier gibt es keinen sicheren Halt zum Hinüberklettern.

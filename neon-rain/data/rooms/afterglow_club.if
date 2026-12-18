@@ -1,0 +1,188 @@
+[[IMAGE afterglow_club.jxl 0 0]]
+
+Bass vibrates in your chest. Holographic dancers flicker
+.. over the crowd. It smells like smoke and perfume.
+..
+Bex is sitting in a VIP booth. She's watching you with
+.. chrome eyes.
+? not player_has @dongle
+    Nearby, a sticky table has something on it.
+~
+    Nearby, a sticky table sits empty.
+..
+The exit is north to the Market.
+
+' --- Navigation ---
+
+! north
+    : goto #neon_market
+
+! east
+! west
+! south
+    The only way out is back through the main entrance to the north.
+
+' --- Room Commands ---
+
+@ bex, broker woman contact girl
+    Bex is leaning against the bar, a halo of synthetic 
+    .. smoke surrounding her.
+    
+    ! x
+    ! examine
+        She's wearing a worn leather jacket over a faded 
+        .. corporate tech-suit. Her left eye is a flickering 
+        .. blue cybernetic implant that never seems to 
+        .. settle. She looks like she's seen the city burn 
+        .. twice and didn't care either time.
+
+    ! touch
+        She slaps your hand away. 'Watch it, detective.'
+
+    ! kick
+    ! hit
+        That's a bad career move. You'd be dead before
+        .. you hit the floor.
+
+    ! talk chrome
+    ! talk victim
+    ! ask chrome
+    ! ask victim
+        'Chrome was a good model,' Bex says, her voice 
+        .. low. 'Too many modules for his own good. He
+        .. thought he could outrun Luma-Corp. He was wrong.'
+
+    ! talk luma-corp
+    ! talk luma
+    ! talk corp
+    ! talk corporate
+    ! ask luma-corp
+    ! ask luma
+    ! ask corp
+    ! ask corporate
+        'They own the air you breathe and the rain 
+        .. that's melting your coat,' she scoffs. 'They don't 
+        .. take kindly to street-PIs poking at their 
+        .. property.'
+
+    ! trade flask
+    ! trade whiskey
+    ! give flask
+    ! give whiskey
+    ! use flask
+    ! use whiskey
+        ? = 1 $$flask_given
+            'You already gave me the good stuff.'
+        ~
+            ? player_has @flask
+                Bex takes the silver flask, unscrews the cap, 
+                .. and takes a long, slow draw. 
+                .. 
+                .. 'The real thing. I haven't tasted this 
+                .. since the last blackout.' 
+                .. 
+                .. She slides a scratched data-chip across 
+                .. the bar. 'The Hub Passcode is 1024. 
+                .. Good luck, Detective. You're going to 
+                .. need it.'
+                : set $$flask_given 1
+                : player_drop @flask
+            ~
+                'I told you: Real Earth whiskey. Come back 
+                .. when you have it.'
+
+    ! talk
+    ! ask
+    ! speak
+    ! hello
+        ? = 0 $$flask_given
+            Bex smirks, the light of her cybernetic eye 
+            .. catching yours. 'I know that look. You're 
+            .. digging into the Chrome hit.'
+            .. 
+            .. She leans in close. 'I have the Transit Hub 
+            .. passcodes you'll need to reach the relay. But 
+            .. I don't work for free. Real Earth whiskey,
+            .. Detective. None of that synthetic swill.'
+        ~
+            'You've got the codes. Don't waste them. 
+            .. The Hub's security doesn't like visitors.'
+
+' --- Objects ---
+
+@ table, sticky_table metal_table surface
+    A sticky metal table.
+    ? not player_has @dongle
+        A wireless dongle is sitting in a puddle of beer.
+
+    ! x
+    ! examine
+        It's covered in cigarette burns and old spills.
+        ? not player_has @dongle
+            A wireless dongle is sitting in a puddle of beer here.
+
+    ! search
+        You look under the table. Just old chewing gum.
+
+    ! touch
+        It's very sticky. You regret touching it.
+
+    ! kick
+        You kick the table leg. It wobbles.
+
+? not player_has @dongle
+    A wireless dongle is sitting in a puddle of beer.
+
+@ dongle, wireless_dongle network-dongle
+    ! take
+        ? not player_has @dongle
+            : player_take @dongle
+            You pluck the dongle from the puddle and wipe
+            .. it dry on your coat. Added to inventory.
+        ~
+            You already have the dongle.
+    ! x
+    ! examine
+        A small wireless dongle, slightly beer-soaked but
+        .. still functional. It could establish a local sync
+        .. network between two devices. Perfect for syncing
+        .. your office hardware to the city grid.
+
+' --- Scenery ---
+
+@ bass, vibrations noise
+    The floor is vibrating from the sub-woofers.
+    ! x
+    ! examine
+        You can't see the speakers, but you can feel them.
+
+@ dancers, holograms projections
+    Flickering, semi-transparent figures on pillars.
+    ! x
+    ! examine
+        They're beautiful but lifeless. A ghost of 
+        .. old Earth dancing.
+
+@ speakers, sub-woofers
+    Large speakers hidden behind the neon panels.
+    ! x
+    ! examine
+        They're pushing the bass so hard the air feels thick.
+
+@ pillars, columns
+    Heavy metal columns supporting the dance floor.
+    ! x
+    ! examine
+        They're covered in grime and old drink spills.
+
+@ crowd, people faces blur
+    A blurred collection of faces and bodies.
+    ! x
+    ! examine
+        Everyone here is trying to forget the rain outside.
+
+@ smoke, haze mist
+    Claying synth-mist that smells like fake cherries.
+    ! x
+    ! examine
+        It's thick enough to hide most of the illegal deals.

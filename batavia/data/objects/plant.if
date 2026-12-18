@@ -1,0 +1,24 @@
+' Base template for trees, bushes, reeds, vines and leaves.
+@ plant < scenery
+    $ desc "A green plant."
+
+    ! examine
+    ! inspect
+        Green leaves and a living smell.
+    ! touch
+    ! feel
+        Leaves brush your fingers.
+    ! smell
+        Green, wet and sweet.
+    ! search
+        You search the leaves. Only bugs and shadow.
+    ! climb
+        The branches are too weak or too high to climb.
+    ! eat
+        You would not eat that.
+    ! tie
+        You cannot tie that.
+    ! cut
+        You have nothing to cut it with.
+    ! listen
+        Leaves rustle. Small things move inside.

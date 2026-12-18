@@ -1,0 +1,18 @@
+' Base template for doors, gates, grates, and passages
+@ tpl_door < tpl_item
+    ! examine
+        You check the anchoring, hinges, and lock of the passage.
+    ! listen
+        You press an ear to the threshold, but hear only the soft whistling of the wind.
+    ! touch
+        The material is cold, heavy, and solidly built.
+    ! open
+        This passage will not open that easily.
+    ! close
+        You prefer to leave the passage as it is.
+    ! knock
+        You rap firmly against it, but no one stirs on the other side.
+    ! break
+        Without the right tool or an oiled pivot, this passage will not give way.
+    ! climb
+        There is no safe foothold to climb over here.

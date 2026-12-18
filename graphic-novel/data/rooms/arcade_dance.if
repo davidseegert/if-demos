@@ -1,0 +1,15 @@
+[[SCENE arcade Monday Rei wink]]
+[Rei] "Prepare to get demolished, Ren! I've been practicing the parapara and step combos all weekend!"
+\n
+The arcade is bathed in neon cyan and magenta lights. Coins clink, synthesized 16-bit sound effects swirl through the smoky air, and the bass kicks hard into the chrome stage bars.
+\n
+[Rei] "Select 'Butterfly (Upswing Mix)'! Let's show this whole floor what true Y2K rhythm looks like!"
+
+> Which routine do you choose?
+  1 "Match Rei step for step on Hard Mode with full combo focus!"
+    : goto #arcade_victory
+  2 "Try a showy freestyle spin trick to impress the crowd!"
+    : goto #arcade_trick
+  3 "Let Rei take the spotlight while cheering from the sidelines."
+    : goto #arcade_cheer
+

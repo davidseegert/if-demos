@@ -1,0 +1,81 @@
+' Batavia - Ghost Houses (east of square)
+
+=== Batavia Ghost Houses ===
+Pale doors. Dead gardens. A widow ghost waits by a dresser.
+The square is west. A dead garden lies south.
+
+! west
+    : goto #batavia_square
+
+! south
+    : goto #batavia_garden
+
+! north
+! east
+    Ghost house walls. West is the square. South is the garden.
+
+@ willa, ghost_widow widow ghost willa_ghost < person
+@ widow, willa ghost
+    Willa is a pale woman in black lace, holding an empty ribbon.
+    ! examine
+    ! inspect
+        Willa lost her locket the day the fog took Batavia.
+    ! talk
+    ! ask
+    ! hello
+        ? = 0 $$willa_done
+            Willa touches her empty ribbon. "My locket... my husband's face inside. Lost in these houses. Search the dresser, kind captain."
+        ~
+            Willa smiles, locket bright. "He watches over me again."
+    ! ask locket
+        ? = 1 $$willa_done
+            "Safe on my ribbon. Thank you, captain."
+        ~
+            "Silver locket, husband's face. In the dresser here. Search dresser."
+    ! ask husband
+        "Tomás... no, my Tom. He sailed with Reed. The fog took his ship. I wait by these houses."
+    ! ask reed
+        "Reed was kind. He brought my Tom home... in a song. Reed guards the vault now."
+    ! ask batavia
+        "We were happy. Markets, weddings, bells. Then fog took the sea around us."
+    ! ask dresser
+        "My dresser by the wall. Search it. My locket hides there."
+    ! give locket
+    ! give locket to willa
+    ! give willa locket
+    ! use locket with willa
+    ! trade locket
+        ? player_has @locket
+            ? = 0 $$willa_done
+                : set $$willa_done 1
+                : player_use @locket
+                : set $$gold + 10 $$gold
+                : set $$heart + 1 $$heart
+                : set $$score + 20 $$score
+                Willa opens the locket and weeps light. "My Tom! Take my purse. 10 gold... and my blessing."
+            ~
+                Willa keeps her locket safe.
+        ~
+            Willa hopes for her locket. Search the dresser here.
+
+@ dresser, wardrobe drawers < container
+    $ locket_taken 0
+    A pale ghost dresser with drawers.
+    ! examine
+    ! inspect
+        Drawers of lace and letters. Something silver hides inside.
+    ! search
+        ? = 0 $locket_taken
+            : set $locket_taken 1
+            : player_take @locket
+            You search the dresser... a silver locket!
+            Give it to Willa.
+        ~
+            Just lace and old letters now.
+
+@ locket, silver_locket necklace < item
+    A silver locket with a tiny face inside.
+    ! examine
+    ! inspect
+    ! open
+        A sailor's face smiles inside. Willa will love this back.

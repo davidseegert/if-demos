@@ -1,0 +1,32 @@
+' Batavia smoke tests. Run from the project root:
+'   if --test -game data
+' (tests live in the test folder next to data/ and save/)
+
+TEST buy_oil_at_market
+    : goto #port_market
+    : set $$gold 50
+    INPUT buy oil
+    OUTPUT You buy a bottle of lamp oil.
+    EXPECT = 45 $$gold
+    EXPECT player_has @oil
+
+TEST buy_rum_else_branch
+    : goto #port_market
+    INPUT buy rum
+    OUTPUT You buy a bottle of rum.
+
+TEST ask_mara_about_batavia
+    : goto #port_tavern
+    INPUT ask mara about batavia
+    OUTPUT lost pirate city
+
+TEST sail_to_batavia_blocked_without_chart
+    INPUT sail batavia
+    OUTPUT You need a full chart first.
+
+TEST conditional_gold_reward
+    ? >= $$gold 10
+        : set $$score 7
+    ~
+        : set $$score 1
+    EXPECT = 7 $$score
