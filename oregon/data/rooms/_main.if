@@ -1,0 +1,94 @@
+' Oregon - stage dispatcher. Every stage word ends by setting $stage and
+' returning here via goto #_main (or reaches end and quits).
+? = $stage "intro"
+    : stage_intro
+~ = $stage "instructions"
+    : stage_instructions
+~ = $stage "skill"
+    : stage_skill
+~ = $stage "buy_oxen"
+    : stage_buy_oxen
+~ = $stage "buy_food"
+    : stage_buy_food
+~ = $stage "buy_ammo"
+    : stage_buy_ammo
+~ = $stage "buy_clothing"
+    : stage_buy_clothing
+~ = $stage "buy_misc"
+    : stage_buy_misc
+~ = $stage "finish_setup"
+    : stage_finish_setup
+~ = $stage "turn_advance"
+    : stage_turn_advance
+~ = $stage "turn_body"
+    : stage_turn_body
+~ = $stage "action_nofort"
+    : stage_action_nofort
+~ = $stage "action_fort"
+    : stage_action_fort
+~ = $stage "action_dispatch"
+    : stage_action_dispatch
+~ = $stage "fort_shop"
+    : stage_fort_shop
+~ = $stage "eat_check"
+    : stage_eat_check
+~ = $stage "eat_menu"
+    : stage_eat_menu
+~ = $stage "shoot"
+    : stage_shoot
+~ = $stage "after_hunt"
+    : stage_after_hunt
+~ = $stage "riders_check"
+    : stage_riders_check
+~ = $stage "riders_prep"
+    : stage_riders_prep
+~ = $stage "riders_menu"
+    : stage_riders_menu
+~ = $stage "rider_dispatch"
+    : stage_rider_dispatch
+~ = $stage "after_rider_attack"
+    : stage_after_rider_attack
+~ = $stage "after_rider_circle"
+    : stage_after_rider_circle
+~ = $stage "rider_result"
+    : stage_rider_result
+~ = $stage "rider_after"
+    : stage_rider_after
+~ = $stage "rider_no_attack"
+    : stage_rider_no_attack
+~ = $stage "events"
+    : stage_events
+~ = $stage "bandits_after"
+    : stage_bandits_after
+~ = $stage "bandits_leg"
+    : stage_bandits_leg
+~ = $stage "wild_after"
+    : stage_wild_after
+~ = $stage "wild_loss"
+    : stage_wild_loss
+~ = $stage "mountains"
+    : stage_mountains
+~ = $stage "mountain_pass"
+    : stage_mountain_pass
+~ = $stage "mountain_blue"
+    : stage_mountain_blue
+~ = $stage "mountain_done"
+    : stage_mountain_done
+~ = $stage "blizzard"
+    : stage_blizzard
+~ = $stage "illness"
+    : stage_illness
+~ = $stage "illness_after"
+    : stage_illness_after
+~ = $stage "final"
+    : stage_final
+~ = $stage "death_starve"
+    : stage_death_starve
+~ = $stage "death_doctor"
+    : stage_death_doctor
+~ = $stage "death_died_of"
+    : stage_death_died_of
+~ = $stage "formalities"
+    : stage_formalities
+~ = $stage "end"
+    : quit

@@ -1,0 +1,130 @@
+' Deaths, formalities and the final arrival (1978 flow).
+
+^ stage_death_starve
+    YOU RAN OUT OF FOOD AND STARVED TO DEATH
+    : set $stage "formalities"
+    : goto #_main
+    : return
+
+^ stage_death_doctor
+    : set $t 0
+    YOU CAN'T AFFORD A DOCTOR
+    : set $stage "death_died_of"
+    : goto #_main
+    : return
+
+^ stage_death_died_of
+    ? = $k8 1
+        YOU DIED OF INJURIES
+    ~
+        YOU DIED OF PNEUMONIA
+    : set $stage "formalities"
+    : goto #_main
+    : return
+
+^ stage_formalities
+    |
+    DUE TO YOUR UNFORTUNATE SITUATION, THERE ARE A FEW
+    FORMALITIES WE MUST GO THROUGH
+    |
+    WOULD YOU LIKE A MINISTER?
+    > <text&answer>
+    WOULD YOU LIKE A FANCY FUNERAL?
+    > <text&answer>
+    WOULD YOU LIKE US TO INFORM YOUR NEXT OF KIN?
+    > <text&answer>
+    ? = &answer "YES"
+        : say "THAT WILL BE $4.50 FOR THE TELEGRAPH CHARGE."
+        |
+    ~
+        BUT YOUR AUNT SADIE IN ST. LOUIS IS REALLY WORRIED ABOUT YOU
+        |
+    WE THANK YOU FOR THIS INFORMATION AND WE ARE SORRY YOU
+    DIDN'T MAKE IT TO THE GREAT TERRITORY OF OREGON
+    BETTER LUCK NEXT TIME
+    |
+    |
+    : say "                             SINCERELY"
+    |
+    : say "                THE OREGON CITY CHAMBER OF COMMERCE"
+    : set $stage "end"
+    : goto #_main
+    : return
+
+^ stage_final
+    : set &f9 / - 2040 $m2 - $m $m2
+    : set &remaining - 1 &f9
+    : set &cost + 8 * 5 $e
+    : set &add * &remaining &cost
+    : set $f + $f &add
+    |
+    YOU FINALLY ARRIVED AT OREGON CITY
+    AFTER 2040 LONG MILES---HOORAY!!!!!
+    A REAL PIONEER!
+    |
+    : set &days floor * &f9 14
+    : set $d3 + * $d3 14 &days
+    : set &wday + &days 1
+    ? >= &wday 8
+        : set &wday - &wday 7
+    : set &dayname ""
+    ? = &wday 1
+        : set &dayname "MONDAY"
+    ? = &wday 2
+        : set &dayname "TUESDAY"
+    ? = &wday 3
+        : set &dayname "WEDNESDAY"
+    ? = &wday 4
+        : set &dayname "THURSDAY"
+    ? = &wday 5
+        : set &dayname "FRIDAY"
+    ? = &wday 6
+        : set &dayname "SATURDAY"
+    ? = &wday 7
+        : set &dayname "SUNDAY"
+    : set &monthname "JULY"
+    : set &daynum - $d3 93
+    ? > $d3 124
+        : set &monthname "AUGUST"
+        : set &daynum - $d3 124
+    ? > $d3 155
+        : set &monthname "SEPTEMBER"
+        : set &daynum - $d3 155
+    ? > $d3 185
+        : set &monthname "OCTOBER"
+        : set &daynum - $d3 185
+    ? > $d3 216
+        : set &monthname "NOVEMBER"
+        : set &daynum - $d3 216
+    ? > $d3 246
+        : set &monthname "DECEMBER"
+        : set &daynum - $d3 246
+    &dayname &monthname &daynum 1847
+    |
+    ? < $b 0
+        : set $b 0
+    ? < $c 0
+        : set $c 0
+    ? < $m1 0
+        : set $m1 0
+    ? < $t 0
+        : set $t 0
+    ? < $f 0
+        : set $f 0
+    : set &ff floor $f
+    : set &bb floor $b
+    : set &cc floor $c
+    : set &mm floor $m1
+    : set &tt floor $t
+    FOOD BULLETS CLOTHING MISC. SUPP. CASH
+    &ff &bb &cc &mm &tt
+    |
+    : say "          PRESIDENT JAMES K. POLK SENDS YOU HIS"
+    : say "                HEARTIEST CONGRATULATIONS"
+    |
+    : say "          AND WISHES YOU A PROSPEROUS LIFE AHEAD"
+    |
+    : say "                     AT YOUR NEW HOME"
+    : set $stage "end"
+    : goto #_main
+    : return

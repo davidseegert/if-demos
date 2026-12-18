@@ -1,0 +1,44 @@
+' Shared helpers for Oregon.
+
+' Uniform random number in [0, 1) for the original RND(-1) formulas.
+^ rnd
+    : / random 0 999999 1000000
+
+' Weighted event selector matching DATA 6,11,13,15,17,22,32,35,37,42,44,54,64,69,95.
+^ pick_event
+    : set &r * 100 rnd
+    ? <= &r 6
+        : return 1
+    ~ <= &r 11
+        : return 2
+    ~ <= &r 13
+        : return 3
+    ~ <= &r 15
+        : return 4
+    ~ <= &r 17
+        : return 5
+    ~ <= &r 22
+        : return 6
+    ~ <= &r 32
+        : return 7
+    ~ <= &r 35
+        : return 8
+    ~ <= &r 37
+        : return 9
+    ~ <= &r 42
+        : return 10
+    ~ <= &r 44
+        : return 11
+    ~ <= &r 54
+        : return 12
+    ~ <= &r 64
+        : return 13
+    ~ <= &r 69
+        : return 14
+    ~ <= &r 95
+        : return 15
+    : return 16
+
+' Print a literal message (used for lines containing a literal dollar sign).
+^ say <text&msg>
+    &msg

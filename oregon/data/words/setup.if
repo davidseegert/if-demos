@@ -1,0 +1,195 @@
+' Outfitting, dates, turn setup and status (exact 1978 flow).
+
+^ stage_buy_oxen
+    HOW MUCH DO YOU WANT TO SPEND ON YOUR OXEN TEAM
+    > <float&amount>
+    ? < &amount 200
+        NOT ENOUGH
+        : set $stage "buy_oxen"
+        : goto #_main
+        : return
+    ? > &amount 300
+        TOO MUCH
+        : set $stage "buy_oxen"
+        : goto #_main
+        : return
+    : set $a &amount
+    : set $stage "buy_food"
+    : goto #_main
+    : return
+
+^ stage_buy_food
+    HOW MUCH DO YOU WANT TO SPEND ON FOOD
+    > <float&amount>
+    ? < &amount 0
+        IMPOSSIBLE
+        : set $stage "buy_food"
+        : goto #_main
+        : return
+    : set $f &amount
+    : set $stage "buy_ammo"
+    : goto #_main
+    : return
+
+^ stage_buy_ammo
+    HOW MUCH DO YOU WANT TO SPEND ON AMMUNITION
+    > <float&amount>
+    ? < &amount 0
+        IMPOSSIBLE
+        : set $stage "buy_ammo"
+        : goto #_main
+        : return
+    : set $b &amount
+    : set $stage "buy_clothing"
+    : goto #_main
+    : return
+
+^ stage_buy_clothing
+    HOW MUCH DO YOU WANT TO SPEND ON CLOTHING
+    > <float&amount>
+    ? < &amount 0
+        IMPOSSIBLE
+        : set $stage "buy_clothing"
+        : goto #_main
+        : return
+    : set $c &amount
+    : set $stage "buy_misc"
+    : goto #_main
+    : return
+
+^ stage_buy_misc
+    HOW MUCH DO YOU WANT TO SPEND ON MISCELLANEOUS SUPPLIES
+    > <float&amount>
+    ? < &amount 0
+        IMPOSSIBLE
+        : set $stage "buy_misc"
+        : goto #_main
+        : return
+    : set $m1 &amount
+    : set $stage "finish_setup"
+    : goto #_main
+    : return
+
+^ stage_finish_setup
+    : set $t - 700 $a
+    : set $t - $t $f
+    : set $t - $t $b
+    : set $t - $t $c
+    : set $t - $t $m1
+    ? < $t 0
+        : say "YOU OVERSPENT--YOU ONLY HAD $700 TO SPEND.  BUY AGAIN"
+        |
+        |
+        : set $stage "buy_oxen"
+        : goto #_main
+        : return
+    : set $b * $b 50
+    AFTER ALL YOUR PURCHASES, YOU NOW HAVE $t DOLLARS LEFT
+    |
+    MONDAY MARCH 29 1847
+    |
+    : set $stage "turn_body"
+    : goto #_main
+    : return
+
+^ print_turn_date
+    ? = $d3 1
+        MONDAY APRIL 12 1847
+    ~ = $d3 2
+        MONDAY APRIL 26 1847
+    ~ = $d3 3
+        MONDAY MAY 10 1847
+    ~ = $d3 4
+        MONDAY MAY 24 1847
+    ~ = $d3 5
+        MONDAY JUNE 7 1847
+    ~ = $d3 6
+        MONDAY JUNE 21 1847
+    ~ = $d3 7
+        MONDAY JULY 5 1847
+    ~ = $d3 8
+        MONDAY JULY 19 1847
+    ~ = $d3 9
+        MONDAY AUGUST 2 1847
+    ~ = $d3 10
+        MONDAY AUGUST 16 1847
+    ~ = $d3 11
+        MONDAY AUGUST 31 1847
+    ~ = $d3 12
+        MONDAY SEPTEMBER 13 1847
+    ~ = $d3 13
+        MONDAY SEPTEMBER 27 1847
+    ~ = $d3 14
+        MONDAY OCTOBER 11 1847
+    ~ = $d3 15
+        MONDAY OCTOBER 25 1847
+    ~ = $d3 16
+        MONDAY NOVEMBER 8 1847
+    ~ = $d3 17
+        MONDAY NOVEMBER 22 1847
+    ~ = $d3 18
+        MONDAY DECEMBER 6 1847
+    ~ = $d3 19
+        MONDAY DECEMBER 20 1847
+
+^ stage_turn_advance
+    ? >= $m 2040
+        : set $stage "final"
+        : goto #_main
+        : return
+    : set $d3 + $d3 1
+    |
+    ? > $d3 19
+        : say "MONDAY YOU HAVE BEEN ON THE TRAIL TOO LONG  ------"
+        : say "YOUR FAMILY DIES IN THE FIRST BLIZZARD OF WINTER"
+        : set $stage "formalities"
+        : goto #_main
+        : return
+    : print_turn_date
+    |
+    : set $stage "turn_body"
+    : goto #_main
+    : return
+
+^ stage_turn_body
+    ? < $f 0
+        : set $f 0
+    ? < $b 0
+        : set $b 0
+    ? < $c 0
+        : set $c 0
+    ? < $m1 0
+        : set $m1 0
+    ? < $f 13
+        YOU'D BETTER DO SOME HUNTING OR BUY FOOD AND SOON!!!!
+    : set $f floor $f
+    : set $b floor $b
+    : set $c floor $c
+    : set $m1 floor $m1
+    : set $t floor $t
+    : set $m floor $m
+    : set $m2 $m
+    ? or = $s4 1 = $k8 1
+        : set $t - $t 20
+        ? < $t 0
+            : set $stage "death_doctor"
+            : goto #_main
+            : return
+        : say "DOCTOR'S BILL IS $20"
+        : set $k8 0
+        : set $s4 0
+    ? = $m9 1
+        TOTAL MILEAGE IS 950
+        : set $m9 0
+    ~
+        TOTAL MILEAGE IS $m
+    FOOD BULLETS CLOTHING MISC. SUPP. CASH
+    $f $b $c $m1 $t
+    ? = $x1 -1
+        : set $stage "action_nofort"
+        : goto #_main
+        : return
+    : set $x1 * $x1 -1
+    : set $stage "action_fort"
+    : goto #_main
+    : return

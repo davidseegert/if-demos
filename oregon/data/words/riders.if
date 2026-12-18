@@ -1,0 +1,150 @@
+' Riders encounter, tactics and shooting results (1978 flow).
+
+^ stage_riders_check
+    : set &x / $m 100
+    : set &x - &x 4
+    : set &x2 * &x &x
+    : set &p / + &x2 72 + &x2 12
+    : set &p - &p 1
+    : set &roll * rnd 10
+    ? > &roll &p
+        : set $stage "events"
+        : goto #_main
+        : return
+    : set $stage "riders_prep"
+    : goto #_main
+    : return
+
+^ stage_riders_prep
+    : set $s5 0
+    : set &r rnd
+    ? < &r 0.8
+        |RIDERS AHEAD.  THEY LOOK HOSTILE
+    ~
+        |RIDERS AHEAD.  THEY DON'T LOOK HOSTILE
+        : set $s5 1
+    TACTICS
+    : set $stage "riders_menu"
+    : goto #_main
+    : return
+
+^ stage_riders_menu
+    |(1) RUN  (2) ATTACK  (3) CONTINUE  (4) CIRCLE WAGONS
+    : set &r rnd
+    ? <= &r 0.2
+        : set $s5 - 1 $s5
+    > <float&t1>
+    ? or < &t1 1 > &t1 4
+        : set $stage "riders_menu"
+        : goto #_main
+        : return
+    : set $t1 floor &t1
+    : set $stage "rider_dispatch"
+    : goto #_main
+    : return
+
+^ stage_rider_dispatch
+    ? = $s5 1
+        ? = $t1 1
+            : set $m + $m 15
+            : set $a - $a 10
+            : set $stage "rider_after"
+            : goto #_main
+            : return
+        ? = $t1 2
+            : set $m - $m 5
+            : set $b - $b 100
+            : set $stage "rider_after"
+            : goto #_main
+            : return
+        ? = $t1 3
+            : set $stage "rider_after"
+            : goto #_main
+            : return
+        : set $m - $m 20
+        : set $stage "rider_after"
+        : goto #_main
+        : return
+    ? = $t1 1
+        : set $m + $m 20
+        : set $m1 - $m1 15
+        : set $b - $b 150
+        : set $a - $a 40
+        : set $stage "rider_after"
+        : goto #_main
+        : return
+    ? = $t1 2
+        : set $shot_return "after_rider_attack"
+        : set $stage "shoot"
+        : goto #_main
+        : return
+    ? = $t1 3
+        : set &r rnd
+        ? > &r 0.8
+            : set $stage "rider_no_attack"
+            : goto #_main
+            : return
+        : set $b - $b 150
+        : set $m1 - $m1 15
+        : set $stage "rider_after"
+        : goto #_main
+        : return
+    : set $shot_return "after_rider_circle"
+    : set $stage "shoot"
+    : goto #_main
+    : return
+
+^ stage_after_rider_attack
+    : set &sub + 80 * 40 $b1
+    : set $b - $b &sub
+    : set $stage "rider_result"
+    : goto #_main
+    : return
+
+^ stage_after_rider_circle
+    : set &sub + 80 * 30 $b1
+    : set $b - $b &sub
+    : set $m - $m 25
+    : set $stage "rider_result"
+    : goto #_main
+    : return
+
+^ stage_rider_result
+    ? <= $b1 1
+        NICE SHOOTING---YOU DROVE THEM OFF
+        : set $stage "rider_after"
+        : goto #_main
+        : return
+    ? <= $b1 4
+        KINDA SLOW WITH YOUR COLT .45
+        : set $stage "rider_after"
+        : goto #_main
+        : return
+    LOUSY SHOT---YOU GOT KNIFED
+    : set $k8 1
+    YOU HAVE TO SEE OL' DOC BLANCHARD
+    : set $stage "rider_after"
+    : goto #_main
+    : return
+
+^ stage_rider_after
+    ? = $s5 1
+        RIDERS WERE FRIENDLY, BUT CHECK FOR POSSIBLE LOSSES
+        : set $stage "events"
+        : goto #_main
+        : return
+    RIDERS WERE HOSTILE--CHECK FOR LOSSES
+    ? < $b 0
+        YOU RAN OUT OF BULLETS AND GOT MASSACRED BY THE RIDERS
+        : set $stage "formalities"
+        : goto #_main
+        : return
+    : set $stage "events"
+    : goto #_main
+    : return
+
+^ stage_rider_no_attack
+    THEY DID NOT ATTACK
+    : set $stage "events"
+    : goto #_main
+    : return

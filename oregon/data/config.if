@@ -1,0 +1,5 @@
+$ _title "Oregon"
+$ _id "oregon"
+$ _start_room "#_main"
+$ _language "EN"
+$ _prompt "> "

@@ -1,0 +1,389 @@
+' Weighted misfortunes, weather, mountains and illness.
+
+^ stage_events
+    : set $d1 0
+    : set $d1 pick_event
+    ? = $d1 1
+        WAGON BREAKS DOWN--LOSE TIME AND SUPPLIES FIXING IT
+        : set &r rnd
+        : set &sub + 15 * 5 &r
+        : set $m - $m &sub
+        : set $m1 - $m1 8
+        : set $stage "mountains"
+        : goto #_main
+        : return
+
+    ? = $d1 2
+        OX INJURES LEG---SLOWS YOU DOWN REST OF TRIP
+        : set $m - $m 25
+        : set $a - $a 20
+        : set $stage "mountains"
+        : goto #_main
+        : return
+
+    ? = $d1 3
+        BAD LUCK---YOUR DAUGHTER BROKE HER ARM
+        YOU HAD TO STOP AND USE SUPPLIES TO MAKE A SLING
+        : set &r rnd
+        : set &sub + 5 * 4 &r
+        : set $m - $m &sub
+        : set &r rnd
+        : set &sub + 2 * 3 &r
+        : set $m1 - $m1 &sub
+        : set $stage "mountains"
+        : goto #_main
+        : return
+
+    ? = $d1 4
+        OX WANDERS OFF---SPEND TIME LOOKING FOR IT
+        : set $m - $m 17
+        : set $stage "mountains"
+        : goto #_main
+        : return
+
+    ? = $d1 5
+        YOUR SON GETS LOST---SPEND HALF THE DAY LOOKING FOR HIM
+        : set $m - $m 10
+        : set $stage "mountains"
+        : goto #_main
+        : return
+
+    ? = $d1 6
+        UNSAFE WATER--LOSE TIME LOOKING FOR CLEAN SPRING
+        : set &r rnd
+        : set &sub + 2 * 10 &r
+        : set $m - $m &sub
+        : set $stage "mountains"
+        : goto #_main
+        : return
+
+    ? = $d1 7
+        ? > $m 950
+            : set &r rnd
+            : set &need + 22 * 4 &r
+            ? > $c &need
+                COLD WEATHER---BRRRRRRR!---YOU HAVE ENOUGH CLOTHING TO KEEP YOU WARM
+                : set $stage "mountains"
+                : goto #_main
+                : return
+            COLD WEATHER---BRRRRRRR!---YOU DON'T HAVE ENOUGH CLOTHING TO KEEP YOU WARM
+            : set $c1 1
+            : set $stage "illness"
+            : goto #_main
+            : return
+        HEAVY RAINS---TIME AND SUPPLIES LOST
+        : set $f - $f 10
+        : set $b - $b 500
+        : set $m1 - $m1 15
+        : set &r rnd
+        : set &sub + 5 * 10 &r
+        : set $m - $m &sub
+        : set $stage "mountains"
+        : goto #_main
+        : return
+
+    ? = $d1 8
+        BANDITS ATTACK
+        : set $shot_return "bandits_after"
+        : set $stage "shoot"
+        : goto #_main
+        : return
+
+    ? = $d1 9
+        THERE WAS A FIRE IN YOUR WAGON--FOOD AND SUPPLIES DAMAGED
+        : set $f - $f 40
+        : set $b - $b 400
+        : set &r rnd
+        : set &sub + 3 * 8 &r
+        : set $m1 - $m1 &sub
+        : set $m - $m 15
+        : set $stage "mountains"
+        : goto #_main
+        : return
+
+    ? = $d1 10
+        LOSE YOUR WAY IN HEAVY FOG---TIME IS LOST
+        : set &r rnd
+        : set &sub + 10 * 5 &r
+        : set $m - $m &sub
+        : set $stage "mountains"
+        : goto #_main
+        : return
+
+    ? = $d1 11
+        YOU KILLED A POISONOUS SNAKE AFTER IT BIT YOU
+        : set $b - $b 10
+        : set $m1 - $m1 5
+        ? < $m1 0
+            YOU DIE OF SNAKEBITE SINCE YOU HAVE NO MEDICINE
+            : set $stage "formalities"
+            : goto #_main
+            : return
+        : set $stage "mountains"
+        : goto #_main
+        : return
+
+    ? = $d1 12
+        WAGON GETS SWAMPED FORDING RIVER--LOSE FOOD AND CLOTHES
+        : set $f - $f 30
+        : set $c - $c 20
+        : set &r rnd
+        : set &sub + 20 * 20 &r
+        : set $m - $m &sub
+        : set $stage "mountains"
+        : goto #_main
+        : return
+
+    ? = $d1 13
+        WILD ANIMALS ATTACK!
+        : set $shot_return "wild_after"
+        : set $stage "shoot"
+        : goto #_main
+        : return
+
+    ? = $d1 14
+        HAIL STORM---SUPPLIES DAMAGED
+        : set &r rnd
+        : set &sub + 5 * 10 &r
+        : set $m - $m &sub
+        : set $b - $b 200
+        : set &r rnd
+        : set &sub + 4 * 3 &r
+        : set $m1 - $m1 &sub
+        : set $stage "mountains"
+        : goto #_main
+        : return
+
+    ? = $d1 15
+        ? = $e 1
+            : set $stage "illness"
+            : goto #_main
+            : return
+        ? = $e 3
+            : set &r rnd
+            ? < &r 0.5
+                : set $stage "illness"
+                : goto #_main
+                : return
+            : set $stage "mountains"
+            : goto #_main
+            : return
+        : set &r rnd
+        ? > &r 0.25
+            : set $stage "illness"
+            : goto #_main
+            : return
+        : set $stage "mountains"
+        : goto #_main
+        : return
+
+    HELPFUL INDIANS SHOW YOU WHERE TO FIND MORE FOOD
+    : set $f + $f 14
+    : set $stage "mountains"
+    : goto #_main
+    : return
+
+^ stage_bandits_after
+    : set &sub * 20 $b1
+    : set $b - $b &sub
+    ? >= $b 0
+        ? <= $b1 1
+            QUICKEST DRAW OUTSIDE OF DODGE CITY!!!
+            YOU GOT 'EM!
+            : set $stage "mountains"
+            : goto #_main
+            : return
+        : set $stage "bandits_leg"
+        : goto #_main
+        : return
+    YOU RAN OUT OF BULLETS---THEY GET LOTS OF CASH
+    : set $t / $t 3
+    : set $stage "bandits_leg"
+    : goto #_main
+    : return
+
+^ stage_bandits_leg
+    YOU GOT SHOT IN THE LEG AND THEY TOOK ONE OF YOUR OXEN
+    : set $k8 1
+    BETTER HAVE A DOC LOOK AT YOUR WOUND
+    : set $m1 - $m1 5
+    : set $a - $a 20
+    : set $stage "mountains"
+    : goto #_main
+    : return
+
+^ stage_wild_after
+    ? > $b 39
+        ? <= $b1 2
+            NICE SHOOTIN' PARDNER---THEY DIDN'T GET MUCH
+            : set $stage "wild_loss"
+            : goto #_main
+            : return
+        SLOW ON THE DRAW---THEY GOT AT YOUR FOOD AND CLOTHES
+        : set $stage "wild_loss"
+        : goto #_main
+        : return
+    YOU WERE TOO LOW ON BULLETS--
+    THE WOLVES OVERPOWERED YOU
+    : set $k8 1
+    : set $stage "death_died_of"
+    : goto #_main
+    : return
+
+^ stage_wild_loss
+    : set &sub * 20 $b1
+    : set $b - $b &sub
+    : set $c - $c * $b1 4
+    : set $f - $f * $b1 8
+    : set $stage "mountains"
+    : goto #_main
+    : return
+
+^ stage_mountains
+    ? <= $m 950
+        : set $stage "turn_advance"
+        : goto #_main
+        : return
+    : set &x / $m 100
+    : set &x - &x 15
+    : set &x2 * &x &x
+    : set &p / + &x2 72 + &x2 12
+    : set &p - 9 &p
+    : set &roll * rnd 10
+    ? > &roll &p
+        : set $stage "mountain_pass"
+        : goto #_main
+        : return
+    RUGGED MOUNTAINS
+    : set &r rnd
+    ? <= &r 0.1
+        YOU GOT LOST---LOSE VALUABLE TIME TRYING TO FIND TRAIL!
+        : set $m - $m 60
+        : set $stage "mountain_pass"
+        : goto #_main
+        : return
+    : set &r rnd
+    ? <= &r 0.11
+        WAGON DAMAGED!---LOSE TIME AND SUPPLIES
+        : set $m1 - $m1 5
+        : set $b - $b 200
+        : set &r rnd
+        : set &sub + 20 * 30 &r
+        : set $m - $m &sub
+        : set $stage "mountain_pass"
+        : goto #_main
+        : return
+    THE GOING GETS SLOW
+    : set &r rnd
+    : set &sub + 45 / &r 0.02
+    : set $m - $m &sub
+    : set $stage "mountain_pass"
+    : goto #_main
+    : return
+
+^ stage_mountain_pass
+    ? = $f1 1
+        : set $stage "mountain_blue"
+        : goto #_main
+        : return
+    : set $f1 1
+    : set &r rnd
+    ? < &r 0.8
+        : set $stage "blizzard"
+        : goto #_main
+        : return
+    YOU MADE IT SAFELY THROUGH SOUTH PASS--NO SNOW
+    : set $stage "mountain_blue"
+    : goto #_main
+    : return
+
+^ stage_mountain_blue
+    ? < $m 1700
+        : set $stage "mountain_done"
+        : goto #_main
+        : return
+    ? = $f2 1
+        : set $stage "mountain_done"
+        : goto #_main
+        : return
+    : set $f2 1
+    : set &r rnd
+    ? < &r 0.7
+        : set $stage "blizzard"
+        : goto #_main
+        : return
+    : set $stage "mountain_done"
+    : goto #_main
+    : return
+
+^ stage_mountain_done
+    ? > $m 950
+        : set $stage "turn_advance"
+        : goto #_main
+        : return
+    : set $m9 1
+    : set $stage "turn_advance"
+    : goto #_main
+    : return
+
+^ stage_blizzard
+    BLIZZARD IN MOUNTAIN PASS--TIME AND SUPPLIES LOST
+    : set $l1 1
+    : set $f - $f 25
+    : set $m1 - $m1 10
+    : set $b - $b 300
+    : set &r rnd
+    : set &sub + 30 * 40 &r
+    : set $m - $m &sub
+    : set &r rnd
+    : set &need + 18 * 2 &r
+    ? < $c &need
+        : set $stage "illness"
+        : goto #_main
+        : return
+    : set $stage "mountain_done"
+    : goto #_main
+    : return
+
+^ stage_illness
+    : set &mild + 10 * 35 - $e 1
+    : set &r * 100 rnd
+    ? < &r &mild
+        MILD ILLNESS---MEDICINE USED
+        : set $m - $m 5
+        : set $m1 - $m1 2
+        : set $stage "illness_after"
+        : goto #_main
+        : return
+    : set &thr 60
+    ? = $e 2
+        : set &thr 90
+    ? = $e 3
+        : set &thr 97.5
+    : set &r * 100 rnd
+    ? < &r &thr
+        BAD ILLNESS---MEDICINE USED
+        : set $m - $m 5
+        : set $m1 - $m1 5
+    ~
+        SERIOUS ILLNESS---
+        YOU MUST STOP FOR MEDICAL ATTENTION
+        : set $m1 - $m1 10
+        : set $s4 1
+    : set $stage "illness_after"
+    : goto #_main
+    : return
+
+^ stage_illness_after
+    ? < $m1 0
+        YOU RAN OUT OF MEDICAL SUPPLIES
+        : set $stage "death_died_of"
+        : goto #_main
+        : return
+    ? = $l1 1
+        : set $stage "mountain_done"
+        : goto #_main
+        : return
+    : set $stage "mountains"
+    : goto #_main
+    : return

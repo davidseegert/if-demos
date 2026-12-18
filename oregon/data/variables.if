@@ -1,0 +1,28 @@
+' Persistent game state for the 1847 Oregon journey.
+' Mirrors the 1978 Creative Computing BASIC variable set (see comments).
+$ stage "intro"
+$ a 0
+$ b 0
+$ c 0
+$ f 0
+$ m1 0
+$ t 0
+$ m 0
+$ m2 0
+$ d3 0
+$ d9 0
+$ e 1
+$ k8 0
+$ s4 0
+$ s5 0
+$ x 1
+$ x1 -1
+$ m9 0
+$ f1 0
+$ f2 0
+$ l1 0
+$ c1 0
+$ b1 0
+$ t1 1
+$ shot_word "BANG"
+$ shot_return "after_hunt"

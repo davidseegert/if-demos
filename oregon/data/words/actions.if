@@ -1,0 +1,195 @@
+' Turn action menus, fort trading, eating, shooting and hunting (1978 flow).
+
+^ stage_action_nofort
+    DO YOU WANT TO (1) HUNT, OR (2) CONTINUE
+    > <float&x>
+    ? = &x 1
+        : set $x 2
+    ~
+        : set $x 3
+    ? = $x 2
+        ? <= $b 39
+            TOUGH---YOU NEED MORE BULLETS TO GO HUNTING
+            : set $stage "action_nofort"
+            : goto #_main
+            : return
+    : set $x1 * $x1 -1
+    : set $stage "action_dispatch"
+    : goto #_main
+    : return
+
+^ stage_action_fort
+    DO YOU WANT TO (1) STOP AT THE NEXT FORT, (2) HUNT, OR (3) CONTINUE
+    > <float&x>
+    ? or > &x 2 < &x 1
+        : set $x 3
+    ~
+        : set $x floor &x
+    : set $stage "action_dispatch"
+    : goto #_main
+    : return
+
+^ stage_action_dispatch
+    ? = $x 1
+        : set $stage "fort_shop"
+        : goto #_main
+        : return
+    ? = $x 2
+        ? <= $b 39
+            TOUGH---YOU NEED MORE BULLETS TO GO HUNTING
+            : set $stage "action_fort"
+            : goto #_main
+            : return
+        : set $m - $m 45
+        : set $shot_return "after_hunt"
+        : set $stage "shoot"
+        : goto #_main
+        : return
+    : set $stage "eat_check"
+    : goto #_main
+    : return
+
+^ stage_fort_shop
+    ENTER WHAT YOU WISH TO SPEND ON THE FOLLOWING
+    FOOD
+    : set &p 0
+    > <float&p>
+    ? >= &p 0
+        ? <= &p $t
+            : set $t - $t &p
+        ~
+            YOU DON'T HAVE THAT MUCH--KEEP YOUR SPENDING DOWN
+            YOU MISS YOUR CHANCE TO SPEND ON THAT ITEM
+            : set &p 0
+    : set &q / 2 3
+    : set &q * &q &p
+    : set $f + $f &q
+    AMMUNITION
+    : set &p 0
+    > <float&p>
+    ? >= &p 0
+        ? <= &p $t
+            : set $t - $t &p
+        ~
+            YOU DON'T HAVE THAT MUCH--KEEP YOUR SPENDING DOWN
+            YOU MISS YOUR CHANCE TO SPEND ON THAT ITEM
+            : set &p 0
+    : set &q / 2 3
+    : set &q * &q &p
+    : set &q * &q 50
+    : set $b floor + $b &q
+    CLOTHING
+    : set &p 0
+    > <float&p>
+    ? >= &p 0
+        ? <= &p $t
+            : set $t - $t &p
+        ~
+            YOU DON'T HAVE THAT MUCH--KEEP YOUR SPENDING DOWN
+            YOU MISS YOUR CHANCE TO SPEND ON THAT ITEM
+            : set &p 0
+    : set &q / 2 3
+    : set &q * &q &p
+    : set $c + $c &q
+    MISCELLANEOUS SUPPLIES
+    : set &p 0
+    > <float&p>
+    ? >= &p 0
+        ? <= &p $t
+            : set $t - $t &p
+        ~
+            YOU DON'T HAVE THAT MUCH--KEEP YOUR SPENDING DOWN
+            YOU MISS YOUR CHANCE TO SPEND ON THAT ITEM
+            : set &p 0
+    : set &q / 2 3
+    : set &q * &q &p
+    : set $m1 + $m1 &q
+    : set $m - $m 45
+    : set $stage "eat_check"
+    : goto #_main
+    : return
+
+^ stage_eat_check
+    ? < $f 13
+        : set $stage "death_starve"
+        : goto #_main
+        : return
+    : set $stage "eat_menu"
+    : goto #_main
+    : return
+
+^ stage_eat_menu
+    |DO YOU WANT TO EAT (1) POORLY  (2) MODERATELY
+    OR (3) WELL
+    > <float&e>
+    ? > &e 3
+        : set $stage "eat_menu"
+        : goto #_main
+        : return
+    ? < &e 1
+        : set $stage "eat_menu"
+        : goto #_main
+        : return
+    : set &e floor &e
+    : set $e &e
+    : set &cost + 8 * 5 &e
+    ? < $f &cost
+        YOU CAN'T EAT THAT WELL
+        : set $stage "eat_menu"
+        : goto #_main
+        : return
+    : set $f - $f &cost
+    : set $m + $m 200
+    : set $m + $m / - $a 220 5
+    : set $m + $m * 10 rnd
+    : set $l1 0
+    : set $c1 0
+    : set $stage "riders_check"
+    : goto #_main
+    : return
+
+^ stage_shoot
+    : set $shot_word pick 4 "BANG" "BLAM" "POW" "WHAM"
+    TYPE $shot_word
+    : set &t0 time_ms
+    > <text&answer>
+    : set &t1 time_ms
+    : set &b1 / - &t1 &t0 1000
+    : set &b1 - &b1 - $d9 1
+    ? <= &b1 0
+        : set &b1 0
+    ? != &answer $shot_word
+        : set &b1 9
+    : set $b1 &b1
+    |
+    : set $stage $shot_return
+    : goto #_main
+    : return
+
+^ stage_after_hunt
+    ? <= $b1 1
+        RIGHT BETWEEN THE EYES---YOU GOT A BIG ONE!!!!
+        FULL BELLIES TONIGHT!
+        : set &r rnd
+        : set &add + 52 * &r 6
+        : set $f + $f &add
+        : set &r rnd
+        : set &sub + 10 * &r 4
+        : set $b - $b &sub
+        : set $stage "eat_check"
+        : goto #_main
+        : return
+    : set &r * 100 rnd
+    : set &chance * 13 $b1
+    ? < &r &chance
+        YOU MISSED---AND YOUR DINNER GOT AWAY.....
+        : set $stage "eat_check"
+        : goto #_main
+        : return
+    NICE SHOT--RIGHT ON TARGET--GOOD EATIN' TONIGHT!!
+    : set $f + $f - 48 * 2 $b1
+    : set &sub + 10 * 3 $b1
+    : set $b - $b &sub
+    : set $stage "eat_check"
+    : goto #_main
+    : return

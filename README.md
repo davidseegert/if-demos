@@ -20,6 +20,7 @@ with `../../if-lang`.
 | [`rabenstein/`](rabenstein/) | The Curse of Castle Rabenstein | EN | Classic parser adventure. Terminal-first, with all engine targets supported (CLI, web server, Z-code, Glulx, C89, ES5 JS, WASM). | `../if-lang/if`, `../wasm.sh` |
 | [`rabenstein-de/`](rabenstein-de/) | Der Fluch von Burg Rabenstein | DE | German edition of the classic parser adventure. All engine targets supported. | `../if-lang/if`, `../wasm.sh` |
 | [`shadow-of-eldermere/`](shadow-of-eldermere/) | Shadow of Eldermere | EN | Terminal/CLI reference parser game. All engine targets supported. | `./play.sh`, `../if-lang/if`, `../wasm.sh` |
+| [`oregon/`](oregon/) | Oregon | EN | Faithful 1978 magazine-version text simulation. Go interpreter, ANSI C89 and ES5 JS (uses `time_ms`). | `../if-lang/if`, `../if-lang/if --c`, `../if-lang/if --js` |
 
 “Raw terminal is not intended” means the `.if` backend still exists and can be
 inspected for debugging, but the demo’s gameplay, display and controls live in

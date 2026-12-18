@@ -1,0 +1,36 @@
+' Turn menu, shooting and hunt outcome tests.
+
+TEST action_continue_accepts_non_one_input
+    INPUT NO
+    INPUT 1
+    INPUT 250
+    INPUT 100
+    INPUT 50
+    INPUT 50
+    INPUT 50
+    OUTPUT TOTAL MILEAGE IS 0
+    INPUT 9
+    OUTPUT DO YOU WANT TO EAT (1) POORLY
+    EXPECT = 3 $x
+    EXPECT = 1 $x1
+    EXPECT = 0 $m
+
+TEST hunt_wrong_word_is_nine_and_misses
+    INPUT NO
+    INPUT 1
+    INPUT 250
+    INPUT 150
+    INPUT 100
+    INPUT 100
+    INPUT 50
+    OUTPUT TOTAL MILEAGE IS 0
+    INPUT 1
+    OUTPUT TYPE
+    INPUT ZZZ
+    OUTPUT YOU MISSED---AND YOUR DINNER GOT AWAY
+    OUTPUT DO YOU WANT TO EAT (1) POORLY
+    EXPECT = 9 $b1
+    EXPECT = 5000 $b
+    EXPECT = 150 $f
+    EXPECT = -45 $m
+    EXPECT = 1 $x1
