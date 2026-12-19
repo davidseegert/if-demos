@@ -1,6 +1,7 @@
 ' Batavia - Port Hazel Beach
 
-=== Port Hazel Beach ===
+<# room-title #>Port Hazel Beach <# /room-title #>
+$ _name "Port Hazel Beach"
 A small cove beach below the cliffs.
 A sandcastle crumbles by the water. Pip the fisher kid digs nearby.
 The docks are west. Cliffs climb north.

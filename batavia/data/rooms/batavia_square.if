@@ -1,6 +1,7 @@
 ' Batavia - City Square
 
-=== Batavia Square ===
+<# room-title #>Batavia Square <# /room-title #>
+$ _name "Batavia Square"
 An empty square of gold stone. House ghosts drift at windows.
 Captain Reed stands by a tall statue.
 ? = 0 $$guard_done

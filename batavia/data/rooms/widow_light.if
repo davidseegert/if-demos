@@ -1,6 +1,7 @@
 ' Batavia - Widow's Rock Lighthouse
 
-=== Widow's Rock Lighthouse ===
+<# room-title #>Widow's Rock Lighthouse <# /room-title #>
+$ _name "Widow's Rock Lighthouse"
 A tall lamp room. Glass walls. Sea below.
 ? = 0 $$ada_done
     Ada the keeper winds a cold lamp.

@@ -1,6 +1,7 @@
 ' Batavia - Ada's Cottage (west of Widow's Rock dock)
 
-=== Ada's Cottage ===
+<# room-title #>Ada's Cottage <# /room-title #>
+$ _name "Ada's Cottage"
 A stone cottage. Kettle, books, and a bed made tight.
 A painted ship hangs on the wall.
 The dock is east. The lighthouse path is east, then north.

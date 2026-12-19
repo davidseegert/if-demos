@@ -1,6 +1,7 @@
 ' Batavia - The Salty Gull Tavern
 
-=== The Salty Gull Tavern ===
+<# room-title #>The Salty Gull Tavern <# /room-title #>
+$ _name "The Salty Gull Tavern"
 Warm fire, loud songs, and the smell of rum.
 Captain Mara sits by the fire. Old Finn sleeps at a table.
 The market is south.

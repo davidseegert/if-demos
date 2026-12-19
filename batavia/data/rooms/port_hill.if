@@ -1,6 +1,7 @@
 ' Batavia - Port Hazel Hill
 
-=== Port Hazel Hill ===
+<# room-title #>Port Hazel Hill <# /room-title #>
+$ _name "Port Hazel Hill"
 A grassy hill behind the tavern. Wind and a good view.
 Wren the watcher sits with a spyglass.
 Mara's house stands north. The tavern is south.

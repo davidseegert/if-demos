@@ -1,6 +1,7 @@
 ' Batavia - Brinehook Warehouse (east of alley)
 
-=== Brinehook Warehouse ===
+<# room-title #>Brinehook Warehouse <# /room-title #>
+$ _name "Brinehook Warehouse"
 Tall crates, barrels, and rope. Smells of oil and spice.
 Nils the loader stacks boxes by the door.
 The alley is west.

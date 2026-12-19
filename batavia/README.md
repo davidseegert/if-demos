@@ -47,6 +47,19 @@ Eight islands, 47 rooms, about 25 people to talk to:
 
 ## Special systems
 
+- **Live status header (`^ _status`)**: The JavaScript build shows a pinned
+  parchment status bar with the current room, gold, day, heart and score.
+  Z-code and Glulx builds draw it in their native status window. The callback
+  lives in `data/words/_status.if`; the demo's custom player wires the JS host
+  `onStatus` callback into `#status-line`.
+- **Presentation tags (`<# ... #>`):** Room headings, the intro banner, status
+  output, help/hint headings and weather lines use native style/colour tags.
+  The Batavia JS player renders those tags as styled spans instead of stripping
+  them. It also implements custom Batavia tags so the story stays free of ASCII
+  decoration: `<# room-title #>…<# /room-title #>` (ornamented room heading),
+  `<# heading #>…<# /heading #>` (section heading), `<# banner #>…<# /banner #>`
+  (intro title) and `<# hr #>` (parchment divider between entries). Other
+  targets cleanly strip the custom tags and keep the plain text.
 - **Sail & chart**: ferries cost gold. Buy your own boat (the Little Gull,
   30 gold from Tomas) and sail free. Weather is calm, rough, or storm.
   Batavia needs a full chart (3 pieces), your own boat, and a lantern.

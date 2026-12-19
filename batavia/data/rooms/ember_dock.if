@@ -1,6 +1,7 @@
 ' Batavia - Ember Cay Dock
 
-=== Ember Cay Dock ===
+<# room-title #>Ember Cay Dock <# /room-title #>
+$ _name "Ember Cay Dock"
 Black rock dock. Warm wind smells of ash and salt.
 Hett soaks her feet and waves you in.
 Hot springs lie north. Boats leave from here.

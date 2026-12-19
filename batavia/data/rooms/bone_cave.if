@@ -1,6 +1,7 @@
 ' Batavia - Bone Island Cave
 
-=== Bone Island Cave ===
+<# room-title #>Bone Island Cave <# /room-title #>
+$ _name "Bone Island Cave"
 A low cave. A small fire. Old bones in a neat pile.
 Crabbe the hermit cooks crabs over the fire.
 The beach is south.

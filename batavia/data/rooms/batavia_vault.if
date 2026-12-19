@@ -1,6 +1,7 @@
 ' Batavia - The Vault
 
-=== The Batavia Vault ===
+<# room-title #>The Batavia Vault <# /room-title #>
+$ _name "The Batavia Vault"
 Your lantern shows piles of pirate gold...
 ? = 0 $$vault_open
     and a great chest with a brass lock.

@@ -1,6 +1,7 @@
 ' Batavia - Ruined Market (west of square)
 
-=== Batavia Market Ruins ===
+<# room-title #>Batavia Market Ruins <# /room-title #>
+$ _name "Batavia Market Ruins"
 Broken stalls under gold awnings. Ghost shoppers drift.
 Nix the ghost trader counts coins that fall through his fingers.
 The square is east. A tower climbs north.

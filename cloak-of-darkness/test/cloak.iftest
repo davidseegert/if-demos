@@ -112,6 +112,24 @@ TEST put_cloak_on_hook_alias_and_take_back
     INPUT drop cloak
     OUTPUT You drop the black velvet cloak on the cloakroom floor.
 
+TEST optional_hang_up_words_and_error_targets
+    INPUT west
+    INPUT hang up cloak
+    OUTPUT You hang the black velvet cloak on the small brass hook.
+    EXPECT not player_has @cloak
+    INPUT take cloak
+    OUTPUT You take the black velvet cloak.
+    INPUT put cloak up
+    OUTPUT You hang the black velvet cloak on the small brass hook.
+    EXPECT not player_has @cloak
+    INPUT take cloak
+    OUTPUT You take the black velvet cloak.
+    INPUT hang cloak on floor
+    OUTPUT You can only hang the cloak on the small brass hook.
+    EXPECT player_has @cloak
+    INPUT hang hook
+    OUTPUT You can only hang the velvet cloak on the hook.
+
 TEST bare_objects_and_aliases
     INPUT west
     INPUT hook

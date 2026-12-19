@@ -10,28 +10,19 @@ though now only one remains. The exit is a door to the east.
     $ _name "small brass hook"
     : describe_hook
 
-! hang <object$item> on <object$target>
-! put <object$item> on <object$target>
-    ? = $item @cloak
-        ? = $target @hook
-            ? not player_has @cloak
-                The cloak is not in your hands.
-            ~
-                : object_move @cloak @hook
-                You hang the black velvet cloak on the small brass hook.
-        ~
-            You can only hang the cloak on the small brass hook.
+! hang @cloak on @hook, up
+! hang @cloak, up
+    ? not player_has @cloak
+        The cloak is not in your hands.
     ~
-        You can only hang the velvet cloak on the hook.
+        : object_move @cloak @hook
+        You hang the black velvet cloak on the small brass hook.
 
-! hang <object$item>
-! hang up <object$item>
-! put <object$item>
-    ? = $item @cloak
-        ? not player_has @cloak
-            The cloak is not in your hands.
-        ~
-            : object_move @cloak @hook
-            You hang the black velvet cloak on the small brass hook.
-    ~
-        You can only hang the velvet cloak on the hook.
+! hang @cloak on _, up
+    You can only hang the cloak on the small brass hook.
+
+! hang <object> on _, up
+    You can only hang the velvet cloak on the hook.
+
+! hang <object>, up
+    You can only hang the velvet cloak on the hook.

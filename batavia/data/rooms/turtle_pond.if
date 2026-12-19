@@ -1,6 +1,7 @@
 ' Batavia - Turtle Cay Pond
 
-=== Turtle Cay Pond ===
+<# room-title #>Turtle Cay Pond <# /room-title #>
+$ _name "Turtle Cay Pond"
 Still green water. Frogs sing. Tall reeds sway.
 The beach is west.
 Something white may hide in the reeds.

@@ -1,6 +1,7 @@
 ' Batavia - Tower Top (north of market)
 
-=== Batavia Tower ===
+<# room-title #>Batavia Tower <# /room-title #>
+$ _name "Batavia Tower"
 The market ruins lie below. Fog sea on every side.
 Peak the ghost lookout leans on the rail.
 A captain's desk stands by the stair.

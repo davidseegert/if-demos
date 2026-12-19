@@ -1,6 +1,7 @@
 ' Batavia - Lost City Docks
 
-=== Batavia Docks ===
+<# room-title #>Batavia Docks <# /room-title #>
+$ _name "Batavia Docks"
 Ruined stone docks. Old ships sleep in black water.
 Gold statues stand broken in the fog.
 Your lantern light cuts a path north to the city square.

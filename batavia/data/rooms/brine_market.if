@@ -1,6 +1,7 @@
 ' Batavia - Brinehook Market
 
-=== Brinehook Market ===
+<# room-title #>Brinehook Market <# /room-title #>
+$ _name "Brinehook Market"
 Lanterns, knives, locks, and other useful things.
 Vex keeps a stall east of the dock path.
 A locked hut stands east.

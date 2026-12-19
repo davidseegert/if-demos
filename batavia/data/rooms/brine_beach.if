@@ -1,6 +1,7 @@
 ' Batavia - Brinehook Beach (south of dock)
 
-=== Brinehook Beach ===
+<# room-title #>Brinehook Beach <# /room-title #>
+$ _name "Brinehook Beach"
 A hidden cove. An old smuggler boat rots in the sand.
 Dark water. Quiet. The dock is north.
 

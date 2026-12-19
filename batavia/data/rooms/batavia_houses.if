@@ -1,6 +1,7 @@
 ' Batavia - Ghost Houses (east of square)
 
-=== Batavia Ghost Houses ===
+<# room-title #>Batavia Ghost Houses <# /room-title #>
+$ _name "Batavia Ghost Houses"
 Pale doors. Dead gardens. A widow ghost waits by a dresser.
 The square is west. A dead garden lies south.
 

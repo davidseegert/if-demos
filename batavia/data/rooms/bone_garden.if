@@ -1,6 +1,7 @@
 ' Batavia - Crabbe's Garden (north of cave)
 
-=== Crabbe's Garden ===
+<# room-title #>Crabbe's Garden <# /room-title #>
+$ _name "Crabbe's Garden"
 Sea-mist beds. A scarecrow in a sailor hat.
 A dark soil plot waits for seeds.
 Crabbe's cave is south.

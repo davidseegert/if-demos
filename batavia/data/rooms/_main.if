@@ -1,6 +1,7 @@
 ' Batavia - Port Hazel Docks (start)
 
-=== Port Hazel Docks ===
+<# room-title #>Port Hazel Docks <# /room-title #>
+$ _name "Port Hazel Docks"
 Boats rock in the water. Nets hang to dry. Gulls cry above.
 Tomas the boatman waits by a painted board.
 ? = 0 $$own_boat
@@ -14,11 +15,9 @@ Read the board for boat trips. Type help for all commands.
     ? = 0 $$intro_seen
         : set $$intro_seen 1
         ..
-        *******************************************
-        Welcome to Batavia
-        *******************************************
-        You are a sailor with 50 gold, a strong back, and a taste for adventure.
-        Your goal: find the lost city of Batavia and open its gold vault.
+        <# banner #>Welcome to Batavia <# /banner #>
+        <# yellow #>You are a sailor with 50 gold, a strong back, and a taste for adventure.<# /yellow #>
+        <# bold #>Your goal: find the lost city of Batavia and open its gold vault.<# /bold #>
         ..
         First, buy the Little Gull from Tomas here at the docks (30 gold).
         Then sailing is free. North is the market: oil, rum, a banana, a lantern.
@@ -26,7 +25,7 @@ Read the board for boat trips. Type help for all commands.
         ..
         Your gold, day, heart and score are shown under each room.
         Type status for details, help for commands, or hint if you feel lost.
-        *******************************************
+        <# hr #>
         ..
 
 ! north

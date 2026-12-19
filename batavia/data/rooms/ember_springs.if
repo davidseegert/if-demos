@@ -1,6 +1,7 @@
 ' Batavia - Ember Cay Hot Springs
 
-=== Ember Cay Hot Springs ===
+<# room-title #>Ember Cay Hot Springs <# /room-title #>
+$ _name "Ember Cay Hot Springs"
 Steam pools in black rock. Warm water, sweet air.
 The dock is south. An ash beach lies north.
 

@@ -1,6 +1,7 @@
 ' Batavia - Widow's Rock Peak (east of dock)
 
-=== Widow's Rock Peak ===
+<# room-title #>Widow's Rock Peak <# /room-title #>
+$ _name "Widow's Rock Peak"
 The top of the black rock. Wind tears at your coat.
 A memorial stone lists lost sailors.
 The dock is west. The sea shouts below.

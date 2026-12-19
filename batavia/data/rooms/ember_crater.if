@@ -1,6 +1,7 @@
 ' Batavia - Ember Cay Crater Rim
 
-=== Ember Cay Crater Rim ===
+<# room-title #>Ember Cay Crater Rim <# /room-title #>
+$ _name "Ember Cay Crater Rim"
 The crater glows far below. Heat dances.
 Ash beach lies south.
 

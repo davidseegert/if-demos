@@ -1,6 +1,7 @@
 ' Batavia - Parrot Island Jungle
 
-=== Parrot Island Jungle ===
+<# room-title #>Parrot Island Jungle <# /room-title #>
+$ _name "Parrot Island Jungle"
 Big leaves. Loud frogs. Sweet fruit smells.
 Polly the parrot sits on a branch.
 A mango tree bends with fruit, high up.

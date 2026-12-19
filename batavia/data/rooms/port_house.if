@@ -1,6 +1,7 @@
 ' Batavia - Mara's House
 
-=== Mara's House ===
+<# room-title #>Mara's House <# /room-title #>
+$ _name "Mara's House"
 A tidy sailor's house. Rope, charts, and a boat lamp.
 A writing desk stands by the window. Jon's log may rest there.
 The hill is south. Mara is usually in the tavern.

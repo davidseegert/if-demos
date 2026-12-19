@@ -1,6 +1,7 @@
 ' Batavia - Ember Cay Ash Beach
 
-=== Ember Cay Ash Beach ===
+<# room-title #>Ember Cay Ash Beach <# /room-title #>
+$ _name "Ember Cay Ash Beach"
 Grey ash. Black stones. The crater path climbs north.
 Warm springs steam south.
 Something glints in the ash.

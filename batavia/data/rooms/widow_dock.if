@@ -1,6 +1,7 @@
 ' Batavia - Widow's Rock Dock
 
-=== Widow's Rock Dock ===
+<# room-title #>Widow's Rock Dock <# /room-title #>
+$ _name "Widow's Rock Dock"
 A lone rock in wild sea. Wind howls.
 A path climbs north to a tall lighthouse.
 ? = 0 $$ada_done

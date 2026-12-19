@@ -1,6 +1,7 @@
 ' Batavia - Port Hazel Garden (east of market)
 
-=== Bram's Garden ===
+<# room-title #>Bram's Garden <# /room-title #>
+$ _name "Bram's Garden"
 Herb beds, pepper plants, and bee hum.
 Bram the gardener waters rows with a copper can.
 The market is west.

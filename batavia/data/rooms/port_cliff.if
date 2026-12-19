@@ -1,6 +1,7 @@
 ' Batavia - Port Hazel Cliffs
 
-=== Port Hazel Cliffs ===
+<# room-title #>Port Hazel Cliffs <# /room-title #>
+$ _name "Port Hazel Cliffs"
 Wind, grass, and grey rocks over the sea.
 The docks lie west. A path down south leads to a small beach.
 White gulls nest on the rocks.

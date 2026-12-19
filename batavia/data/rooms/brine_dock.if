@@ -1,6 +1,7 @@
 ' Batavia - Brinehook Dock
 
-=== Brinehook Dock ===
+<# room-title #>Brinehook Dock <# /room-title #>
+$ _name "Brinehook Dock"
 Dark wood, salt, and oil. Watchful eyes follow you.
 Joss the smuggler leans on a crate by the water.
 The market is north. Boats leave from here.

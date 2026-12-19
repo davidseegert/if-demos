@@ -1,2 +1,2 @@
 ^ _before_input
-    ' No per-turn status line. Use status (or score) on demand.
+    ' The per-turn status header lives in words/_status.if.

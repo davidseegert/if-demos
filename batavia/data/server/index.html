@@ -206,6 +206,150 @@
             color: #4b341b;
         }
 
+        /* ---------- Status header (^ _status) ---------- */
+        .status-line {
+            width: 100%;
+            max-width: 46rem;
+            margin: 0.32rem auto 0;
+            padding: 0.26rem 0.55rem;
+            border: 1px solid rgba(143, 63, 34, 0.28);
+            border-radius: 2px;
+            background: rgba(255, 249, 235, 0.58);
+            color: #4a3118;
+            font-size: clamp(10.5px, 0.9vw, 12px);
+            letter-spacing: 0.04em;
+            line-height: 1.45;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            text-align: center;
+        }
+
+        /* ---------- Presentation tag classes (<# ... #>) ---------- */
+        .if-fg-black { color: #1f150b; }
+        .if-fg-red { color: #9a3d20; }
+        .if-fg-green { color: #3c6b3a; }
+        .if-fg-yellow { color: #9c6814; }
+        .if-fg-blue { color: #1c5860; }
+        .if-fg-magenta { color: #7f3b68; }
+        .if-fg-cyan { color: #216e78; }
+        .if-fg-white { color: #fffdf6; }
+        .if-fg-lightgray { color: #cdbfa2; }
+        .if-fg-mediumgray { color: #9c8a6c; }
+        .if-fg-darkgray { color: #5f4b31; }
+        .if-bg-black { background-color: #1f150b; }
+        .if-bg-red { background-color: #e8c4b4; }
+        .if-bg-green { background-color: #c9ddbd; }
+        .if-bg-yellow { background-color: #f1dfaa; }
+        .if-bg-blue { background-color: #c3dadd; }
+        .if-bg-magenta { background-color: #e6c9dc; }
+        .if-bg-cyan { background-color: #c2dfe1; }
+        .if-bg-white { background-color: #fffdf6; }
+        .if-bg-lightgray { background-color: #e6dcc7; }
+        .if-bg-mediumgray { background-color: #cfc0a3; }
+        .if-bg-darkgray { background-color: #b7a586; }
+        .if-bold { font-weight: 700; }
+        .if-italic { font-style: italic; }
+        .if-reverse {
+            background: var(--ink);
+            color: var(--parchment-light);
+            padding: 0 0.3em;
+            border-radius: 2px;
+        }
+        .if-fixed { font-family: monospace; }
+
+        /* ---------- Batavia custom tags: room-title, heading, banner, hr ---------- */
+        .scroll-heading {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin: 0 0 0.55rem;
+            color: #3b2712;
+            font-family: var(--font-display);
+            font-size: clamp(17px, 1.55vw, 21px);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .scroll-heading::before,
+        .scroll-heading::after {
+            content: "";
+            height: 1px;
+            flex: 1 1 1.5rem;
+            background: linear-gradient(90deg, transparent, rgba(150, 105, 50, 0.58));
+        }
+
+        .scroll-heading::after {
+            background: linear-gradient(90deg, rgba(150, 105, 50, 0.58), transparent);
+        }
+
+        .scroll-heading-text {
+            flex: 0 0 auto;
+        }
+
+        .game-banner {
+            margin: 0 auto 0.55rem;
+            padding: 0.1rem 0 0.35rem;
+            text-align: center;
+            color: #3a2713;
+            font-family: var(--font-display);
+            font-size: clamp(22px, 2.3vw, 30px);
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            line-height: 1.15;
+            text-transform: uppercase;
+            text-shadow: 0 1px 0 rgba(255, 249, 229, 0.75);
+        }
+
+        .chronicle-divider {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            width: 100%;
+            max-width: 44rem;
+            margin: 0.05rem auto;
+            color: var(--gold);
+        }
+
+        .chronicle-divider::before,
+        .chronicle-divider::after {
+            content: "";
+            flex: 1 1 auto;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(150, 105, 50, 0.62));
+        }
+
+        .chronicle-divider::after {
+            background: linear-gradient(90deg, rgba(150, 105, 50, 0.62), transparent);
+        }
+
+        .chronicle-divider-mark {
+            flex: 0 0 auto;
+            font-size: 0.72rem;
+            line-height: 1;
+        }
+
+        .scroll-rule {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin: 0.5rem 0;
+            color: var(--gold);
+        }
+
+        .scroll-rule::before,
+        .scroll-rule::after {
+            content: "";
+            flex: 1 1 auto;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(150, 105, 50, 0.55));
+        }
+
+        .scroll-rule::after {
+            background: linear-gradient(90deg, rgba(150, 105, 50, 0.55), transparent);
+        }
+
         /* ---------- Scroll / chronicle area ---------- */
         .chronicle {
             flex: 1 1 auto;
@@ -575,6 +719,7 @@
                     Try <kbd>look</kbd> &middot; <kbd>status</kbd> &middot; <kbd>inventory</kbd> &middot; <kbd>help</kbd> &middot; <kbd>hint</kbd>
                 </div>
             </div>
+            <div id="status-line" class="status-line hidden" aria-live="polite"></div>
         </header>
 
         <main id="chronicle" class="chronicle" aria-live="polite">
@@ -601,6 +746,7 @@
 
             var loading = document.getElementById('loading');
             var gameContainer = document.getElementById('game-container');
+            var statusLine = document.getElementById('status-line');
             var chronicle = document.getElementById('chronicle');
             var chronicleInner = document.getElementById('chronicle-inner');
             var choicesEl = document.getElementById('choices');
@@ -617,20 +763,215 @@
                 chronicle.scrollTop = chronicle.scrollHeight;
             }
 
-            function filterControlTags(text) {
-                return text.replace(/<#([^>]*?)#>/g, function (match, inner) {
-                    var trimmed = String(inner).replace(/^\s+|\s+$/g, '');
-                    var parts = trimmed.split(/\s+/);
-                    var cmd = parts.length ? parts[0].toUpperCase() : '';
-                    if (cmd === 'PASSWORD_MODE') {
+            var STYLE_COLORS = {
+                black: true, red: true, green: true, yellow: true,
+                blue: true, magenta: true, cyan: true, white: true,
+                lightgray: true, mediumgray: true, darkgray: true
+            };
+            var STYLE_ATTRS = { bold: true, italic: true, reverse: true, fixed: true };
+
+            function parseStyleCommand(content) {
+                var s = String(content || '').replace(/^\s+|\s+$/g, '').toLowerCase();
+                if (!s) {
+                    return null;
+                }
+                var close = false;
+                if (s.charAt(0) === '/') {
+                    close = true;
+                    s = s.slice(1).replace(/^\s+|\s+$/g, '');
+                }
+                if (s === 'style_reset') {
+                    return close ? null : { kind: 'reset', close: false };
+                }
+                if (s === 'color_default') {
+                    return { kind: 'fg', color: 'default', close: close };
+                }
+                if (s === 'bg_default') {
+                    return { kind: 'bg', color: 'default', close: close };
+                }
+                if (STYLE_COLORS[s]) {
+                    return { kind: 'fg', color: s, close: close };
+                }
+                if (s.length > 3 && s.slice(0, 3) === 'bg_' && STYLE_COLORS[s.slice(3)]) {
+                    return { kind: 'bg', color: s.slice(3), close: close };
+                }
+                if (STYLE_ATTRS[s]) {
+                    return { kind: 'attr', attr: s, close: close };
+                }
+                return null;
+            }
+
+            function appendStyledText(parent, text) {
+                var state = { fg: 'default', bg: 'default', bold: false, italic: false, reverse: false, fixed: false };
+                var stacks = { fg: [], bg: [], bold: [], italic: [], reverse: [], fixed: [] };
+                var target = parent;
+                var customStack = [];
+                var skipLeadingBreak = false;
+
+                function resetState() {
+                    state = { fg: 'default', bg: 'default', bold: false, italic: false, reverse: false, fixed: false };
+                    stacks = { fg: [], bg: [], bold: [], italic: [], reverse: [], fixed: [] };
+                }
+
+                function apply(cmd) {
+                    if (!cmd) {
+                        return;
+                    }
+                    if (cmd.kind === 'reset') {
+                        resetState();
+                        return;
+                    }
+                    if (cmd.kind === 'fg' || cmd.kind === 'bg') {
+                        var ch = cmd.kind;
+                        if (cmd.close) {
+                            if (stacks[ch].length > 0) {
+                                state[ch] = stacks[ch].pop();
+                            }
+                            return;
+                        }
+                        stacks[ch].push(state[ch]);
+                        state[ch] = cmd.color;
+                        return;
+                    }
+                    if (cmd.kind === 'attr') {
+                        var a = cmd.attr;
+                        if (cmd.close) {
+                            if (stacks[a].length > 0) {
+                                state[a] = stacks[a].pop();
+                            }
+                            return;
+                        }
+                        stacks[a].push(state[a]);
+                        state[a] = true;
+                    }
+                }
+
+                function styleClass() {
+                    var classes = [];
+                    if (state.fg !== 'default') { classes.push('if-fg-' + state.fg); }
+                    if (state.bg !== 'default') { classes.push('if-bg-' + state.bg); }
+                    if (state.bold) { classes.push('if-bold'); }
+                    if (state.italic) { classes.push('if-italic'); }
+                    if (state.reverse) { classes.push('if-reverse'); }
+                    if (state.fixed) { classes.push('if-fixed'); }
+                    return classes.join(' ');
+                }
+
+                function appendChunk(chunk) {
+                    if (!chunk) {
+                        return;
+                    }
+                    if (skipLeadingBreak && chunk.charAt(0) === '\n') {
+                        chunk = chunk.slice(1);
+                    }
+                    skipLeadingBreak = false;
+                    if (!chunk) {
+                        return;
+                    }
+                    var cls = styleClass();
+                    if (cls) {
+                        var span = document.createElement('span');
+                        span.className = cls;
+                        span.appendChild(document.createTextNode(chunk));
+                        target.appendChild(span);
+                    } else {
+                        target.appendChild(document.createTextNode(chunk));
+                    }
+                }
+
+                function openCustomTag(tag) {
+                    if (tag === 'banner') {
+                        var banner = document.createElement('div');
+                        banner.className = 'game-banner';
+                        target.appendChild(banner);
+                        customStack.push({ tag: tag, parent: target });
+                        target = banner;
+                        skipLeadingBreak = true;
+                        return true;
+                    }
+                    if (tag === 'room-title' || tag === 'heading') {
+                        var wrap = document.createElement('div');
+                        wrap.className = 'scroll-heading';
+                        var textSpan = document.createElement('span');
+                        textSpan.className = 'scroll-heading-text';
+                        wrap.appendChild(textSpan);
+                        target.appendChild(wrap);
+                        customStack.push({ tag: tag, parent: target });
+                        target = textSpan;
+                        skipLeadingBreak = true;
+                        return true;
+                    }
+                    if (tag === 'hr') {
+                        var rule = document.createElement('div');
+                        rule.className = 'scroll-rule';
+                        rule.setAttribute('role', 'separator');
+                        rule.setAttribute('aria-hidden', 'true');
+                        var ruleMark = document.createElement('span');
+                        ruleMark.className = 'chronicle-divider-mark';
+                        ruleMark.textContent = '\u2726';
+                        rule.appendChild(ruleMark);
+                        target.appendChild(rule);
+                        skipLeadingBreak = true;
+                        return true;
+                    }
+                    return false;
+                }
+
+                function closeCustomTag(tag) {
+                    for (var i = customStack.length - 1; i >= 0; i--) {
+                        if (customStack[i].tag === tag) {
+                            var frame = customStack[i];
+                            customStack.length = i;
+                            target = frame.parent;
+                            skipLeadingBreak = true;
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+
+                var tagRe = /<#([^>]*?)#>/g;
+                var lastIdx = 0;
+                var match;
+                while ((match = tagRe.exec(text)) !== null) {
+                    appendChunk(text.slice(lastIdx, match.index));
+                    var inner = String(match[1]).replace(/^\s+|\s+$/g, '');
+                    var lower = inner.toLowerCase();
+                    var parts = lower.split(/\s+/);
+                    var cmdName = parts.length ? parts[0] : '';
+                    var upperName = cmdName.toUpperCase();
+                    if (cmdName === 'hr') {
+                        openCustomTag('hr');
+                    } else if (cmdName === 'banner' || cmdName === 'room-title' || cmdName === 'heading') {
+                        openCustomTag(cmdName);
+                    } else if (cmdName === '/banner' || cmdName === '/room-title' || cmdName === '/heading') {
+                        closeCustomTag(cmdName.slice(1));
+                    } else if (upperName === 'PASSWORD_MODE') {
                         input.type = 'password';
-                        return '';
+                    } else if (upperName === 'PRE' || upperName === '/PRE') {
+                        appendChunk('\n');
+                    } else {
+                        var styleCmd = parseStyleCommand(inner);
+                        if (styleCmd) {
+                            apply(styleCmd);
+                        }
                     }
-                    if (cmd === 'PRE' || cmd === '/PRE') {
-                        return '\n';
-                    }
-                    return '';
-                });
+                    lastIdx = tagRe.lastIndex;
+                }
+                appendChunk(text.slice(lastIdx));
+            }
+
+            function appendDivider() {
+                var divider = document.createElement('div');
+                divider.className = 'chronicle-divider';
+                divider.setAttribute('role', 'separator');
+                divider.setAttribute('aria-hidden', 'true');
+                var mark = document.createElement('span');
+                mark.className = 'chronicle-divider-mark';
+                mark.textContent = '\u2726';
+                divider.appendChild(mark);
+                chronicleInner.appendChild(divider);
+                scrollToBottom();
             }
 
             function appendScrollEntry(text) {
@@ -638,10 +979,23 @@
                 article.className = 'scroll-entry';
                 var body = document.createElement('div');
                 body.className = 'scroll-text';
-                body.textContent = text;
+                appendStyledText(body, text);
                 article.appendChild(body);
                 chronicleInner.appendChild(article);
                 scrollToBottom();
+            }
+
+            function handleStatus(text) {
+                if (!statusLine) {
+                    return;
+                }
+                statusLine.innerHTML = '';
+                if (!text) {
+                    statusLine.classList.add('hidden');
+                    return;
+                }
+                statusLine.classList.remove('hidden');
+                appendStyledText(statusLine, text);
             }
 
             function flushPendingOutput() {
@@ -659,9 +1013,15 @@
                 } else if (text.slice(-1) === '>') {
                     text = text.slice(0, -1);
                 }
-                text = filterControlTags(text);
                 text = text.replace(/^\s*\n+/, '').replace(/\n+\s*$/, '');
-                if (!text.replace(/\s+/g, '')) {
+                var visible = text.replace(/<#([^>]*?)#>/g, '').replace(/\s+/g, '');
+                if (!visible) {
+                    var dividerCount = (text.match(/<#\s*hr\s*#>/gi) || []).length;
+                    if (dividerCount > 0) {
+                        for (var d = 0; d < dividerCount; d++) {
+                            appendDivider();
+                        }
+                    }
                     return;
                 }
                 appendScrollEntry(text);
@@ -787,6 +1147,7 @@
                     onOutput: queueOutput,
                     onChoices: renderChoices,
                     onClearChoices: clearChoices,
+                    onStatus: handleStatus,
                     storage: createLocalStorageAdapter(window.IFGame),
                     stripProtocol: false
                 });

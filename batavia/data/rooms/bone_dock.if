@@ -1,6 +1,7 @@
 ' Batavia - Bone Island Dock
 
-=== Bone Island Dock ===
+<# room-title #>Bone Island Dock <# /room-title #>
+$ _name "Bone Island Dock"
 Pale wood. Quiet water. White bones half-buried in sand.
 A path goes north to a wreck beach.
 Boats leave from here.

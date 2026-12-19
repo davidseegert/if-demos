@@ -1,6 +1,7 @@
 ' Batavia - Bone Island Cliff (west of beach)
 
-=== Bone Island Cliff ===
+<# room-title #>Bone Island Cliff <# /room-title #>
+$ _name "Bone Island Cliff"
 White cliff over pale sand. An eagle watches.
 The beach is east.
 

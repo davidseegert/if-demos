@@ -1,6 +1,7 @@
 ' Batavia - Brinehook Hut (locked, lockpick)
 
-=== Inside the Hut ===
+<# room-title #>Inside the Hut <# /room-title #>
+$ _name "Inside the Hut"
 Dust, bottles, and old maps. Quiet as a grave.
 A wooden chest sits in the corner.
 The market is west.

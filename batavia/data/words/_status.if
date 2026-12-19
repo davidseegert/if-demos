@@ -1,0 +1,2 @@
+^ _status
+    <# reverse #>BATAVIA<# /reverse #> | <# bold #>Room:<# /bold #> $_room_name | <# yellow #>Gold:<# /yellow #> $gold | Day: $days | <# red #>Heart:<# /red #> $heart | <# green #>Score:<# /green #> $score

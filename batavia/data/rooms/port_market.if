@@ -1,6 +1,7 @@
 ' Batavia - Port Hazel Market
 
-=== Port Hazel Market ===
+<# room-title #>Port Hazel Market <# /room-title #>
+$ _name "Port Hazel Market"
 Warm bread, fish, fruit and cloth fill the stalls.
 Pia sells food and tools here. Her stall is full.
 The tavern is north. The docks are south.

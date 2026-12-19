@@ -1,7 +1,7 @@
 ' Batavia - global commands
 
 ! help
-    Batavia commands (type them like this):
+    <# bold #>Batavia commands<# /bold #> (type them like this):
     ..
     look - look again
     look at boat, examine boat - study a thing
@@ -361,7 +361,7 @@
 
 ! hint
     ? = 1 $$game_done
-        You are Captain of Batavia. The vault is open and the sea is yours.
+        <# green #>You are Captain of Batavia. The vault is open and the sea is yours.<# /green #>
         Still to do: Mara's bell (search the wreck at Bone Island), Finn's pipe
         (search the cliffs east of Port Hazel docks), the widow's locket
         (search the dresser in Batavia's ghost houses), shells for Elder Saba,
@@ -375,13 +375,13 @@
             by fishing at a dock (fish), or by selling shells and pearls to Pia.
     ~ = 0 $$chart_complete
         ? = 0 $$ada_done
-            Chart piece 1: buy lamp oil at Pia's market (5 gold), sail to
+            <# bold #>Chart piece 1:<# /bold #> buy lamp oil at Pia's market (5 gold), sail to
             Widow's Rock, then give oil to Ada at the lighthouse.
         ~ = 0 $$joss_done
-            Chart piece 2: buy rum at Port Hazel (4 gold), sail to Brinehook,
+            <# bold #>Chart piece 2:<# /bold #> buy rum at Port Hazel (4 gold), sail to Brinehook,
             then give rum to Joss at the dock.
         ~ = 0 $$monkey_done
-            Chart piece 3: buy a banana (2 gold), sail to Parrot Island, type
+            <# bold #>Chart piece 3:<# /bold #> buy a banana (2 gold), sail to Parrot Island, type
             north twice to reach the shrine, then give banana to the Monkey King.
         ~
             You have all three pieces. The last gift should complete the chart.
@@ -396,13 +396,14 @@
         Type north from the square into the vault and open the chest.
         Reed's brass key is in your pack.
     ~
-        You are Captain of Batavia. The sea is yours. Explore, trade and help.
+        <# green #>You are Captain of Batavia. The sea is yours. Explore, trade and help.<# /green #>
 
 ! inventory
     : player_inventory_print
 
 ! status
-    Day $days .. . Gold: $gold .. . Heart: $heart .. . Score: $score
+    <# heading #>Batavia Chronicle <# /heading #>
+    <# yellow #>Day: $days <# /yellow #> .. . <# yellow #>Gold: $gold <# /yellow #> .. . <# red #>Heart: $heart <# /red #> .. . <# green #>Score: $score <# /green #>
     ? = 1 $$own_boat
         Your boat: the Little Gull. Sail costs no gold.
     ~

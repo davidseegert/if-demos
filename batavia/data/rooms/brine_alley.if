@@ -1,6 +1,7 @@
 ' Batavia - Brinehook Alley (north of market)
 
-=== Brinehook Alley ===
+<# room-title #>Brinehook Alley <# /room-title #>
+$ _name "Brinehook Alley"
 A dark alley of whispers. Lanterns swing.
 Nox the whisperer waits in shadow.
 The market is south. A warehouse door stands east.

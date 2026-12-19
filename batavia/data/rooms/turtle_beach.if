@@ -1,6 +1,7 @@
 ' Batavia - Turtle Cay Beach
 
-=== Turtle Cay Beach ===
+<# room-title #>Turtle Cay Beach <# /room-title #>
+$ _name "Turtle Cay Beach"
 Soft sand. Warm sun. A big old turtle naps by the water.
 Nona walks the beach with a basket.
 The dock is south. A pond lies east.

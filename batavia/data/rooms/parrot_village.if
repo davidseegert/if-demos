@@ -1,6 +1,7 @@
 ' Batavia - Parrot Island Village (east of jungle)
 
-=== Parrot Island Village ===
+<# room-title #>Parrot Island Village <# /room-title #>
+$ _name "Parrot Island Village"
 Bright huts, flower garlands, and drum music.
 Tia dances in the square. Monkeys watch from roofs.
 The jungle is west. A waterfall roars north.

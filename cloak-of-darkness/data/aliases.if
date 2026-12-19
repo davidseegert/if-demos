@@ -41,6 +41,10 @@ don
 remove
 doff
 
+' Hang verbs
+hang
+put
+
 ' Directions
 north
 n

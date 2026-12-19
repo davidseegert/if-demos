@@ -1,6 +1,7 @@
 ' Batavia - Ghost Garden (south of houses)
 
-=== Batavia Ghost Garden ===
+<# room-title #>Batavia Ghost Garden <# /room-title #>
+$ _name "Batavia Ghost Garden"
 Dead-white flowers. A dry fountain. Quiet sighs.
 The ghost houses are north.
 

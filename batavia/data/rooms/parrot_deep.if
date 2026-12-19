@@ -1,6 +1,7 @@
 ' Batavia - Deep Jungle (west of jungle, dark)
 
-=== Deep Jungle ===
+<# room-title #>Deep Jungle <# /room-title #>
+$ _name "Deep Jungle"
 Black leaves. No path. Bird calls echo wrong.
 The jungle clearing is east.
 ? player_has @lantern

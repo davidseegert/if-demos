@@ -1,6 +1,7 @@
 ' Batavia - Turtle Nests (west of village)
 
-=== Turtle Nests ===
+<# room-title #>Turtle Nests <# /room-title #>
+$ _name "Turtle Nests"
 Warm sand mounds. Tiny tracks crawl to the sea.
 The village is east.
 

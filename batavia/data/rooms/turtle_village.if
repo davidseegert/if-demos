@@ -1,6 +1,7 @@
 ' Batavia - Turtle Cay Village
 
-=== Turtle Cay Village ===
+<# room-title #>Turtle Cay Village <# /room-title #>
+$ _name "Turtle Cay Village"
 Low huts under palm roofs. Smoke, fish, and drums.
 Elder Saba sits by the great shell string.
 The beach is south. Turtle nests lie west.

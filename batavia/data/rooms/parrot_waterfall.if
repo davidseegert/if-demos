@@ -1,6 +1,7 @@
 ' Batavia - Parrot Island Waterfall (north of village / east of shrine)
 
-=== Parrot Island Waterfall ===
+<# room-title #>Parrot Island Waterfall <# /room-title #>
+$ _name "Parrot Island Waterfall"
 White water crashes into a green pool.
 Flowers bloom on the rocks. The shrine is west.
 The village is south.

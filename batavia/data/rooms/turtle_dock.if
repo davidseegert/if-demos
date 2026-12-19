@@ -1,6 +1,7 @@
 ' Batavia - Turtle Cay Dock
 
-=== Turtle Cay Dock ===
+<# room-title #>Turtle Cay Dock <# /room-title #>
+$ _name "Turtle Cay Dock"
 A slow dock. Turtles sleep in the sun.
 A sign says: Beach north. Pond east of the beach.
 Boats leave from here. Type sail hazel to go home.

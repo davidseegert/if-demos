@@ -1,6 +1,7 @@
 ' Batavia - Parrot Island Dock
 
-=== Parrot Island Dock ===
+<# room-title #>Parrot Island Dock <# /room-title #>
+$ _name "Parrot Island Dock"
 Green jungle breathes hot and sweet.
 Squawks echo from the trees.
 Jungle path north. Boats leave from here.

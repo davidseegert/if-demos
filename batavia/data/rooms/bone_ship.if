@@ -1,6 +1,7 @@
 ' Batavia - Inside the Petrel Wreck (east of Bone Beach)
 
-=== Inside the Petrel ===
+<# room-title #>Inside the Petrel <# /room-title #>
+$ _name "Inside the Petrel"
 Jon's broken ship. A cabin tilts in sand and shadow.
 The beach is west.
 

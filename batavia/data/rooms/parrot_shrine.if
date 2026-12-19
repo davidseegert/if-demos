@@ -1,6 +1,7 @@
 ' Batavia - Parrot Island Shrine
 
-=== Parrot Island Shrine ===
+<# room-title #>Parrot Island Shrine <# /room-title #>
+$ _name "Parrot Island Shrine"
 An old stone shrine. Moss covers the throne.
 ? = 0 $$monkey_done
     The Monkey King sits high, holding a torn chart piece.

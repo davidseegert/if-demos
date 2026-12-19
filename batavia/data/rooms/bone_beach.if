@@ -1,6 +1,7 @@
 ' Batavia - Bone Island Beach and Wreck
 
-=== Bone Island Beach ===
+<# room-title #>Bone Island Beach <# /room-title #>
+$ _name "Bone Island Beach"
 A broken ship lies half in the sand. Its name is gone.
 Pale sand. Soft dig spots. A cave mouth north.
 The dock is south. Ship ribs east. Cliffs west.
