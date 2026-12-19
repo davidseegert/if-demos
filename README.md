@@ -51,6 +51,10 @@ commands and test notes. Packaged browser builds used by the website live under
 [`../if-website/static/demos/`](../if-website/static/demos/) and are playable
 online at <https://if-lang.org/demos/>.
 
+## License
+
+Licensed under the [MIT License](LICENSE).
+
 ## Ecosystem
 
 `if-demos` is one repository in the IF workspace:
