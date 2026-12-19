@@ -11,7 +11,7 @@
     ? $rope_attached
         ; set &in_castle 1
 
-    <# b #>Lukas's Journal<# /b #>
+    <# bold #>Lukas's Journal<# /bold #>
     ? $know_well
         ; set &has_entry 1
         - Village Square: The exiled court alchemist is said to have thrown something heavy into the village well shortly before his arrest.

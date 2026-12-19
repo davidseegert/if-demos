@@ -1,5 +1,5 @@
 $ _name "The Damp Castle Dungeon"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/kerker.jpg #>
 ? not $torch_lit
     Down here in the dungeon vault, nearly pitch-black night reigns! You hear only the dripping of water and the faint rattling of chains. Without a lit torch, you can barely see your hand before your eyes!

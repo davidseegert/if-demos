@@ -855,20 +855,27 @@
             var line = lines[i].replace(/^\s+|\s+$/g, '');
             if (!line) continue;
             if (line.indexOf('> <#') === 0) line = line.slice(2);
-            // Tags are case-insensitive; normalize spaced/unspaced forms (<# state #>, <#STATE#>) alike.
-            line = line.replace(/^<#\s*([A-Za-z_/][A-Za-z0-9_/]*)\s*#>/, function (m, g) { return '<#' + g.toUpperCase() + '#>'; });
-            if (line.indexOf('<#STATE#>') === 0) {
-                applyState(parseState(line.slice(9)));
-            } else if (line.indexOf('<#MAP#>') === 0) {
-                var row = line.slice(7).replace(/^\s+|\s+$/g, '');
-                if (row.length >= 16) {
-                    mapGrid.push(row);
-                    mapRows = mapGrid.length;
+            // Machine-data tags carry their payload inside the tag (<# state ... #>).
+            var proto = line.match(/^<#\s*(state|map|event)\s+(.*?)#>\s*$/i);
+            if (proto) {
+                var payload = proto[2].replace(/^\s+|\s+$/g, '');
+                var kind = proto[1].toLowerCase();
+                if (kind === 'state') {
+                    applyState(parseState(payload));
+                } else if (kind === 'map') {
+                    if (payload.length >= 16) {
+                        mapGrid.push(payload);
+                        mapRows = mapGrid.length;
+                    }
+                } else if (kind === 'event') {
+                    handleEvent(payload, now);
                 }
-            } else if (line.indexOf('<#LOG#>') === 0) {
+                continue;
+            }
+            // Tags are case-insensitive; normalize spaced/unspaced forms (<# log #>, <#LOG#>) alike.
+            line = line.replace(/^<#\s*([A-Za-z_/][A-Za-z0-9_/]*)\s*#>/, function (m, g) { return '<#' + g.toUpperCase() + '#>'; });
+            if (line.indexOf('<#LOG#>') === 0) {
                 addLog(line.slice(7));
-            } else if (line.indexOf('<#EVENT#>') === 0) {
-                handleEvent(line.slice(9).replace(/^\s+|\s+$/g, ''), now);
             }
         }
     }

@@ -1,5 +1,5 @@
 $ _name "The Great Hall"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/rittersaal.jpg #>
 Tall lancet windows and old war banners line the venerable hall of the Lords of Rabenstein.
 In an alcove curtained off with velvet hangings, Baron Konrad rests upon his canopy bed.

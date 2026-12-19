@@ -11,7 +11,7 @@
     ? $seil_befestigt
         ; set &in_burg 1
 
-    <# b #>Tagebuch des Lukas<# /b #>
+    <# bold #>Tagebuch des Lukas<# /bold #>
     ? $wissen_brunnen
         ; set &hat_eintrag 1
         - Dorfplatz: Der verjagte Hofalchemist soll kurz vor seiner Festnahme etwas Schweres in den Dorfbrunnen geworfen haben.

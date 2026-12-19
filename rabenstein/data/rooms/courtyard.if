@@ -1,5 +1,5 @@
 $ _name "The Inner Courtyard"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/burghof.jpg #>
 You stand in the wide, cobblestone inner courtyard of Castle Rabenstein. High battlements and the mighty keep rise into the night sky.
 Beside the stairway burns an iron brazier.

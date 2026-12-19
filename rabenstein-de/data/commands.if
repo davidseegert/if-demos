@@ -21,7 +21,7 @@
     : zeig_hinweis
 
 ! hilfe
-    <# b #>Befehlsübersicht<# /b #>
+    <# bold #>Befehlsübersicht<# /bold #>
     Bewegung: NORDEN (N), SÜDEN (S), OSTEN (O), WESTEN (W), OBEN, UNTEN, ZURÜCK — oder direkt den Ortsnamen nennen (z.B. GEH IN SCHENKE)
     Wahrnehmung: UMSCHAUEN (L), UNTERSUCHE / SCHAU / GUCKE <Objekt>, LIES <Text>, RIECHE <Objekt>, LAUSCHE / HÖRE <Objekt>, TASTE <Objekt>, DURCHSUCHE <Objekt>
     Handlungen: NIMM / PFLÜCKE <Objekt>, LEGE <Objekt>, ÖFFNE / SCHLIESSE <Objekt>, DRÜCKE / ZIEHE / DREHE / KLOPFE <Objekt>, BRICH <Objekt>, BENUTZE <Objekt> MIT <Objekt>, ENTZÜNDE / LÖSCHE <Objekt>, KLETTERE, SCHMIEDE, BRAUE, LÄUTE, SCHÖPFE, FÄLSCHE, HEILE

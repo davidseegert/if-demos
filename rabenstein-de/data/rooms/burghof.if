@@ -1,5 +1,5 @@
 $ _name "Der innere Burghof"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/burghof.jpg #>
 Du stehst im weiten, gepflasterten Innenhof von Burg Rabenstein. Hohe Wehrgänge und der mächtige Bergfried ragen in den Nachthimmel.
 Neben dem Aufgang brennt eine eiserne Feuerschale.

@@ -59,7 +59,7 @@ and help overlays pause the simulation.
     accessors and geometry helpers
   - `words/gameplay.if` — movement, hitscan ray scan, pistol/shotgun fire,
     damage and armor, pickups, doors/keycard, imp projectiles, demon AI
-  - `words/state.if` — emits `<# map #>`, `<# state #>`, `<# log #>` and `<# event #>`
+  - `words/state.if` — emits `<# map ... #>`, `<# state ... #>`, `<# log #>` and `<# event ... #>`
   - `commands.if` — hidden actions sent by the canvas frontend (`forward`,
     `back`, `turnleft`, `turnright`, `strafeleft`, `straferight`, `fire`,
     `use`, `weapon1`, `weapon2`, `swapweapon`, `tick`)
@@ -78,10 +78,15 @@ The `.if` scripts emit these lines for the canvas frontend:
 
 | Tag | Meaning |
 | :--- | :--- |
-| `<# map #> <16 digits>` | one row of the 16×12 tile map (sent on load) |
-| `<# state #> <55 tokens>` | player, monsters, pickups, projectiles and stats snapshot |
+| `<# map <16 digits> #>` | one row of the 16×12 tile map (sent on load) |
+| `<# state <55 tokens> #>` | player, monsters, pickups, projectiles and stats snapshot |
 | `<# log #> <text>` | message band line |
-| `<# event #> <kind>` | cue: `fire_p`, `fire_sg`, `dry`, `hit`, `kill`, `hurt`, `pickup`, `door`, `fireball`, `fizzle`, `burn`, `win`, `dead` |
+| `<# event <kind> #>` | cue: `fire_p`, `fire_sg`, `dry`, `hit`, `kill`, `hurt`, `pickup`, `door`, `fireball`, `fizzle`, `burn`, `win`, `dead` |
+
+Payload tags (`map`, `state`, `event`) keep their arguments inside the tag via
+embedded variable expansion (`<# state $px $py ... #>`), so text-only targets
+strip them cleanly. `<# log #>` keeps its prose outside the tag so it remains
+visible in text output.
 
 Tile codes: `0` wall, `1` floor, `2` entrance hatch, `3` red keycard gate,
 `4` extraction pad, `5` pillar, `6` toxic sludge.

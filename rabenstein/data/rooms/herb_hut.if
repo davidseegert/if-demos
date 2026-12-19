@@ -1,5 +1,5 @@
 $ _name "The Abandoned Herb Hut"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/kraeuterhuette.jpg #>
 A crooked old wooden hut crouches beneath moss-covered firs. Through a smashed window wafts the scent of dried healing herbs.
 On a rickety table stands a stone mortar beside a torn herb note.

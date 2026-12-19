@@ -1,5 +1,5 @@
 $ _name "Das äußere Burgtor"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/burgpforte.jpg #>
 Vor dir erheben sich die düsteren Wehrmauern von Burg Rabenstein.
 ? not $tor_offen

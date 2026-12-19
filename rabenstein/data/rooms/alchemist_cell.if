@@ -1,5 +1,5 @@
 $ _name "The Secret Dungeon Cell"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/alchemisten_zelle.jpg #>
 Behind the breached dungeon wall lies a musty, cramped hole barely two paces wide.
 Chained to the cold stone blocks hangs the aged court alchemist Master Berthold in heavy iron shackles.

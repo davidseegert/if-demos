@@ -1,5 +1,5 @@
 $ _name "The Old Village Smithy"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/schmiede.jpg #>
 Sparks fly beneath the awning of the soot-blackened smithy. The glowing forge bathes the room in flickering red light.
 Master Wieland stands with folded arms beside his heavy anvil.

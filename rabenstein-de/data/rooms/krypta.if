@@ -1,5 +1,5 @@
 $ _name "Die unterirdische Ahnenkrypta"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/krypta.jpg #>
 Blutrote Fackeln tauchen das uralte Gewölbe tief unter der Burg in ein unheimliches Licht.
 In der Mitte des Raumes erhebt sich der dunkle Blutaltar, auf dem das uralte Rabensiegel der Grafschaft liegt.

@@ -1,5 +1,5 @@
 ^ emit_state
-    <# state #> $px $py $dir $hp $max_hp $potions $has_key $has_sigil $door_open $won $dead $turns $kills $r1x $r1y $r1hp $r2x $r2y $r2hp $skx $sky $skhp $wdx $wdy $wdhp $key_taken $pot1_taken $pot2_taken $pot3_taken $seen_chapel $seen_hall $seen_crypt
+    <# state $px $py $dir $hp $max_hp $potions $has_key $has_sigil $door_open $won $dead $turns $kills $r1x $r1y $r1hp $r2x $r2y $r2hp $skx $sky $skhp $wdx $wdy $wdhp $key_taken $pot1_taken $pot2_taken $pot3_taken $seen_chapel $seen_hall $seen_crypt #>
 
 ^ _load
     <# log #> You wake beneath the ruined barrow.

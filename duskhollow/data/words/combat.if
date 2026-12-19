@@ -22,7 +22,7 @@
     ? and = $$px 2 = $$py 11
         ? = 1 $$has_sigil
             : set $$won 1
-            <# event #> win
+            <# event win #>
             <# log #> You climb the crumbling stair into moonlight. Duskhollow is behind you!
             : return
         ~
@@ -34,31 +34,31 @@
         ? = 0 $$key_taken
             : set $$key_taken 1
             : set $$has_key 1
-            <# event #> pickup
+            <# event pickup #>
             <# log #> You prise a rusted iron key from the broken crate.
     ? and = $$px 2 = $$py 4
         ? = 0 $$pot1_taken
             : set $$pot1_taken 1
             : set $$potions + $$potions 1
-            <# event #> pickup
+            <# event pickup #>
             <# log #> A wax-sealed healing draught lies among the bones. (+1 draught)
     ? and = $$px 13 = $$py 7
         ? = 0 $$pot2_taken
             : set $$pot2_taken 1
             : set $$potions + $$potions 1
-            <# event #> pickup
+            <# event pickup #>
             <# log #> You find a healing draught tucked behind a fallen shield. (+1 draught)
     ? and = $$px 8 = $$py 4
         ? = 0 $$pot3_taken
             : set $$pot3_taken 1
             : set $$potions + $$potions 1
-            <# event #> pickup
+            <# event pickup #>
             <# log #> A crystal vial glints beside a tomb slab. (+1 draught)
     ? and = $$px 11 = $$py 1
         ? = 0 $$has_sigil
             ? <= $$wdhp 0
                 : set $$has_sigil 1
-                <# event #> pickup
+                <# event pickup #>
                 <# log #> You lift the Ember Sigil from its cradle. Warm light floods the crypt.
             ~
                 <# log #> The Ember Sigil is bound to the Hollow Warden. Destroy it first.
@@ -152,49 +152,49 @@
         : set &mhp - $$r1hp &dmg
         ? <= &mhp 0
             : set $$r1hp 0
-            <# event #> hit
-            <# event #> kill
+            <# event hit #>
+            <# event kill #>
             <# log #> Your blade splits the giant rat. It moves no more.
             : set $$kills + $$kills 1
         ~
             : set $$r1hp &mhp
-            <# event #> hit
+            <# event hit #>
             <# log #> You strike the giant rat for &dmg .. . It has &mhp vigour left.
     ~ = &id 2
         : set &mhp - $$r2hp &dmg
         ? <= &mhp 0
             : set $$r2hp 0
-            <# event #> hit
-            <# event #> kill
+            <# event hit #>
+            <# event kill #>
             <# log #> The second giant rat crumples with a shrill squeal.
             : set $$kills + $$kills 1
         ~
             : set $$r2hp &mhp
-            <# event #> hit
+            <# event hit #>
             <# log #> You strike the giant rat for &dmg .. . It has &mhp vigour left.
     ~ = &id 3
         : set &mhp - $$skhp &dmg
         ? <= &mhp 0
             : set $$skhp 0
-            <# event #> hit
-            <# event #> kill
+            <# event hit #>
+            <# event kill #>
             <# log #> The bone thrall comes apart in a clatter of yellowed ribs.
             : set $$kills + $$kills 1
         ~
             : set $$skhp &mhp
-            <# event #> hit
+            <# event hit #>
             <# log #> You strike the bone thrall for &dmg .. . It has &mhp vigour left.
     ~
         : set &mhp - $$wdhp &dmg
         ? <= &mhp 0
             : set $$wdhp 0
-            <# event #> hit
-            <# event #> kill
+            <# event hit #>
+            <# event kill #>
             <# log #> The Hollow Warden crashes to the flagstones, its helm rolling into the dark.
             : set $$kills + $$kills 1
         ~
             : set $$wdhp &mhp
-            <# event #> hit
+            <# event hit #>
             <# log #> Your blade bites the Hollow Warden for &dmg .. . It has &mhp vigour left.
 
 ^ do_attack
@@ -211,7 +211,7 @@
     : set $$turns + $$turns 1
     : set &id monster_at &tx &ty
     ? = &id 0
-        <# event #> miss
+        <# event miss #>
         <# log #> Your blade cuts only cold air.
         : return
     : set &dmg random 3 5
@@ -220,12 +220,12 @@
 ^ monster_attack <integer&dmin> <integer&dmax> <text&name>
     : set &dmg random &dmin &dmax
     : set $$hp - $$hp &dmg
-    <# event #> hurt
+    <# event hurt #>
     ? <= $$hp 0
         : set $$hp 0
         : set $$dead 1
         <# log #> &name strikes you down! The barrow claims another soul.
-        <# event #> dead
+        <# event dead #>
     ~
         <# log #> &name hits you for &dmg damage.
 
@@ -334,7 +334,7 @@
         ? = 1 $$has_key
             : set $$door_open 1
             : set $$turns + $$turns 1
-            <# event #> door
+            <# event door #>
             <# log #> The rusty key bites. With a groan, the iron gate swings open.
             : monster_phase
             : return
@@ -353,6 +353,6 @@
     : set $$potions - $$potions 1
     : set $$hp min $$max_hp + $$hp 7
     : set $$turns + $$turns 1
-    <# event #> drink
+    <# event drink #>
     <# log #> You drain a healing draught. Warmth returns to your limbs. (+7 HP)
     : monster_phase

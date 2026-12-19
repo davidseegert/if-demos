@@ -1,5 +1,5 @@
 $ _name "Burgküche und Speisekammer"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/burgkueche.jpg #>
 Wohlige Hitze und der Geruch von gebratenem Lauch und frisch gebackenem Brot erfüllen das gewölbte Küchenhaus.
 Im offenen Kamin lodert ein kräftiges Herdfeuer.

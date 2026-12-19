@@ -1,5 +1,5 @@
 $ _name "The Curse of Castle Rabenstein"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 A Medieval Text Adventure (Anno 1348)
 \n
 Late autumn in the year of our Lord 1348. Cold mist creeps out of the gorges of the Darkwood up toward the black battlements of Castle Rabenstein.

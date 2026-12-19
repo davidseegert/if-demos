@@ -1,5 +1,5 @@
 $ _name "The Alchemist's Tower Chamber"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/alchemielabor.jpg #>
 Everywhere in the round tower chamber stand glass flasks, mortars, and bundles of dried herbs.
 On the large workbench, a copper alchemy alembic bubbles softly over a spirit flame. Beside it lies an open recipe book.

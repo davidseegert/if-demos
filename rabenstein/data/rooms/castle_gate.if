@@ -1,5 +1,5 @@
 $ _name "The Outer Castle Gate"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/burgpforte.jpg #>
 Before you rise the grim ramparts of Castle Rabenstein.
 ? not $gate_open

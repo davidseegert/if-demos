@@ -1,5 +1,5 @@
 $ _name "Castle Kitchen and Pantry"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/burgkueche.jpg #>
 Pleasant heat and the aroma of roasted leek and freshly baked bread fill the vaulted kitchen house.
 In the open fireplace blazes a strong cooking fire.

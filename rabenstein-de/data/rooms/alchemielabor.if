@@ -1,5 +1,5 @@
 $ _name "Turmzimmer des Alchemisten"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/alchemielabor.jpg #>
 Überall im runden Turmgemach stehen Glaskolben, Mörser und getrocknete Kräuterbündel.
 Auf dem großen Arbeitstisch blubbert leise eine kupferne Alchemiedestille über einer Spiritusflamme. Daneben liegt ein aufgeschlagenes Rezeptbuch.

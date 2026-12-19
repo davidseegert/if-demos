@@ -1,5 +1,5 @@
 $ _name "Der alte Dorffriedhof"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/friedhof.jpg #>
 Schiefe Holzkreuze und verwitterte Grabsteine neigen sich unter Trauerweiden im Nebel.
 Am Hang steht die steinerne Familiengruft derer von Rabenstein, überwacht von steinernen Wasserspeiern.

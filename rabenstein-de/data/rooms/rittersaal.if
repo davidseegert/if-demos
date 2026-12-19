@@ -1,5 +1,5 @@
 $ _name "Der große Rittersaal"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/rittersaal.jpg #>
 Hohe Spitzbogenfenster und alte Kriegsbanner säumen die ehrwürdige Halle der Herren von Rabenstein.
 In einem mit Samtvorhängen abgetrennten Alkoven ruht Baron Konrad auf seinem Himmelbett.

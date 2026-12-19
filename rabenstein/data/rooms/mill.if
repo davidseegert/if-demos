@@ -1,5 +1,5 @@
 $ _name "The Old Watermill"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/muehle.jpg #>
 At the edge of a foaming gorge, the old watermill clings to the slope.
 ? not $millwheel_free

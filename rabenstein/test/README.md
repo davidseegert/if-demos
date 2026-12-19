@@ -117,9 +117,8 @@ der Würfeltest ist über `?`/`~`-Zweige zufallsunabhängig gebaut).
    (Ausnahme: `NEUSTART` nur im Siegraum). Fix: `! inventar`
    (`: player_inventory_print`) und `! neustart` (`: reset`) in
    `data/commands.if` ergänzt — exakt das Muster, das die
-   Engine-Demo (`if-lang/data/commands.if`) und die
    Conformance-Fixture 08 (save/load/reset als Worte hinter
-   Spielbefehlen) vorgeben. Kompiliert für alle Backends
+   Spielbefehlen) vorgibt. Kompiliert für alle Backends
    (Z-code/Glulx/C/JS verifiziert). Tests:
    `inventar_leer_und_voll`, `neustart_setzt_spiel_zurueck` (01).
 2. **Alias-Kollision „schenke" — BEHOBEN.** Das Wort stand

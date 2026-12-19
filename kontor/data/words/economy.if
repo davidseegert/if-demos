@@ -118,16 +118,16 @@
             : set $$contract_stage + 1 $$contract_stage
             ? >= $$contract_stage 4
                 : set $$contract_stage 0
-            <# event #> contract_expired
+            <# event contract_expired #>
             A guild contract slipped past its deadline and was chalked off the slate.
     ? = 0 $$ended
         ? > $$day $$max_days
             : set $$ended 1
-            <# event #> season_end
+            <# event season_end #>
             The autumn trading season has closed. Type RETIRE to tally your ledger.
 
 ^ show_port
-    <# port #> $city
+    <# port $city #>
     === The Kontor of the Hanse ===
     ? = $$city "aldenmark"
         Aldenmark

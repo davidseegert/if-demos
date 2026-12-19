@@ -9,7 +9,7 @@
     ? $beweis_depesche
         ; set &beweise + 1 &beweise
 
-    <# b #>Status des Chronisten<# /b #>
+    <# bold #>Status des Chronisten<# /bold #>
     Silbertaler im Beutel: $silber
     Verstrichene Spielzüge: $zug
     Gesammelte Beweise:    &beweise von 3

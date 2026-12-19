@@ -1,5 +1,5 @@
 $ _name "Das feuchte Burgverlies"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/kerker.jpg #>
 ? not $fackel_brennt
     Hier unten im Kerkergewölbe herrscht nahezu stockfinstere Nacht! Du hörst nur das Tropfen von Wasser und das leise Rasseln von Ketten. Ohne eine brennende Fackel kannst du hier kaum die Hand vor Augen erkennen!

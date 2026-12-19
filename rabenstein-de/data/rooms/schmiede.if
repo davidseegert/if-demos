@@ -1,5 +1,5 @@
 $ _name "Die alte Dorfschmiede"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/schmiede.jpg #>
 Funken stieben unter dem Vordach der rußgeschwärzten Schmiede. Die glühende Esse taucht den Raum in flackerndes Rotlicht.
 Meister Wieland steht mit verschränkten Armen neben seinem schweren Amboss.

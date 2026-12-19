@@ -402,20 +402,27 @@
             if (!line) continue;
             if (line.indexOf('> <#') === 0) line = line.slice(2);
             if (line === '>' || line === '>') continue;
-            // Tags are case-insensitive; normalize spaced/unspaced forms (<# state #>, <#STATE#>) alike.
-            line = line.replace(/^<#\s*([A-Za-z_/][A-Za-z0-9_/]*)\s*#>/, function (m, g) { return '<#' + g.toUpperCase() + '#>'; });
-            if (line.indexOf('<#STATE#>') === 0) {
-                applyState(parseState(line.slice(9)));
-            } else if (line.indexOf('<#MAP#>') === 0) {
-                var row = line.slice(7).trim();
-                if (row.length >= 13) {
-                    mapGrid.push(row);
-                    mapRows = mapGrid.length;
+            // Machine-data tags carry their payload inside the tag (<# state ... #>).
+            var proto = line.match(/^<#\s*(state|map|event)\s+(.*?)#>\s*$/i);
+            if (proto) {
+                var payload = proto[2].trim();
+                var kind = proto[1].toLowerCase();
+                if (kind === 'state') {
+                    applyState(parseState(payload));
+                } else if (kind === 'map') {
+                    if (payload.length >= 13) {
+                        mapGrid.push(payload);
+                        mapRows = mapGrid.length;
+                    }
+                } else if (kind === 'event') {
+                    handleEvent(payload);
                 }
-            } else if (line.indexOf('<#LOG#>') === 0) {
+                continue;
+            }
+            // Tags are case-insensitive; normalize spaced/unspaced forms (<# log #>, <#LOG#>) alike.
+            line = line.replace(/^<#\s*([A-Za-z_/][A-Za-z0-9_/]*)\s*#>/, function (m, g) { return '<#' + g.toUpperCase() + '#>'; });
+            if (line.indexOf('<#LOG#>') === 0) {
                 addLog(line.slice(7));
-            } else if (line.indexOf('<#EVENT#>') === 0) {
-                handleEvent(line.slice(9).trim());
             }
             // Any other engine prose is intro/help text and stays hidden.
         }

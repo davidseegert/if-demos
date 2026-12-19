@@ -1,5 +1,5 @@
 $ _name "A New Dawn Over Rabenstein"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/sieg.jpg #>
 \n
 The dark clouds over the valley of Rabental part, and the first golden rays of the morning sun fall upon the battlements of Castle Rabenstein.
@@ -48,7 +48,7 @@ The dark clouds over the valley of Rabental part, and the first golden rays of t
 ? $proof_dispatch
     : set &proofs + 1 &proofs
 
-<# b #>Congratulations!<# /b #>
+<# bold #>Congratulations!<# /bold #>
 You have mastered »The Curse of Castle Rabenstein«!
 Your statistics:
 Turns taken:      $turn

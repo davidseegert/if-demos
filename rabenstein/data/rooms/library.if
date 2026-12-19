@@ -1,5 +1,5 @@
 $ _name "The Castle Library"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 <# image images/bibliothek.jpg #>
 Tall oak shelves packed with parchment scrolls and pigskin-bound tomes line the quiet room. The scent of old paper and beeswax hangs in the air.
 In the center stands a wooden lectern with open chronicles.
