@@ -85,7 +85,7 @@
             }
 
             function appendFormattedChunk(line, addNewline) {
-                const tagRe = /\[\[([^\]]*)\]\]/g;
+                const tagRe = /<#([^>]*?)#>/g;
                 let lastIdx = 0;
                 let match;
                 while ((match = tagRe.exec(line)) !== null) {
@@ -135,14 +135,14 @@
                 } else if (cmd === 'PASSWORD_MODE') {
                     input.type = 'password';
                     input.placeholder = 'Passwort...';
-                } else if (cmd === 'PRE_START') {
+                } else if (cmd === 'PRE') {
                     if (!activePreEl) {
                         activePreEl = document.createElement('pre');
                         activePreEl.className = 'if-pre';
                         output.appendChild(activePreEl);
                         scrollToBottom();
                     }
-                } else if (cmd === 'PRE_END') {
+                } else if (cmd === '/PRE') {
                     activePreEl = null;
                 }
             }
@@ -157,7 +157,7 @@
                 const lines = text.split('\n');
                 lines.forEach((line, idx) => {
                     const trimmed = line.trim();
-                    if (/^\[\[[^\]]+\]\]$/.test(trimmed)) {
+                    if (/^<#[^>]+#>$/.test(trimmed)) {
                         handleControl(trimmed);
                         return;
                     }

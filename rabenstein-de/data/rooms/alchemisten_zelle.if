@@ -1,6 +1,6 @@
 $ _name "Die geheime Kerkerzelle"
-[[B]]$_name [[/B]]
-[[IMAGE images/alchemisten_zelle.jpg]]
+<# b #>$_name <# /b #>
+<# image images/alchemisten_zelle.jpg #>
 Hinter der durchbrochenen Kerkerwand liegt ein modriges, enges Loch, das kaum zwei Schritte misst.
 An den kalten Quadern hängt der betagte Hofalchemist Meister Berthold in schweren eisernen Ketten.
 ? $berthold_befreit

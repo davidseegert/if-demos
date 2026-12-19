@@ -1,6 +1,6 @@
 $ _name "Wehrgang und Glockenturm"
-[[B]]$_name [[/B]]
-[[IMAGE images/wehrgang.jpg]]
+<# b #>$_name <# /b #>
+<# image images/wehrgang.jpg #>
 Hoch oben auf den Zinnen der Burg Rabenstein peitscht dir eisiger Wind ins Gesicht. Unter dir glitzern die Lichter Rabentals und die schwarzen Wipfel des Finsterwalds.
 An einem hölzernen Glockenstuhl hängt die mächtige Sturmglocke der Feste.
 Gegen die Nordbrüstung lehnt ein hölzerner Taubenschlag, in dem leises Gurren zu hören ist.

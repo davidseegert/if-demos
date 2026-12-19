@@ -22,7 +22,7 @@ Hub before the Enforcers close in.
   (`data/server/music.mp3`).
 - `HINT` / `THINK` gives state-aware nudges; `SAVE` / `LOAD` are supported.
 - Canvas overlays and music are driven by `if-lang` control codes
-  (`[[SHOW_CANVAS]]`, `[[PLAY_MUSIC]]`) while browser output is handled by the
+  (`<# show_canvas #>`, `<# play_music #>`) while browser output is handled by the
   shared web shell.
 
 ## Controls

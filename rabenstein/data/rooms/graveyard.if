@@ -1,6 +1,6 @@
 $ _name "The Old Village Graveyard"
-[[B]]$_name [[/B]]
-[[IMAGE images/friedhof.jpg]]
+<# b #>$_name <# /b #>
+<# image images/friedhof.jpg #>
 Crooked wooden crosses and weathered gravestones lean beneath weeping willows in the mist.
 On the slope stands the stone family tomb of the House of Rabenstein, watched over by stone gargoyles.
 In a quiet corner near the graveyard wall lies a small grave overgrown with ivy.

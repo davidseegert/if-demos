@@ -1,6 +1,6 @@
 $ _name "The Abandoned Herb Hut"
-[[B]]$_name [[/B]]
-[[IMAGE images/kraeuterhuette.jpg]]
+<# b #>$_name <# /b #>
+<# image images/kraeuterhuette.jpg #>
 A crooked old wooden hut crouches beneath moss-covered firs. Through a smashed window wafts the scent of dried healing herbs.
 On a rickety table stands a stone mortar beside a torn herb note.
 ? not player_has @tincture

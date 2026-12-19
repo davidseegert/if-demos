@@ -22,7 +22,7 @@
 
     ; set $hinweis_stufe min 3 + 1 $hinweis_stufe
 
-    [[B]]Gedankengang (Stufe $hinweis_stufe von 3)[[/B]]
+    <# b #>Gedankengang (Stufe $hinweis_stufe von 3)<# /b #>
     ? = 1 &phase
         ? = 1 $hinweis_stufe
             Das Burgtor im Norden ist abgeriegelt, doch jede Burg hat schwache Stellen — und jede Wache hat einen Preis. Höre dich auf dem Dorfplatz, in der Schenke und in der Schmiede um und frage die Leute nach einander — jeder weiß etwas anderes.

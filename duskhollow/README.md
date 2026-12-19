@@ -47,7 +47,7 @@ press Enter or click to start a fresh run.
   - `variables.if` — player, monster, item and discovery state
   - `words/map.if` — map rows, tile codes, collision, line-of-sight helpers
   - `words/combat.if` — movement, attacks, monster turns, pickups, gate, win
-  - `words/state.if` — `[[MAP]]`, `[[STATE]]`, `[[LOG]]` protocol output
+  - `words/state.if` — `<# map #>`, `<# state #>`, `<# log #>` protocol output
   - `commands.if` — hidden commands sent by canvas controls
 - `web/app.js` — vanilla ES5 Canvas 2D frontend: raycaster, procedural
   floor/ceiling, textured walls, billboard sprites, bitmap font, HUD, overlays,
@@ -66,10 +66,10 @@ command prompt is shown to the player.
 
 | Tag | Meaning |
 | :--- | :--- |
-| `[[MAP]] <15 digits>` | one row of the 15×13 tile map (sent on load) |
-| `[[STATE]] <32 tokens>` | full player, monster, item and discovery snapshot |
-| `[[LOG]] <text>` | a line for the top-of-view message band |
-| `[[EVENT]] <kind>` | visual/audio cue: `hit`, `kill`, `hurt`, `pickup`, `drink`, `door`, `miss`, `win`, `dead` |
+| `<# map #> <15 digits>` | one row of the 15×13 tile map (sent on load) |
+| `<# state #> <32 tokens>` | full player, monster, item and discovery snapshot |
+| `<# log #> <text>` | a line for the top-of-view message band |
+| `<# event #> <kind>` | visual/audio cue: `hit`, `kill`, `hurt`, `pickup`, `drink`, `door`, `miss`, `win`, `dead` |
 
 ## Notes
 

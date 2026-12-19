@@ -1,15 +1,15 @@
 ' ── HELLGATE frontend protocol ─────────────────────────────────────────
-' [[MAP]]   one 16x12 map row per line, sent on load
-' [[STATE]] 55-token snapshot of the world
-' [[LOG]]   one line for the message band
-' [[EVENT]] visual/audio cue
+' <# map #>   one 16x12 map row per line, sent on load
+' <# state #> 55-token snapshot of the world
+' <# log #>   one line for the message band
+' <# event #> visual/audio cue
 
 ^ emit_state
-    [[STATE]] $px $py $dir $hp $max_hp $armor $ammo $shells $weapon $has_shotgun $has_key $door_open $red_open $won $dead $ticks $kills $shots $hits $m1x $m1y $m1hp $m2x $m2y $m2hp $m3x $m3y $m3hp $m4x $m4y $m4hp $m5x $m5y $m5hp $med1_taken $med2_taken $ammo1_taken $ammo2_taken $shells1_taken $shells2_taken $armor1_taken $shotgun_taken $key_taken $p1 $p1x $p1y $p1dir $p2 $p2x $p2y $p2dir $p3 $p3x $p3y $p3dir
+    <# state #> $px $py $dir $hp $max_hp $armor $ammo $shells $weapon $has_shotgun $has_key $door_open $red_open $won $dead $ticks $kills $shots $hits $m1x $m1y $m1hp $m2x $m2y $m2hp $m3x $m3y $m3hp $m4x $m4y $m4hp $m5x $m5y $m5hp $med1_taken $med2_taken $ammo1_taken $ammo2_taken $shells1_taken $shells2_taken $armor1_taken $shotgun_taken $key_taken $p1 $p1x $p1y $p1dir $p2 $p2x $p2y $p2dir $p3 $p3x $p3y $p3dir
 
 ^ _load
-    [[LOG]] Sluice Station has gone dark.
-    [[LOG]] Find the Red Keycard in the Reactor and reach the extraction pad.
+    <# log #> Sluice Station has gone dark.
+    <# log #> Find the Red Keycard in the Reactor and reach the extraction pad.
     : emit_map
     : emit_state
 

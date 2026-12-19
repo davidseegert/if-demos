@@ -1,6 +1,6 @@
 $ _name "Der innere Burghof"
-[[B]]$_name [[/B]]
-[[IMAGE images/burghof.jpg]]
+<# b #>$_name <# /b #>
+<# image images/burghof.jpg #>
 Du stehst im weiten, gepflasterten Innenhof von Burg Rabenstein. Hohe Wehrgänge und der mächtige Bergfried ragen in den Nachthimmel.
 Neben dem Aufgang brennt eine eiserne Feuerschale.
 ? not player_has @fackel

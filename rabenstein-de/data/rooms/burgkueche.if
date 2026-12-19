@@ -1,6 +1,6 @@
 $ _name "Burgküche und Speisekammer"
-[[B]]$_name [[/B]]
-[[IMAGE images/burgkueche.jpg]]
+<# b #>$_name <# /b #>
+<# image images/burgkueche.jpg #>
 Wohlige Hitze und der Geruch von gebratenem Lauch und frisch gebackenem Brot erfüllen das gewölbte Küchenhaus.
 Im offenen Kamin lodert ein kräftiges Herdfeuer.
 Auf einem Anrichtetisch steht ein angelaufener Silberkelch neben einem Laib frischem Bauernbrot. An der Seitenwand steht eine Speisekammer.

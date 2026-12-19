@@ -1,6 +1,6 @@
 $ _name "Ein neuer Morgen über Rabenstein"
-[[B]]$_name [[/B]]
-[[IMAGE images/sieg.jpg]]
+<# b #>$_name <# /b #>
+<# image images/sieg.jpg #>
 \n
 Die dunklen Wolken über dem Tal von Rabental reißen auf, und die ersten goldenen Strahlen der Morgensonne fallen auf die Zinnen der Burg Rabenstein.
 \n
@@ -48,7 +48,7 @@ Die dunklen Wolken über dem Tal von Rabental reißen auf, und die ersten golden
 ? $beweis_depesche
     : set &beweise + 1 &beweise
 
-[[B]]Herzlichen Glückwunsch![[/B]]
+<# b #>Herzlichen Glückwunsch!<# /b #>
 Du hast »Der Fluch von Burg Rabenstein« gemeistert!
 Deine Statistik:
 Benötigte Spielzüge: $zug

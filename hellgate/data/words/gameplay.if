@@ -15,41 +15,41 @@
         : set $$armor - $$armor &hurt_absorb
         : set &hurt_final - &dmg &hurt_absorb
     : set $$hp - $$hp &hurt_final
-    [[EVENT]] hurt
+    <# event #> hurt
     ? <= $$hp 0
         : set $$hp 0
         : set $$dead 1
-        [[EVENT]] dead
-        [[LOG]] Sluice Station claims another marine.
+        <# event #> dead
+        <# log #> Sluice Station claims another marine.
     : return
 
 ^ bump <integer&tx> <integer&ty>
     : set &bump_t tile_at &tx &ty
     ? = &bump_t 0
-        [[LOG]] Steel plating blocks the way.
+        <# log #> Steel plating blocks the way.
         : return
     ? = &bump_t 5
-        [[LOG]] A support column blocks the way.
+        <# log #> A support column blocks the way.
         : return
     ? = &bump_t 2
         ? = 1 $$door_open
-            [[LOG]] The hatch is open.
+            <# log #> The hatch is open.
         ~
-            [[LOG]] A sealed hatch. Face it and press USE.
+            <# log #> A sealed hatch. Face it and press USE.
         : return
     ? = &bump_t 3
         ? = 1 $$red_open
-            [[LOG]] The red gate stands open.
+            <# log #> The red gate stands open.
         ~
-            [[LOG]] A red keycard lock bars the way.
+            <# log #> A red keycard lock bars the way.
     : return
 
 ^ on_enter_cell
     ' Extraction pad behind the red gate
     ? and = $$px 2 = $$py 2
         : set $$won 1
-        [[EVENT]] win
-        [[LOG]] Extraction pad engaged. Sluice Station is behind you.
+        <# event #> win
+        <# log #> Extraction pad engaged. Sluice Station is behind you.
         : return
 
     ' Start Bay supplies
@@ -57,61 +57,61 @@
         ? = 0 $$med1_taken
             : set $$med1_taken 1
             : set $$hp min $$max_hp + $$hp 25
-            [[EVENT]] pickup
-            [[LOG]] Medkit. (+25 HP)
+            <# event #> pickup
+            <# log #> Medkit. (+25 HP)
     ? and = $$px 4 = $$py 10
         ? = 0 $$ammo1_taken
             : set $$ammo1_taken 1
             : set $$ammo min 200 + $$ammo 16
-            [[EVENT]] pickup
-            [[LOG]] Bullet clip. (+16 rounds)
+            <# event #> pickup
+            <# log #> Bullet clip. (+16 rounds)
 
     ' Foundry supplies
     ? and = $$px 8 = $$py 7
         ? = 0 $$armor1_taken
             : set $$armor1_taken 1
             : set $$armor min $$armor_max + $$armor 50
-            [[EVENT]] pickup
-            [[LOG]] Combat armor. (+50 armor)
+            <# event #> pickup
+            <# log #> Combat armor. (+50 armor)
     ? and = $$px 9 = $$py 10
         ? = 0 $$shells1_taken
             : set $$shells1_taken 1
             : set $$shells min 50 + $$shells 8
-            [[EVENT]] pickup
-            [[LOG]] Shotgun shells. (+8 shells)
+            <# event #> pickup
+            <# log #> Shotgun shells. (+8 shells)
     ? and = $$px 13 = $$py 8
         ? = 0 $$shotgun_taken
             : set $$shotgun_taken 1
             : set $$has_shotgun 1
             : set $$weapon 2
-            [[EVENT]] pickup
-            [[LOG]] Pump shotgun acquired! Press 1 and 2 to switch weapons.
+            <# event #> pickup
+            <# log #> Pump shotgun acquired! Press 1 and 2 to switch weapons.
 
     ' Reactor supplies and the Red Keycard
     ? and = $$px 8 = $$py 4
         ? = 0 $$ammo2_taken
             : set $$ammo2_taken 1
             : set $$ammo min 200 + $$ammo 24
-            [[EVENT]] pickup
-            [[LOG]] Bullet box. (+24 rounds)
+            <# event #> pickup
+            <# log #> Bullet box. (+24 rounds)
     ? and = $$px 14 = $$py 1
         ? = 0 $$med2_taken
             : set $$med2_taken 1
             : set $$hp min $$max_hp + $$hp 25
-            [[EVENT]] pickup
-            [[LOG]] Medkit. (+25 HP)
+            <# event #> pickup
+            <# log #> Medkit. (+25 HP)
     ? and = $$px 9 = $$py 1
         ? = 0 $$shells2_taken
             : set $$shells2_taken 1
             : set $$shells min 50 + $$shells 8
-            [[EVENT]] pickup
-            [[LOG]] Shotgun shells. (+8 shells)
+            <# event #> pickup
+            <# log #> Shotgun shells. (+8 shells)
     ? and = $$px 13 = $$py 2
         ? = 0 $$key_taken
             : set $$key_taken 1
             : set $$has_key 1
-            [[EVENT]] pickup
-            [[LOG]] Red Keycard acquired. The gate to the west will open.
+            <# event #> pickup
+            <# log #> Red Keycard acquired. The gate to the west will open.
     : return
 
 ^ move_cmd <integer&mode>
@@ -167,14 +167,14 @@
         : bump &mv_tx &mv_ty
         : return
     ? > monster_at &mv_tx &mv_ty 0
-        [[LOG]] A demon blocks the way. Shoot it!
+        <# log #> A demon blocks the way. Shoot it!
         : return
     : set $$px &mv_tx
     : set $$py &mv_ty
     : set &mv_tile tile_at &mv_tx &mv_ty
     ? = &mv_tile 6
-        [[EVENT]] burn
-        [[LOG]] Toxic sludge sears your boots!
+        <# event #> burn
+        <# log #> Toxic sludge sears your boots!
         : hurt_player 4
         ? = 1 $$dead
             : return
@@ -209,15 +209,15 @@
         : set &dmg_hp 0
         : set_mhp &id &dmg_hp
         : set $$kills + $$kills 1
-        [[EVENT]] hit
-        [[EVENT]] kill
+        <# event #> hit
+        <# event #> kill
         ? = &id 3
-            [[LOG]] The Hell Brute crashes down in a gout of ash.
+            <# log #> The Hell Brute crashes down in a gout of ash.
         ~
-            [[LOG]] The imp bursts into cinders.
+            <# log #> The imp bursts into cinders.
         : return
     : set_mhp &id &dmg_hp
-    [[EVENT]] hit
+    <# event #> hit
 
 ^ do_fire
     ? = 1 $$dead
@@ -232,30 +232,30 @@
 
     ? = &fire_weapon 2
         ? <= $$shells 0
-            [[EVENT]] dry
-            [[LOG]] No shells! Press 1 for the pistol.
+            <# event #> dry
+            <# log #> No shells! Press 1 for the pistol.
             : return
         : set $$shells - $$shells 1
         : set $$shots + $$shots 1
-        [[EVENT]] fire_sg
+        <# event #> fire_sg
         : set &fire_range 8
         : set &fire_dmin 20
         : set &fire_dmax 34
     ~
         ? <= $$ammo 0
-            [[EVENT]] dry
-            [[LOG]] Click! No bullets left.
+            <# event #> dry
+            <# log #> Click! No bullets left.
             : return
         : set $$ammo - $$ammo 1
         : set $$shots + $$shots 1
-        [[EVENT]] fire_p
+        <# event #> fire_p
         : set &fire_range 12
         : set &fire_dmin 9
         : set &fire_dmax 14
 
     : set &fire_tid scan_ray &fire_range
     ? <= &fire_tid 0
-        [[EVENT]] miss
+        <# event #> miss
         : return
     : set &fire_dmg random &fire_dmin &fire_dmax
     : damage_monster &fire_tid &fire_dmg
@@ -279,25 +279,25 @@
 
     ? = &use_t 2
         ? = 1 $$door_open
-            [[LOG]] The hatch already stands open.
+            <# log #> The hatch already stands open.
             : return
         : set $$door_open 1
-        [[EVENT]] door
-        [[LOG]] The security hatch hisses open.
+        <# event #> door
+        <# log #> The security hatch hisses open.
         : return
     ? = &use_t 3
         ? = 1 $$red_open
-            [[LOG]] The red gate already stands open.
+            <# log #> The red gate already stands open.
             : return
         ? = 1 $$has_key
             : set $$red_open 1
-            [[EVENT]] door
-            [[LOG]] Red Keycard accepted. The gate grinds open.
+            <# event #> door
+            <# log #> Red Keycard accepted. The gate grinds open.
             : return
         ~
-            [[LOG]] A red keycard reader blinks. You need the Red Keycard.
+            <# log #> A red keycard reader blinks. You need the Red Keycard.
             : return
-    [[LOG]] Nothing to use here.
+    <# log #> Nothing to use here.
 
 ^ clear_projectile <integer&slot>
     ? = &slot 1
@@ -348,7 +348,7 @@
         : return
     ? is_blocking &prj_px &prj_py
         : clear_projectile &slot
-        [[EVENT]] fizzle
+        <# event #> fizzle
         : return
 
     ? = &slot 1
@@ -390,7 +390,7 @@
         : set $$p1y &sy
         : set $$p1dir &spawn_pd
         : set $$spawned 1
-        [[EVENT]] fireball
+        <# event #> fireball
         : return
     ? = 0 $$p2
         : set $$p2 1
@@ -398,7 +398,7 @@
         : set $$p2y &sy
         : set $$p2dir &spawn_pd
         : set $$spawned 1
-        [[EVENT]] fireball
+        <# event #> fireball
         : return
     ? = 0 $$p3
         : set $$p3 1
@@ -406,7 +406,7 @@
         : set $$p3y &sy
         : set $$p3dir &spawn_pd
         : set $$spawned 1
-        [[EVENT]] fireball
+        <# event #> fireball
     : return
 
 ^ ai_can_enter <integer&x> <integer&y>

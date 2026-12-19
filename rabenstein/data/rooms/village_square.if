@@ -1,6 +1,6 @@
 $ _name "The Village Square of Rabental"
-[[B]]$_name [[/B]]
-[[IMAGE images/dorfplatz.jpg]]
+<# b #>$_name <# /b #>
+<# image images/dorfplatz.jpg #>
 Cold raindrops drum onto the cobblestones of the deserted village square. In the center stands an old stone draw-well, beside it a weathered notice board.
 ? and $well_up not player_has @rusty_key
     In the hoisted well bucket glints an old iron key!

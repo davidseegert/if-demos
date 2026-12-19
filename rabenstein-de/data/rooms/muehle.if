@@ -1,6 +1,6 @@
 $ _name "Die alte Wassermühle"
-[[B]]$_name [[/B]]
-[[IMAGE images/muehle.jpg]]
+<# b #>$_name <# /b #>
+<# image images/muehle.jpg #>
 Am Rande einer schäumenden Schlucht klammert sich die alte Wassermühle an den Hang.
 ? not $muehlrad_frei
     Das große hölzerne Mühlrad steht reglos im Mühlbach; verrostete Eisenbolzen und ein verkeilter Ast blockieren die Welle.

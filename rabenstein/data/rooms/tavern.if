@@ -1,6 +1,6 @@
 $ _name "Tavern »The Black Raven«"
-[[B]]$_name [[/B]]
-[[IMAGE images/schenke.jpg]]
+<# b #>$_name <# /b #>
+<# image images/schenke.jpg #>
 Thick pipe smoke and the scent of fried bacon and hot spiced wine greet you. In the hearth crackles a warm peat fire.
 Behind the heavy oak counter, Innkeeper Gregor polishes his mugs.
 In a dark corner sits a hooded stranger at an oak table; sticking out of his belt pouch is a sealed pass.

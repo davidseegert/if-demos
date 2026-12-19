@@ -1,0 +1,49 @@
+' Automated story tests for Tutorial.
+
+TEST starting_room_and_examine
+    OUTPUT You are in a small room.
+    INPUT look
+    OUTPUT a wooden desk
+    INPUT desk
+    OUTPUT It is a heavy oak desk, stained with ancient ink.
+    INPUT examine desk
+    OUTPUT It is a heavy oak desk, stained with ancient ink.
+
+TEST locked_door_before_key
+    INPUT open door
+    OUTPUT You try the handle, but the door is locked. You need a key.
+    INPUT examine door
+    OUTPUT There is a brass keyhole near the handle.
+
+TEST drawer_cycle
+    INPUT examine drawer
+    OUTPUT The drawer is closed.
+    INPUT open drawer
+    OUTPUT You pull the drawer open with a creak.
+    INPUT examine drawer
+    OUTPUT There is a small brass key inside the drawer.
+    INPUT open drawer
+    OUTPUT The drawer is already open.
+    INPUT close drawer
+    OUTPUT You push the drawer shut.
+    INPUT close drawer
+    OUTPUT The drawer is already closed.
+
+TEST take_key_and_escape
+    INPUT take key
+    OUTPUT You don't see any key here.
+    INPUT open drawer
+    INPUT take key
+    OUTPUT You take the brass key.
+    EXPECT player_has @key
+    INPUT take key
+    OUTPUT You already have the key.
+    INPUT examine drawer
+    OUTPUT The drawer is empty.
+    INPUT i
+    OUTPUT Inventory:
+    OUTPUT key
+    INPUT open door
+    OUTPUT You slide the brass key into the lock and turn it. The door creaks open!
+    OUTPUT You step out into a sunlit hallway. You escaped the locked room!
+    OUTPUT THE END

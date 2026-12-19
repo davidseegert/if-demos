@@ -1,6 +1,6 @@
 ^ show_map
     ' Dynamic overview map of Rabental and Castle Rabenstein
-    [[B]]Map of Rabental[[/B]]
+    <# b #>Map of Rabental<# /b #>
     ? $secret_passage_open
         |                      [Crypt]
         |                         | (down/N)

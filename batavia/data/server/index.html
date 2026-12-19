@@ -618,7 +618,7 @@
             }
 
             function filterControlTags(text) {
-                return text.replace(/\[\[([^\]]*)\]\]/g, function (match, inner) {
+                return text.replace(/<#([^>]*?)#>/g, function (match, inner) {
                     var trimmed = String(inner).replace(/^\s+|\s+$/g, '');
                     var parts = trimmed.split(/\s+/);
                     var cmd = parts.length ? parts[0].toUpperCase() : '';
@@ -626,7 +626,7 @@
                         input.type = 'password';
                         return '';
                     }
-                    if (cmd === 'PRE_START' || cmd === 'PRE_END') {
+                    if (cmd === 'PRE' || cmd === '/PRE') {
                         return '\n';
                     }
                     return '';

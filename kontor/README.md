@@ -48,9 +48,9 @@ Goods: grain, salt, herring, timber, wool, amber.
 ## Architecture
 
 - `data/` — `.if` economy, contracts, daily price drift, weather, events
-- `data/words/state.if` — emits live `[[STATE]]` protocol lines
-- `data/commands.if`, `data/words/economy.if` — emit `[[EVENT]]` and
-  `[[PORT]]` tags
+- `data/words/state.if` — emits live `<# state #>` protocol lines
+- `data/commands.if`, `data/words/economy.if` — emit `<# event #>` and
+  `<# port #>` tags
 - `web/app.js` — interprets protocol tags to drive the 3D islands, panels,
   toasts, ship animation, journal, and modals
 - Hidden UI actions send normal engine commands (`buy ...`, `sell ...`,

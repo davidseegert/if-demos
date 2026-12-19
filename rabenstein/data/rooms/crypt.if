@@ -1,6 +1,6 @@
 $ _name "The Subterranean Ancestral Crypt"
-[[B]]$_name [[/B]]
-[[IMAGE images/krypta.jpg]]
+<# b #>$_name <# /b #>
+<# image images/krypta.jpg #>
 Blood-red torches bathe the ancient vault deep beneath the castle in an eerie light.
 In the center of the room rises the dark blood altar, upon which rests the ancient Raven Seal of the county.
 ? not $circle_broken

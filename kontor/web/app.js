@@ -1411,18 +1411,20 @@
         for (var i = 0; i < lines.length; i++) {
             var raw = lines[i];
             var trimmed = raw.trim();
-            if (trimmed.indexOf('[[STATE]]') === 0) {
+            // Tags are case-insensitive; normalize spaced/unspaced forms (<# state #>, <#STATE#>) alike.
+            trimmed = trimmed.replace(/^<#\s*([A-Za-z_/][A-Za-z0-9_/]*)\s*#>/, function (m, g) { return '<#' + g.toUpperCase() + '#>'; });
+            if (trimmed.indexOf('<#STATE#>') === 0) {
                 var parsed = parseState(trimmed.slice(9).trim());
                 if (parsed) renderState(parsed);
                 continue;
             }
-            if (trimmed.indexOf('[[EVENT]]') === 0) {
+            if (trimmed.indexOf('<#EVENT#>') === 0) {
                 handleEvent(trimmed.slice(9).trim());
                 continue;
             }
-            if (trimmed.indexOf('[[PORT]]') === 0) continue;
-            if (trimmed.indexOf('[[') !== -1) {
-                raw = raw.replace(/\[\[[^\]]*\]\]/g, '');
+            if (trimmed.indexOf('<#PORT#>') === 0) continue;
+            if (trimmed.indexOf('<#') !== -1) {
+                raw = raw.replace(/<#.*?#>/g, '');
                 if (!raw.trim()) continue;
             }
             if (trimmed.indexOf('===') === 0) continue;

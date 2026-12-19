@@ -5,28 +5,28 @@
     ? = &tile 2
         ? = 0 $$door_open
             ? = 1 $$has_key
-                [[LOG]] The iron gate is locked. Press USE to turn the rusty key.
+                <# log #> The iron gate is locked. Press USE to turn the rusty key.
             ~
-                [[LOG]] An iron gate bars the way. A rusted keyhole waits in the lock.
+                <# log #> An iron gate bars the way. A rusted keyhole waits in the lock.
             : return
     ? > monster_at &tx &ty 0
-        [[LOG]] A creature blocks your path. Press ATTACK.
+        <# log #> A creature blocks your path. Press ATTACK.
         : return
     ? = &tile 4
-        [[LOG]] A stone pillar blocks the way.
+        <# log #> A stone pillar blocks the way.
         : return
-    [[LOG]] Cold stone blocks the way.
+    <# log #> Cold stone blocks the way.
 
 ^ on_enter_cell
     ' The stair back to the surface
     ? and = $$px 2 = $$py 11
         ? = 1 $$has_sigil
             : set $$won 1
-            [[EVENT]] win
-            [[LOG]] You climb the crumbling stair into moonlight. Duskhollow is behind you!
+            <# event #> win
+            <# log #> You climb the crumbling stair into moonlight. Duskhollow is behind you!
             : return
         ~
-            [[LOG]] The stair is choked with fallen stone. The Ember Sigil still binds you to the barrow.
+            <# log #> The stair is choked with fallen stone. The Ember Sigil still binds you to the barrow.
             : return
 
     ' Floor items
@@ -34,48 +34,48 @@
         ? = 0 $$key_taken
             : set $$key_taken 1
             : set $$has_key 1
-            [[EVENT]] pickup
-            [[LOG]] You prise a rusted iron key from the broken crate.
+            <# event #> pickup
+            <# log #> You prise a rusted iron key from the broken crate.
     ? and = $$px 2 = $$py 4
         ? = 0 $$pot1_taken
             : set $$pot1_taken 1
             : set $$potions + $$potions 1
-            [[EVENT]] pickup
-            [[LOG]] A wax-sealed healing draught lies among the bones. (+1 draught)
+            <# event #> pickup
+            <# log #> A wax-sealed healing draught lies among the bones. (+1 draught)
     ? and = $$px 13 = $$py 7
         ? = 0 $$pot2_taken
             : set $$pot2_taken 1
             : set $$potions + $$potions 1
-            [[EVENT]] pickup
-            [[LOG]] You find a healing draught tucked behind a fallen shield. (+1 draught)
+            <# event #> pickup
+            <# log #> You find a healing draught tucked behind a fallen shield. (+1 draught)
     ? and = $$px 8 = $$py 4
         ? = 0 $$pot3_taken
             : set $$pot3_taken 1
             : set $$potions + $$potions 1
-            [[EVENT]] pickup
-            [[LOG]] A crystal vial glints beside a tomb slab. (+1 draught)
+            <# event #> pickup
+            <# log #> A crystal vial glints beside a tomb slab. (+1 draught)
     ? and = $$px 11 = $$py 1
         ? = 0 $$has_sigil
             ? <= $$wdhp 0
                 : set $$has_sigil 1
-                [[EVENT]] pickup
-                [[LOG]] You lift the Ember Sigil from its cradle. Warm light floods the crypt.
+                <# event #> pickup
+                <# log #> You lift the Ember Sigil from its cradle. Warm light floods the crypt.
             ~
-                [[LOG]] The Ember Sigil is bound to the Hollow Warden. Destroy it first.
+                <# log #> The Ember Sigil is bound to the Hollow Warden. Destroy it first.
 
     ' First impressions of each chamber
     ? = 0 $$seen_chapel
         ? in_rect $$px $$py 2 4 5 6
             : set $$seen_chapel 1
-            [[LOG]] The air turns cold. A bone thrall stirs in the chapel.
+            <# log #> The air turns cold. A bone thrall stirs in the chapel.
     ? = 0 $$seen_hall
         ? in_rect $$px $$py 9 7 13 10
             : set $$seen_hall 1
-            [[LOG]] The Great Hall opens before you. Something skitters between the pillars.
+            <# log #> The Great Hall opens before you. Something skitters between the pillars.
     ? = 0 $$seen_crypt
         ? in_rect $$px $$py 8 2 13 4
             : set $$seen_crypt 1
-            [[LOG]] The Hollow Warden rises from its throne of broken shields.
+            <# log #> The Hollow Warden rises from its throne of broken shields.
 
 ^ step_to <integer&tx> <integer&ty>
     ? not is_walkable &tx &ty
@@ -152,50 +152,50 @@
         : set &mhp - $$r1hp &dmg
         ? <= &mhp 0
             : set $$r1hp 0
-            [[EVENT]] hit
-            [[EVENT]] kill
-            [[LOG]] Your blade splits the giant rat. It moves no more.
+            <# event #> hit
+            <# event #> kill
+            <# log #> Your blade splits the giant rat. It moves no more.
             : set $$kills + $$kills 1
         ~
             : set $$r1hp &mhp
-            [[EVENT]] hit
-            [[LOG]] You strike the giant rat for &dmg .. . It has &mhp vigour left.
+            <# event #> hit
+            <# log #> You strike the giant rat for &dmg .. . It has &mhp vigour left.
     ~ = &id 2
         : set &mhp - $$r2hp &dmg
         ? <= &mhp 0
             : set $$r2hp 0
-            [[EVENT]] hit
-            [[EVENT]] kill
-            [[LOG]] The second giant rat crumples with a shrill squeal.
+            <# event #> hit
+            <# event #> kill
+            <# log #> The second giant rat crumples with a shrill squeal.
             : set $$kills + $$kills 1
         ~
             : set $$r2hp &mhp
-            [[EVENT]] hit
-            [[LOG]] You strike the giant rat for &dmg .. . It has &mhp vigour left.
+            <# event #> hit
+            <# log #> You strike the giant rat for &dmg .. . It has &mhp vigour left.
     ~ = &id 3
         : set &mhp - $$skhp &dmg
         ? <= &mhp 0
             : set $$skhp 0
-            [[EVENT]] hit
-            [[EVENT]] kill
-            [[LOG]] The bone thrall comes apart in a clatter of yellowed ribs.
+            <# event #> hit
+            <# event #> kill
+            <# log #> The bone thrall comes apart in a clatter of yellowed ribs.
             : set $$kills + $$kills 1
         ~
             : set $$skhp &mhp
-            [[EVENT]] hit
-            [[LOG]] You strike the bone thrall for &dmg .. . It has &mhp vigour left.
+            <# event #> hit
+            <# log #> You strike the bone thrall for &dmg .. . It has &mhp vigour left.
     ~
         : set &mhp - $$wdhp &dmg
         ? <= &mhp 0
             : set $$wdhp 0
-            [[EVENT]] hit
-            [[EVENT]] kill
-            [[LOG]] The Hollow Warden crashes to the flagstones, its helm rolling into the dark.
+            <# event #> hit
+            <# event #> kill
+            <# log #> The Hollow Warden crashes to the flagstones, its helm rolling into the dark.
             : set $$kills + $$kills 1
         ~
             : set $$wdhp &mhp
-            [[EVENT]] hit
-            [[LOG]] Your blade bites the Hollow Warden for &dmg .. . It has &mhp vigour left.
+            <# event #> hit
+            <# log #> Your blade bites the Hollow Warden for &dmg .. . It has &mhp vigour left.
 
 ^ do_attack
     : set &tx $$px
@@ -211,8 +211,8 @@
     : set $$turns + $$turns 1
     : set &id monster_at &tx &ty
     ? = &id 0
-        [[EVENT]] miss
-        [[LOG]] Your blade cuts only cold air.
+        <# event #> miss
+        <# log #> Your blade cuts only cold air.
         : return
     : set &dmg random 3 5
     : damage_monster &id &dmg
@@ -220,14 +220,14 @@
 ^ monster_attack <integer&dmin> <integer&dmax> <text&name>
     : set &dmg random &dmin &dmax
     : set $$hp - $$hp &dmg
-    [[EVENT]] hurt
+    <# event #> hurt
     ? <= $$hp 0
         : set $$hp 0
         : set $$dead 1
-        [[LOG]] &name strikes you down! The barrow claims another soul.
-        [[EVENT]] dead
+        <# log #> &name strikes you down! The barrow claims another soul.
+        <# event #> dead
     ~
-        [[LOG]] &name hits you for &dmg damage.
+        <# log #> &name hits you for &dmg damage.
 
 ^ ai_can_enter <integer&tx> <integer&ty>
     ? and = &tx $$px = &ty $$py
@@ -329,30 +329,30 @@
     : set &tile tile_at &tx &ty
     ? = &tile 2
         ? = 1 $$door_open
-            [[LOG]] The iron gate stands open.
+            <# log #> The iron gate stands open.
             : return
         ? = 1 $$has_key
             : set $$door_open 1
             : set $$turns + $$turns 1
-            [[EVENT]] door
-            [[LOG]] The rusty key bites. With a groan, the iron gate swings open.
+            <# event #> door
+            <# log #> The rusty key bites. With a groan, the iron gate swings open.
             : monster_phase
             : return
         ~
-            [[LOG]] The iron gate is locked fast. You need a key.
+            <# log #> The iron gate is locked fast. You need a key.
             : return
-    [[LOG]] There is nothing here to use.
+    <# log #> There is nothing here to use.
 
 ^ do_drink
     ? <= $$potions 0
-        [[LOG]] You have no healing draughts left.
+        <# log #> You have no healing draughts left.
         : return
     ? >= $$hp $$max_hp
-        [[LOG]] You are already hale and whole.
+        <# log #> You are already hale and whole.
         : return
     : set $$potions - $$potions 1
     : set $$hp min $$max_hp + $$hp 7
     : set $$turns + $$turns 1
-    [[EVENT]] drink
-    [[LOG]] You drain a healing draught. Warmth returns to your limbs. (+7 HP)
+    <# event #> drink
+    <# log #> You drain a healing draught. Warmth returns to your limbs. (+7 HP)
     : monster_phase

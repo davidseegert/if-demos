@@ -1,6 +1,6 @@
 $ _name "Schenke »Zum Schwarzen Raben«"
-[[B]]$_name [[/B]]
-[[IMAGE images/schenke.jpg]]
+<# b #>$_name <# /b #>
+<# image images/schenke.jpg #>
 Dichter Pfeifenrauch und der Duft von gebratenem Speck und heißem Gewürzwein schlagen dir entgegen. Im Kamin prasselt ein warmes Torffeuer.
 Hinter dem schweren Eichentresen poliert Wirt Gregor seine Krüge.
 In einer dunklen Ecke sitzt ein vermummter Fremder an einem Eichentisch; aus seiner Gürteltasche ragt ein gesiegelter Passierschein.

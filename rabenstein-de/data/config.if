@@ -12,8 +12,6 @@ $ _message_object_not_found "So etwas wie » .. &_object .. « gibt es hier nich
 $ _message_cant_do_that "Mit » .. &_object .. « lässt sich das hier nicht tun."
 $ _message_missing_object "Was möchtest du mit » .. &_command .. « tun?"
 $ _message_ambiguous "Was meinst du: &_objects .. ?"
-$ _choice_control_codes false
-$ _pre_control_codes true
 $ _start_room "#_main"
 $ _language "DE"
 $ _debug false

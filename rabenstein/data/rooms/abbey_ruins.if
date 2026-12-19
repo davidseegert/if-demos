@@ -1,6 +1,6 @@
 $ _name "Abbey Ruins of St. Severin"
-[[B]]$_name [[/B]]
-[[IMAGE images/klosterruine.jpg]]
+<# b #>$_name <# /b #>
+<# image images/klosterruine.jpg #>
 Through the collapsed vault of the old abbey, pale moonlight falls upon broken pillars.
 Beside the stone abbey altar, the aged monk Brother Anselm keeps vigil by the glow of a single wax candle.
 Against the north wall rests a heavy, mossy stone sarcophagus.

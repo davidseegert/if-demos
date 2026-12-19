@@ -1,6 +1,6 @@
 $ _name "Nebelpfad im Finsterwald"
-[[B]]$_name [[/B]]
-[[IMAGE images/finsterwald.jpg]]
+<# b #>$_name <# /b #>
+<# image images/finsterwald.jpg #>
 Knorrige Tannen und uralte Eichen ragen wie schwarze Finger in den Nachthimmel. Dichter Bodennebel schluckt jedes Geräusch.
 Am Wegesrand steht eine gewaltige hohle Eiche, daneben ein verwitterter steinerner Rabenschrein.
 ? not player_has @mondkraut

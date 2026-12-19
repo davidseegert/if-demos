@@ -1,6 +1,6 @@
 $ _name "Die alte Dorfschmiede"
-[[B]]$_name [[/B]]
-[[IMAGE images/schmiede.jpg]]
+<# b #>$_name <# /b #>
+<# image images/schmiede.jpg #>
 Funken stieben unter dem Vordach der rußgeschwärzten Schmiede. Die glühende Esse taucht den Raum in flackerndes Rotlicht.
 Meister Wieland steht mit verschränkten Armen neben seinem schweren Amboss.
 ? not player_has @brecheisen

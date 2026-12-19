@@ -1,6 +1,6 @@
 $ _name "Klosterruine St. Severin"
-[[B]]$_name [[/B]]
-[[IMAGE images/klosterruine.jpg]]
+<# b #>$_name <# /b #>
+<# image images/klosterruine.jpg #>
 Durch das eingestürzte Gewölbe der alten Abtei fällt fahles Mondlicht auf zerbrochene Säulen.
 Neben dem steinernen Klosteraltar wacht der greise Mönch Bruder Anselm im Schein einer einzelnen Wachskerze.
 An der Nordwand ruht ein schwerer, bemooster Steinsarkophag.

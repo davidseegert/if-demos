@@ -10,7 +10,7 @@
       "output_path": "data/server/images/dorfplatz.jpg",
       "wasm_path": "wasm-dist/images/dorfplatz.jpg",
       "if_room_file": "data/rooms/dorfplatz.if",
-      "if_tag": "[[IMAGE images/dorfplatz.jpg]]",
+      "if_tag": "<# image images/dorfplatz.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Rainy medieval cobblestone village square at night, mossy stone draw-well with iron crank and wooden bucket, weathered wooden noticeboard, hunched blind old beggar under roof eaves, dark castle battlements of Burg Rabenstein silhouetted on a misty hill above."
     },
@@ -20,7 +20,7 @@
       "output_path": "data/server/images/schenke.jpg",
       "wasm_path": "wasm-dist/images/schenke.jpg",
       "if_room_file": "data/rooms/schenke.if",
-      "if_tag": "[[IMAGE images/schenke.jpg]]",
+      "if_tag": "<# image images/schenke.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Dim cozy medieval German tavern interior at night, glowing peat fire in stone hearth, heavy oak counter with stout innkeeper polishing tankards, hooded spy in dark corner at oak table."
     },
@@ -30,7 +30,7 @@
       "output_path": "data/server/images/schmiede.jpg",
       "wasm_path": "wasm-dist/images/schmiede.jpg",
       "if_room_file": "data/rooms/schmiede.if",
-      "if_tag": "[[IMAGE images/schmiede.jpg]]",
+      "if_tag": "<# image images/schmiede.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Soot-blackened medieval village smithy at night, glowing orange forge fire and sparks, massive iron anvil, iron crowbar on stone wall, barrel of old swords, blacksmith in leather apron."
     },
@@ -40,7 +40,7 @@
       "output_path": "data/server/images/finsterwald.jpg",
       "wasm_path": "wasm-dist/images/finsterwald.jpg",
       "if_room_file": "data/rooms/finsterwald.if",
-      "if_tag": "[[IMAGE images/finsterwald.jpg]]",
+      "if_tag": "<# image images/finsterwald.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Misty dark primeval pine and oak forest at night, gnarled hollow ancient oak with faintly glowing silvery-blue moon-herb flowers at its roots, weathered granite wayside raven shrine."
     },
@@ -50,7 +50,7 @@
       "output_path": "data/server/images/muehle.jpg",
       "wasm_path": "wasm-dist/images/muehle.jpg",
       "if_room_file": "data/rooms/muehle.if",
-      "if_tag": "[[IMAGE images/muehle.jpg]]",
+      "if_tag": "<# image images/muehle.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Old medieval timber watermill clinging to a foaming mountain stream gorge at night, large wooden millwheel jammed by a thick wedged oak branch, warm lantern by the mill door."
     },
@@ -60,7 +60,7 @@
       "output_path": "data/server/images/kraeuterhuette.jpg",
       "wasm_path": "wasm-dist/images/kraeuterhuette.jpg",
       "if_room_file": "data/rooms/kraeuterhuette.if",
-      "if_tag": "[[IMAGE images/kraeuterhuette.jpg]]",
+      "if_tag": "<# image images/kraeuterhuette.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Crooked abandoned medieval herbalist wooden hut under mossy firs, broken window, stone mortar, hanging dried herbs, amber vial and clean crystal flask on wooden table."
     },
@@ -70,7 +70,7 @@
       "output_path": "data/server/images/klosterruine.jpg",
       "wasm_path": "wasm-dist/images/klosterruine.jpg",
       "if_room_file": "data/rooms/klosterruine.if",
-      "if_tag": "[[IMAGE images/klosterruine.jpg]]",
+      "if_tag": "<# image images/klosterruine.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Ruined Gothic abbey under pale moonlight, collapsed vaulted arches and broken columns, single candle burning on grey sandstone altar, old Benedictine monk, mossy stone sarcophagus by north wall."
     },
@@ -80,7 +80,7 @@
       "output_path": "data/server/images/friedhof.jpg",
       "wasm_path": "wasm-dist/images/friedhof.jpg",
       "if_room_file": "data/rooms/friedhof.if",
-      "if_tag": "[[IMAGE images/friedhof.jpg]]",
+      "if_tag": "<# image images/friedhof.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Misty old medieval village cemetery, crooked wooden crosses and weeping willows, dark basalt family crypt on slope, small ivy-covered grave with an unlit candle lantern."
     },
@@ -90,7 +90,7 @@
       "output_path": "data/server/images/burgpforte.jpg",
       "wasm_path": "wasm-dist/images/burgpforte.jpg",
       "if_room_file": "data/rooms/burgpforte.if",
-      "if_tag": "[[IMAGE images/burgpforte.jpg]]",
+      "if_tag": "<# image images/burgpforte.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Looming dark stone outer castle gatehouse at night, lowered iron portcullis, shivering guard with halberd in torchlight, rusted iron drainage grate in right masonry wall, tall battlements to left."
     },
@@ -100,7 +100,7 @@
       "output_path": "data/server/images/burghof.jpg",
       "wasm_path": "wasm-dist/images/burghof.jpg",
       "if_room_file": "data/rooms/burghof.if",
-      "if_tag": "[[IMAGE images/burghof.jpg]]",
+      "if_tag": "<# image images/burghof.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Paved inner medieval castle courtyard at night, tall keep and battlements against stormy sky, blazing iron fire brazier with pitch torch in wall bracket, stone courtyard fountain with raven-head spout."
     },
@@ -110,7 +110,7 @@
       "output_path": "data/server/images/alchemielabor.jpg",
       "wasm_path": "wasm-dist/images/alchemielabor.jpg",
       "if_room_file": "data/rooms/alchemielabor.if",
-      "if_tag": "[[IMAGE images/alchemielabor.jpg]]",
+      "if_tag": "<# image images/alchemielabor.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Circular stone medieval tower alchemy laboratory, bubbling copper alembic still over blue spirit flame, open leather recipe book, tall herb shelf, heavy iron-banded oak chest on floor."
     },
@@ -120,7 +120,7 @@
       "output_path": "data/server/images/kerker.jpg",
       "wasm_path": "wasm-dist/images/kerker.jpg",
       "if_room_file": "data/rooms/kerker.if",
-      "if_tag": "[[IMAGE images/kerker.jpg]]",
+      "if_tag": "<# image images/kerker.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Damp underground medieval castle dungeon lit by flickering torchlight, skeleton in a stone wall niche, heavy riveted iron prison cell door, crumbling damp mortar in western stone wall."
     },
@@ -130,7 +130,7 @@
       "output_path": "data/server/images/alchemisten_zelle.jpg",
       "wasm_path": "wasm-dist/images/alchemisten_zelle.jpg",
       "if_room_file": "data/rooms/alchemisten_zelle.if",
-      "if_tag": "[[IMAGE images/alchemisten_zelle.jpg]]",
+      "if_tag": "<# image images/alchemisten_zelle.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Cramped secret medieval stone cell seen through jagged broken masonry opening, aged bearded court alchemist chained to damp stone wall, warm torchlight spilling through the breach."
     },
@@ -140,7 +140,7 @@
       "output_path": "data/server/images/rittersaal.jpg",
       "wasm_path": "wasm-dist/images/rittersaal.jpg",
       "if_room_file": "data/rooms/rittersaal.if",
-      "if_tag": "[[IMAGE images/rittersaal.jpg]]",
+      "if_tag": "<# image images/rittersaal.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Grand Gothic medieval knights' hall with pointed arch windows and war banners, velvet-curtained alcove with pale sleeping baron on canopy bed, huge wall tapestry revealing a black stone raven statue."
     },
@@ -150,7 +150,7 @@
       "output_path": "data/server/images/burgkueche.jpg",
       "wasm_path": "wasm-dist/images/burgkueche.jpg",
       "if_room_file": "data/rooms/burgkueche.if",
-      "if_tag": "[[IMAGE images/burgkueche.jpg]]",
+      "if_tag": "<# image images/burgkueche.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Vaulted medieval castle kitchen, roaring hearth fire, simmering copper cauldron, oak table with tarnished silver goblet and crusty rye bread, wooden pantry cupboard."
     },
@@ -160,7 +160,7 @@
       "output_path": "data/server/images/bibliothek.jpg",
       "wasm_path": "wasm-dist/images/bibliothek.jpg",
       "if_room_file": "data/rooms/bibliothek.if",
-      "if_tag": "[[IMAGE images/bibliothek.jpg]]",
+      "if_tag": "<# image images/bibliothek.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Quiet medieval castle library lined with towering dark oak bookcases packed with leather folios and scrolls, carved wooden lectern in center, moonlight through tall lancet windows."
     },
@@ -170,7 +170,7 @@
       "output_path": "data/server/images/wehrgang.jpg",
       "wasm_path": "wasm-dist/images/wehrgang.jpg",
       "if_room_file": "data/rooms/wehrgang.if",
-      "if_tag": "[[IMAGE images/wehrgang.jpg]]",
+      "if_tag": "<# image images/wehrgang.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: High windswept medieval castle battlements and timber bell tower at night overlooking distant village lights, heavy bronze alarm bell, wooden dovecote along stone parapet."
     },
@@ -180,7 +180,7 @@
       "output_path": "data/server/images/krypta.jpg",
       "wasm_path": "wasm-dist/images/krypta.jpg",
       "if_room_file": "data/rooms/krypta.if",
-      "if_tag": "[[IMAGE images/krypta.jpg]]",
+      "if_tag": "<# image images/krypta.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Deep subterranean ancestral crypt bathed in blood-red torchlight, black obsidian blood altar holding a golden crowned-raven seal, glowing crimson rune circle on floor, scarlet-robed grand inquisitor."
     },
@@ -190,7 +190,7 @@
       "output_path": "data/server/images/sieg.jpg",
       "wasm_path": "wasm-dist/images/sieg.jpg",
       "if_room_file": "data/rooms/sieg.if",
-      "if_tag": "[[IMAGE images/sieg.jpg]]",
+      "if_tag": "<# image images/sieg.jpg #>",
       "status": "generated",
       "prompt": "Atmospheric dark medieval oil and ink-wash painting, Anno 1348 Germany, moody chiaroscuro lighting, historic Gothic realism, wide 16:9 landscape, no text, no letters, no borders, no watermark. Scene: Golden sunrise breaking through dark storm clouds over Castle Rabenstein and the medieval valley of Rabental, warm morning sunbeams illuminating the black battlements and peaceful village below."
     }

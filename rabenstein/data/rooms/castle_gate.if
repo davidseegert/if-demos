@@ -1,6 +1,6 @@
 $ _name "The Outer Castle Gate"
-[[B]]$_name [[/B]]
-[[IMAGE images/burgpforte.jpg]]
+<# b #>$_name <# /b #>
+<# image images/burgpforte.jpg #>
 Before you rise the grim ramparts of Castle Rabenstein.
 ? not $gate_open
     The heavy iron portcullis is lowered. In front of it stands gate guard Halvar with his halberd, shivering in the damp night chill.

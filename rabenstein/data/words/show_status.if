@@ -9,7 +9,7 @@
     ? $proof_dispatch
         ; set &proofs + 1 &proofs
 
-    [[B]]Chronicler Status[[/B]]
+    <# b #>Chronicler Status<# /b #>
     Silver thalers in pouch: $silver
     Elapsed turns:           $turn
     Evidence gathered:       &proofs of 3

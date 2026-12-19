@@ -1,0 +1,66 @@
+You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
+
+@ desk
+    It is a heavy oak desk, stained with ancient ink.
+
+    ! examine
+    ! look
+        It is a heavy oak desk, stained with ancient ink.
+
+@ drawer
+    $ status "closed"
+    A small wooden drawer built into the desk.
+
+    ! examine
+    ! look
+        ? = $status "closed"
+            The drawer is closed.
+        ~
+            ? player_has @key
+                The drawer is empty.
+            ~
+                There is a small brass key inside the drawer.
+
+    ! open
+        ? = $status "open"
+            The drawer is already open.
+        ~
+            : set $status "open"
+            You pull the drawer open with a creak.
+
+    ! close
+        ? = $status "closed"
+            The drawer is already closed.
+        ~
+            : set $status "closed"
+            You push the drawer shut.
+
+? = @drawer$status "open"
+    @ key
+        A small brass key.
+
+        ! examine
+        ! look
+            A small brass key glints in the light.
+
+        ! take
+            ? not player_has @key
+                : player_take @key
+                You take the brass key.
+            ~
+                You already have the key.
+
+@ door
+    A sturdy wooden door with a brass keyhole.
+
+    ! examine
+    ! look
+        A sturdy wooden door blocks the way north. There is a brass keyhole near the handle.
+
+    ! open
+    ! unlock
+        ? player_has @key
+            You slide the brass key into the lock and turn it. The door creaks open! .. \n
+            : goto #end
+        ~
+            You try the handle, but the door is locked. You need a key.

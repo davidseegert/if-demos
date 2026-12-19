@@ -1,6 +1,6 @@
 ^ zeig_karte
     ' Dynamische Übersichtskarte von Rabental und Burg Rabenstein
-    [[B]]Karte von Rabental[[/B]]
+    <# b #>Karte von Rabental<# /b #>
     ? $geheimweg_offen
         |                    [Krypta]
         |                       | (unten/N)

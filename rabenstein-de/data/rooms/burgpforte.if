@@ -1,6 +1,6 @@
 $ _name "Das äußere Burgtor"
-[[B]]$_name [[/B]]
-[[IMAGE images/burgpforte.jpg]]
+<# b #>$_name <# /b #>
+<# image images/burgpforte.jpg #>
 Vor dir erheben sich die düsteren Wehrmauern von Burg Rabenstein.
 ? not $tor_offen
     Das schwere eiserne Fallgitter ist herabgelassen. Davor steht Torwache Halvar mit seiner Hellebarde und zittert in der feuchten Nachtkälte.

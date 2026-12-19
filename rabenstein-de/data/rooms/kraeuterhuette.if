@@ -1,6 +1,6 @@
 $ _name "Die verlassene Kräuterhütte"
-[[B]]$_name [[/B]]
-[[IMAGE images/kraeuterhuette.jpg]]
+<# b #>$_name <# /b #>
+<# image images/kraeuterhuette.jpg #>
 Schief duckt sich eine alte Holzhütte unter moosbedeckte Tannen. Durch ein eingeschlagenes Fenster weht der Duft getrockneter Heilkräuter.
 Auf einem wackligen Tisch steht ein steinerner Mörser neben einer zerrissenen Kräuternotiz.
 ? not player_has @tinktur

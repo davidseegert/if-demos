@@ -1,6 +1,6 @@
 $ _name "The Old Watermill"
-[[B]]$_name [[/B]]
-[[IMAGE images/muehle.jpg]]
+<# b #>$_name <# /b #>
+<# image images/muehle.jpg #>
 At the edge of a foaming gorge, the old watermill clings to the slope.
 ? not $millwheel_free
     The great wooden millwheel stands motionless in the millstream; rusted iron bolts and a wedged branch block the shaft.

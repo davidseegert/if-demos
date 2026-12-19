@@ -35,7 +35,7 @@
         The season is over. Type RETIRE to tally your ledger.
         : return
     : show_market
-    [[EVENT]] market
+    <# event #> market
 
 ! ledger
 ! cargo
@@ -162,7 +162,7 @@
         : set $$cargo_wool + $$cargo_wool $qty
     ~ = $good "amber"
         : set $$cargo_amber + $$cargo_amber $qty
-    [[EVENT]] trade buy $good $qty &cost
+    <# event #> trade buy $good $qty &cost
     Bought $qty $good for &cost marks. You have $cash marks left in the chest.
 
 ! buy
@@ -262,7 +262,7 @@
         : set $$cargo_wool - $$cargo_wool $qty
     ~ = $good "amber"
         : set $$cargo_amber - $$cargo_amber $qty
-    [[EVENT]] trade sell $good $qty &cost
+    <# event #> trade sell $good $qty &cost
     Sold $qty $good for &cost marks. You now hold $cash marks.
 
 ! sell
@@ -314,7 +314,7 @@
         : day_tick
     ? > &nights 2
         : day_tick
-    [[EVENT]] sail &from $dest &nights
+    <# event #> sail &from $dest &nights
     The Silver Gull slips away from &from port.
     After &nights day(s) at sea she reaches $dest .. .
     ? = 1 $$ended
@@ -331,7 +331,7 @@
         The trading season has closed. Type RETIRE to tally your ledger.
         : return
     : day_tick
-    [[EVENT]] wait
+    <# event #> wait
     You linger by the harbour and let the market shift. Day $day begins in $city .. .
 
 ! rumor
@@ -348,7 +348,7 @@
         An amber trader from Aldenmark says Lowland goldsmiths pay lavish prices for Baltic amber in Veldemark.
     ~
         The harbour talk turns to storms and rising prices. Trade wisely, and keep your hold light enough to move fast.
-    [[EVENT]] rumor
+    <# event #> rumor
 
 ! contract
 ! contracts
@@ -397,7 +397,7 @@
         : set $$contract_reward 170
         : set $$contract_deadline + $$day 8
     : set $$contract_active 1
-    [[EVENT]] contract_accepted
+    <# event #> contract_accepted
     The guild clerk seals the contract with red wax:
     Deliver $contract_qty $contract_good to $contract_city by day $contract_deadline for $contract_reward marks.
 
@@ -452,7 +452,7 @@
         : set $$contract_stage + 1 $$contract_stage
         ? >= $$contract_stage 4
             : set $$contract_stage 0
-        [[EVENT]] contract_complete $contract_reward
+        <# event #> contract_complete $contract_reward
         The guild weighs the cargo, nods, and counts $contract_reward marks into your chest. Contract complete!
     ~
         This contract must be delivered in $contract_city port. You are currently in $city port.
@@ -465,14 +465,14 @@
         : return
     ? < $$cash $$goal
         ? = 1 $$ended
-            [[EVENT]] season_end $cash
+            <# event #> season_end $cash
             The season has ended. You finish with $cash marks; the guild seat required $goal marks.
         ~
             You hold $cash marks. You need $goal marks to claim a seat on the council.
     ~
         : set $$won 1
         : set $$ended 1
-        [[EVENT]] win $cash $day
+        <# event #> win $cash $day
         You place $cash marks before the Hanseatic council and close the ledger.
         The seal is pressed; your name is entered in the book of freemen.
         VICTORY! You have won your seat in the Kontor.

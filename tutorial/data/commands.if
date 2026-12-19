@@ -1,0 +1,6 @@
+' Global commands
+! look
+    : look
+
+! inventory
+    : player_inventory_print

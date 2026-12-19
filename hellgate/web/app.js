@@ -854,18 +854,20 @@
         for (var i = 0; i < lines.length; i++) {
             var line = lines[i].replace(/^\s+|\s+$/g, '');
             if (!line) continue;
-            if (line.indexOf('> [[') === 0) line = line.slice(2);
-            if (line.indexOf('[[STATE]]') === 0) {
+            if (line.indexOf('> <#') === 0) line = line.slice(2);
+            // Tags are case-insensitive; normalize spaced/unspaced forms (<# state #>, <#STATE#>) alike.
+            line = line.replace(/^<#\s*([A-Za-z_/][A-Za-z0-9_/]*)\s*#>/, function (m, g) { return '<#' + g.toUpperCase() + '#>'; });
+            if (line.indexOf('<#STATE#>') === 0) {
                 applyState(parseState(line.slice(9)));
-            } else if (line.indexOf('[[MAP]]') === 0) {
+            } else if (line.indexOf('<#MAP#>') === 0) {
                 var row = line.slice(7).replace(/^\s+|\s+$/g, '');
                 if (row.length >= 16) {
                     mapGrid.push(row);
                     mapRows = mapGrid.length;
                 }
-            } else if (line.indexOf('[[LOG]]') === 0) {
+            } else if (line.indexOf('<#LOG#>') === 0) {
                 addLog(line.slice(7));
-            } else if (line.indexOf('[[EVENT]]') === 0) {
+            } else if (line.indexOf('<#EVENT#>') === 0) {
                 handleEvent(line.slice(9).replace(/^\s+|\s+$/g, ''), now);
             }
         }

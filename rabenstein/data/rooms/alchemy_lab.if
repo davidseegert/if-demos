@@ -1,6 +1,6 @@
 $ _name "The Alchemist's Tower Chamber"
-[[B]]$_name [[/B]]
-[[IMAGE images/alchemielabor.jpg]]
+<# b #>$_name <# /b #>
+<# image images/alchemielabor.jpg #>
 Everywhere in the round tower chamber stand glass flasks, mortars, and bundles of dried herbs.
 On the large workbench, a copper alchemy alembic bubbles softly over a spirit flame. Beside it lies an open recipe book.
 Against the wall stands a tall herb shelf, and on the floor a heavy, iron-bound chest.

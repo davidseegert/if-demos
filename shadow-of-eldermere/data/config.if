@@ -1,6 +1,5 @@
 $ _id "shadow-of-eldermere"
 $ _prompt "What now? > "
-$ _choice_control_codes false
 $ _start_room "#_main"
 $ _language "EN"
 $ _debug false

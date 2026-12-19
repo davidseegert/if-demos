@@ -1,6 +1,6 @@
 $ _name "Der große Rittersaal"
-[[B]]$_name [[/B]]
-[[IMAGE images/rittersaal.jpg]]
+<# b #>$_name <# /b #>
+<# image images/rittersaal.jpg #>
 Hohe Spitzbogenfenster und alte Kriegsbanner säumen die ehrwürdige Halle der Herren von Rabenstein.
 In einem mit Samtvorhängen abgetrennten Alkoven ruht Baron Konrad auf seinem Himmelbett.
 ? not $baron_geheilt

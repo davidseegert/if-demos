@@ -9,5 +9,3 @@ $ _message_inventory_empty "You are carrying nothing."
 $ _message_inventory_header "You are carrying:"
 $ _message_contents_empty "Nothing else inside."
 $ _message_current_room "ROOM: $_room_name .. ."
-$ _choice_control_codes false
-$ _pre_control_codes false

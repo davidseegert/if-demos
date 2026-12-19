@@ -22,7 +22,7 @@
 
     ; set $hint_level min 3 + 1 $hint_level
 
-    [[B]]Train of Thought (Level $hint_level of 3)[[/B]]
+    <# b #>Train of Thought (Level $hint_level of 3)<# /b #>
     ? = 1 &phase
         ? = 1 $hint_level
             The castle gate to the north is sealed, yet every fortress has weak spots — and every guard has a price. Ask around in the village square, the tavern, and the smithy, and ask people about one another — each knows something different.

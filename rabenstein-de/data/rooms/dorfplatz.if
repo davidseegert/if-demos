@@ -1,6 +1,6 @@
 $ _name "Der Dorfplatz von Rabental"
-[[B]]$_name [[/B]]
-[[IMAGE images/dorfplatz.jpg]]
+<# b #>$_name <# /b #>
+<# image images/dorfplatz.jpg #>
 Kalte Regentropfen trommeln auf das Kopfsteinpflaster des verlassenen Dorfplatzes. In der Mitte steht ein alter steinerner Ziehbrunnen, daneben ein verwittertes Anschlagbrett.
 ? and $brunnen_oben not player_has @rostschluessel
     Im hochgezogenen Brunneneimer glitzert ein alter Eisenschlüssel!

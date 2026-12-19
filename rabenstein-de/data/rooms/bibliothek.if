@@ -1,6 +1,6 @@
 $ _name "Die Burgbibliothek"
-[[B]]$_name [[/B]]
-[[IMAGE images/bibliothek.jpg]]
+<# b #>$_name <# /b #>
+<# image images/bibliothek.jpg #>
 Hohe Eichenregale voller Pergamentrollen und schweinslederner Folianten säumen den stillen Raum. Der Duft von altem Papier und Bienenwachs liegt in der Luft.
 In der Mitte steht ein hölzernes Lesepult mit aufgeschlagenen Chroniken.
 An der Rückwand ragt ein besonders hohes Bücherregal auf.

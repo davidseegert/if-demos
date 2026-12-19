@@ -62,7 +62,7 @@
     ? = 1 $$won
         : return
     ? = 0 $$has_shotgun
-        [[LOG]] You only carry the pistol. Find the shotgun in the Foundry.
+        <# log #> You only carry the pistol. Find the shotgun in the Foundry.
         : return
     : set $$weapon 2
 
@@ -74,7 +74,7 @@
     ? = 1 $$won
         : return
     ? = 0 $$has_shotgun
-        [[LOG]] You only carry the pistol.
+        <# log #> You only carry the pistol.
         : return
     ? = 1 $$weapon
         : set $$weapon 2
@@ -101,4 +101,4 @@
 
 ! look
 ! map
-    [[LOG]] Find the Red Keycard in the Reactor, then reach the extraction pad.
+    <# log #> Find the Red Keycard in the Reactor, then reach the extraction pad.

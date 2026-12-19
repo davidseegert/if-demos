@@ -21,7 +21,7 @@
     : show_hint
 
 ! help
-    [[B]]Command Overview[[/B]]
+    <# b #>Command Overview<# /b #>
     Movement: NORTH (N), SOUTH (S), EAST (E), WEST (W), UP (U), DOWN (D), BACK — or name the place directly (e.g. GO TO TAVERN)
     Perception: LOOK (L), EXAMINE (X) <object>, READ <text>, SMELL <object>, LISTEN <object>, TOUCH <object>, SEARCH <object>
     Actions: TAKE / PICK <object>, DROP <object>, OPEN / CLOSE <object>, PUSH / PULL / TURN / KNOCK <object>, BREAK <object>, USE <object> WITH <object>, LIGHT / EXTINGUISH <object>, CLIMB, FORGE, BREW, RING, FILL, FORGE_DOC, HEAL

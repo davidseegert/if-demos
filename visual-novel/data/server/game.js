@@ -180,10 +180,10 @@
         hudDay.textContent = newDay === 'sunset' ? 'Sunset' : newDay;
     }
 
-    // Parse metadata tags like [[SCENE park Monday Airi smile]]
+    // Parse metadata tags like <# scene park Monday Airi smile #> (tags are case-insensitive)
     function parseMetaTags(rawText) {
         let clean = rawText;
-        const sceneMatch = rawText.match(/\[\[SCENE\s+(\w+)\s+(\w+)\s+(\w+)\s+(\w+)\]\]/);
+        const sceneMatch = rawText.match(/<#\s*SCENE\s+(\w+)\s+(\w+)\s+(\w+)\s+(\w+)\s*#>/i);
         if (sceneMatch) {
             state.background = sceneMatch[1];
             state.day = sceneMatch[2];

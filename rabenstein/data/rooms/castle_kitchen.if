@@ -1,6 +1,6 @@
 $ _name "Castle Kitchen and Pantry"
-[[B]]$_name [[/B]]
-[[IMAGE images/burgkueche.jpg]]
+<# b #>$_name <# /b #>
+<# image images/burgkueche.jpg #>
 Pleasant heat and the aroma of roasted leek and freshly baked bread fill the vaulted kitchen house.
 In the open fireplace blazes a strong cooking fire.
 On a prep table stands a tarnished silver chalice beside a loaf of fresh farm bread. Against the side wall stands a pantry.

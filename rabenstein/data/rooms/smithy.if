@@ -1,6 +1,6 @@
 $ _name "The Old Village Smithy"
-[[B]]$_name [[/B]]
-[[IMAGE images/schmiede.jpg]]
+<# b #>$_name <# /b #>
+<# image images/schmiede.jpg #>
 Sparks fly beneath the awning of the soot-blackened smithy. The glowing forge bathes the room in flickering red light.
 Master Wieland stands with folded arms beside his heavy anvil.
 ? not player_has @crowbar

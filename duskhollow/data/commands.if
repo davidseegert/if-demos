@@ -74,9 +74,9 @@
     ? = 1 $$won
         : return
     : set $$turns + $$turns 1
-    [[LOG]] You steady your breath and listen to the dark.
+    <# log #> You steady your breath and listen to the dark.
     : monster_phase
 
 ! look
 ! map
-    [[LOG]] You are in the barrow. Seek the Ember Sigil, then return to the stair.
+    <# log #> You are in the barrow. Seek the Ember Sigil, then return to the stair.

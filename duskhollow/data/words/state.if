@@ -1,9 +1,9 @@
 ^ emit_state
-    [[STATE]] $px $py $dir $hp $max_hp $potions $has_key $has_sigil $door_open $won $dead $turns $kills $r1x $r1y $r1hp $r2x $r2y $r2hp $skx $sky $skhp $wdx $wdy $wdhp $key_taken $pot1_taken $pot2_taken $pot3_taken $seen_chapel $seen_hall $seen_crypt
+    <# state #> $px $py $dir $hp $max_hp $potions $has_key $has_sigil $door_open $won $dead $turns $kills $r1x $r1y $r1hp $r2x $r2y $r2hp $skx $sky $skhp $wdx $wdy $wdhp $key_taken $pot1_taken $pot2_taken $pot3_taken $seen_chapel $seen_hall $seen_crypt
 
 ^ _load
-    [[LOG]] You wake beneath the ruined barrow.
-    [[LOG]] Find the Ember Sigil, then return to the stair.
+    <# log #> You wake beneath the ruined barrow.
+    <# log #> Find the Ember Sigil, then return to the stair.
     : emit_map
     : emit_state
 
