@@ -46,6 +46,7 @@
         </form>
     </div>
 
+    <!-- RABENSTEIN_GAME_SCRIPT -->
     <script>
         (async function () {
             const output = document.getElementById('output');
@@ -365,6 +366,41 @@
                 }
             });
             input.focus();
+
+            // Direct ES5 JavaScript build: window.IFGame comes from the compiled game.js
+            if (window.IFGame && typeof window.IFGame.create === 'function') {
+                const slots = Object.create(null);
+                const prefix = 'if:' + ((window.IFGame.meta && window.IFGame.meta.id) || 'rabenstein-de') + ':js:';
+                const directGame = window.IFGame.create({
+                    onOutput: handleOutput,
+                    onChoices: renderChoices,
+                    onClearChoices: clearChoices,
+                    storage: {
+                        save: function (slot, data) {
+                            try {
+                                if (window.localStorage) {
+                                    window.localStorage.setItem(prefix + slot, data);
+                                    return true;
+                                }
+                            } catch (e) { }
+                            slots[slot] = data;
+                            return true;
+                        },
+                        load: function (slot) {
+                            try {
+                                if (window.localStorage) {
+                                    const v = window.localStorage.getItem(prefix + slot);
+                                    if (v !== null) return v;
+                                }
+                            } catch (e) { }
+                            return Object.prototype.hasOwnProperty.call(slots, slot) ? slots[slot] : null;
+                        }
+                    }
+                });
+                sendFn = (val) => directGame.sendInput(val);
+                directGame.start();
+                return;
+            }
 
             function loadScript(src) {
                 return new Promise((resolve, reject) => {
