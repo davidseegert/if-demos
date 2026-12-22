@@ -31,6 +31,10 @@ cc -std=c89 -pedantic -Wall -Wextra -Werror -O2 /tmp/oregon.c -lm -o /tmp/oregon
 ./if-lang/if --js -game if-demos/oregon/data -out /tmp/oregon.js -html /tmp/oregon.html
 ```
 
+For the custom Apple II-style CRT terminal browser UI, run `./build-js.sh`
+inside `if-demos/oregon/`. It compiles `dist/js/game.js` from `data/` and
+generates `dist/js/index.html` and the single-file `dist/js/standalone.html`.
+
 Targets without a clock return `-1` from `time_ms`; the shooting routine detects
 that sentinel and simulates reaction times with random values, so Glulx remains
 playable (float-capable). Z-machine lacks floating-point arithmetic and is not a
@@ -60,6 +64,8 @@ sets the next stage and returns to the dispatcher with `goto #_main`.
 
 ## Files
 
+- `build-js.sh` — builds the custom CRT browser bundle (`dist/js/index.html`, `dist/js/standalone.html`).
+- `data/server/index.html` — custom Apple II-style CRT terminal shell for web server and ES5 JS builds.
 - `data/rooms/_main.if` — dispatches the current `$stage` to a stage word.
 - `data/words/intro.if` — intro prompt, exact instruction text, marksmanship
   prompt and skill handling.

@@ -23,7 +23,7 @@ with `../../if-lang`.
 | [`cloak-of-darkness/`](cloak-of-darkness/) | Cloak of Darkness | EN | Roger Firth's canonical tiny parser demo (rooms, darkness, hook, win/lose). Terminal-first; all engine targets supported (CLI, web server, Z-code, Glulx, C89, ES5 JS, WASM). | `./play.sh`, `../if-lang/if`, `../wasm.sh` |
 | [`tutorial/`](tutorial/) | Tutorial | EN | From-scratch escape-room tutorial adventure (desk, drawer, hidden key, locked door). Terminal-first; all engine targets supported. | `../if-lang/if`, `../wasm.sh` |
 | [`shadow-of-eldermere/`](shadow-of-eldermere/) | Shadow of Eldermere | EN | Terminal/CLI reference parser game. All engine targets supported. | `./play.sh`, `../if-lang/if`, `../wasm.sh` |
-| [`oregon/`](oregon/) | Oregon | EN | Faithful 1978 magazine-version text simulation. Go interpreter, ANSI C89 and ES5 JS (uses `time_ms`). | `../if-lang/if`, `../if-lang/if --c`, `../if-lang/if --js` |
+| [`oregon/`](oregon/) | Oregon | EN | Faithful 1978 magazine-version text simulation with custom CRT terminal web UI. Go interpreter, ANSI C89 and ES5 JS (uses `time_ms`). | `./build-js.sh`, `../if-lang/if`, `../if-lang/if --c` |
 
 “Raw terminal is not intended” means the `.if` backend still exists and can be
 inspected for debugging, but the demo’s gameplay, display and controls live in
