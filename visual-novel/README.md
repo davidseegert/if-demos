@@ -64,4 +64,3 @@ no visual-novel rendering.
 - `server.go` — dedicated Go server with session/restart support
 - `server.sh` — build + run the custom server
 - `wasm.sh` — build the standalone WASM bundle into `wasm-dist/`
-- `tools/` — optional asset-generation experiments (not needed at runtime)
