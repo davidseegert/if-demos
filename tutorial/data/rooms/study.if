@@ -1,0 +1,55 @@
+You are in a small study. In the corner stands a heavy oak desk.
+
+! west
+    : goto #hallway
+
+@ desk
+    It is a heavy oak desk, stained with ancient ink. A small wooden drawer is set into the front of the desk.
+
+    ! examine
+    ! look
+        It is a heavy oak desk, stained with ancient ink. A small wooden drawer is set into the front of the desk.
+
+@ drawer
+    $ _location @desk
+    $ status "closed"
+    A small wooden drawer built into the desk.
+
+    ! examine
+    ! look
+        ? = $status "closed"
+            The drawer is closed.
+        ~
+            ? player_has @key
+                The drawer is empty.
+            ~
+                There is a small brass key inside the drawer.
+
+    ! open
+        ? = $status "open"
+            The drawer is already open.
+        ~
+            : set $status "open"
+            You pull the drawer open with a creak.
+
+    ! close
+        ? = $status "closed"
+            The drawer is already closed.
+        ~
+            : set $status "closed"
+            You push the drawer shut.
+
+? = @drawer$status "open"
+    @ key
+        A small brass key.
+
+        ! examine
+        ! look
+            A small brass key glints in the light.
+
+        ! take
+            ? not player_has @key
+                : player_take @key
+                You take the brass key.
+            ~
+                You already have the key.

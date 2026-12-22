@@ -1481,10 +1481,12 @@
     function clearSessionFor(id) {
         if (!id || typeof sessionStorage === 'undefined') return;
         var prefix = 'if:' + id + ':';
-        for (var i = sessionStorage.length - 1; i >= 0; i--) {
-            var k = sessionStorage.key(i);
-            if (k && k.indexOf(prefix) === 0) sessionStorage.removeItem(k);
-        }
+        try {
+            for (var i = sessionStorage.length - 1; i >= 0; i--) {
+                var k = sessionStorage.key(i);
+                if (k && k.indexOf(prefix) === 0) sessionStorage.removeItem(k);
+            }
+        } catch (e) { }
     }
 
     function sendAction(command, kind) {

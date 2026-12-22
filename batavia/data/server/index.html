@@ -1127,12 +1127,14 @@
                     return;
                 }
                 var prefix = 'if:' + id + ':';
-                for (var i = sessionStorage.length - 1; i >= 0; i--) {
-                    var key = sessionStorage.key(i);
-                    if (key && key.indexOf(prefix) === 0) {
-                        sessionStorage.removeItem(key);
+                try {
+                    for (var i = sessionStorage.length - 1; i >= 0; i--) {
+                        var key = sessionStorage.key(i);
+                        if (key && key.indexOf(prefix) === 0) {
+                            sessionStorage.removeItem(key);
+                        }
                     }
-                }
+                } catch (e) { }
             }
 
             window.IF_CLEAR_SESSION_STORAGE = clearGameSessionStorage;
@@ -1161,6 +1163,39 @@
                     flushPendingOutput();
                 };
                 onReady();
+            } else if (typeof Go === 'function') {
+                /* ---------- WebAssembly host (if-wasm.wasm) ---------- */
+                window.ifOutputCallback = queueOutput;
+                window.ifChoicesCallback = renderChoices;
+                window.ifClearChoicesCallback = clearChoices;
+                window.ifStatusCallback = handleStatus;
+                sendInputFn = function (val) {
+                    if (typeof window.ifSendInput === 'function') {
+                        window.ifSendInput(val);
+                    }
+                };
+                var go = new Go();
+                var startWasm = function (result) {
+                    onReady();
+                    go.run(result.instance);
+                };
+                var fetchWasmBytes = function () {
+                    return fetch('if-wasm.wasm').then(function (r) {
+                        if (!r.ok) {
+                            throw new Error('HTTP ' + r.status);
+                        }
+                        return r.arrayBuffer();
+                    }).then(function (bytes) {
+                        return WebAssembly.instantiate(bytes, go.importObject);
+                    }).then(startWasm);
+                };
+                var bootPromise = (WebAssembly.instantiateStreaming)
+                    ? WebAssembly.instantiateStreaming(fetch('if-wasm.wasm'), go.importObject).then(startWasm).catch(fetchWasmBytes)
+                    : fetchWasmBytes();
+                bootPromise.catch(function (err) {
+                    onReady();
+                    queueOutput('Error loading WASM: ' + (err && err.message ? err.message : String(err)) + '\n');
+                });
             } else {
                 /* ---------- HTTP server host (if-server API) ---------- */
                 sendInputFn = function (val) {
@@ -1212,7 +1247,8 @@
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 var val = input.value;
-                if (val && val.replace(/\s+/g, '') !== '') {
+                var isPassword = input.type === 'password';
+                if (!isPassword && val && val.replace(/\s+/g, '') !== '') {
                     commandHistory.push(val);
                     historyIndex = -1;
                     historyDraft = '';
@@ -1220,7 +1256,6 @@
                 input.value = '';
                 clearChoices();
 
-                var isPassword = input.type === 'password';
                 input.type = 'text';
                 input.placeholder = 'Write your command, captain...';
 

@@ -306,9 +306,9 @@
     function revealFromState() {
         if (!state || !mapGrid.length) return;
         revealRect(2, 8, 5, 11);           // starting hall
-        if (state.seen_chapel) revealRect(2, 4, 5, 6);
-        if (state.seen_hall) revealRect(9, 7, 13, 10);
-        if (state.seen_crypt) {
+        if (state.seen[0]) revealRect(2, 4, 5, 6);
+        if (state.seen[1]) revealRect(9, 7, 13, 10);
+        if (state.seen[2]) {
             revealRect(8, 2, 13, 4);
             revealRect(11, 1, 11, 5);
             revealRect(11, 6, 11, 6);
@@ -1354,10 +1354,12 @@
     function clearSessionFor(id) {
         if (!id || typeof sessionStorage === 'undefined') return;
         var prefix = 'if:' + id + ':';
-        for (var i = sessionStorage.length - 1; i >= 0; i--) {
-            var k = sessionStorage.key(i);
-            if (k && k.indexOf(prefix) === 0) sessionStorage.removeItem(k);
-        }
+        try {
+            for (var i = sessionStorage.length - 1; i >= 0; i--) {
+                var k = sessionStorage.key(i);
+                if (k && k.indexOf(prefix) === 0) sessionStorage.removeItem(k);
+            }
+        } catch (e) { }
     }
 
     function showBootError(message) {

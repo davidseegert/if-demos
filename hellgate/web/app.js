@@ -1987,7 +1987,7 @@
             return;
         }
         triggerAction('attack', now);
-        dragState = { x: p.x, y: p.y, moved: 0 };
+        dragState = { x: p.x, y: p.y, lastX: p.x, moved: 0 };
         if (canvas.setPointerCapture && e.pointerId !== undefined) {
             try { canvas.setPointerCapture(e.pointerId); } catch (err) { }
         }
@@ -1997,13 +1997,15 @@
         var p = pointerToVirtual(e);
         if (dragState) {
             var dx = p.x - dragState.x;
-            dragState.x = p.x;
+            dragState.moved += Math.abs(p.x - dragState.lastX);
+            dragState.lastX = p.x;
             dragState.y = p.y;
-            dragState.moved += Math.abs(dx);
             while (Math.abs(dx) > 26) {
+                var step = dx > 0 ? 26 : -26;
                 var dir = dx > 0 ? 'turnright' : 'turnleft';
                 triggerAction(dir, nowMs());
-                dx -= dx > 0 ? 26 : -26;
+                dragState.x += step;
+                dx -= step;
             }
             return;
         }

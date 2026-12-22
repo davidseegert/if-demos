@@ -14,7 +14,7 @@ with `../../if-lang`.
 | :--- | :--- | :---: | :--- | :--- |
 | [`kontor/`](kontor/) | Kontor — A Baltic Merchant's Ledger | EN | Custom 3D browser interface. Direct ES5 JS only; raw terminal is not intended. | `./build-js.sh` |
 | [`duskhollow/`](duskhollow/) | Duskhollow — The Barrow Below | EN | Custom 320×200 pixel-canvas dungeon crawler. Direct ES5 JS only; raw terminal is not intended. | `./build-js.sh` |
-| [`batavia/`](batavia/) | Batavia | EN | Parser adventure with a custom browser shell. Playable in the terminal, generic web server, Z-code, Glulx, C89, ES5 JS and WASM. | `./build-js.sh`, `./wasm.sh`, or `../if-lang/if` |
+| [`batavia/`](batavia/) | Batavia | EN | Parser adventure with a custom browser shell. Playable in the terminal, generic web server, Z-code, Glulx, C89, ES5 JS and WASM. | `./build-js.sh`, `../wasm.sh batavia`, or `../if-lang/if` |
 | [`neon-rain/`](neon-rain/) | Neon Rain | EN | Custom cyberpunk browser UI (scene art + terminal pane + music). WASM / browser primary; raw terminal is not intended. | `./wasm.sh` |
 | [`visual-novel/`](visual-novel/) | Tokyo 2000 — Visual Novel | EN | Choice-driven custom browser UI. Dedicated Go web server and WASM; raw terminal is not intended. | `./server.sh`, `./wasm.sh` |
 | [`hellgate/`](hellgate/) | Hellgate — E1M1: The Sluice | EN | Custom 320×200 pixel-canvas Doom-like FPS with procedural art and synthesized audio. Direct ES5 JS only; raw terminal is not intended. | `./build-js.sh` |

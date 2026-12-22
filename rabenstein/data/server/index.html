@@ -220,7 +220,7 @@
                     appendImage(parts[1]);
                 } else if (cmd === 'PASSWORD_MODE') {
                     input.type = 'password';
-                    input.placeholder = 'Passwort...';
+                    input.placeholder = 'Password...';
                 } else if (cmd === 'PRE') {
                     if (!activePreEl) {
                         activePreEl = document.createElement('pre');
@@ -296,7 +296,7 @@
                 const displayVal = (input.type === 'password') ? '********' : val;
                 appendText('> ' + displayVal + '\n');
                 input.type = 'text';
-                input.placeholder = 'Befehl eingeben...';
+                input.placeholder = 'Enter command...';
                 if (sendFn) sendFn(val);
             }
 
@@ -442,10 +442,10 @@
                         wasmReady = true;
                     }
                 } catch (err) {
-                    appendText('Fehler beim Laden der lokalen WASM-Version: ' + err + '\n');
+                    appendText('Error loading local WASM build: ' + err + '\n');
                 }
                 if (!wasmReady) {
-                    appendText('Bitte wasm-dist/index.html öffnen oder ./rabenstein-server starten.\n');
+                    appendText('Please run the game via an HTTP server (e.g. ./rabenstein-server or python3 -m http.server).\n');
                 }
                 return;
             }

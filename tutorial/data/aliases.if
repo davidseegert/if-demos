@@ -2,6 +2,27 @@
 look
 l
 
+examine
+x
+
 inventory
 i
 inv
+
+north
+n
+
+east
+e
+
+south
+s
+
+west
+w
+
+up
+u
+
+down
+d

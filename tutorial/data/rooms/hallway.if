@@ -1,0 +1,19 @@
+You are in a hallway. A sturdy door blocks the way north. A doorway to the east leads to a small study.
+
+! east
+    : goto #study
+
+@ door
+    A sturdy wooden door with a brass keyhole.
+
+    ! examine
+    ! look
+        A sturdy wooden door blocks the way north. There is a brass keyhole near the handle.
+
+    ! open
+    ! unlock
+        ? player_has @key
+            You slide the brass key into the lock and turn it. The door creaks open! .. \n
+            : goto #end
+        ~
+            You try the handle, but the door is locked. You need a key.

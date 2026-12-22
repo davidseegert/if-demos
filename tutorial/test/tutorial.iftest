@@ -1,12 +1,15 @@
 ' Automated story tests for Tutorial.
 
 TEST starting_room_and_examine
-    OUTPUT You are in a small room.
+    OUTPUT You wake up in a strange house.
+    OUTPUT You are in a hallway.
     INPUT look
-    OUTPUT a wooden desk
+    OUTPUT doorway to the east
+    INPUT e
+    OUTPUT You are in a small study.
     INPUT desk
-    OUTPUT It is a heavy oak desk, stained with ancient ink.
-    INPUT examine desk
+    OUTPUT A small wooden drawer is set into the front of the desk.
+    INPUT x desk
     OUTPUT It is a heavy oak desk, stained with ancient ink.
 
 TEST locked_door_before_key
@@ -16,7 +19,8 @@ TEST locked_door_before_key
     OUTPUT There is a brass keyhole near the handle.
 
 TEST drawer_cycle
-    INPUT examine drawer
+    INPUT e
+    INPUT x drawer
     OUTPUT The drawer is closed.
     INPUT open drawer
     OUTPUT You pull the drawer open with a creak.
@@ -32,6 +36,7 @@ TEST drawer_cycle
 TEST take_key_and_escape
     INPUT take key
     OUTPUT You don't see any key here.
+    INPUT e
     INPUT open drawer
     INPUT take key
     OUTPUT You take the brass key.
@@ -43,7 +48,9 @@ TEST take_key_and_escape
     INPUT i
     OUTPUT Inventory:
     OUTPUT key
+    INPUT w
+    OUTPUT You are in a hallway.
     INPUT open door
     OUTPUT You slide the brass key into the lock and turn it. The door creaks open!
-    OUTPUT You step out into a sunlit hallway. You escaped the locked room!
+    OUTPUT You step out into the sunlight. You escaped the locked house!
     OUTPUT THE END

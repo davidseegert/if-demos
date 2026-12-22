@@ -17,6 +17,7 @@ import (
 
 type WebIO struct {
 	inputChan chan string
+	closeOnce sync.Once
 	output    []string
 	choices   []engine.ChoiceOption
 	mu        sync.Mutex
@@ -48,8 +49,17 @@ func (w *WebIO) Println(args ...interface{}) {
 	w.bufferRaw(fmt.Sprint(args...) + "\n")
 }
 
+func (w *WebIO) Close() {
+	w.closeOnce.Do(func() {
+		close(w.inputChan)
+	})
+}
+
 func (w *WebIO) ReadInput() (string, error) {
-	input := <-w.inputChan
+	input, ok := <-w.inputChan
+	if !ok {
+		return "", fmt.Errorf("closed")
+	}
 	return strings.TrimSpace(input) + "\n", nil
 }
 
@@ -115,20 +125,25 @@ func main() {
 		if currentEngine != nil {
 			currentEngine.Running = false
 		}
-		webIO = NewWebIO()
+		if webIO != nil {
+			webIO.Close()
+		}
+		io := NewWebIO()
+		webIO = io
 
 		stateMu.Lock()
 		lastState = SessionState{}
 		stateMu.Unlock()
 
-		go func() {
-			var err error
-			currentEngine, err = engine.NewEngine(webIO, *gameDir, false, false, nil)
-			if err != nil {
-				log.Fatalf("Initialization failed: %v", err)
-			}
-			currentEngine.Run(*lang)
-		}()
+		eng, err := engine.NewEngine(io, *gameDir, false, false, nil)
+		if err != nil {
+			log.Fatalf("Initialization failed: %v", err)
+		}
+		currentEngine = eng
+
+		go func(e *engine.Engine) {
+			e.Run(*lang)
+		}(eng)
 	}
 
 	startEngine()

@@ -196,7 +196,7 @@
         if (speakerMatch) {
             state.speaker = speakerMatch[1];
             speakerBadge.textContent = state.speaker;
-            clean = clean.replace(`[${speakerMatch[1]}]`, '').trim();
+            clean = clean.replace(/^\[[^\]]+\]\s*/gm, '').trim();
         } else {
             speakerBadge.textContent = state.speaker || 'Girl';
         }
@@ -209,7 +209,7 @@
             if (/^\d+\s+["'].*["']$/.test(trimmed) || /^\d+\s+\S+/.test(trimmed)) {
                 continue;
             }
-            if (/^(What|Where|Choose|Which|Strike|Select).*(\?|:)$/i.test(trimmed)) {
+            if (/^(What|Where|How|Choose|Which|Strike|Select|Your|Next|Continue)\b.*(\?|:)$/i.test(trimmed)) {
                 continue;
             }
             if (trimmed.length > 0 && trimmed !== '>') {
@@ -222,6 +222,7 @@
 
     let pendingChoices = null;
     let isTyping = false;
+    let currentFullText = '';
 
     let directGame = null;
 
@@ -287,6 +288,7 @@
         dialogueText.textContent = '';
         choicesOverlay.classList.add('hidden');
         isTyping = true;
+        currentFullText = text;
 
         let i = 0;
         const speed = 16;
@@ -316,7 +318,11 @@
             clearInterval(typewriterTimer);
             typewriterTimer = null;
             isTyping = false;
-            const savedText = sessionStorage.getItem(GN_TEXT_KEY);
+            let savedText = currentFullText;
+            try {
+                const stored = sessionStorage.getItem(GN_TEXT_KEY);
+                if (stored) savedText = stored;
+            } catch (err) { }
             if (savedText) {
                 dialogueText.textContent = savedText;
             }
