@@ -1,9 +1,9 @@
 ' Weighted misfortunes, weather, mountains and illness.
 
 ^ stage_events
-    : set $d1 0
-    : set $d1 pick_event
-    ? = $d1 1
+    : set &d1 0
+    : set &d1 pick_event
+    ? = &d1 1
         Wagon breaks down--lose time and supplies fixing it.
         : set &r rnd
         : set &sub + 15 * 5 &r
@@ -13,7 +13,7 @@
         : goto #_main
         : return
 
-    ? = $d1 2
+    ? = &d1 2
         Ox injures leg---slows you down rest of trip.
         : set $m - $m 25
         : set $a - $a 20
@@ -21,7 +21,7 @@
         : goto #_main
         : return
 
-    ? = $d1 3
+    ? = &d1 3
         Bad luck---your daughter broke her arm.
         You had to stop and use supplies to make a sling.
         : set &r rnd
@@ -34,21 +34,21 @@
         : goto #_main
         : return
 
-    ? = $d1 4
+    ? = &d1 4
         Ox wanders off---spend time looking for it.
         : set $m - $m 17
         : set $stage "mountains"
         : goto #_main
         : return
 
-    ? = $d1 5
+    ? = &d1 5
         Your son gets lost---spend half the day looking for him.
         : set $m - $m 10
         : set $stage "mountains"
         : goto #_main
         : return
 
-    ? = $d1 6
+    ? = &d1 6
         Unsafe water--lose time looking for a clean spring.
         : set &r rnd
         : set &sub + 2 * 10 &r
@@ -57,7 +57,7 @@
         : goto #_main
         : return
 
-    ? = $d1 7
+    ? = &d1 7
         ? > $m 950
             : set &r rnd
             : set &need + 22 * 4 &r
@@ -82,14 +82,14 @@
         : goto #_main
         : return
 
-    ? = $d1 8
+    ? = &d1 8
         Bandits attack!
         : set $shot_return "bandits_after"
         : set $stage "shoot"
         : goto #_main
         : return
 
-    ? = $d1 9
+    ? = &d1 9
         There was a fire in your wagon--food and supplies were damaged.
         : set $f - $f 40
         : set $b - $b 400
@@ -101,7 +101,7 @@
         : goto #_main
         : return
 
-    ? = $d1 10
+    ? = &d1 10
         Lose your way in heavy fog---time is lost.
         : set &r rnd
         : set &sub + 10 * 5 &r
@@ -110,7 +110,7 @@
         : goto #_main
         : return
 
-    ? = $d1 11
+    ? = &d1 11
         You killed a poisonous snake after it bit you.
         : set $b - $b 10
         : set $m1 - $m1 5
@@ -123,7 +123,7 @@
         : goto #_main
         : return
 
-    ? = $d1 12
+    ? = &d1 12
         Wagon gets swamped fording a river--lose food and clothes.
         : set $f - $f 30
         : set $c - $c 20
@@ -134,14 +134,14 @@
         : goto #_main
         : return
 
-    ? = $d1 13
+    ? = &d1 13
         Wild animals attack!
         : set $shot_return "wild_after"
         : set $stage "shoot"
         : goto #_main
         : return
 
-    ? = $d1 14
+    ? = &d1 14
         Hail storm---supplies damaged.
         : set &r rnd
         : set &sub + 5 * 10 &r
@@ -154,7 +154,7 @@
         : goto #_main
         : return
 
-    ? = $d1 15
+    ? = &d1 15
         ? = $e 1
             : set $stage "illness"
             : goto #_main
